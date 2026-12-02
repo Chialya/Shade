@@ -44,7 +44,7 @@ jobs:
           echo "ANDROID_SDK_ROOT=$SDK_ROOT" >> "$GITHUB_ENV"
           echo "SDKMANAGER=$SDKMANAGER" >> "$GITHUB_ENV"
 
-      - name: Install Android SDK packages for AGP 7.3
+      - name: Install Android SDK packages for AGP 7.4
         shell: bash
         run: |
           set -euo pipefail
@@ -55,18 +55,18 @@ jobs:
           test "$sdkmanager_status" -eq 0
           "$SDKMANAGER" --install "platforms;android-30" "build-tools;30.0.3"
 
-      - name: Switch to JDK 11 for the AGP 7.3 build
+      - name: Switch to JDK 11 for the AGP 7.4 build
         uses: actions/setup-java@c1e323688fd81a25caa38c78aa6df2d33d3e20d9 # v4
         with:
           distribution: temurin
           java-version: '11'
 
-      - name: Install verified Gradle 7.4.2
+      - name: Install verified Gradle 7.5.1
         shell: bash
         run: |
           set -euo pipefail
-          VERSION=7.4.2
-          EXPECTED_SHA256=29e49b10984e585d8118b7d0bc452f944e386458df27371b49b4ac1dec4b7fda
+          VERSION=7.5.1
+          EXPECTED_SHA256=f6b8596b10cce501591e92f229816aa4046424f3b24d771751b06779d58c8ec4
           ARCHIVE="$RUNNER_TEMP/gradle-$VERSION-bin.zip"
           curl --fail --location --silent --show-error \
             "https://services.gradle.org/distributions/gradle-$VERSION-bin.zip" \

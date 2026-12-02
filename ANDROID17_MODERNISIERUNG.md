@@ -650,3 +650,39 @@ Quellen:
 - [AGP-/Gradle-Kompatibilität](https://developer.android.com/build/releases/about-agp)
 
 Build 32 erreichte weder APK-Erstellung noch Signaturprüfung oder Artefakt-Upload. Die Korrektur wird mit dem nächsten CI-Lauf geprüft.
+
+
+## 27. Build 33 erfolgreich: AGP 7.3.1 / Gradle 7.4.2 (02.12.2026)
+
+Build 33 wurde auf Commit `ff9e825b09e4ae5296d492fcef5c6382721e0d59` erfolgreich abgeschlossen:
+
+- AGP 7.3.1 und Gradle 7.4.2 bauen das Projekt.
+- Die Shade-Test-APK wurde erstellt.
+- Die DSK-Signaturprüfung war erfolgreich.
+- Das Artefakt `Shade-android17-compat-debug` wurde erfolgreich hochgeladen (3.119.827 Bytes).
+
+Damit ist die Toolchain-Stufe AGP 7.3 bestätigt. Ein erneuter Gerätetest ist nicht erfolgt.
+
+### 27.1 Nächster isolierter Schritt: AGP 7.4.2 / Gradle 7.5.1
+
+Die nächste Stufe ändert ausschließlich die Build-Werkzeuge:
+
+- Android Gradle Plugin: 7.3.1 → 7.4.2
+- Gradle: 7.4.2 → 7.5.1
+- JDK bleibt 11.
+- Build Tools bleiben 30.0.3.
+- Compile-SDK bleibt 30.
+- Protobuf-Gradle-Plugin bleibt 0.8.18.
+- Protobuf-Compiler, Nano-Abhängigkeit, Java-Quellversion, minSdk, targetSdk, Manifest, App-Code und Smali-/DEX-Verarbeitung bleiben unverändert.
+
+Die offiziellen AGP-7.4-Versionshinweise nennen Gradle 7.5, Build Tools 30.0.3 und JDK 11 als Mindest- bzw. Standardkombination. Gradle 7.5.1 erfüllt die Gradle-Mindestversion. Die AGP-Kompatibilitätstabelle bestätigt Gradle 7.5 als Mindestversion für AGP 7.4.
+
+Quellen:
+- [AGP 7.4 Release Notes](https://developer.android.com/build/releases/agp-7-4-0-release-notes)
+- [AGP-/Gradle-Kompatibilität](https://developer.android.com/build/releases/about-agp)
+- [Gradle Release Checksums](https://gradle.org/release-checksums/)
+
+SHA-256 der offiziellen Gradle-7.5.1-Binärdistribution:
+`f6b8596b10cce501591e92f229816aa4046424f3b24d771751b06779d58c8ec4`.
+
+**Prüfpunkte:** Gradle-/AGP-Konfiguration, Protobuf-Tasks, eigene Smali-/dex2jar-Tasks, APK-Erstellung, unveränderte DSK-Signatur und Artefakt-Upload. Bei Fehlern werden nur konkret nachgewiesene Inkompatibilitäten angepasst. Die nächste Toolchain-Stufe beginnt erst nach erfolgreichem CI-Lauf.
