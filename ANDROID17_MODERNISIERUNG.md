@@ -304,3 +304,15 @@ Diese Zielsetzung gilt gleichermaßen für alle Entwickler und KI-Assistenten, a
 
 **Android 16 ist die Mindestplattform, Android 17 die primäre Entwicklungs- und Testplattform. Der Code soll modular und mit möglichst geringem Anpassungsaufwand auf Android 18 und späteren Versionen weiterlaufen. Modernisiert werden nur klar identifizierte Altlasten und tatsächlich notwendige Komponenten. Bestehende Modularität und bewährte Shade-Funktionalität sind zu erhalten; unnötige Refactorings und ein Rewrite sind zu vermeiden.**
 
+## 14. Entfernen des Prediction-Smali-Backports (02.12.2026)
+
+Nach dem erfolgreichen Build 13 wurde die erste Bereinigung des Prediction-Backports durchgeführt:
+
+- Die 28 Smali-Dateien unter `shade/smali/android/app/prediction/` wurden entfernt. Shade verwendet für seine App-Vorschläge jetzt die eigenen Java-Datenklassen unter `amirz.shade.appprediction.model`.
+- Die nicht mehr benötigte `prebuilts/libs/framework.jar` wurde entfernt.
+- Der Compiler-Parameter `-Xbootclasspath/p:prebuilts/libs/framework.jar` wurde aus `build.gradle` entfernt.
+- Die übrige Smali-/dex2jar-Verarbeitung bleibt vorerst bestehen, da weitere Smali-Pakete (insbesondere Launcher-Client-/Overlay-Komponenten) noch Teil des Builds sind. Sie wird nicht pauschal gelöscht.
+
+**Commit:** `d29e84dbf0ebd466995cb80f760f968f1dea0fdf`.
+
+**Prüfstatus:** Die Änderung ist eingecheckt. Der darauf folgende Build muss noch bestätigen, dass Java-Compile und APK-Erzeugung ohne das Framework-Prebuilt funktionieren. Erst nach erfolgreichem Build wird diese Bereinigung als buildseitig bestätigt betrachtet. Ein Gerätetest der App-Vorschläge steht ebenfalls noch aus.
