@@ -20,8 +20,8 @@ import static com.android.launcher3.LauncherState.BACKGROUND_APP;
 import static com.android.launcher3.LauncherState.OVERVIEW;
 import static com.android.quickstep.InstantAppResolverImpl.COMPONENT_CLASS_MARKER;
 
-import android.app.prediction.AppPredictor;
-import android.app.prediction.AppTarget;
+import amirz.shade.appprediction.model.AppPredictor;
+import amirz.shade.appprediction.model.AppTarget;
 import android.content.ComponentName;
 import android.content.Context;
 

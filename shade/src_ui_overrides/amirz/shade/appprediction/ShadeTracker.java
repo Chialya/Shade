@@ -18,10 +18,10 @@ package amirz.shade.appprediction;
 import static com.android.launcher3.InvariantDeviceProfile.CHANGE_FLAG_GRID;
 
 import android.annotation.TargetApi;
-import android.app.prediction.AppPredictor;
-import android.app.prediction.AppTarget;
-import android.app.prediction.AppTargetEvent;
-import android.app.prediction.AppTargetId;
+import amirz.shade.appprediction.model.AppPredictor;
+import amirz.shade.appprediction.model.AppTarget;
+import amirz.shade.appprediction.model.AppTargetEvent;
+import amirz.shade.appprediction.model.AppTargetId;
 import android.content.ComponentName;
 import android.content.Context;
 import android.os.Build;
