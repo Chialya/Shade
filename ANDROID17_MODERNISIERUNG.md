@@ -246,24 +246,21 @@ Vor dem ersten signierten Release muss zusätzlich die Application-ID-Entscheidu
 **Einordnung:** Sideloading befreit die App nicht von Android-Plattformregeln. Die Restricted-Settings-Bestätigung richtet sich nach dem Installationsursprung und den angeforderten Spezialberechtigungen. Die Accessibility-Sperre ist an den aktivierten Advanced-Protection-Modus gebunden. Geräte- und Installationswegtests bleiben erforderlich.
 
 
-## 12. Erste CI-Sicherheitsänderung
+## 12. CI-Build und dauerhafte DSK-Signierung
 
-Am 02.12.2026 wurde auf `android17-compat` erstmals ein GitHub-Actions-Workflow ergänzt: `.github/workflows/shade-ci.yml`.
+Am 02.12.2026 wurde auf `android17-compat` ein GitHub-Actions-Workflow für signierte Test-APKs eingerichtet: `.github/workflows/shade-ci.yml`.
 
-Ziele und Eigenschaften:
+- Die Test-APK verwendet die reguläre Shade-Application-ID `amirz.shade`. Es wird kein `.debug`-Paket-Suffix und kein `-debug`-Versionssuffix angehängt.
+- Alle Testbuilds werden zwingend mit dem dauerhaften DSK-Keystore signiert (Secret `DSK_SIGNING`), Alias `synocourier`.
+- Benötigte Repository-Secrets: `DSK_SIGNING`, `ANDROID_KEYSTORE_PASSWORD` und `ANDROID_KEY_PASSWORD`.
+- Fehlt ein Secret oder stimmt der Keystore/Alias nicht, bricht der Workflow ab. Es gibt keinen Rückfall auf einen automatisch generierten Debug-Schlüssel.
+- Nach dem Build wird der SHA-256-Zertifikatsfingerabdruck gegen den erwarteten DSK-Fingerabdruck geprüft.
+- Der Workflow läuft bei Pushes auf `android17-compat` und manuell. Pull-Request-Builds sind bewusst nicht aktiviert, damit keine Signatur-Secrets in nicht vertrauenswürdigen PR-Kontexten verwendet werden.
+- Die interne Gradle-Variante heißt weiterhin `Debug`, weil sie den nicht-minifizierten Test-Buildtyp verwendet. Das ist nur eine technische Build-Variante; Paket-ID, Versionsname und bereitgestelltes APK heißen nicht `debug`.
+- Das APK-Artefakt heißt `Shade-android17-compat-test.apk` und wird sieben Tage bereitgestellt.
+- Externe Actions sind auf vollständige Commit-SHAs festgelegt; Checkout speichert keine Git-Credentials und der Workflow besitzt nur `contents: read`.
+- Die alte Toolchain wird vorläufig mit JDK 8, Android SDK 30, Build Tools 28.0.3 und SHA-256-geprüftem Gradle 4.10.3 gebaut.
 
-- Automatische Debug-Build-Prüfung bei Pushes und Pull Requests gegen `android17-compat`, zusätzlich manuell startbar.
-- Die Test-APK wird – sobald die DSK-Secrets im Repository `Chialya/Shade` hinterlegt sind – mit dem dauerhaften DSK-Schlüssel signiert. Damit sind spätere Testbuilds untereinander als Updates installierbar.
-- Verwendete Repository-Secrets: `DSK_SIGNING`, `ANDROID_KEYSTORE_PASSWORD` und `ANDROID_KEY_PASSWORD`; Alias: `synocourier`. Der erwartete SHA-256-Zertifikatsfingerabdruck wird nach dem Build geprüft.
-- Bei Builds ohne verfügbare Secrets (z. B. externe Fork-Pull-Requests) greift weiterhin die Android-Debug-Signierung. Solche APKs sind nicht mit den DSK-signierten Test-APKs updatefähig.
-- Die Variante behält `applicationIdSuffix ".debug"`; ihre Paket-ID ist daher von der normalen Shade-Installation getrennt. Der DSK-Schlüssel macht Testbuilds untereinander updatefähig, aber nicht automatisch zu Updates einer anders signierten Original-Shade-Installation.
-- `GITHUB_TOKEN` wird nicht im Git-Checkout gespeichert (`persist-credentials: false)).
-- Minimale Berechtigung: `contents: read`; kein automatischer Commit oder Push durch den Build.
-- Externe Actions sind auf vollständige Commit-SHAs festgelegt.
-- Gradle 4.10.3 wird für die alte AGP-3.3.3-Buildkette verwendet und vor der Ausführung gegen den offiziellen SHA-256-Wert geprüft.
-- Der Build läuft vorläufig mit JDK 8 und Android SDK 30 / Build Tools 28.0.3. Das ist eine Referenz-/Übergangsumgebung, keine bereits erfolgte Modernisierung der Toolchain.
-- Ein erfolgreich erzeugtes Debug-APK wird sieben Tage als GitHub Actions Artifact bereitgestellt.
+**Update-Regel:** Testbuilds mit dieser Application-ID sind untereinander updatefähig, solange sie mit demselben DSK-Zertifikat signiert und die Android-Versionierung nicht zurückgesetzt wird. Eine bereits installierte Original-Shade-App mit abweichendem Signaturzertifikat kann Android weiterhin nicht als Update akzeptieren.
 
-**Noch nicht umgesetzt:** eigener Release-Workflow, Freigabe/Environment für signierte Releases, eigener Keystore und Release-Signaturprüfung. Dafür fehlt im Projekt aktuell eine Release-Signierungskonfiguration. Die Release-Secrets werden deshalb bewusst noch nicht angefordert oder verwendet.
-
-**Status:** Workflow-Datei angelegt. Ein erfolgreicher CI-Lauf ist noch nicht bestätigt. Erst nach dem ersten Lauf werden Runner-/SDK-Pfade, konkrete Gradle-Task und APK-Artefaktpfad als verifiziert betrachtet.
+**Status:** Workflow und Gradle-Konfiguration sind angepasst. Ein erfolgreicher Lauf mit den im Repository hinterlegten DSK-Secrets und die tatsächliche Installation eines Folge-Builds müssen noch bestätigt werden.
