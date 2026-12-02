@@ -432,3 +432,24 @@ In dieser ersten Stufe werden ausdrücklich noch nicht geändert:
 - Compile-SDK und Build Tools
 - App-Funktionen, UI und Launcher-Verhalten
 - Smali-/DEX-Inhalte oder die eigentliche Java-Architektur
+
+
+## 17. Zweite Toolchain-Stufe: AGP 4.2.2 / Gradle 6.7.1 (02.12.2026)
+
+Nach dem erfolgreichen Build 21 wurde die nächste isolierte Stufe vorbereitet:
+
+- Android Gradle Plugin: 3.6.4 → 4.2.2
+- Gradle: 5.6.4 → 6.7.1
+- Android Build Tools: 28.0.3 → 30.0.2 (Mindest-/Standardversion der AGP-4.2-Generation)
+- JDK bleibt vorerst 8.
+- Compile-SDK bleibt 30.
+- minSdk, targetSdk, Java-Quellcode, Smali-Tasks und App-Funktionen bleiben unverändert.
+
+Die Android-Dokumentation nennt Gradle 6.7.1 als Mindestversion für AGP 4.2.0+. Die AGP-4.2.0-Versionshinweise nennen Build Tools 30.0.2 als Mindest-/Standardversion. Quellen:
+- [AGP-Kompatibilitätstabelle](https://developer.android.com/build/releases/about-agp)
+- [AGP 4.2.0 Release Notes](https://developer.android.com/build/releases/agp-4-2-0-release-notes)
+
+Gradle 6.7.1 Binary-Distribution SHA-256 laut offizieller Gradle-Checksummliste:
+`3239b5ed86c3838a37d983ac100573f64c1f3fd8e1eb6c89fa5f9529b5ec091d`.
+
+**Erwarteter Prüfpunkt:** Dieser Build soll zeigen, ob das bestehende Groovy-Buildsystem, das Protobuf-Plugin 0.8.9, die dynamischen Smali-/dex2jar-Tasks und die alte AGP-Variant-API bereits mit AGP 4.2.2 / Gradle 6.7.1 funktionieren. Falls nicht, werden ausschließlich die konkret fehlerhaften Stellen angepasst. Die nächste Toolchain-Stufe beginnt erst nach erfolgreicher Signatur- und Artefaktprüfung.
