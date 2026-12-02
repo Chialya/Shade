@@ -83,7 +83,8 @@ public class StatusBarTouchController implements TouchController {
         int pid = ev.getPointerId(idx);
         if (action == ACTION_DOWN) {
             mExpandInvoked = false;
-            mCanIntercept = canInterceptTouch(ev);
+            // Do not consume the gesture if the hidden status-bar API is unavailable.
+            mCanIntercept = mExpand != null && mSbm != null && canInterceptTouch(ev);
             if (!mCanIntercept) {
                 return false;
             }
