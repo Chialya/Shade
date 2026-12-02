@@ -44,7 +44,7 @@ jobs:
           echo "ANDROID_SDK_ROOT=$SDK_ROOT" >> "$GITHUB_ENV"
           echo "SDKMANAGER=$SDKMANAGER" >> "$GITHUB_ENV"
 
-      - name: Install Android SDK packages for AGP 8.12
+      - name: Install Android SDK packages for AGP 8.13
         shell: bash
         run: |
           set -euo pipefail
@@ -55,7 +55,7 @@ jobs:
           test "$sdkmanager_status" -eq 0
           "$SDKMANAGER" --install "platforms;android-30" "build-tools;35.0.0"
 
-      - name: Use JDK 17 for the AGP 8.12 build
+      - name: Use JDK 17 for the AGP 8.13 build
         uses: actions/setup-java@c1e323688fd81a25caa38c78aa6df2d33d3e20d9 # v4
         with:
           distribution: temurin
