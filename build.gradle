@@ -168,11 +168,6 @@ allprojects {
         jcenter()
     }
 
-    gradle.projectsEvaluated {
-        tasks.withType(JavaCompile) {
-            options.compilerArgs.add("-Xbootclasspath/p:${FRAMEWORK_PREBUILTS_DIR}/libs/framework.jar")
-        }
-    }
 }
 
 dependencies {
