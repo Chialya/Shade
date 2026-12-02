@@ -1294,3 +1294,22 @@ Quellen:
 - [AGP-/Gradle-Kompatibilitätstabelle](https://developer.android.com/build/releases/about-agp)
 - [Gradle 9.3.1 – offizielle SHA-256-Prüfsumme](https://gradle.org/release-checksums/)
 - [AGP 9.0 – Änderungen an DSL und Variant-API](https://developer.android.com/build/releases/agp-9-0-0-release-notes)
+
+
+## 47. Build 54 fehlgeschlagen: JCenter-Aufruf mit Gradle 9 entfernt
+
+Build 54 hat AGP 9.1.1 und Gradle 9.3.1 erfolgreich geladen und den Build gestartet. Die Konfiguration brach anschließend in `build.gradle` bei `jcenter()` ab:
+
+`Could not find method jcenter() for arguments [] on repository container`
+
+Gradle 9 enthält diesen alten Repository-Handler nicht mehr. JCenter ist zudem seit Jahren schreibgeschützt und wird für die derzeitigen Abhängigkeiten nicht mehr benötigt.
+
+Korrektur für Build 55:
+- Den einzelnen `jcenter()`-Eintrag aus dem `allprojects.repositories`-Block entfernen.
+- Maven Central und Google Maven bleiben unverändert.
+- AGP 9.1.1, Gradle 9.3.1, Build Tools 36.0.0, JDK 17 und Compile SDK android-30 bleiben unverändert.
+- Keine Änderung am Anwendungscode oder an der Abhängigkeitsliste.
+
+Der Fehler trat während der Projektkonfiguration auf; Java-/Smali-/DEX-Kompilierung und APK-Erstellung wurden noch nicht erreicht.
+
+[GitHub Actions – fehlgeschlagener Build 54](https://github.com/Chialya/Shade/actions/runs/46890233454)
