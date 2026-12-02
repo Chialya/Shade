@@ -128,13 +128,13 @@ jobs:
           set -euo pipefail
           APK=$(find build/outputs/apk -type f -name '*.apk' -print -quit)
           test -n "$APK"
-          cp "$APK" "$RUNNER_TEMP/Shade-android17-compat-test.apk"
+          cp "$APK" "$RUNNER_TEMP/Shade-android17-compat-debug.apk"
 
       - name: Upload Shade test APK
         if: success()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: Shade-android17-compat-test
-          path: ${{ runner.temp }}/Shade-android17-compat-test.apk
+          name: Shade-android17-compat-debug
+          path: ${{ runner.temp }}/Shade-android17-compat-debug.apk
           if-no-files-found: error
           retention-days: 7

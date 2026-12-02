@@ -41,6 +41,8 @@ android {
 
     buildTypes {
         debug {
+            // Install the development build alongside the original Shade app.
+            applicationIdSuffix ".debug"
             minifyEnabled false
             if (System.getenv("ANDROID_KEYSTORE_PATH")) {
                 signingConfig signingConfigs.dsk
