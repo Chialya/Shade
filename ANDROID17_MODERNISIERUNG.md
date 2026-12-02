@@ -453,3 +453,14 @@ Gradle 6.7.1 Binary-Distribution SHA-256 laut offizieller Gradle-Checksummliste:
 `3239b5ed86c3838a37d983ac100573f64c1f3fd8e1eb6c89fa5f9529b5ec091d`.
 
 **Erwarteter Prüfpunkt:** Dieser Build soll zeigen, ob das bestehende Groovy-Buildsystem, das Protobuf-Plugin 0.8.9, die dynamischen Smali-/dex2jar-Tasks und die alte AGP-Variant-API bereits mit AGP 4.2.2 / Gradle 6.7.1 funktionieren. Falls nicht, werden ausschließlich die konkret fehlerhaften Stellen angepasst. Die nächste Toolchain-Stufe beginnt erst nach erfolgreicher Signatur- und Artefaktprüfung.
+
+
+## 18. Build 22: Manifest-Merger-Anforderung (02.12.2026)
+
+Build 22 (AGP 4.2.2 / Gradle 6.7.1) erreichte die Manifest-Verarbeitung, scheiterte dort jedoch mit der Android-12+-Anforderung, dass Komponenten mit Intent-Filtern ein explizites `android:exported` benötigen.
+
+Die Shade-spezifischen Launcher-Komponenten besitzen bereits explizite Exportwerte. Im gemeinsamen Launcher3-Basemanifest fehlte der Wert jedoch noch bei `com.android.launcher3.Launcher`. Dieser Eintrag wurde ebenfalls auf `android:exported="true"` gesetzt. Das entspricht seiner bisherigen Launcher-Rolle (HOME/LAUNCHER-Intent-Filter) und ändert nicht das Verhalten der Shade-spezifischen Launcher-Aktivität.
+
+**Build 22:** fehlgeschlagen bei `:processShadeCustomUIDebugMainManifest`; Signaturprüfung und Artefakt-Upload wurden deshalb übersprungen.
+
+**Korrektur:** Commit `06558944bc5b52825671749f3d2f22a1f0abea2c`. Der nächste CI-Lauf muss bestätigen, ob damit der Manifest-Merge erfolgreich ist und welche weiteren AGP-4.2-Kompatibilitätsprobleme gegebenenfalls noch auftreten.
