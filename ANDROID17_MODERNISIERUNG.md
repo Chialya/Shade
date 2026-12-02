@@ -501,3 +501,15 @@ SHA-256 der Gradle-7.0.2-Binärdistribution:
 `0e46229820205440b48a5501122002842b82886e76af35f0f3a069243dca4b3c`.
 
 **Prüfpunkte:** Gradle-/AGP-Konfiguration, Protobuf-Plugin, dynamische Smali-/dex2jar-Tasks, APK-Erstellung, unveränderte DSK-Signatur und Artefakt-Upload. Bei Fehlern werden nur konkret nachgewiesene Inkompatibilitäten angepasst. Die nächste Toolchain-Stufe beginnt erst nach einem erfolgreichen CI-Lauf.
+
+
+
+## 21. Build 25: Gradle-Task-Validierung der Smali-Klasse (02.12.2026)
+
+Build 25 startete erfolgreich mit JDK 11, Gradle 7.0.2 und AGP 7.0.4. Die Projektkonfiguration und die Android-/Protobuf-Plugins wurden geladen. Der Build brach beim ersten Task `smali_to_dex_com_google_android_aidl` ab.
+
+**Konkrete Ursache:** Die eigene Klasse `buildSrc/src/main/java/smali/SmaliTask.java` besitzt die Property `smaliScript` mit einem öffentlichen Getter, aber ohne Gradle-Property-Annotation. Gradle 7 validiert Task-Eigenschaften strenger und verlangt für jede erkannte Property eine Einordnung als Input, Output oder Internal.
+
+**Gezielte Korrektur:** Der Getter `getSmaliScript()` erhält `@Internal`. Die Property ist im aktuellen Task-Code weder Eingabe noch Ausgabe der Smali-Ausführung; die tatsächlichen Quellen und das DEX-Ziel sind bereits über `@InputFiles` und `@OutputFile` gekennzeichnet. Die Smali-Verarbeitung selbst und ihre Abhängigkeiten bleiben unverändert.
+
+Build 25 erreichte weder APK-Erstellung noch Signaturprüfung oder Artefakt-Upload. Die Korrektur muss im nächsten CI-Lauf verifiziert werden.
