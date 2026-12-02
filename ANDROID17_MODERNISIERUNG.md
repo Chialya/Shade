@@ -464,3 +464,40 @@ Die Shade-spezifischen Launcher-Komponenten besitzen bereits explizite Exportwer
 **Build 22:** fehlgeschlagen bei `:processShadeCustomUIDebugMainManifest`; Signaturprüfung und Artefakt-Upload wurden deshalb übersprungen.
 
 **Korrektur:** Commit `06558944bc5b52825671749f3d2f22a1f0abea2c`. Der nächste CI-Lauf muss bestätigen, ob damit der Manifest-Merge erfolgreich ist und welche weiteren AGP-4.2-Kompatibilitätsprobleme gegebenenfalls noch auftreten.
+
+
+
+## 19. Build 24: AGP 4.2.2 erfolgreich bestätigt (02.12.2026)
+
+Build 24 wurde auf Commit `91f7177262f3e19bbe62553c3510e67183c02e18` erfolgreich abgeschlossen. Der CI-Lauf bestätigt:
+
+- Gradle 6.7.1 und AGP 4.2.2 konfigurieren und bauen das Projekt.
+- Der Manifest-Merge läuft nach der expliziten `android:exported`-Korrektur durch.
+- Die Shade-Test-APK wird erstellt.
+- Die APK-Signatur entspricht weiterhin dem festgelegten DSK-Zertifikat.
+- Das Artefakt `Shade-android17-compat-debug` wurde erfolgreich hochgeladen.
+
+Build 23 wurde abgebrochen; Build 24 ist der erfolgreiche Nachweis für diese Stufe. Die APK wurde durch CI erstellt und signiert; ein neuer Gerätetest ist damit nicht automatisch erfolgt.
+
+## 20. Dritte Toolchain-Stufe: AGP 7.0.4 / Gradle 7.0.2 / JDK 11
+
+Die nächste isolierte Build-Stufe hebt ausschließlich die Build-Werkzeuge an:
+
+- Android Gradle Plugin: 4.2.2 → 7.0.4
+- Gradle: 6.7.1 → 7.0.2
+- JDK für Gradle: 8 → 11
+- Build Tools bleiben bei 30.0.2.
+- Compile-SDK bleibt bei 30.
+- Protobuf-Plugin 0.8.9, Java-Quellversion 1.8, minSdk, targetSdk, Manifest und App-Code bleiben zunächst unverändert.
+
+Die offiziellen AGP-7.0-Versionshinweise nennen JDK 11 und Gradle 7.0.2 als Anforderungen bzw. Standardkombination. Die AGP-Kompatibilitätstabelle führt Gradle 7.0 als Mindestversion; für diesen CI-Schritt wird die in den Release Notes genannte Patchversion 7.0.2 verwendet.
+
+Quellen:
+- [AGP 7.0 Release Notes](https://developer.android.com/build/releases/agp-7-0-0-release-notes)
+- [AGP-/Gradle-Kompatibilität](https://developer.android.com/build/releases/about-agp)
+- [Offizielle Gradle-Checksummen](https://gradle.org/release-checksums/)
+
+SHA-256 der Gradle-7.0.2-Binärdistribution:
+`0e46229820205440b48a5501122002842b82886e76af35f0f3a069243dca4b3c`.
+
+**Prüfpunkte:** Gradle-/AGP-Konfiguration, Protobuf-Plugin, dynamische Smali-/dex2jar-Tasks, APK-Erstellung, unveränderte DSK-Signatur und Artefakt-Upload. Bei Fehlern werden nur konkret nachgewiesene Inkompatibilitäten angepasst. Die nächste Toolchain-Stufe beginnt erst nach einem erfolgreichen CI-Lauf.
