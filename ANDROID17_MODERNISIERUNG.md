@@ -742,3 +742,16 @@ Build 36 erreichte weder APK-Erstellung noch DSK-Signaturprüfung oder Artefakt-
 
 Quelle:
 - [Protobuf-Gradle-Plugin 0.9.4](https://github.com/google/protobuf-gradle-plugin/releases/tag/v0.9.4)
+
+
+
+## 30. Build 37: fehlende explizite Task-Abhängigkeiten unter Gradle 8 (02.12.2026)
+
+Build 37 hat die Projektkonfiguration und die Protobuf-Task-Erzeugung nach dem Plugin-Update auf 0.9.4 erfolgreich durchlaufen. Der Fehler trat erst bei der Ausführung von `:extractIncludeShadeCustomUIDebugProto` auf.
+
+**Konkrete Ursache:** Der Task liest JAR-Dateien aus `build/shadelibs`, die von den dynamisch erzeugten eigenen Tasks `dex_to_jar_*` erstellt werden. Diese Produzenten waren bisher nur indirekt über eine `fileTree` als Dateien sichtbar. Gradle 8 akzeptiert diese implizite Beziehung nicht mehr und meldet fehlende Task-Abhängigkeiten. Betroffen waren drei JAR-Ausgaben der Shade-Smali-/DEX-Verarbeitung.
+
+**Gezielte Korrektur:** In `shade/smali.gradle` wird für den Protobuf-Extract-Task `extractIncludeShadeCustomUIDebugProto` eine explizite Abhängigkeit zu allen Tasks mit dem Präfix `dex_to_jar_` deklariert. Die Task-Aktionen, Smali-Dateien, DEX-/JAR-Ausgaben und App-Inhalte bleiben unverändert. Die Abhängigkeiten werden über Gradles Task-Collection konfiguriert, damit auch dynamisch registrierte Tasks berücksichtigt werden.
+
+Build 37 erreichte die Ressourcenverarbeitung, aber weder APK-Erstellung noch DSK-Signaturprüfung oder Artefakt-Upload. Der nächste Build prüft diese Abhängigkeitskorrektur.
+

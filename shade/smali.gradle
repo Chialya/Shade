@@ -7,6 +7,17 @@ tasks.whenTaskAdded { task ->
     }
 }
 
+
+/*
+ * Gradle 8 requires explicit task dependencies when a task consumes files
+ * produced by custom dex_to_jar tasks through the build/shadelibs fileTree.
+ * The generated ProtobufExtract task consumes that fileTree; declare the
+ * producer tasks explicitly to avoid implicit-dependency validation errors.
+ */
+tasks.matching { it.name == 'extractIncludeShadeCustomUIDebugProto' }.configureEach {
+    dependsOn tasks.matching { it.name.startsWith('dex_to_jar_') }
+}
+
 dependencies {
     shadeImplementation fileTree(dir: 'build/shadelibs', include: '*.jar')
 }
