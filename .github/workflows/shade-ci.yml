@@ -68,15 +68,56 @@ jobs:
           unzip -q "$ARCHIVE" -d "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/gradle-$VERSION/bin" >> "$GITHUB_PATH"
 
+      - name: Prepare DSK signing key for updateable test APKs
+        shell: bash
+        env:
+          DSK_SIGNING: ${{ secrets.DSK_SIGNING }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [ -n "${DSK_SIGNING:-}" ] && [ -n "${ANDROID_KEYSTORE_PASSWORD:-}" ] && [ -n "${ANDROID_KEY_PASSWORD:-}" ]; then
+            echo "$DSK_SIGNING" | base64 --decode > "$RUNNER_TEMP/shade-dsk-signing.jks"
+            test -s "$RUNNER_TEMP/shade-dsk-signing.jks"
+            echo "SHADE_DSK_SIGNING_AVAILABLE=true" >> "$GITHUB_ENV"
+          else
+            echo "SHADE_DSK_SIGNING_AVAILABLE=false" >> "$GITHUB_ENV"
+            echo "DSK secrets unavailable; this run will produce a standard debug-signed APK."
+          fi
+
       - name: Build Shade customUI debug APK
         shell: bash
+        env:
+          ANDROID_KEYSTORE_PATH: ${{ runner.temp }}/shade-dsk-signing.jks
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: synocourier
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           set -euo pipefail
           test -n "${JAVA_HOME:-}"
+          if [ "${SHADE_DSK_SIGNING_AVAILABLE:-false}" != "true" ]; then
+            unset ANDROID_KEYSTORE_PATH
+          fi
           export PATH="$JAVA_HOME/bin:$PATH"
           java -version
           gradle --version
           gradle --no-daemon --stacktrace assembleShadeCustomUIDebug
+
+      - name: Verify DSK signature when configured
+        if: success() && env.SHADE_DSK_SIGNING_AVAILABLE == 'true'
+        shell: bash
+        env:
+          EXPECTED_CERT_SHA256: 76bc7f61a977a22de4a1d93231832674ea04a53fb705420305596655ce10808a
+        run: |
+          set -euo pipefail
+          APK=$(find build/outputs/apk -type f -name '*.apk' -print -quit)
+          test -n "$APK"
+          "$ANDROID_SDK_ROOT/build-tools/28.0.3/apksigner" verify --verbose --print-certs "$APK" | tee "$RUNNER_TEMP/shade-signature.txt"
+          ACTUAL=$(awk '/certificate SHA-256 digest:/ {print tolower($NF); exit}' "$RUNNER_TEMP/shade-signature.txt")
+          test "$ACTUAL" = "$EXPECTED_CERT_SHA256" || {
+            echo "Unexpected DSK certificate fingerprint: $ACTUAL"
+            exit 1
+          }
 
       - name: Upload debug APK for device testing
         if: success()
