@@ -231,3 +231,16 @@ Der bisherige zeitbasierte `versionCode` ist grundsätzlich aufsteigend, hat abe
 Weiterhin zuerst die originale Build-Umgebung rekonstruieren und einen Referenz-Build versuchen. Noch keine Programmdateien ändern.
 
 Vor dem ersten signierten Release muss zusätzlich die Application-ID-Entscheidung aus Abschnitt 8.4 getroffen werden. Die Sideload-Einschränkungen werden in die späteren Geräte- und Funktionstests aufgenommen.
+
+
+## 11. Offizielle Quellen zur Sideload- und Android-17-Analyse
+
+- [Android 17 – Verhaltensänderungen für alle Apps](https://developer.android.com/about/versions/17/behavior-changes-all): Plattformänderungen, die unabhängig vom `targetSdk` gelten, insbesondere die App-Speicherlimits.
+- [Android 17 – Verhaltensänderungen für Apps mit targetSdk 37](https://developer.android.com/about/versions/17/behavior-changes-17): Änderungen, die erst bei Ausrichtung auf API 37 greifen.
+- [Android 17 – Compatibility Definition Document, Abschnitt „Restricted settings“](https://source.android.com/docs/compatibility/17/android-17-cdd): Herkunftserkennung für lokale/Sideload-Installationen und zusätzliche Bestätigung für Accessibility, Notification Listener, Overlay und weitere spezielle Berechtigungen.
+- [Android – Advanced Protection Mode](https://developer.android.com/privacy-and-security/advanced-protection-mode): Advanced Protection, blockierte Sideload-Installationen sowie API zur Abfrage des Schutzstatus.
+- [Google – Android Advanced Protection Updates](https://blog.google/security/android-advanced-protection-updates/): Accessibility-Schutzmaßnahme in Android 17, die AccessibilityService-Zugriff auf verifizierte Accessibility-Tools beschränkt.
+- [Google Play – Target API Level Requirements](https://developer.android.com/google/play/requirements/target-sdk): Target-API-Vorgaben als Anforderungen an das Einreichen bzw. die Verfügbarkeit einer App in Google Play.
+- [Android – App-Signierung](https://developer.android.com/studio/publish/app-signing): sichere Verwaltung des eigenen Signaturschlüssels und Release-Signierung.
+
+**Einordnung:** Sideloading befreit die App nicht von Android-Plattformregeln. Die Restricted-Settings-Bestätigung richtet sich nach dem Installationsursprung und den angeforderten Spezialberechtigungen. Die Accessibility-Sperre ist an den aktivierten Advanced-Protection-Modus gebunden. Geräte- und Installationswegtests bleiben erforderlich.
