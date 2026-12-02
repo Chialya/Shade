@@ -1371,3 +1371,33 @@ Korrektur für Build 58:
 Damit wird die AndroidX-Fehlerkorrektur beibehalten, ohne das Compile SDK bereits anzuheben. Build 58 prüft, ob die übrigen Abhängigkeiten mit dieser Kombination weiterhin kompatibel sind.
 
 [GitHub Actions – fehlgeschlagener Build 57](https://github.com/Chialya/Shade/actions/runs/46893219234)
+
+
+## 51. Build 58 erfolgreich und Umstellung auf Compile SDK 37
+
+Build 58 wurde auf Commit `0740280854d3386b741678c4bf834ed9f6cc135e` erfolgreich abgeschlossen:
+
+- AGP 9.1.1 und Gradle 9.3.1 bauten das Projekt.
+- Die AndroidX-Abhängigkeiten mit VectorDrawable 1.1.0 und DynamicAnimation 1.0.0 wurden verarbeitet.
+- APK-Erstellung und DSK-Zertifikatsprüfung waren erfolgreich.
+- Das Artefakt `Shade-android17-compat-debug` wurde mit 3.141.712 Bytes hochgeladen.
+- [GitHub Actions – Build 58](https://github.com/Chialya/Shade/actions/runs/46893869823)
+
+### 51.1 Nächster isolierter Schritt: Android-17-SDK
+
+Für Build 59 wird ausschließlich das Compile SDK auf Android 17 / API 37 angehoben:
+
+- Compile SDK: `android-30` → `android-37`
+- Android SDK Platform im CI-Workflow: API 30 → API 37
+- AGP: 9.1.1 (unverändert; offiziell für API 37.0 freigegeben)
+- Gradle: 9.3.1 (unverändert)
+- Build Tools: 36.0.0 (unverändert; AGP-9.1.1-Standard)
+- JDK: 17 (unverändert)
+- minSdk: 24 und targetSdk: 33 (unverändert)
+- Anwendungscode, Manifest-Verhalten und Laufzeitfunktionen bleiben unverändert.
+
+Die Erhöhung betrifft zunächst nur die beim Kompilieren verfügbaren Android-APIs. Sie aktiviert **nicht** die Android-17-spezifischen Laufzeitverhaltensänderungen; dafür wäre eine separate targetSdk-Änderung erforderlich. Diese wird nicht vorgenommen.
+
+Quellen:
+- [Android 17 SDK einrichten – compileSdk 37](https://developer.android.com/about/versions/17/setup-sdk)
+- [AGP 9.1.1 – Unterstützung von API 37.0 und Toolchain-Anforderungen](https://developer.android.com/build/releases/agp-9-1-0-release-notes)
