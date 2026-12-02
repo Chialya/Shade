@@ -1,0 +1,86 @@
+name: Shade CI
+
+on:
+  push:
+    branches:
+      - android17-compat
+  pull_request:
+    branches:
+      - android17-compat
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: shade-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-debug:
+    name: Unsigned-source / debug APK validation
+    runs-on: ubuntu-22.04
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout source without persisting Git credentials
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Locate Android SDK
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "${ANDROID_HOME:-}" || test -n "${ANDROID_SDK_ROOT:-}"
+          SDK_ROOT="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          SDKMANAGER="$(find "$SDK_ROOT" -type f -path '*/bin/sdkmanager' -print -quit)"
+          test -x "$SDKMANAGER"
+          echo "ANDROID_SDK_ROOT=$SDK_ROOT" >> "$GITHUB_ENV"
+          echo "SDKMANAGER=$SDKMANAGER" >> "$GITHUB_ENV"
+
+      - name: Install legacy Android SDK packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          yes | "$SDKMANAGER" --licenses >/dev/null
+          "$SDKMANAGER" --install "platforms;android-30" "build-tools;28.0.3"
+
+      - name: Install verified Gradle 4.10.3
+        shell: bash
+        run: |
+          set -euo pipefail
+          VERSION=4.10.3
+          EXPECTED_SHA256=8626cbf206b4e201ade7b87779090690447054bc93f052954c78480fa6ed186e
+          ARCHIVE="$RUNNER_TEMP/gradle-$VERSION-bin.zip"
+          curl --fail --location --silent --show-error \
+            "https://services.gradle.org/distributions/gradle-$VERSION-bin.zip" \
+            --output "$ARCHIVE"
+          echo "$EXPECTED_SHA256  $ARCHIVE" | sha256sum --check -
+          unzip -q "$ARCHIVE" -d "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/gradle-$VERSION/bin" >> "$GITHUB_PATH"
+
+      - name: Build Shade customUI debug APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "${JAVA_HOME_8_X64:-}" || {
+            echo "JDK 8 ist auf diesem Runner nicht verfügbar."
+            exit 1
+          }
+          export JAVA_HOME="$JAVA_HOME_8_X64"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          java -version
+          gradle --version
+          gradle --no-daemon --stacktrace assembleShadeCustomUIDebug
+
+      - name: Upload debug APK for device testing
+        if: success()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: Shade-android17-compat-debug
+          path: build/outputs/apk/**/*.apk
+          if-no-files-found: error
+          retention-days: 7
