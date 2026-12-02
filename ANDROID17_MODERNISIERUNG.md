@@ -920,3 +920,43 @@ Quellen:
 - [AGP 8.4 Release Notes und Kompatibilität](https://developer.android.com/build/releases/agp-8-4-0-release-notes)
 - [AGP-/Gradle-Kompatibilitätstabelle](https://developer.android.com/build/releases/about-agp)
 - [Gradle 8.6 – offizielle Release-Prüfsumme](https://gradle.org/release-checksums/)
+
+
+## 36. Build 43 erfolgreich und nächste Toolchain-Stufe: AGP 8.5.2 / Gradle 8.7 (02.12.2026)
+
+### 36.1 Build 43 bestätigt
+
+Build 43 wurde auf Commit `57861cc5afc70c400dadcb83cbd7b5d416993227` vollständig erfolgreich abgeschlossen:
+
+- AGP 8.4.2 und Gradle 8.6 bauten das Projekt.
+- Java-Kompilierung und APK-Erstellung waren erfolgreich.
+- Die DSK-Zertifikatsprüfung war erfolgreich.
+- Das Artefakt `Shade-android17-compat-debug` wurde hochgeladen (3.118.538 Bytes).
+
+Hinweis zur CI-Anzeige: Der Schrittname zeigte irrtümlich weiterhin „Install verified Gradle 8.4“. Das Skript setzte jedoch `VERSION=8.6`, lud Gradle 8.6 herunter und prüfte dessen SHA-256-Prüfsumme. Für Build 44 wird die Beschriftung korrigiert.
+
+### 36.2 Nächster isolierter Toolchain-Schritt
+
+Für Build 44 werden die zueinander passenden Versionen aktualisiert:
+
+- Android Gradle Plugin: 8.4.2 → 8.5.2
+- Gradle: 8.6 → 8.7
+- JDK bleibt 17.
+- Build Tools bleiben 34.0.0.
+- Compile SDK bleibt android-30.
+- Protobuf-Gradle-Plugin 0.9.4, Protobuf-Compiler, Nano-Abhängigkeit, Build-Features, Source-Sets, minSdk, targetSdk und Anwendungscode bleiben unverändert.
+
+**Kompatibilität:** AGP 8.5 benötigt mindestens Gradle 8.7, JDK 17 und Build Tools 34.0.0. Die offizielle AGP-Kompatibilitätstabelle bestätigt Gradle 8.7 als Mindestversion. AGP 8.5 unterstützt maximal API-Level 34; das bestehende Compile-SDK 30 bleibt innerhalb dieses Bereichs.
+
+Die offizielle SHA-256-Prüfsumme der Gradle-8.7-Binärdistribution lautet:
+
+`544c35d6bd849ae8a5ed0bcea39ba677dc40f49df7d1835561582da2009b961d`.
+
+Der Workflow prüft die heruntergeladene Gradle-Distribution vor der Ausführung. Build Tools 34.0.0 bleiben auch für `apksigner` aktiv. Anwendungscode und Laufzeitverhalten werden nicht verändert.
+
+**Prüfpunkte:** Gradle-/AGP-Konfiguration, Protobuf- und Smali-/DEX-Tasks, Java-Kompilierung, APK-Erstellung, unveränderte DSK-Zertifikatsprüfung und Artefakt-Upload.
+
+Quellen:
+- [AGP 8.5 Release Notes und Kompatibilität](https://developer.android.com/build/releases/agp-8-5-0-release-notes)
+- [AGP-/Gradle-Kompatibilitätstabelle](https://developer.android.com/build/releases/about-agp)
+- [Gradle 8.7 – offizielle Release-Prüfsumme](https://gradle.org/release-checksums/)
