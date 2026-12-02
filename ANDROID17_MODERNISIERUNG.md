@@ -993,3 +993,42 @@ Es erfolgen keine Änderungen an Anwendungscode oder Laufzeitverhalten.
 Quellen:
 - [AGP 8.6 Release Notes und Kompatibilität](https://developer.android.com/build/releases/agp-8-6-0-release-notes)
 - [AGP-/Gradle-Kompatibilitätstabelle](https://developer.android.com/build/releases/about-agp)
+
+
+## 38. Build 45 erfolgreich und nächste Toolchain-Stufe: AGP 8.7.3 / Gradle 8.9 (02.12.2026)
+
+### 38.1 Build 45 bestätigt
+
+Build 45 wurde auf Commit `b737c22ac4b25bc2873dda857585b5ad9d15fff0` vollständig erfolgreich abgeschlossen:
+
+- AGP 8.6.1 und Gradle 8.7 bauten das Projekt.
+- Java-Kompilierung und APK-Erstellung waren erfolgreich.
+- Die DSK-Zertifikatsprüfung war erfolgreich.
+- Das Artefakt `Shade-android17-compat-debug` wurde hochgeladen (3.117.743 Bytes).
+- [GitHub Actions – Build 45](https://github.com/Chialya/Shade/actions/runs/46883521318)
+
+### 38.2 Nächster isolierter Toolchain-Schritt
+
+Für Build 46 werden ausschließlich Android Gradle Plugin und Gradle auf die nächste kompatible Stufe angehoben:
+
+- Android Gradle Plugin: 8.6.1 → 8.7.3
+- Gradle: 8.7 → 8.9
+- JDK bleibt 17.
+- Build Tools bleiben 34.0.0.
+- Compile SDK bleibt android-30.
+- Protobuf-Gradle-Plugin 0.9.4, Protobuf-Compiler, Nano-Abhängigkeit, Build-Features, Source-Sets, minSdk, targetSdk und Anwendungscode bleiben unverändert.
+
+**Kompatibilität:** AGP 8.7 benötigt mindestens Gradle 8.9, JDK 17 und Build Tools 34.0.0. AGP 8.7 unterstützt maximal API-Level 35; das bestehende Compile-SDK 30 liegt innerhalb dieses Bereichs. Verwendet wird die verfügbare Patchversion AGP 8.7.3.
+
+Die offizielle SHA-256-Prüfsumme der Gradle-8.9-Binärdistribution lautet:
+
+`d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab`.
+
+Der Workflow prüft die heruntergeladene Gradle-Distribution vor der Ausführung. Build Tools 34.0.0 bleiben auch für `apksigner` aktiv. Anwendungscode und Laufzeitverhalten werden nicht verändert.
+
+**Prüfpunkte:** Gradle-/AGP-Konfiguration, Protobuf- und Smali-/DEX-Tasks, Java-Kompilierung, APK-Erstellung, unveränderte DSK-Zertifikatsprüfung und Artefakt-Upload.
+
+Quellen:
+- [AGP 8.7 Release Notes und Kompatibilität](https://developer.android.com/build/releases/agp-8-7-0-release-notes)
+- [AGP-/Gradle-Kompatibilitätstabelle](https://developer.android.com/build/releases/about-agp)
+- [Gradle 8.9 – offizielle Release-Prüfsumme](https://gradle.org/release-checksums/)
