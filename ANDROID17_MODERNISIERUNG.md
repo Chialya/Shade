@@ -1145,3 +1145,22 @@ Quellen:
 - [AGP 8.10 Release Notes und Kompatibilität](https://developer.android.com/build/releases/agp-8-10-0-release-notes)
 - [AGP-/Gradle-Kompatibilitätstabelle](https://developer.android.com/build/releases/about-agp)
 - [Gradle 8.11.1 – offizielle Release-Prüfsumme](https://gradle.org/release-checksums/)
+
+## 42. Korrektur der AGP-Patchversion nach Build 49
+
+Build 49 wurde am 02.12.2026 bereits während der Gradle-Projektkonfiguration abgebrochen. Ursache war ausschließlich die nicht veröffentlichte Maven-Koordinate `com.android.tools.build:gradle:8.10.2`. Die SDK-Installation, Gradle-Installation und Vorbereitung des DSK-Schlüssels waren erfolgreich; der APK-Build und die Signaturprüfung wurden nicht ausgeführt.
+
+Die offizielle Android-Gradle-Plugin-Releaseübersicht führt für die 8.10-Reihe **8.10.1** als veröffentlichte Patchversion; eine Version 8.10.2 ist dort nicht gelistet. Deshalb wird der fehlerhafte Versionswert korrigiert, ohne einen weiteren Toolchain-Sprung vorzunehmen:
+
+- Android Gradle Plugin: 8.10.2 (nicht verfügbar) → **8.10.1**
+- Gradle: 8.11.1 (unverändert; Mindestversion für AGP 8.10)
+- Build Tools: 35.0.0 (unverändert)
+- JDK: 17 (unverändert)
+- Compile SDK: android-30 (unverändert)
+- Keine Änderung am Anwendungscode oder an Abhängigkeiten.
+
+Der nächste Build prüft damit die tatsächlich veröffentlichte AGP-Patchversion. Erst nach einem erfolgreichen APK-Build wird mit dem nächsten Toolchain-Schritt fortgefahren.
+
+Quellen:
+- [Android Gradle Plugin – offizielle Releaseübersicht](https://developer.android.com/reference/tools/gradle-api)
+- [AGP-/Gradle-Kompatibilitätstabelle](https://developer.android.com/build/releases/about-agp)
