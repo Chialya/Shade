@@ -24,15 +24,18 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageManager;
 import android.os.Build;
 import android.os.Handler;
 import android.os.HandlerThread;
 import android.os.Looper;
 import android.os.UserHandle;
 import android.os.UserManager;
-import android.util.SparseLongArray;
 
 import com.android.launcher3.icons.cache.BaseIconCache;
+
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * Wrapper class to provide access to {@link BaseIconFactory} and also to provide pool of this class
@@ -44,7 +47,7 @@ public class SimpleIconCache extends BaseIconCache {
     private static SimpleIconCache sIconCache = null;
     private static final Object CACHE_LOCK = new Object();
 
-    private final SparseLongArray mUserSerialMap = new SparseLongArray(2);
+    private final Map<UserHandle, Long> mUserSerialMap = new HashMap<>(2);
     private final UserManager mUserManager;
 
     public SimpleIconCache(Context context, String dbFileName, Looper bgLooper, int iconDpi,
@@ -66,13 +69,13 @@ public class SimpleIconCache extends BaseIconCache {
     @Override
     protected long getSerialNumberForUser(UserHandle user) {
         synchronized (mUserSerialMap) {
-            int index = mUserSerialMap.indexOfKey(user.getIdentifier());
-            if (index >= 0) {
-                return mUserSerialMap.valueAt(index);
+            Long serial = mUserSerialMap.get(user);
+            if (serial != null) {
+                return serial;
             }
-            long serial = mUserManager.getSerialNumberForUser(user);
-            mUserSerialMap.put(user.getIdentifier(), serial);
-            return serial;
+            long resolvedSerial = mUserManager.getSerialNumberForUser(user);
+            mUserSerialMap.put(user, resolvedSerial);
+            return resolvedSerial;
         }
     }
 
@@ -84,7 +87,8 @@ public class SimpleIconCache extends BaseIconCache {
 
     @Override
     protected boolean isInstantApp(ApplicationInfo info) {
-        return info.isInstantApp();
+        // Use the public PackageManager API instead of the hidden ApplicationInfo method.
+        return mPackageManager.isInstantApp(info.packageName);
     }
 
     @Override
