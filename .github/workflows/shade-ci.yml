@@ -14,7 +14,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build-debug:
+  build-test:
     name: DSK-signed Shade test APK
     runs-on: ubuntu-22.04
     timeout-minutes: 45
@@ -112,11 +112,19 @@ jobs:
             exit 1
           }
 
+      - name: Give the test APK a stable, neutral filename
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK=$(find build/outputs/apk -type f -name '*.apk' -print -quit)
+          test -n "$APK"
+          cp "$APK" "$RUNNER_TEMP/Shade-android17-compat-test.apk"
+
       - name: Upload Shade test APK
         if: success()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: Shade-android17-compat-test
-          path: build/outputs/apk/**/*.apk
+          path: ${{ runner.temp }}/Shade-android17-compat-test.apk
           if-no-files-found: error
           retention-days: 7
