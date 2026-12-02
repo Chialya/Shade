@@ -1332,3 +1332,27 @@ Korrektur für Build 56:
 Der Fehler trat beim Konfigurieren der Smali-/DEX-Build-Tasks auf; die Java-Kompilierung und APK-Erstellung wurden nicht erreicht.
 
 [GitHub Actions – fehlgeschlagener Build 55](https://github.com/Chialya/Shade/actions/runs/46891556810)
+
+
+## 49. Build 56 fehlgeschlagen: AGP 9 erzwingt eindeutige AndroidX-Namespaces
+
+Build 56 hat die Java-/Gradle-Konfiguration und die Ressourcenverarbeitung durchlaufen. Der Manifest-Merger brach bei zwei alten AndroidX-Artefakten ab:
+
+- `androidx.vectordrawable:vectordrawable-animated:1.0.0-beta01`
+- `androidx.vectordrawable:vectordrawable:1.0.0-beta01`
+
+Beide deklarieren denselben Namespace `androidx.vectordrawable`. Zusätzlich meldet AGP 9, dass die `package`-Attribute in `AndroidManifest-common.xml` und `AndroidManifest.xml` nicht mehr zur Namespace-Festlegung verwendet werden dürfen. Der Namespace `com.android.launcher3` ist bereits korrekt im Root-`build.gradle` festgelegt.
+
+Korrektur für Build 57:
+- AndroidX-Abhängigkeitsbasis von `1.0.0-beta01` auf die stabile Version `1.1.0` anheben. Diese Versionen der VectorDrawable-Artefakte besitzen getrennte Namespaces; die alte Doppelbelegung wird damit beseitigt.
+- Die redundanten `package="com.android.launcher3"`-Attribute aus den beiden Root-Manifesten entfernen; der Gradle-Namespace bleibt unverändert.
+- Keine Änderung an Application-ID, minSdk, targetSdk oder Laufzeitfunktionen.
+- AGP 9.1.1, Gradle 9.3.1, Build Tools 36.0.0, JDK 17 und Compile SDK android-30 bleiben unverändert.
+
+Der Build erreichte bereits Ressourcenverarbeitung und Manifest-Merging. Java-Kompilierung und APK-Erstellung sind noch nicht vollständig bestätigt.
+
+[GitHub Actions – fehlgeschlagener Build 56](https://github.com/Chialya/Shade/actions/runs/46892453687)
+
+Quellen:
+- [AndroidX-Versionen und Release-Stände](https://developer.android.com/jetpack/androidx/versions)
+- [VectorDrawable 1.1.0 – korrigierte Artefakte](https://developer.android.com/jetpack/androidx/releases/vectordrawable)
