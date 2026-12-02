@@ -1252,3 +1252,45 @@ Quellen:
 - [AGP 8.13 Release Notes und Kompatibilität](https://developer.android.com/build/releases/agp-8-13-0-release-notes)
 - [AGP-/Gradle-Kompatibilitätstabelle](https://developer.android.com/build/releases/about-agp)
 - [AGP API – veröffentlichte Patchversionen](https://developer.android.com/reference/tools/gradle-api)
+
+
+## 46. Build 53 erfolgreich und Umstieg auf AGP 9.1.1 / Gradle 9.3.1
+
+### 46.1 Build 53 bestätigt
+
+Build 53 wurde auf Commit `c7aac73f80330de9a37509b7dc860ab99d40307c` vollständig erfolgreich abgeschlossen:
+
+- AGP 8.13.2 und Gradle 8.13 bauten das Projekt.
+- Der Job „DSK-signed Shade test APK“ war erfolgreich.
+- DSK-Zertifikatsprüfung und Artefakt-Upload waren erfolgreich.
+- Das Artefakt `Shade-android17-compat-debug` wurde mit 3.119.347 Bytes hochgeladen.
+- [GitHub Actions – Build 53](https://github.com/Chialya/Shade/actions/runs/46889532788)
+
+### 46.2 Wechsel auf die API-37-fähige Toolchain
+
+Build 54 prüft den Wechsel auf die für Android API 37.0 freigegebene Toolchain:
+
+- Android Gradle Plugin: 8.13.2 → **9.1.1**
+- Gradle: 8.13 → **9.3.1**
+- Build Tools: 35.0.0 → **36.0.0**
+- JDK: 17 (unverändert)
+- Compile SDK: android-30 (unverändert)
+- Protobuf-Gradle-Plugin 0.9.4 und Anwendungscode unverändert.
+
+Die offizielle AGP-9.1.1-Kompatibilitätsangabe verlangt Gradle 9.3.1, Build Tools 36.0.0 und JDK 17 und unterstützt API 37.0.
+
+### 46.3 Übergangsweise Beibehaltung der bisherigen Build-DSL
+
+Die Bestandsanalyse zeigt, dass Shade noch die alte Variant-API `applicationVariants` und `variantFilter` verwendet. AGP 9 aktiviert standardmäßig eine neue DSL-/Variant-API. Um diesen Toolchain-Test von einer späteren gezielten Build-Logik-Migration zu trennen, werden vorübergehend `android.newDsl=false` und `android.builtInKotlin=false` gesetzt. Das erhält die bisherige DSL und verhindert, dass die Kotlin-Unterstützung als Nebenänderung aktiviert wird.
+
+Diese Schalter sind ausdrücklich eine Übergangslösung für den AGP-9-Test. Die alte Variant-API wird später separat modernisiert; der Anwendungscode bleibt in Java.
+
+### 46.4 Integritätsprüfung
+
+Die Gradle-9.3.1-Binärdistribution wird vor dem Entpacken mit der offiziellen SHA-256-Prüfsumme `b266d5ff6b90eada6dc3b20cb090e3731302e553a27c5d3e4df1f0d76beaff06` geprüft. Die Signaturprüfung verwendet anschließend `apksigner` aus Build Tools 36.0.0.
+
+Quellen:
+- [AGP 9.1.1 – Kompatibilität und API 37](https://developer.android.com/build/releases/agp-9-1-0-release-notes)
+- [AGP-/Gradle-Kompatibilitätstabelle](https://developer.android.com/build/releases/about-agp)
+- [Gradle 9.3.1 – offizielle SHA-256-Prüfsumme](https://gradle.org/release-checksums/)
+- [AGP 9.0 – Änderungen an DSL und Variant-API](https://developer.android.com/build/releases/agp-9-0-0-release-notes)
