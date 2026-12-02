@@ -727,3 +727,18 @@ Quellen:
 - [AGP-/Gradle-Kompatibilität](https://developer.android.com/build/releases/about-agp)
 - [Gradle 8.0.2 Release Notes](https://docs.gradle.org/8.0.2/release-notes.html)
 - [Gradle Release Checksums](https://gradle.org/release-checksums/)
+
+
+
+## 29. Build 36: Protobuf-Plugin mit Gradle 8 inkompatibel – gezieltes Update (02.12.2026)
+
+Build 36 verwendete erstmals den wiederhergestellten vollständigen Quellbaum mit AGP 8.0.2, Gradle 8.0.2 und JDK 17. Die Einrichtung der Toolchain und des DSK-Schlüssels war erfolgreich. Der Build brach anschließend bereits bei der Konfiguration des Root-Projekts ab.
+
+**Konkrete Ursache:** Das bisher verwendete Protobuf-Gradle-Plugin 0.8.18 greift beim Verknüpfen der generierten Protobuf-Quellen auf die Property `source` eines `DefaultSourceDirectorySet` zu. Diese Property ist in der verwendeten Gradle-8-Umgebung nicht mehr verfügbar. Der Fehler tritt in `ProtobufPlugin.linkGenerateProtoTasksToSourceCompile` auf, bevor die eigentliche App-Kompilierung beginnt.
+
+**Gezielte Korrektur:** Das Protobuf-Gradle-Plugin wird von 0.8.18 auf 0.9.4 aktualisiert. Diese Plugin-Version enthält neuere Gradle-Integrationen und ist für die nächste Prüfung mit Gradle 8 vorgesehen. Protobuf-Compiler 3.0.0-alpha-3, Nano-Protobuf-Abhängigkeit, Proto-Dateien, Source-Set-Konfiguration und generierter Anwendungscode bleiben unverändert.
+
+Build 36 erreichte weder APK-Erstellung noch DSK-Signaturprüfung oder Artefakt-Upload. Der nächste CI-Lauf prüft ausschließlich, ob das Plugin-Update die Konfigurationsinkompatibilität behebt und die bestehenden Protobuf-Tasks weiterhin korrekt arbeiten.
+
+Quelle:
+- [Protobuf-Gradle-Plugin 0.9.4](https://github.com/google/protobuf-gradle-plugin/releases/tag/v0.9.4)
