@@ -1313,3 +1313,22 @@ Korrektur für Build 55:
 Der Fehler trat während der Projektkonfiguration auf; Java-/Smali-/DEX-Kompilierung und APK-Erstellung wurden noch nicht erreicht.
 
 [GitHub Actions – fehlgeschlagener Build 54](https://github.com/Chialya/Shade/actions/runs/46890233454)
+
+
+## 48. Build 55 fehlgeschlagen: JavaExec-Einstiegspunkt an Gradle 9 angepasst
+
+Build 55 hat die Gradle-9.3.1- und AGP-9.1.1-Konfiguration erreicht. Anschließend brach die Auswertung von `shade/smali.gradle` ab:
+
+`Could not set unknown property 'main' for task ... of type org.gradle.api.tasks.JavaExec`
+
+Die benutzerdefinierten `dex_to_jar_*`-Tasks verwenden die alte `JavaExec.main`-Eigenschaft. In der aktuellen Gradle-API wird der Einstiegspunkt über `mainClass` festgelegt.
+
+Korrektur für Build 56:
+- `main = "com.googlecode.dex2jar.tools.Dex2jarCmd"` wird durch `mainClass.set("com.googlecode.dex2jar.tools.Dex2jarCmd")` ersetzt.
+- Task-Abhängigkeiten, Classpath, Argumente sowie Ein- und Ausgabedateien bleiben unverändert.
+- AGP 9.1.1, Gradle 9.3.1, Build Tools 36.0.0, JDK 17 und Compile SDK android-30 bleiben unverändert.
+- Keine Änderung am Anwendungscode.
+
+Der Fehler trat beim Konfigurieren der Smali-/DEX-Build-Tasks auf; die Java-Kompilierung und APK-Erstellung wurden nicht erreicht.
+
+[GitHub Actions – fehlgeschlagener Build 55](https://github.com/Chialya/Shade/actions/runs/46891556810)
