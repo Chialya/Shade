@@ -18,7 +18,7 @@ concurrency:
 
 jobs:
   build-debug:
-    name: Unsigned-source / debug APK validation
+    name: Debug APK validation (no release signing key)
     runs-on: ubuntu-22.04
     timeout-minutes: 45
     permissions:
@@ -29,6 +29,12 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 1
+
+      - name: Set up JDK 8 for the legacy build toolchain
+        uses: actions/setup-java@c1e323688fd81a25caa38c78aa6df2d33d3e20d9 # v4
+        with:
+          distribution: temurin
+          java-version: '8'
 
       - name: Locate Android SDK
         shell: bash
@@ -66,11 +72,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test -n "${JAVA_HOME_8_X64:-}" || {
-            echo "JDK 8 ist auf diesem Runner nicht verfügbar."
-            exit 1
-          }
-          export JAVA_HOME="$JAVA_HOME_8_X64"
+          test -n "${JAVA_HOME:-}"
           export PATH="$JAVA_HOME/bin:$PATH"
           java -version
           gradle --version
