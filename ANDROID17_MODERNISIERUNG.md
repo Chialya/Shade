@@ -564,3 +564,38 @@ SHA-256 der offiziellen Gradle-7.2-Binärdistribution:
 Quelle: [Gradle Release Checksums](https://gradle.org/release-checksums/).
 
 **Prüfpunkte:** Gradle-/AGP-Konfiguration, Protobuf-Tasks, eigene Smali-/dex2jar-Tasks, APK-Erstellung, unveränderte DSK-Signatur und Artefakt-Upload. Bei Fehlern werden nur konkret nachgewiesene Inkompatibilitäten angepasst. Die nächste Toolchain-Stufe beginnt erst nach erfolgreichem CI-Lauf.
+
+
+## 24. Build 30 erfolgreich und fünfte Toolchain-Stufe (02.12.2026)
+
+### 24.1 Build 30 bestätigt
+
+Build 30 wurde auf Commit `f5a00c340557f7477422560daf7ac210ba3baf01` erfolgreich abgeschlossen:
+
+- AGP 7.1.3 und Gradle 7.2 bauen das Projekt.
+- APK-Erstellung, DSK-Signaturprüfung und Artefakt-Upload waren erfolgreich.
+- Das Artefakt `Shade-android17-compat-debug` ist vorhanden (3.121.379 Bytes).
+
+Build 30 bestätigt damit die Toolchain-Stufe aus Abschnitt 23. Ein neuer Gerätetest ist nicht erfolgt.
+
+### 24.2 Nächster isolierter Schritt: AGP 7.2.2 / Gradle 7.3.3
+
+Die nächste Stufe ändert ausschließlich die Build-Werkzeuge:
+
+- Android Gradle Plugin: 7.1.3 → 7.2.2
+- Gradle: 7.2 → 7.3.3
+- JDK bleibt 11.
+- Build Tools bleiben 30.0.3.
+- Compile-SDK bleibt 30.
+- Protobuf-Gradle-Plugin bleibt 0.8.18.
+- Protobuf-Compiler, Nano-Abhängigkeit, Java-Quellversion, minSdk, targetSdk, Manifest, App-Code und Smali-/DEX-Verarbeitung bleiben unverändert.
+
+Die offiziellen AGP-7.2-Versionshinweise nennen Gradle 7.3.3, Build Tools 30.0.3 und JDK 11 als Mindest- bzw. Standardkombination. Die Patchversion 7.2.2 enthält zusätzliche Fehlerkorrekturen gegenüber 7.2.0. Quelle: [AGP 7.2 Release Notes](https://developer.android.com/build/releases/agp-7-2-0-release-notes).
+
+SHA-256 der offiziellen Gradle-7.3.3-Binärdistribution:
+`b586e04868a22fd817c8971330fec37e298f3242eb85c374181b12d637f80302`.
+Quelle: [Gradle Release Checksums](https://gradle.org/release-checksums/).
+
+**Zusätzlicher Prüfpunkt:** AGP 7.2 unterstützt keine gemeinsam genutzten Source-Verzeichnisse zwischen mehreren Source-Sets mehr. Der Build wird zeigen, ob die bestehende Shade-Variant-/Source-Set-Konfiguration davon betroffen ist. Es wird nichts vorsorglich umgebaut; nur ein konkret auftretender Fehler wird gezielt korrigiert.
+
+**Prüfpunkte:** Gradle-/AGP-Konfiguration, Protobuf-Tasks, eigene Smali-/dex2jar-Tasks, APK-Erstellung, unveränderte DSK-Signatur und Artefakt-Upload. Die nächste Toolchain-Stufe beginnt erst nach erfolgreichem CI-Lauf.
