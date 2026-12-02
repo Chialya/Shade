@@ -1356,3 +1356,18 @@ Der Build erreichte bereits Ressourcenverarbeitung und Manifest-Merging. Java-Ko
 Quellen:
 - [AndroidX-Versionen und Release-Stände](https://developer.android.com/jetpack/androidx/versions)
 - [VectorDrawable 1.1.0 – korrigierte Artefakte](https://developer.android.com/jetpack/androidx/releases/vectordrawable)
+
+
+## 50. Build 57 fehlgeschlagen: Dynamicanimation benötigt ein neueres Compile SDK
+
+Build 57 hat die vorherigen Probleme mit AndroidX-Namespaces und Manifesten passiert. Die AAR-Metadatenprüfung stoppte anschließend, weil `androidx.dynamicanimation:dynamicanimation:1.1.0` mindestens Compile SDK 34 verlangt, während das Projekt noch `android-30` verwendet.
+
+Korrektur für Build 58:
+- Die Dynamicanimation-Abhängigkeit wird separat auf die stabile ältere Version `1.0.0` festgelegt.
+- Die übrigen AndroidX-Abhängigkeiten bleiben auf `1.1.0`, damit die korrigierten VectorDrawable-Namespaces erhalten bleiben.
+- Compile SDK bleibt vorerst `android-30`; targetSdk 33 und minSdk 24 bleiben unverändert.
+- Keine Änderung am Anwendungscode oder an der Laufzeitlogik.
+
+Damit wird die AndroidX-Fehlerkorrektur beibehalten, ohne das Compile SDK bereits anzuheben. Build 58 prüft, ob die übrigen Abhängigkeiten mit dieser Kombination weiterhin kompatibel sind.
+
+[GitHub Actions – fehlgeschlagener Build 57](https://github.com/Chialya/Shade/actions/runs/46893219234)
