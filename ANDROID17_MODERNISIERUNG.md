@@ -316,3 +316,64 @@ Nach dem erfolgreichen Build 13 wurde die erste Bereinigung des Prediction-Backp
 **Commit:** `d29e84dbf0ebd466995cb80f760f968f1dea0fdf`.
 
 **Prüfstatus:** Die Änderung ist eingecheckt. Der darauf folgende Build muss noch bestätigen, dass Java-Compile und APK-Erzeugung ohne das Framework-Prebuilt funktionieren. Erst nach erfolgreichem Build wird diese Bereinigung als buildseitig bestätigt betrachtet. Ein Gerätetest der App-Vorschläge steht ebenfalls noch aus.
+
+
+## 15. Status nach Build 17 und Audit der Android-internen APIs (02.12.2026)
+
+### 15.1 Build 17 bestätigt
+
+Build 17 wurde erfolgreich abgeschlossen:
+
+- Commit: `ac2d49919fb11a92b18c0ce85338f707520cff8d`
+- Build: [GitHub Actions – Build 17](https://github.com/Chialya/Shade/actions/runs/46850583888)
+- Kompilierung: erfolgreich
+- DSK-Signaturprüfung: erfolgreich
+- APK-Artefakt `Shade-android17-compat-test`: erfolgreich hochgeladen
+- APK-Größe: ca. 3 MB
+
+Damit ist bestätigt, dass die Entfernung des Prediction-Smali-Backports, der `framework.jar` und des zusätzlichen Boot-Classpath-Parameters zusammen mit der Umstellung in `SimpleIconCache` buildfähig ist. Ein Laufzeittest auf Android 17 ist damit nicht ersetzt.
+
+### 15.2 Versteckte Android-APIs: Ergebnis der Einzelprüfung
+
+| Stelle | Befund | Entscheidung |
+|---|---|---|
+| `ShadeFont` – `Typeface.sSystemFontMap` | Private interne Typeface-Datenstruktur. Eine öffentliche API zum globalen Ersetzen der System-Schriftzuordnung existiert nicht. | Vorläufig erhalten. Die Funktion ist nutzerseitig relevant. Zugriff bleibt in `ShadeFont` gekapselt und muss auf Android 17 praktisch getestet werden. |
+| `StatusBarTouchController` – `StatusBarManager.expandNotificationsPanel` | Versteckte Systemfunktion. Eine gleichwertige öffentliche API für gewöhnliche Drittanbieter-Launcher ist nicht vorhanden. | Vorläufig erhalten. Der Controller darf die Geste aber nicht konsumieren, wenn Reflection oder Systemdienst nicht verfügbar sind. |
+| `WallpaperManagerCompatVOMR1` – `WallpaperColors.getColorHints()` | Die Methode ist eine öffentliche API ab API 31. Das aktuelle Projekt kompiliert jedoch noch gegen API 30. | Reflection bleibt bis zur Anhebung des Compile-SDK bestehen. Danach durch direkten SDK-Aufruf mit passender API-Grenze ersetzen. |
+| `Utilities.getSystemProperty()` | Greift reflektiv auf die interne Klasse `android.os.SystemProperties` zu. Im untersuchten Code wird damit `sys.boot_completed` gelesen; bei nicht verfügbarem Zugriff gilt der Default bereits als abgeschlossen. | Noch nicht ändern. Vor einer Entfernung müssen alle Aufrufstellen und die Boot-Initialisierung geprüft werden. |
+
+Quellen für die öffentliche Wallpaper-API: [Android API-Referenz – WallpaperColors](https://developer.android.com/reference/android/app/WallpaperColors). `getColorHints()` ist dort ausdrücklich ab API 31 ausgewiesen.
+
+### 15.3 Defensive Korrektur der Statusleisten-Geste
+
+In `StatusBarTouchController` wurde nach Build 17 eine konkrete Fehlerbehandlung ergänzt:
+
+- Die Geste wird nur noch abgefangen, wenn sowohl die reflektierte Methode als auch der Statusleisten-Systemdienst verfügbar sind.
+- Ist die versteckte API nicht verfügbar, bleibt die Geste für die normale Android-Systemverarbeitung frei.
+- Der normale Pfad bleibt unverändert, wenn die API verfügbar ist.
+
+Commit: `b077a6f9a7cafab6670525e697e572f7b8a05bfe`.
+
+Der Code-Commit ist vorhanden. Ein eigener CI-Build für diesen Commit muss noch ausgeführt und bestätigt werden.
+
+### 15.4 Receiver-Anpassungen vor dem Target-SDK-Wechsel
+
+Bei der Umstellung auf API 33 oder höher müssen dynamisch registrierte BroadcastReceiver explizite Export-Flags erhalten.
+
+Bereits identifizierte Stellen:
+
+- `SimpleIconCache`: Empfänger für `ACTION_MANAGED_PROFILE_ADDED` und `ACTION_MANAGED_PROFILE_REMOVED`. Da diese System-Broadcasts empfangen werden müssen, ist die Export-Konfiguration gezielt zu prüfen.
+- `GlobalActionService`: interner Empfänger für Shade-Aktionen `SLEEP` und `RECENTS`. Dieser soll nicht für fremde Apps exportiert werden; die vorhandene Signaturberechtigung bleibt zusätzlich zu prüfen.
+
+Diese Anpassung wird zusammen mit der SDK-/Toolchain-Anhebung umgesetzt, weil der aktuelle Compile-SDK-Stand 30 die neueren Receiver-Flags nicht bereitstellt. Nicht vorzeitig nur den Target-SDK-Wert ändern.
+
+### 15.5 Nächste technische Reihenfolge
+
+1. CI-Build des Statusleisten-Guards bestätigen.
+2. Gradle-/AGP-Modernisierung vorbereiten: Der aktuelle Stand AGP 3.3.3, Gradle 4.10.3, JDK 8 und Compile-SDK 30 ist der zentrale Engpass für die Android-16/17-Zielplattform.
+3. Compile-SDK mindestens auf API 35, anschließend auf API 37 anheben.
+4. Danach `WallpaperColors.getColorHints()` direkt über die öffentliche API verwenden.
+5. Receiver-Flags ergänzen und Manifest-Merges sowie effektives min-/targetSdk kontrollieren.
+6. Erst anschließend die Laufzeitabhängigkeiten der Accessibility-Dienste, Font-Anpassung und Statusleisten-Geste auf Android 17 praktisch testen.
+
+Es werden keine versteckten APIs nur aus Prinzip entfernt. Wenn keine geeignete öffentliche Alternative existiert und die Funktion relevant ist, bleibt die Abhängigkeit gekapselt, dokumentiert und wird auf der Zielplattform getestet.
