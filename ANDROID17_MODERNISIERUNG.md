@@ -599,3 +599,39 @@ Quelle: [Gradle Release Checksums](https://gradle.org/release-checksums/).
 **Zusätzlicher Prüfpunkt:** AGP 7.2 unterstützt keine gemeinsam genutzten Source-Verzeichnisse zwischen mehreren Source-Sets mehr. Der Build wird zeigen, ob die bestehende Shade-Variant-/Source-Set-Konfiguration davon betroffen ist. Es wird nichts vorsorglich umgebaut; nur ein konkret auftretender Fehler wird gezielt korrigiert.
 
 **Prüfpunkte:** Gradle-/AGP-Konfiguration, Protobuf-Tasks, eigene Smali-/dex2jar-Tasks, APK-Erstellung, unveränderte DSK-Signatur und Artefakt-Upload. Die nächste Toolchain-Stufe beginnt erst nach erfolgreichem CI-Lauf.
+
+
+## 25. Build 31 erfolgreich: AGP 7.2.2 / Gradle 7.3.3 (02.12.2026)
+
+Build 31 wurde auf Commit `c1dab1b2d1e1df67ecafb40cac5f469c56784e89` erfolgreich abgeschlossen:
+
+- AGP 7.2.2 und Gradle 7.3.3 bauen das Projekt.
+- Die Shade-Test-APK wurde erstellt.
+- Die DSK-Signaturprüfung war erfolgreich.
+- Das Artefakt `Shade-android17-compat-debug` wurde erfolgreich hochgeladen (3.121.307 Bytes).
+
+Damit ist die fünfte Toolchain-Stufe bestätigt. Ein erneuter Gerätetest ist nicht erfolgt.
+
+### 25.1 Nächster isolierter Schritt: AGP 7.3.2 / Gradle 7.4.2
+
+Die nächste Stufe ändert ausschließlich die Build-Werkzeuge:
+
+- Android Gradle Plugin: 7.2.2 → 7.3.2
+- Gradle: 7.3.3 → 7.4.2
+- JDK bleibt 11.
+- Build Tools bleiben 30.0.3.
+- Compile-SDK bleibt 30.
+- Protobuf-Gradle-Plugin bleibt 0.8.18.
+- Protobuf-Compiler, Nano-Abhängigkeit, Java-Quellversion, minSdk, targetSdk, Manifest, App-Code und Smali-/DEX-Verarbeitung bleiben unverändert.
+
+Die offiziellen AGP-7.3-Versionshinweise nennen Gradle 7.4, Build Tools 30.0.3 und JDK 11 als Mindest- bzw. Standardkombination. Gradle 7.4.2 ist die Patchversion dieser Gradle-Linie. Die AGP-Kompatibilitätstabelle bestätigt Gradle 7.4 als Mindestversion für AGP 7.3.
+
+Quellen:
+- [AGP 7.3 Release Notes](https://developer.android.com/build/releases/agp-7-3-0-release-notes)
+- [AGP-/Gradle-Kompatibilität](https://developer.android.com/build/releases/about-agp)
+- [Gradle Release Checksums](https://gradle.org/release-checksums/)
+
+SHA-256 der offiziellen Gradle-7.4.2-Binärdistribution:
+`29e49b10984e585d8118b7d0bc452f944e386458df27371b49b4ac1dec4b7fda`.
+
+**Prüfpunkte:** Gradle-/AGP-Konfiguration, Protobuf-Tasks, eigene Smali-/dex2jar-Tasks, APK-Erstellung, unveränderte DSK-Signatur und Artefakt-Upload. Bei Fehlern werden nur konkret nachgewiesene Inkompatibilitäten angepasst. Die nächste Toolchain-Stufe beginnt erst nach erfolgreichem CI-Lauf.
