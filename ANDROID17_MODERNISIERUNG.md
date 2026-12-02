@@ -528,3 +528,39 @@ Die Protobuf-Konfiguration, Compiler-Versionen, Nano-Protobuf-Abhängigkeit, gen
 Quellen:
 - [Protobuf-Gradle-Plugin 0.8.18](https://github.com/google/protobuf-gradle-plugin/releases/tag/v0.8.18)
 - [Quellcode ProtobufExtract 0.8.18](https://github.com/google/protobuf-gradle-plugin/blob/v0.8.18/src/main/groovy/com/google/protobuf/gradle/ProtobufExtract.groovy)
+
+
+## 23. Build 29 erfolgreich und vierte Toolchain-Stufe (02.12.2026)
+
+### 23.1 Build 29 bestätigt
+
+Build 29 wurde auf Commit `eddd62677eeead422ab8351f6d57cdd0ff378e83` erfolgreich abgeschlossen:
+
+- Gradle 7.0.2 und AGP 7.0.4 konfigurieren und bauen das Projekt.
+- Der eigene Smali-Task wird akzeptiert.
+- Der Protobuf-Task läuft nach dem Upgrade auf Plugin 0.8.18 durch.
+- Die Shade-Test-APK wird erstellt.
+- Die DSK-Signaturprüfung ist erfolgreich.
+- Das Artefakt `Shade-android17-compat-debug` wurde hochgeladen (ca. 3,13 MB).
+
+Build 29 bestätigt damit die Korrektur aus Abschnitt 22. Ein erneuter Gerätetest ist damit nicht erfolgt.
+
+### 23.2 Nächster isolierter Schritt: AGP 7.1.3 / Gradle 7.2
+
+Für die nächste Toolchain-Stufe werden ausschließlich die Build-Werkzeuge angepasst:
+
+- Android Gradle Plugin: 7.0.4 → 7.1.3
+- Gradle: 7.0.2 → 7.2
+- Android Build Tools: 30.0.2 → 30.0.3
+- JDK bleibt 11.
+- Compile-SDK bleibt 30.
+- Protobuf-Gradle-Plugin bleibt 0.8.18.
+- Protobuf-Compiler, Nano-Abhängigkeit, Java-Quellversion, minSdk, targetSdk, Manifest, App-Code und Smali-/DEX-Verarbeitung bleiben unverändert.
+
+Die AGP-7.1-Versionshinweise nennen Gradle 7.2, Build Tools 30.0.3 und JDK 11 als Kompatibilitätsbasis. Quelle: [AGP 7.1 Release Notes](https://developer.android.com/build/releases/agp-7-1-0-release-notes). Die offizielle AGP-Kompatibilitätstabelle bestätigt Gradle 7.2 als Mindestversion für AGP 7.1: [AGP-/Gradle-Kompatibilität](https://developer.android.com/build/releases/about-agp).
+
+SHA-256 der offiziellen Gradle-7.2-Binärdistribution:
+`f581709a9c35e9cb92e16f585d2c4bc99b2b1a5f85d2badbd3dc6bff59e1e6dd`.
+Quelle: [Gradle Release Checksums](https://gradle.org/release-checksums/).
+
+**Prüfpunkte:** Gradle-/AGP-Konfiguration, Protobuf-Tasks, eigene Smali-/dex2jar-Tasks, APK-Erstellung, unveränderte DSK-Signatur und Artefakt-Upload. Bei Fehlern werden nur konkret nachgewiesene Inkompatibilitäten angepasst. Die nächste Toolchain-Stufe beginnt erst nach erfolgreichem CI-Lauf.
