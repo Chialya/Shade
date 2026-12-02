@@ -253,8 +253,10 @@ Am 02.12.2026 wurde auf `android17-compat` erstmals ein GitHub-Actions-Workflow 
 Ziele und Eigenschaften:
 
 - Automatische Debug-Build-Prüfung bei Pushes und Pull Requests gegen `android17-compat`, zusätzlich manuell startbar.
-- Keine Release-Keystore-Secrets und keine Passwörter im CI-Job.
-- Der Debug-Build verwendet ausschließlich den Android-Debug-Schlüssel. Er ist für Tests bestimmt und kein Release-Update für eine bestehende Originalinstallation.
+- Die Test-APK wird – sobald die DSK-Secrets im Repository `Chialya/Shade` hinterlegt sind – mit dem dauerhaften DSK-Schlüssel signiert. Damit sind spätere Testbuilds untereinander als Updates installierbar.
+- Verwendete Repository-Secrets: `DSK_SIGNING`, `ANDROID_KEYSTORE_PASSWORD` und `ANDROID_KEY_PASSWORD`; Alias: `synocourier`. Der erwartete SHA-256-Zertifikatsfingerabdruck wird nach dem Build geprüft.
+- Bei Builds ohne verfügbare Secrets (z. B. externe Fork-Pull-Requests) greift weiterhin die Android-Debug-Signierung. Solche APKs sind nicht mit den DSK-signierten Test-APKs updatefähig.
+- Die Variante behält `applicationIdSuffix ".debug"`; ihre Paket-ID ist daher von der normalen Shade-Installation getrennt. Der DSK-Schlüssel macht Testbuilds untereinander updatefähig, aber nicht automatisch zu Updates einer anders signierten Original-Shade-Installation.
 - `GITHUB_TOKEN` wird nicht im Git-Checkout gespeichert (`persist-credentials: false)).
 - Minimale Berechtigung: `contents: read`; kein automatischer Commit oder Push durch den Build.
 - Externe Actions sind auf vollständige Commit-SHAs festgelegt.
