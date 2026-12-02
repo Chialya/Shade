@@ -44,7 +44,7 @@ jobs:
           echo "ANDROID_SDK_ROOT=$SDK_ROOT" >> "$GITHUB_ENV"
           echo "SDKMANAGER=$SDKMANAGER" >> "$GITHUB_ENV"
 
-      - name: Install Android SDK packages for AGP 8.1
+      - name: Install Android SDK packages for AGP 8.2
         shell: bash
         run: |
           set -euo pipefail
@@ -53,20 +53,20 @@ jobs:
           sdkmanager_status="${PIPESTATUS[1]}"
           set -o pipefail
           test "$sdkmanager_status" -eq 0
-          "$SDKMANAGER" --install "platforms;android-30" "build-tools;33.0.1"
+          "$SDKMANAGER" --install "platforms;android-30" "build-tools;34.0.0"
 
-      - name: Use JDK 17 for the AGP 8.1 build
+      - name: Use JDK 17 for the AGP 8.2 build
         uses: actions/setup-java@c1e323688fd81a25caa38c78aa6df2d33d3e20d9 # v4
         with:
           distribution: temurin
           java-version: '17'
 
-      - name: Install verified Gradle 8.0.2
+      - name: Install verified Gradle 8.2.1
         shell: bash
         run: |
           set -euo pipefail
-          VERSION=8.0.2
-          EXPECTED_SHA256=ff7bf6a86f09b9b2c40bb8f48b25fc19cf2b2664fd1d220cd7ab833ec758d0d7
+          VERSION=8.2.1
+          EXPECTED_SHA256=03ec176d388f2aa99defcadc3ac6adf8dd2bce5145a129659537c0874dea5ad1
           ARCHIVE="$RUNNER_TEMP/gradle-$VERSION-bin.zip"
           curl --fail --location --silent --show-error \
             "https://services.gradle.org/distributions/gradle-$VERSION-bin.zip" \
@@ -115,7 +115,7 @@ jobs:
           set -euo pipefail
           APK=$(find build/outputs/apk -type f -name '*.apk' -print -quit)
           test -n "$APK"
-          "$ANDROID_SDK_ROOT/build-tools/33.0.1/apksigner" verify --verbose --print-certs "$APK" | tee "$RUNNER_TEMP/shade-signature.txt"
+          "$ANDROID_SDK_ROOT/build-tools/34.0.0/apksigner" verify --verbose --print-certs "$APK" | tee "$RUNNER_TEMP/shade-signature.txt"
           ACTUAL=$(awk '/certificate SHA-256 digest:/ {print tolower($NF); exit}' "$RUNNER_TEMP/shade-signature.txt")
           test "$ACTUAL" = "$EXPECTED_CERT_SHA256" || {
             echo "Unexpected DSK certificate fingerprint: $ACTUAL"

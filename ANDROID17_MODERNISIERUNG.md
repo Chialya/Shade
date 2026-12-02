@@ -808,3 +808,40 @@ Quellen:
 - [Android Gradle Plugin 8.1 – Release Notes und Kompatibilität](https://developer.android.com/build/releases/agp-8-1-0-release-notes)
 - [AGP-/Gradle-Kompatibilitätstabelle](https://developer.android.com/build/releases/about-agp)
 - [Android SDK Build Tools 33.0.1](https://developer.android.com/tools/releases/build-tools)
+
+
+## 33. Build 40 erfolgreich und nächste Toolchain-Stufe: AGP 8.2.2 / Gradle 8.2.1 (02.12.2026)
+
+### 33.1 Build 40 bestätigt
+
+Build 40 wurde auf Commit `a8f7e85af0fd96b9db262f7cac8e6f667b00fdd4` vollständig erfolgreich abgeschlossen:
+
+- AGP 8.1.4 und Gradle 8.0.2 konfigurierten und bauten das Projekt.
+- Die DSK-signierte APK wurde erstellt.
+- Die DSK-Zertifikatsprüfung war erfolgreich.
+- Das Artefakt `Shade-android17-compat-debug` wurde hochgeladen.
+
+### 33.2 Nächster isolierter Toolchain-Schritt
+
+Für Build 41 werden die zueinander passenden Versionen aktualisiert:
+
+- Android Gradle Plugin: 8.1.4 → 8.2.2
+- Gradle: 8.0.2 → 8.2.1 (offiziell veröffentlichte Patchversion)
+- JDK bleibt 17.
+- Build Tools: 33.0.1 → 34.0.0.
+- Compile SDK bleibt android-30.
+- Protobuf-Gradle-Plugin 0.9.4, Protobuf-Compiler, Nano-Abhängigkeit, Build-Features, Source-Sets, minSdk, targetSdk und Anwendungscode bleiben unverändert.
+
+**Begründung:** AGP 8.2 benötigt mindestens Gradle 8.2, JDK 17 und Build Tools 34.0.0. Daher wird Gradle 8.2.1 statt der bisherigen 8.0.2 verwendet. Die offizielle Gradle-Prüfsumme für die Binärdistribution 8.2.1 lautet:
+
+`03ec176d388f2aa99defcadc3ac6adf8dd2bce5145a129659537c0874dea5ad1`.
+
+Der Workflow installiert Build Tools 34.0.0 und verwendet daraus auch `apksigner` zur DSK-Signaturprüfung. Compile-SDK, Anwendungscode und Laufzeitverhalten bleiben unangetastet.
+
+**Prüfpunkte:** Gradle-/AGP-Konfiguration, Protobuf- und Smali-/DEX-Tasks, Java-Kompilierung, APK-Erstellung, unveränderte DSK-Zertifikatsprüfung und Artefakt-Upload. Weitere Anpassungen erfolgen ausschließlich bei einem konkret nachgewiesenen Fehler.
+
+Quellen:
+- [AGP 8.2 Release Notes und Kompatibilität](https://developer.android.com/build/releases/agp-8-2-0-release-notes)
+- [AGP-/Gradle-Kompatibilitätstabelle](https://developer.android.com/build/releases/about-agp)
+- [Gradle 8.2.1 – offizielle Release-Prüfsumme](https://gradle.org/release-checksums/)
+- [Android SDK Build Tools](https://developer.android.com/tools/releases/build-tools)
