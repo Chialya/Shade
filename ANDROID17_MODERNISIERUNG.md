@@ -775,3 +775,36 @@ Build 38 erreichte die Java-Kompilierung, aber weder APK-Erstellung noch DSK-Sig
 
 Quelle:
 - [Android Gradle Plugin 8.0 – Build Features und Migrationshinweise](https://developer.android.com/build/releases/agp-8-0-0-release-notes)
+
+
+## 32. Build 39 erfolgreich und nächste Toolchain-Stufe: AGP 8.1.4 (02.12.2026)
+
+### 32.1 Build 39 bestätigt
+
+Build 39 wurde auf Commit `16b40294e3084f6735ef7597064ccabb288b4960` vollständig erfolgreich abgeschlossen:
+
+- Gradle 8.0.2 und AGP 8.0.2 konfigurierten das Projekt.
+- Java-Kompilierung einschließlich der benötigten BuildConfig- und AIDL-Generierung war erfolgreich.
+- Die DSK-signierte APK wurde erstellt.
+- Die DSK-Zertifikatsprüfung war erfolgreich.
+- Das Artefakt `Shade-android17-compat-debug` wurde hochgeladen.
+
+### 32.2 Isolierter nächster Schritt
+
+Für Build 40 wird ausschließlich die nächste AGP-Unterversion vorbereitet:
+
+- Android Gradle Plugin: 8.0.2 → 8.1.4
+- Gradle bleibt 8.0.2.
+- JDK bleibt 17.
+- Build Tools: 30.0.3 → 33.0.1 (AGP-8.1-Standardversion).
+- Compile SDK bleibt android-30.
+- Protobuf-Gradle-Plugin 0.9.4, Protobuf-Compiler, Nano-Abhängigkeit, Build-Features, Source-Sets, minSdk, targetSdk und Anwendungscode bleiben unverändert.
+
+AGP 8.1 benötigt mindestens Gradle 8.0 und verwendet Build Tools 33.0.1 als Standard. Die offizielle Kompatibilitätsdokumentation bestätigt diese Kombination. Build Tools 33.0.1 werden auch für die Signaturprüfung in CI verwendet; der Workflow installiert und nutzt daher dieselbe Version.
+
+**Prüfpunkte:** Gradle-Konfiguration, Protobuf- und Smali-/DEX-Tasks, Java-Kompilierung, APK-Erstellung, unveränderte DSK-Zertifikatsprüfung und Artefakt-Upload. Es werden keine Laufzeit- oder Funktionsänderungen vorgenommen.
+
+Quellen:
+- [Android Gradle Plugin 8.1 – Release Notes und Kompatibilität](https://developer.android.com/build/releases/agp-8-1-0-release-notes)
+- [AGP-/Gradle-Kompatibilitätstabelle](https://developer.android.com/build/releases/about-agp)
+- [Android SDK Build Tools 33.0.1](https://developer.android.com/tools/releases/build-tools)
