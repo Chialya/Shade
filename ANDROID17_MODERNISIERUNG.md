@@ -244,3 +244,24 @@ Vor dem ersten signierten Release muss zusätzlich die Application-ID-Entscheidu
 - [Android – App-Signierung](https://developer.android.com/studio/publish/app-signing): sichere Verwaltung des eigenen Signaturschlüssels und Release-Signierung.
 
 **Einordnung:** Sideloading befreit die App nicht von Android-Plattformregeln. Die Restricted-Settings-Bestätigung richtet sich nach dem Installationsursprung und den angeforderten Spezialberechtigungen. Die Accessibility-Sperre ist an den aktivierten Advanced-Protection-Modus gebunden. Geräte- und Installationswegtests bleiben erforderlich.
+
+
+## 12. Erste CI-Sicherheitsänderung
+
+Am 02.12.2026 wurde auf `android17-compat` erstmals ein GitHub-Actions-Workflow ergänzt: `.github/workflows/shade-ci.yml`.
+
+Ziele und Eigenschaften:
+
+- Automatische Debug-Build-Prüfung bei Pushes und Pull Requests gegen `android17-compat`, zusätzlich manuell startbar.
+- Keine Release-Keystore-Secrets und keine Passwörter im CI-Job.
+- Der Debug-Build verwendet ausschließlich den Android-Debug-Schlüssel. Er ist für Tests bestimmt und kein Release-Update für eine bestehende Originalinstallation.
+- `GITHUB_TOKEN` wird nicht im Git-Checkout gespeichert (`persist-credentials: false)).
+- Minimale Berechtigung: `contents: read`; kein automatischer Commit oder Push durch den Build.
+- Externe Actions sind auf vollständige Commit-SHAs festgelegt.
+- Gradle 4.10.3 wird für die alte AGP-3.3.3-Buildkette verwendet und vor der Ausführung gegen den offiziellen SHA-256-Wert geprüft.
+- Der Build läuft vorläufig mit JDK 8 und Android SDK 30 / Build Tools 28.0.3. Das ist eine Referenz-/Übergangsumgebung, keine bereits erfolgte Modernisierung der Toolchain.
+- Ein erfolgreich erzeugtes Debug-APK wird sieben Tage als GitHub Actions Artifact bereitgestellt.
+
+**Noch nicht umgesetzt:** eigener Release-Workflow, Freigabe/Environment für signierte Releases, eigener Keystore und Release-Signaturprüfung. Dafür fehlt im Projekt aktuell eine Release-Signierungskonfiguration. Die Release-Secrets werden deshalb bewusst noch nicht angefordert oder verwendet.
+
+**Status:** Workflow-Datei angelegt. Ein erfolgreicher CI-Lauf ist noch nicht bestätigt. Erst nach dem ersten Lauf werden Runner-/SDK-Pfade, konkrete Gradle-Task und APK-Artefaktpfad als verifiziert betrachtet.
