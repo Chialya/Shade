@@ -264,3 +264,43 @@ Am 02.12.2026 wurde auf `android17-compat` ein GitHub-Actions-Workflow für sign
 **Update-Regel:** Testbuilds mit dieser Application-ID sind untereinander updatefähig, solange sie mit demselben DSK-Zertifikat signiert und die Android-Versionierung nicht zurückgesetzt wird. Eine bereits installierte Original-Shade-App mit abweichendem Signaturzertifikat kann Android weiterhin nicht als Update akzeptieren.
 
 **Status:** Workflow und Gradle-Konfiguration sind angepasst. Ein erfolgreicher Lauf mit den im Repository hinterlegten DSK-Secrets und die tatsächliche Installation eines Folge-Builds müssen noch bestätigt werden.
+
+## 13. Verbindliche Zielplattform und Architekturstrategie (aktualisiert am 02.12.2026)
+
+Dieser Abschnitt präzisiert und ersetzt bei Widersprüchen ältere Aussagen in diesem Dokument, insbesondere die früheren allgemeinen Regeln gegen eine Erhöhung von `minSdkVersion` oder `targetSdkVersion`.
+
+### 13.1 Unterstützte Android-Versionen
+
+- **Mindestversion: Android 16 (API 35).** Unterstützung älterer Android-Versionen ist kein Entwicklungsziel mehr.
+- **Primäre Zielplattform: Android 17 (API 37).**
+- Compile- und Target-SDK sollen auf Android 17/API 37 ausgerichtet werden, sobald die verwendete Toolchain dies stabil unterstützt.
+- Wir nutzen aktuelle Android-Sicherheits- und Plattformverhalten bewusst und wollen keine veralteten Verhaltensweisen allein aus Gründen der Abwärtskompatibilität konservieren.
+- Eine spätere Anhebung der Mindestversion bleibt möglich, wenn sie technisch sinnvoll ist. Sie erfolgt bewusst und dokumentiert.
+
+### 13.2 Zukunftsfähigkeit für Android 18 und folgende Versionen
+
+Das Ziel ist nicht nur, Shade unter Android 17 zum Laufen zu bringen. Die App soll auch auf nachfolgenden Android-Versionen möglichst lange funktionsfähig bleiben.
+
+Dafür gelten folgende Architekturregeln:
+
+1. **Modularität erhalten:** Bestehende sinnvolle Modul- und Klassenverantwortlichkeiten bleiben bestehen. Kein pauschaler Rewrite.
+2. **Plattformabhängigkeiten kapseln:** Android-spezifische oder interne Schnittstellen werden möglichst hinter klar abgegrenzten Adaptern bzw. Modulen gehalten.
+3. **Austauschbarkeit:** Wenn Google eine Android-Schnittstelle ändert oder entfernt, soll möglichst nur das betroffene Modul angepasst werden müssen.
+4. **Öffentliche APIs bevorzugen:** Für neue oder modernisierte Implementierungen sind stabile öffentliche Android-APIs zu bevorzugen. Nicht-SDK-/Hidden-APIs nur dann weiterverwenden, wenn es keine geeignete Alternative gibt und die Abhängigkeit ausdrücklich dokumentiert sowie getestet ist.
+5. **Keine unnötigen Umbauten:** Funktionierender Code wird nur geändert, wenn eine konkrete technische Notwendigkeit, ein Sicherheitsgrund oder ein klarer Wartungsvorteil vorliegt.
+
+### 13.3 Vorgehen bei Modernisierungen
+
+- Zuerst muss eine Altlast oder Inkompatibilität konkret nachgewiesen bzw. anhand einer klaren Android-Änderung begründet werden.
+- Änderungen sollen möglichst klein, lokal und rückverfolgbar bleiben.
+- Nach jeder abgeschlossenen Änderung wird ein Build ausgeführt. Änderungen gelten erst nach erfolgreichem Build als buildseitig bestätigt.
+- Relevante Funktionen werden zusätzlich auf Android 17 praktisch getestet; ein erfolgreicher Build allein beweist keine Laufzeitkompatibilität.
+- Bei jeder Änderung ist zu prüfen, ob sie die spätere Anpassung an Android 18+ erleichtert oder unnötig erschwert.
+- Bestehendes UI, Bedienverhalten und Funktionsumfang bleiben unverändert, sofern keine ausdrücklich beauftragte Änderung oder zwingende Plattformanpassung vorliegt.
+
+### 13.4 Verbindliche Arbeitsanweisung für menschliche und KI-Mitwirkende
+
+Diese Zielsetzung gilt gleichermaßen für alle Entwickler und KI-Assistenten, ausdrücklich auch für Claude:
+
+**Android 16 ist die Mindestplattform, Android 17 die primäre Entwicklungs- und Testplattform. Der Code soll modular und mit möglichst geringem Anpassungsaufwand auf Android 18 und späteren Versionen weiterlaufen. Modernisiert werden nur klar identifizierte Altlasten und tatsächlich notwendige Komponenten. Bestehende Modularität und bewährte Shade-Funktionalität sind zu erhalten; unnötige Refactorings und ein Rewrite sind zu vermeiden.**
+
