@@ -612,11 +612,11 @@ Build 31 wurde auf Commit `c1dab1b2d1e1df67ecafb40cac5f469c56784e89` erfolgreich
 
 Damit ist die fünfte Toolchain-Stufe bestätigt. Ein erneuter Gerätetest ist nicht erfolgt.
 
-### 25.1 Nächster isolierter Schritt: AGP 7.3.2 / Gradle 7.4.2
+### 25.1 Nächster isolierter Schritt: AGP 7.3.1 / Gradle 7.4.2
 
 Die nächste Stufe ändert ausschließlich die Build-Werkzeuge:
 
-- Android Gradle Plugin: 7.2.2 → 7.3.2
+- Android Gradle Plugin: 7.2.2 → 7.3.1
 - Gradle: 7.3.3 → 7.4.2
 - JDK bleibt 11.
 - Build Tools bleiben 30.0.3.
@@ -635,3 +635,18 @@ SHA-256 der offiziellen Gradle-7.4.2-Binärdistribution:
 `29e49b10984e585d8118b7d0bc452f944e386458df27371b49b4ac1dec4b7fda`.
 
 **Prüfpunkte:** Gradle-/AGP-Konfiguration, Protobuf-Tasks, eigene Smali-/dex2jar-Tasks, APK-Erstellung, unveränderte DSK-Signatur und Artefakt-Upload. Bei Fehlern werden nur konkret nachgewiesene Inkompatibilitäten angepasst. Die nächste Toolchain-Stufe beginnt erst nach erfolgreichem CI-Lauf.
+
+
+## 26. Build 32: nicht existente AGP-Patchversion korrigiert (02.12.2026)
+
+Build 32 scheiterte während der Gradle-Konfiguration, bevor Projektkompilierung oder App-Code erreicht wurden. Gradle konnte das Artefakt `com.android.tools.build:gradle:7.3.2` weder im Maven Central noch im Google Maven Repository finden.
+
+**Ursache:** Für die AGP-7.3-Linie wurde keine Version 7.3.2 veröffentlicht. Die offizielle Android-Gradle-Plugin-Referenz listet 7.3.1 als verfügbare Patchversion; danach folgt 7.4.2. Die zuvor eingetragene 7.3.2 war eine falsche Versionsangabe und darf nicht mit Gradle 7.3.2 verwechselt werden.
+
+**Korrektur:** AGP wird auf die tatsächlich veröffentlichte Version 7.3.1 gesetzt. Gradle 7.4.2 bleibt unverändert, da die offizielle AGP-Kompatibilitätstabelle für AGP 7.3 Gradle 7.4 als Mindestversion nennt. JDK 11, Build Tools 30.0.3, Compile-SDK 30, Protobuf-Plugin 0.8.18 und der gesamte App-Code bleiben unverändert.
+
+Quellen:
+- [Android Gradle Plugin – verfügbare Versionen](https://developer.android.com/reference/tools/gradle-api)
+- [AGP-/Gradle-Kompatibilität](https://developer.android.com/build/releases/about-agp)
+
+Build 32 erreichte weder APK-Erstellung noch Signaturprüfung oder Artefakt-Upload. Die Korrektur wird mit dem nächsten CI-Lauf geprüft.
