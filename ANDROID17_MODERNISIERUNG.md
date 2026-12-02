@@ -845,3 +845,40 @@ Quellen:
 - [AGP-/Gradle-Kompatibilitätstabelle](https://developer.android.com/build/releases/about-agp)
 - [Gradle 8.2.1 – offizielle Release-Prüfsumme](https://gradle.org/release-checksums/)
 - [Android SDK Build Tools](https://developer.android.com/tools/releases/build-tools)
+
+
+## 34. Build 41 erfolgreich und nächste Toolchain-Stufe: AGP 8.3.2 / Gradle 8.4 (02.12.2026)
+
+### 34.1 Build 41 bestätigt
+
+Build 41 wurde auf Commit `706391828452f6c8b9d871f43f3b15f2cf0835a6` vollständig erfolgreich abgeschlossen:
+
+- AGP 8.2.2 und Gradle 8.2.1 bauten das Projekt.
+- APK-Erstellung und DSK-Zertifikatsprüfung waren erfolgreich.
+- Das Artefakt `Shade-android17-compat-debug` wurde hochgeladen (3.116.721 Bytes).
+
+### 34.2 Nächster isolierter Toolchain-Schritt
+
+Für Build 42 wird die nächste kompatible Stufe vorbereitet:
+
+- Android Gradle Plugin: 8.2.2 → 8.3.2
+- Gradle: 8.2.1 → 8.4
+- JDK bleibt 17.
+- Build Tools bleiben 34.0.0.
+- Compile SDK bleibt android-30.
+- Protobuf-Gradle-Plugin 0.9.4, Protobuf-Compiler, Nano-Abhängigkeit, Build-Features, Source-Sets, minSdk, targetSdk und Anwendungscode bleiben unverändert.
+
+**Kompatibilität:** AGP 8.3 benötigt mindestens Gradle 8.4; die offiziellen Release Notes nennen außerdem JDK 17 und Build Tools 34.0.0. AGP 8.3 unterstützt maximal API-Level 34, sodass das bestehende Compile-SDK 30 innerhalb des unterstützten Bereichs liegt. Für den Build wird die veröffentlichte Patchversion AGP 8.3.2 verwendet.
+
+Die offizielle SHA-256-Prüfsumme der Gradle-8.4-Binärdistribution lautet:
+
+`3e1af3ae886920c3ac87f7a91f816c0c7c436f276a6eefdb3da152100fef72ae`.
+
+Der Workflow prüft die heruntergeladene Gradle-Distribution vor der Ausführung. Build Tools 34.0.0 bleiben auch für `apksigner` aktiv. Es erfolgen keine Änderungen an Anwendungscode oder Laufzeitverhalten.
+
+**Prüfpunkte:** Gradle-/AGP-Konfiguration, Protobuf- und Smali-/DEX-Tasks, Java-Kompilierung, APK-Erstellung, unveränderte DSK-Zertifikatsprüfung und Artefakt-Upload.
+
+Quellen:
+- [AGP 8.3 Release Notes und Kompatibilität](https://developer.android.com/build/releases/agp-8-3-0-release-notes)
+- [AGP-/Gradle-Kompatibilitätstabelle](https://developer.android.com/build/releases/about-agp)
+- [Gradle Release Checksums](https://gradle.org/release-checksums/)
