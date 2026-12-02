@@ -1401,3 +1401,25 @@ Die Erhöhung betrifft zunächst nur die beim Kompilieren verfügbaren Android-A
 Quellen:
 - [Android 17 SDK einrichten – compileSdk 37](https://developer.android.com/about/versions/17/setup-sdk)
 - [AGP 9.1.1 – Unterstützung von API 37.0 und Toolchain-Anforderungen](https://developer.android.com/build/releases/agp-9-1-0-release-notes)
+
+## 52. Build 59 fehlgeschlagen: API-37-SDK-Paket heißt android-37.0
+
+Build 59 brach im CI-Schritt zur SDK-Installation ab. Der Runner meldete:
+
+`Failed to find package 'platforms;android-37'`
+
+Die Android-17-Plattform wird im SDK-Repository tatsächlich unter dem Paketnamen `platforms;android-37.0` veröffentlicht. Die Installation legt sie im Verzeichnis `platforms/android-37.0` ab. Das Projekt verwendet weiterhin den von AGP erwarteten Compile-SDK-Wert 37 (`android-37`). Zwischen Paketverzeichnis und AGP-Verzeichnisnamen besteht damit eine Namensabweichung.
+
+Korrektur für Build 60:
+- SDK-Paket explizit als `platforms;android-37.0` installieren.
+- Im CI-SDK-Verzeichnis einen symbolischen Link `platforms/android-37` → `android-37.0` anlegen, sofern dieser noch nicht existiert.
+- Vor dem Gradle-Build prüfen, dass `platforms/android-37/android.jar` vorhanden ist.
+- Build Tools 36.0.0 beibehalten; dies ist die von AGP 9.1.1 vorgegebene Standardversion.
+- AGP 9.1.1, Gradle 9.3.1, JDK 17, minSdk 24 und targetSdk 33 unverändert lassen.
+
+Der Fehler lag ausschließlich im SDK-Installationsschritt. Gradle-Konfiguration, Java-Kompilierung, APK-Erstellung und Signaturprüfung wurden noch nicht ausgeführt.
+
+Quellen:
+- [Android 17 SDK – offizieller Installationshinweis](https://developer.android.com/about/versions/17/setup-sdk)
+- [AGP 9.1.1 – Unterstützung von API 37.0 und Build-Tools-Anforderungen](https://developer.android.com/build/releases/agp-9-1-0-release-notes)
+- [SDK-Paket android-37.0 und Verzeichnisabweichung](https://github.com/flutter/flutter/issues/192478)

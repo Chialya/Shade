@@ -53,7 +53,13 @@ jobs:
           sdkmanager_status="${PIPESTATUS[1]}"
           set -o pipefail
           test "$sdkmanager_status" -eq 0
-          "$SDKMANAGER" --install "platforms;android-37" "build-tools;36.0.0"
+          # Android 17 API 37.0 is published by the SDK repository as android-37.0.
+          "$SDKMANAGER" --install "platforms;android-37.0" "build-tools;36.0.0"
+          # AGP resolves compileSdk 37 through the conventional android-37 directory.
+          if [ ! -e "$ANDROID_SDK_ROOT/platforms/android-37" ]; then
+            ln -s android-37.0 "$ANDROID_SDK_ROOT/platforms/android-37"
+          fi
+          test -f "$ANDROID_SDK_ROOT/platforms/android-37/android.jar"
 
       - name: Use JDK 17 for the AGP 9.1 build
         uses: actions/setup-java@c1e323688fd81a25caa38c78aa6df2d33d3e20d9 # v4
