@@ -44,7 +44,7 @@ jobs:
           echo "ANDROID_SDK_ROOT=$SDK_ROOT" >> "$GITHUB_ENV"
           echo "SDKMANAGER=$SDKMANAGER" >> "$GITHUB_ENV"
 
-      - name: Install Android SDK packages for AGP 8.10
+      - name: Install Android SDK packages for AGP 8.11
         shell: bash
         run: |
           set -euo pipefail
@@ -55,18 +55,18 @@ jobs:
           test "$sdkmanager_status" -eq 0
           "$SDKMANAGER" --install "platforms;android-30" "build-tools;35.0.0"
 
-      - name: Use JDK 17 for the AGP 8.10 build
+      - name: Use JDK 17 for the AGP 8.11 build
         uses: actions/setup-java@c1e323688fd81a25caa38c78aa6df2d33d3e20d9 # v4
         with:
           distribution: temurin
           java-version: '17'
 
-      - name: Install verified Gradle 8.11.1
+      - name: Install verified Gradle 8.13
         shell: bash
         run: |
           set -euo pipefail
-          VERSION=8.11.1
-          EXPECTED_SHA256=f397b287023acdba1e9f6fc5ea72d22dd63669d59ed4a289a29b1a76eee151c6
+          VERSION=8.13
+          EXPECTED_SHA256=20f1b1176237254a6fc204d8434196fa11a4cfb387567519c61556e8710aed78
           ARCHIVE="$RUNNER_TEMP/gradle-$VERSION-bin.zip"
           curl --fail --location --silent --show-error \
             "https://services.gradle.org/distributions/gradle-$VERSION-bin.zip" \

@@ -1164,3 +1164,25 @@ Der nächste Build prüft damit die tatsächlich veröffentlichte AGP-Patchversi
 Quellen:
 - [Android Gradle Plugin – offizielle Releaseübersicht](https://developer.android.com/reference/tools/gradle-api)
 - [AGP-/Gradle-Kompatibilitätstabelle](https://developer.android.com/build/releases/about-agp)
+
+## 43. AGP 8.11.1 und Gradle 8.13
+
+Build 50 war erfolgreich: AGP 8.10.1 wurde aufgelöst, die Shade-APK erstellt, die DSK-Signatur geprüft und das Artefakt hochgeladen (3.118.624 Bytes).
+
+Der nächste isolierte Toolchain-Schritt aktualisiert auf die nächste AGP-Hauptversion innerhalb der 8.x-Reihe:
+
+- Android Gradle Plugin: 8.10.1 → **8.11.1**
+- Gradle: 8.11.1 → **8.13** (AGP 8.11 benötigt mindestens 8.13)
+- Build Tools: 35.0.0 (unverändert)
+- JDK: 17 (unverändert)
+- Compile SDK: android-30 (unverändert)
+- Protobuf-Plugin 0.9.4 und alle Anwendungskomponenten unverändert.
+
+Die offizielle AGP-Kompatibilitätstabelle nennt Gradle 8.13 als Mindestversion für AGP 8.11. AGP 8.11 unterstützt maximal API-Level 36. Die offizielle SHA-256-Prüfsumme der Gradle-8.13-Binärdistribution lautet `20f1b1176237254a6fc204d8434196fa11a4cfb387567519c61556e8710aed78`.
+
+Es wird weiterhin nur die Toolchain geändert. Der Build muss erneut die Protobuf-/Smali-/DEX-Schritte, APK-Erstellung, DSK-Zertifikatsprüfung und Artefakt-Upload bestehen.
+
+Quellen:
+- [AGP 8.11 Release Notes und Kompatibilität](https://developer.android.com/build/releases/agp-8-11-0-release-notes)
+- [AGP-/Gradle-Kompatibilitätstabelle](https://developer.android.com/build/releases/about-agp)
+- [Gradle 8.13 offizielle SHA-256-Prüfsumme](https://gradle.org/release-checksums/)
