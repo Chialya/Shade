@@ -4,9 +4,6 @@ on:
   push:
     branches:
       - android17-compat
-  pull_request:
-    branches:
-      - android17-compat
   workflow_dispatch:
 
 permissions:
@@ -18,7 +15,7 @@ concurrency:
 
 jobs:
   build-debug:
-    name: Debug APK validation (no release signing key)
+    name: DSK-signed Shade test APK
     runs-on: ubuntu-22.04
     timeout-minutes: 45
     permissions:
@@ -76,16 +73,16 @@ jobs:
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           set -euo pipefail
-          if [ -n "${DSK_SIGNING:-}" ] && [ -n "${ANDROID_KEYSTORE_PASSWORD:-}" ] && [ -n "${ANDROID_KEY_PASSWORD:-}" ]; then
-            echo "$DSK_SIGNING" | base64 --decode > "$RUNNER_TEMP/shade-dsk-signing.jks"
-            test -s "$RUNNER_TEMP/shade-dsk-signing.jks"
-            echo "SHADE_DSK_SIGNING_AVAILABLE=true" >> "$GITHUB_ENV"
-          else
-            echo "SHADE_DSK_SIGNING_AVAILABLE=false" >> "$GITHUB_ENV"
-            echo "DSK secrets unavailable; this run will produce a standard debug-signed APK."
-          fi
+          test -n "${DSK_SIGNING:-}"
+          test -n "${ANDROID_KEYSTORE_PASSWORD:-}"
+          test -n "${ANDROID_KEY_PASSWORD:-}"
+          echo "$DSK_SIGNING" | base64 --decode > "$RUNNER_TEMP/shade-dsk-signing.jks"
+          test -s "$RUNNER_TEMP/shade-dsk-signing.jks"
+          keytool -list -keystore "$RUNNER_TEMP/shade-dsk-signing.jks" \
+            -storepass "$ANDROID_KEYSTORE_PASSWORD" -alias synocourier >/dev/null
+          echo "SHADE_DSK_SIGNING_AVAILABLE=true" >> "$GITHUB_ENV"
 
-      - name: Build Shade customUI debug APK
+      - name: Build DSK-signed Shade test APK
         shell: bash
         env:
           ANDROID_KEYSTORE_PATH: ${{ runner.temp }}/shade-dsk-signing.jks
@@ -95,16 +92,12 @@ jobs:
         run: |
           set -euo pipefail
           test -n "${JAVA_HOME:-}"
-          if [ "${SHADE_DSK_SIGNING_AVAILABLE:-false}" != "true" ]; then
-            unset ANDROID_KEYSTORE_PATH
-          fi
           export PATH="$JAVA_HOME/bin:$PATH"
           java -version
           gradle --version
           gradle --no-daemon --stacktrace assembleShadeCustomUIDebug
 
-      - name: Verify DSK signature when configured
-        if: success() && env.SHADE_DSK_SIGNING_AVAILABLE == 'true'
+      - name: Verify DSK signature
         shell: bash
         env:
           EXPECTED_CERT_SHA256: 76bc7f61a977a22de4a1d93231832674ea04a53fb705420305596655ce10808a
@@ -119,11 +112,11 @@ jobs:
             exit 1
           }
 
-      - name: Upload debug APK for device testing
+      - name: Upload Shade test APK
         if: success()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: Shade-android17-compat-debug
+          name: Shade-android17-compat-test
           path: build/outputs/apk/**/*.apk
           if-no-files-found: error
           retention-days: 7
