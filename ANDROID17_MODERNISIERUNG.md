@@ -124,3 +124,110 @@ Zuerst muss die originale Build-Umgebung rekonstruiert und ein Referenz-Build ve
 ---
 
 *Dieses Dokument ist das fortlaufende Arbeitsprotokoll für die Shade-Modernisierung. Erkenntnisse, Testergebnisse, konkrete Änderungen und offene Punkte sollen hier ergänzt werden, damit bei späteren Arbeitsschritten keine Entscheidungen oder Anforderungen verloren gehen.*
+
+## 7. Ergänzende Analyse des Branches
+
+Am 02.12.2026 wurde zusätzlich die Datei [ANDROID17_ANALYSE.md](https://github.com/Chialya/Shade/blob/android17-compat/ANDROID17_ANALYSE.md) geprüft. Sie enthält eine detailliertere Codeanalyse, ist aber ausdrücklich **kein Build- oder Gerätetest**. Ihre Laufzeitaussagen müssen daher praktisch bestätigt werden.
+
+Beim Abgleich mit den tatsächlich vorhandenen Build-Dateien wurden folgende Punkte direkt bestätigt:
+
+- `build.gradle` setzt in `defaultConfig` derzeit `targetSdkVersion 33`.
+- `shade/AndroidManifest.xml` setzt dagegen `targetSdkVersion 29` und `minSdkVersion 24`.
+- Die Shade-Variante verwendet in `shade/shade.gradle` die Application-ID `amirz.shade`; die Variante `customUI` ist die dazugehörige Recents-Flavor.
+- Der Release-`versionCode` wird momentan in `shade/shade.gradle` aus der aktuellen Zeit in Minuten berechnet. Das steigt normalerweise mit jedem späteren Build, kann aber bei zwei Release-Builds innerhalb derselben Minute denselben Wert ergeben.
+- Im untersuchten `build.gradle` ist keine Release-`signingConfig` definiert.
+- Das Shade-Manifest enthält weiterhin `QUERY_ALL_PACKAGES`, zwei `<queries>`-Einträge und zwei Accessibility-Dienste (`GestureService` und `GlobalActionService`).
+
+**Target-SDK-Prüfung:** Der Wert aus dem Gradle-`defaultConfig` kann beim Manifest-Merging den Manifestwert überschreiben. Daher darf `targetSdk 29` nicht allein aufgrund des Manifesttextes als effektiver Wert angenommen werden. Nach dem ersten APK-Build sind mindestens das zusammengeführte Manifest und die APK-Metadaten (z. B. mit `aapt dump badging` bzw. `dumpsys package`) zu prüfen. Erst dann wird entschieden, welcher niedrige Target-Wert als stabile Ausgangsbasis verwendet wird.
+
+### 7.1 Priorität aus Claudes Codeanalyse
+
+Die folgenden Punkte werden als konkrete Arbeitshypothesen in den Modernisierungsplan übernommen:
+
+1. Der Smali-Backport von `android.app.prediction.*` ist vorrangig zu untersuchen. Die Analyse ordnet ihm die gefundenen Nicht-SDK-Referenzen zu. Falls die Shade-Variante tatsächlich nur Datenklassen daraus benötigt, sollen diese in ein eigenes Java-Paket überführt werden. Erst nach erfolgreichem Build und Tests dürfen Smali-Verarbeitung und nicht mehr benötigte Framework-Prebuilts entfernt werden.
+2. Die beiden Accessibility-Dienste müssen unter Android 17 auch dann stabil bleiben, wenn der Nutzer ihnen keine Berechtigung erteilen kann oder Android sie entzieht.
+3. Reflection auf interne Android-Klassen soll einzeln geprüft und – sofern eine öffentliche SDK-Alternative existiert – ersetzt werden.
+4. Nicht verwendete Flavors, Tests und AOSP-Builddateien dürfen erst entfernt werden, wenn nachgewiesen ist, dass sie für die tatsächlich gebaute Shade-Variante nicht benötigt werden.
+
+Die Analyse nennt `shadeCustomUI` als die relevante Release-Variante. Vor dem Entfernen anderer Varianten oder Verzeichnisse wird diese Annahme durch einen erfolgreichen Build bestätigt. Quickstep-/Recents-Funktionalität, die in der verwendeten Variante tatsächlich enthalten ist, bleibt erhalten.
+
+## 8. Vertriebsweg: APK per Sideload statt Google Play
+
+**Festgelegte Arbeitsannahme:** Shade wird zunächst als signierte APK außerhalb des Play Stores verteilt. Ein AAB und Play-Store-Veröffentlichungsschritte sind deshalb nicht erforderlich. Die Play-spezifischen Target-API-Vorgaben und die Play-Prüfung einer Berechtigung wie `QUERY_ALL_PACKAGES` sind für diesen Vertriebsweg nicht maßgeblich. Android-eigene Plattformregeln gelten dagegen weiterhin.
+
+### 8.1 Target SDK und Plattformverhalten
+
+- Ohne Play-Veröffentlichung besteht kein Play-Zwang, das Target SDK auf den jeweils aktuellen Play-Mindestwert anzuheben.
+- Ein niedriges Target SDK ist daher als Kompatibilitätsstrategie möglich, solange Android die Installation noch zulässt und die benötigten Funktionen damit arbeiten.
+- Das bedeutet **nicht**, dass ein niedriges Target alle Android-17-Änderungen verhindert: Änderungen, die für alle Apps gelten, betreffen Shade auch bei `targetSdk 29`.
+- Änderungen, die ausdrücklich erst für Apps mit `targetSdk 37` gelten, werden durch ein niedrigeres Target zunächst nicht aktiviert. Die tatsächliche Laufzeit muss dennoch auf Android 17 getestet werden.
+- `QUERY_ALL_PACKAGES` ist ohne Play-Prüfung nicht automatisch zu entfernen. Die App-Erkennung muss bei der späteren Target-Entscheidung separat geprüft werden.
+
+### 8.2 Restricted Settings bei Sideload-Installationen
+
+Android 17 sieht für Apps, die aus einem lokalen APK oder über einen nicht als App-Store erkannten Downloadweg installiert wurden, zusätzliche Bestätigungen für bestimmte Berechtigungen vor. Dazu gehören ausdrücklich:
+
+- Accessibility-Dienste
+- Benachrichtigungszugriff
+- „Über anderen Apps einblenden“
+- Nutzungszugriff
+- weitere spezielle Berechtigungen
+
+Die Freigabe erfolgt über die App-Info der betroffenen Anwendung. Das ist eine Herkunfts-/Installationsschutzmaßnahme und nicht einfach eine Play-Store-Anforderung. Ob eine konkrete Installation über ADB denselben eingeschränkten Status erhält, ist auf dem Zielgerät zu testen; das darf nicht ungeprüft angenommen werden.
+
+**Folge für Shade:** Die Installations- und Einrichtungsanleitung muss erklären, dass Android für sideloaded Apps eine zusätzliche Freigabe in den eingeschränkten Einstellungen verlangen kann. Der konkrete Menütext kann je nach Android-Oberfläche variieren.
+
+### 8.3 Advanced Protection und Accessibility
+
+Android 17 beschränkt bei aktiviertem Advanced Protection den Zugriff auf die Accessibility-Service-API auf verifizierte Apps, die als Accessibility-Tools eingestuft sind. Bestehende Berechtigungen anderer Apps können entzogen werden. Shade ist ein Launcher und kein Accessibility-Tool.
+
+Daraus folgt:
+
+- `isAccessibilityTool` darf nicht fälschlich auf `true` gesetzt werden.
+- Home-Button-Overlay, Doppeltipp zum Sperren und weitere Funktionen, die von den Shade-Accessibility-Diensten abhängen, müssen optional ausfallen können.
+- Kein Absturz, keine Endlosschleife und keine wiederholte Aufforderung zur Freigabe, wenn Android die Berechtigung blockiert.
+- Den Status von Advanced Protection kann die App über `AdvancedProtectionManager` abfragen, sofern die entsprechende API verfügbar ist. Eine Erkennung ist hilfreich, ersetzt aber nicht die Prüfung, ob der jeweilige Dienst tatsächlich aktiviert ist.
+- Bei aktivem Advanced Protection kann zusätzlich die Installation von Apps aus unbekannten Quellen blockiert sein. Dies ist eine Android-Sicherheitsentscheidung und lässt sich nicht durch Shade umgehen.
+
+### 8.4 Application-ID und Koexistenz mit dem Original
+
+Die aktuelle Release-Application-ID ist laut `shade/shade.gradle` **`amirz.shade`**.
+
+Für Updates gilt:
+
+- Android akzeptiert ein Update nur bei passender Application-ID und kompatiblem Signaturzertifikat.
+- Ein eigenes Release-Zertifikat ist nicht der Schlüssel des ursprünglichen Shade-Entwicklers. Deshalb kann eine mit dem eigenen Schlüssel signierte APK nicht einfach als Update über eine bereits installierte Original-App mit anderer Signatur installiert werden.
+- Soll das Original parallel installiert bleiben, braucht Shade eine eigene Application-ID.
+- Soll die eigene Version das Original ersetzen, muss vorher geklärt werden, wie die bestehende Installation und deren Launcher-Daten behandelt werden. Eine Deinstallation kann lokale App-Daten entfernen.
+
+Ein Teil der Provider-Authorities und Berechtigungsnamen wird bereits über `${packageName}` gebildet. Bei einer Änderung der Application-ID müssen trotzdem alle hart codierten Paketnamen, Authorities, Intents und Bridge-Verbindungen geprüft werden.
+
+**Offene Entscheidung vor dem ersten eigenen Release:** Original-Shade parallel behalten oder durch die eigene signierte Variante ersetzen. Bis zu dieser Entscheidung bleibt `amirz.shade` unverändert.
+
+### 8.5 Release-Signierung und Updates
+
+- Für eigene Release-APKs wird ein eigener, dauerhaft gesicherter Keystore benötigt.
+- Der Keystore und Passwörter gehören nicht ins öffentliche Repository.
+- Derselbe Schlüssel muss für alle späteren Updates dieser Application-ID verwendet werden.
+- Der Release-Build braucht eine explizite, geschützte Signierungskonfiguration. Im aktuell untersuchten `build.gradle` ist diese noch nicht vorhanden.
+- Moderne APK-Signaturschemata (mindestens v2, zusätzlich v3 für breite aktuelle Unterstützung) sollen nach der Build-Modernisierung explizit geprüft werden. Nicht ungeprüft behaupten, dass eine bestimmte AGP-Version automatisch alle gewünschten Schemata aktiviert.
+- Nach dem Build wird die APK mit `apksigner verify --verbose --print-certs` kontrolliert. Zertifikat-Fingerprint und aktivierte Signaturschemata werden dokumentiert.
+- Als Verteiler eignet sich ein GitHub Release mit signierter APK, Versionshinweisen und SHA-256-Prüfsumme. Es gibt dabei keine automatische Play-Aktualisierung; Updates müssen über diesen Release-Weg bereitgestellt werden.
+
+Der bisherige zeitbasierte `versionCode` ist grundsätzlich aufsteigend, hat aber eine Minutenauflösung. Für die spätere Release-Pipeline ist eine eindeutige, monotone Buildnummer vorzuziehen, damit zwei Builds innerhalb einer Minute nicht denselben `versionCode` erhalten.
+
+## 9. Ergänzte Test-Checkliste für die Sideload-Variante
+
+1. Release-APK lokal installieren und effektive Application-ID, `versionCode`, `versionName` und `targetSdk` aus dem installierten Paket auslesen.
+2. Installation über ADB und – sofern möglich – über einen Dateimanager/Browser getrennt testen. Prüfen, ob Android Restricted Settings anzeigt.
+3. Accessibility-, Overlay- und Benachrichtigungszugriff einzeln einrichten und testen.
+4. Advanced Protection aktivieren und prüfen, ob Shade die betroffenen Funktionen ohne Absturz oder Endlosschleife deaktiviert.
+5. Advanced Protection deaktivieren und prüfen, ob die Funktionen nach erneuter Freigabe wieder arbeiten.
+6. Ein Update mit derselben Application-ID und demselben Zertifikat installieren. Anschließend eine Installation mit abweichendem Zertifikat nur als Negativtest prüfen.
+7. Zertifikat-Fingerprint und APK-Signaturschemata protokollieren.
+
+## 10. Aktualisierter nächster Schritt
+
+Weiterhin zuerst die originale Build-Umgebung rekonstruieren und einen Referenz-Build versuchen. Noch keine Programmdateien ändern.
+
+Vor dem ersten signierten Release muss zusätzlich die Application-ID-Entscheidung aus Abschnitt 8.4 getroffen werden. Die Sideload-Einschränkungen werden in die späteren Geräte- und Funktionstests aufgenommen.
