@@ -686,3 +686,44 @@ SHA-256 der offiziellen Gradle-7.5.1-Binärdistribution:
 `f6b8596b10cce501591e92f229816aa4046424f3b24d771751b06779d58c8ec4`.
 
 **Prüfpunkte:** Gradle-/AGP-Konfiguration, Protobuf-Tasks, eigene Smali-/dex2jar-Tasks, APK-Erstellung, unveränderte DSK-Signatur und Artefakt-Upload. Bei Fehlern werden nur konkret nachgewiesene Inkompatibilitäten angepasst. Die nächste Toolchain-Stufe beginnt erst nach erfolgreichem CI-Lauf.
+
+
+## 28. Build 34 erfolgreich und sechste Toolchain-Stufe: AGP 8.0.2 / Gradle 8.0.2 / JDK 17 (02.12.2026)
+
+### 28.1 Build 34 bestätigt
+
+Build 34 wurde auf Commit `27bcf4b7d8dad374e1c9eb4ed69e00871b52b908` erfolgreich abgeschlossen:
+
+- AGP 7.4.2 und Gradle 7.5.1 bauen das Projekt.
+- APK-Erstellung und DSK-Signaturprüfung waren erfolgreich.
+- Das Artefakt `Shade-android17-compat-debug` wurde hochgeladen (3.106.312 Bytes).
+
+### 28.2 Nächste isolierte Toolchain-Stufe
+
+Die nächste Stufe wechselt auf:
+
+- Android Gradle Plugin: 7.4.2 → 8.0.2
+- Gradle: 7.5.1 → 8.0.2
+- JDK für Gradle: 11 → 17
+- Build Tools bleiben 30.0.3.
+- Compile-SDK bleibt 30.
+- Protobuf-Gradle-Plugin bleibt 0.8.18.
+- Protobuf-Compiler, Nano-Abhängigkeit, Java-Quellversion, minSdk, targetSdk, Manifest-Verhalten, App-Code und Smali-/DEX-Verarbeitung bleiben ansonsten unverändert.
+
+AGP 8.0 benötigt mindestens Gradle 8.0 und JDK 17. Für diesen Schritt werden die Patchversionen AGP 8.0.2 und Gradle 8.0.2 verwendet. Die offizielle AGP-Kompatibilitätstabelle bestätigt die Gradle-Anforderung; die AGP-8.0-Release-Notes nennen JDK 17 und Build Tools 30.0.3. Der offizielle SHA-256-Wert der Gradle-8.0.2-Binärdistribution lautet:
+
+`ff7bf6a86f09b9b2c40bb8f48b25fc19cf2b2664fd1d220cd7ab833ec758d0d7`.
+
+**Notwendige AGP-8-Anpassung:** AGP 8 verlangt ein explizites `namespace`. Es wird deshalb ausschließlich für die beiden Android-Module ergänzt:
+- Hauptmodul: `com.android.launcher3` (entspricht dem bisherigen Manifest-Paket und dem Java-/R-Namespace).
+- IconLoader-Bibliothek: `com.android.launcher3.icons` (entspricht dem bisherigen Manifest-Paket).
+
+Application-ID, Flavor-IDs und das `.debug`-Suffix bleiben unverändert. Es werden keine targetSdk- oder Compile-SDK-Anhebungen vorgenommen.
+
+**Prüfpunkte:** Gradle-/AGP-Konfiguration, Namespace-Verarbeitung, Protobuf-Tasks, eigene Smali-/dex2jar-Tasks, APK-Erstellung, unveränderte DSK-Signatur und Artefakt-Upload. AGP-8- oder Gradle-8-Inkompatibilitäten werden erst nach einem konkreten CI-Fehler gezielt korrigiert.
+
+Quellen:
+- [AGP 8.0 Release Notes](https://developer.android.com/build/releases/agp-8-0-0-release-notes)
+- [AGP-/Gradle-Kompatibilität](https://developer.android.com/build/releases/about-agp)
+- [Gradle 8.0.2 Release Notes](https://docs.gradle.org/8.0.2/release-notes.html)
+- [Gradle Release Checksums](https://gradle.org/release-checksums/)
