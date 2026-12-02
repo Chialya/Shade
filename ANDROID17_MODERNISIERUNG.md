@@ -1186,3 +1186,36 @@ Quellen:
 - [AGP 8.11 Release Notes und Kompatibilität](https://developer.android.com/build/releases/agp-8-11-0-release-notes)
 - [AGP-/Gradle-Kompatibilitätstabelle](https://developer.android.com/build/releases/about-agp)
 - [Gradle 8.13 offizielle SHA-256-Prüfsumme](https://gradle.org/release-checksums/)
+
+
+## 44. Build 51 erfolgreich und nächste Toolchain-Stufe: AGP 8.12.3 (02.12.2026)
+
+### 44.1 Build 51 bestätigt
+
+Build 51 wurde auf Commit `38bce1a91523979a99993290769a5b25df0e26e3` vollständig erfolgreich abgeschlossen:
+
+- AGP 8.11.1 und Gradle 8.13 bauten das Projekt.
+- SDK-Installation und Java-Kompilierung waren erfolgreich.
+- APK-Erstellung und DSK-Zertifikatsprüfung waren erfolgreich.
+- Das Artefakt `Shade-android17-compat-debug` wurde hochgeladen (3.119.236 Bytes).
+- [GitHub Actions – Build 51](https://github.com/Chialya/Shade/actions/runs/46888226559)
+
+### 44.2 Nächster isolierter Toolchain-Schritt
+
+Für Build 52 wird ausschließlich das Android Gradle Plugin aktualisiert:
+
+- Android Gradle Plugin: 8.11.1 → **8.12.3**
+- Gradle bleibt 8.13.
+- Build Tools bleiben 35.0.0.
+- JDK bleibt 17.
+- Compile SDK bleibt android-30.
+- Protobuf-Gradle-Plugin 0.9.4 und Anwendungscode bleiben unverändert.
+
+**Kompatibilität:** AGP 8.12 benötigt mindestens Gradle 8.13, Build Tools 35.0.0 und JDK 17. AGP 8.12 unterstützt maximal API-Level 36. Die veröffentlichte Patchversion 8.12.3 wird verwendet. Das Compile-SDK 30 bleibt innerhalb des unterstützten Bereichs.
+
+Es erfolgt keine Änderung am Anwendungscode oder Laufzeitverhalten. Der Build prüft erneut Protobuf-/Smali-/DEX-Schritte, APK-Erstellung, DSK-Zertifikatsprüfung und Artefakt-Upload.
+
+Quellen:
+- [AGP 8.12 Release Notes und Kompatibilität](https://developer.android.com/build/releases/agp-8-12-0-release-notes)
+- [AGP-/Gradle-Kompatibilitätstabelle](https://developer.android.com/build/releases/about-agp)
+- [AGP API – veröffentlichte Patchversionen](https://developer.android.com/reference/tools/gradle-api)
