@@ -61,12 +61,12 @@ jobs:
           distribution: temurin
           java-version: '8'
 
-      - name: Install verified Gradle 4.10.3
+      - name: Install verified Gradle 5.6.4
         shell: bash
         run: |
           set -euo pipefail
-          VERSION=4.10.3
-          EXPECTED_SHA256=8626cbf206b4e201ade7b87779090690447054bc93f052954c78480fa6ed186e
+          VERSION=5.6.4
+          EXPECTED_SHA256=1f3067073041bc44554d0efe5d402a33bc3d3c93cc39ab684f308586d732a80d
           ARCHIVE="$RUNNER_TEMP/gradle-$VERSION-bin.zip"
           curl --fail --location --silent --show-error \
             "https://services.gradle.org/distributions/gradle-$VERSION-bin.zip" \

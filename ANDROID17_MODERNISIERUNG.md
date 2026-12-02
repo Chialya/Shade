@@ -377,3 +377,58 @@ Diese Anpassung wird zusammen mit der SDK-/Toolchain-Anhebung umgesetzt, weil de
 6. Erst anschließend die Laufzeitabhängigkeiten der Accessibility-Dienste, Font-Anpassung und Statusleisten-Geste auf Android 17 praktisch testen.
 
 Es werden keine versteckten APIs nur aus Prinzip entfernt. Wenn keine geeignete öffentliche Alternative existiert und die Funktion relevant ist, bleibt die Abhängigkeit gekapselt, dokumentiert und wird auf der Zielplattform getestet.
+
+
+## 16. Build 20 und erste Toolchain-Migration (02.12.2026)
+
+### 16.1 Praktischer Referenztest
+
+Build 20 wurde erfolgreich abgeschlossen und auf einem Android-17-Gerät kurz getestet:
+
+- Die Test-APK ließ sich parallel zur Original-App installieren.
+- Die Paket-ID der Testversion enthält wieder das gewünschte Suffix `.debug`.
+- Die App startete und zeigte im Kurztest keine Abstürze.
+- Die Installation über den Android-Dateibrowser wurde blockiert; über DS file war sie nach Bestätigung einer Android-Warnung möglich. Das ist zunächst als Verhalten des Installations-/Schutzpfads zu behandeln, nicht als Shade-Laufzeitfehler.
+
+Build 20 ist damit der erste praktisch gestartete Referenzstand für die weitere Modernisierung. Ein kurzer Starttest ersetzt keine vollständige Funktionsprüfung.
+
+### 16.2 Erste kontrollierte Toolchain-Stufe
+
+Ausgangswerte vor dieser Stufe:
+
+- Android Gradle Plugin 3.3.3
+- Gradle 4.10.3
+- JDK 8 für den Gradle-Build
+- Compile-SDK 30 und Build Tools 28.0.3
+
+Erste Anpassung:
+
+- Android Gradle Plugin wird auf 3.6.4 angehoben.
+- Gradle wird auf 5.6.4 angehoben.
+- JDK 8 bleibt zunächst bestehen.
+- Compile-SDK, Build Tools, Java-Quellversion, AndroidX, Protobuf und die Smali-/dex2jar-Logik bleiben in dieser Stufe unverändert.
+- Der CI-Workflow lädt Gradle 5.6.4 weiterhin direkt und prüft dessen SHA-256 gegen den offiziellen Wert.
+
+Die Kombination ist laut offizieller Android-Dokumentation kompatibel: AGP 3.6.x benötigt mindestens Gradle 5.6.4. Quelle: [Android Gradle Plugin – Gradle-Kompatibilität](https://developer.android.com/build/releases/about-agp). Der offizielle SHA-256-Wert für Gradle 5.6.4 wird von Gradle veröffentlicht: [Gradle Release Checksums](https://gradle.org/release-checksums/).
+
+**Prüfkriterien für diese Stufe:**
+
+1. Gradle startet unter JDK 8.
+2. Android- und Protobuf-Plugins konfigurieren das Projekt.
+3. Smali-/dex2jar-Tasks werden weiterhin korrekt erzeugt.
+4. `assembleShadeCustomUIDebug` baut die APK.
+5. Die APK wird mit dem unveränderten DSK-Zertifikat signiert.
+6. Das APK-Artefakt wird hochgeladen.
+
+Erst nach erfolgreichem CI-Lauf gilt diese Toolchain-Stufe als buildseitig bestätigt. Bei Fehlern werden nur die konkret betroffenen Buildskripte angepasst. Die nächste Stufe (AGP 4.2.x / Gradle 6.7.1) beginnt erst danach.
+
+### 16.3 Unveränderte Grenzen
+
+In dieser ersten Stufe werden ausdrücklich noch nicht geändert:
+
+- Application-ID und Debug-Suffix
+- Signierschlüssel
+- minSdk und targetSdk
+- Compile-SDK und Build Tools
+- App-Funktionen, UI und Launcher-Verhalten
+- Smali-/DEX-Inhalte oder die eigentliche Java-Architektur
