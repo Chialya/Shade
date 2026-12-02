@@ -513,3 +513,18 @@ Build 25 startete erfolgreich mit JDK 11, Gradle 7.0.2 und AGP 7.0.4. Die Projek
 **Gezielte Korrektur:** Der Getter `getSmaliScript()` erhält `@Internal`. Die Property ist im aktuellen Task-Code weder Eingabe noch Ausgabe der Smali-Ausführung; die tatsächlichen Quellen und das DEX-Ziel sind bereits über `@InputFiles` und `@OutputFile` gekennzeichnet. Die Smali-Verarbeitung selbst und ihre Abhängigkeiten bleiben unverändert.
 
 Build 25 erreichte weder APK-Erstellung noch Signaturprüfung oder Artefakt-Upload. Die Korrektur muss im nächsten CI-Lauf verifiziert werden.
+
+
+## 22. Build 28: Protobuf-Plugin-Task-Validierung (02.12.2026)
+
+Nach der Korrektur des eigenen Smali-Tasks lief Build 28 weiter bis zur Ausführung des Protobuf-Tasks `:extractCustomUIProto`. Gradle 7.0.2 brach dort wegen nicht annotierter Properties der Klasse `ProtobufExtract` aus dem verwendeten Protobuf-Gradle-Plugin 0.8.9 ab: `destDir` und `isTest`.
+
+**Gezielte Korrektur:** Das Protobuf-Gradle-Plugin wird von 0.8.9 auf 0.8.18 aktualisiert. In der Quellversion 0.8.18 sind die entsprechenden Properties bereits korrekt als `@OutputDirectory` (destDir) und `@Input` (isTest) annotiert. Damit wird die Ursache im Plugin behoben, statt fremden Plugin-Code im Projekt nachzubauen oder die Gradle-Validierung abzuschalten.
+
+Die Protobuf-Konfiguration, Compiler-Versionen, Nano-Protobuf-Abhängigkeit, generierten Protobuf-Inhalte und App-Funktionen bleiben unverändert. Die Änderung ist zunächst auf die Plugin-Version begrenzt.
+
+**Build 28:** fehlgeschlagen bei `:extractCustomUIProto`; APK-Erstellung, DSK-Signaturprüfung und Artefakt-Upload wurden nicht erreicht. Die Plugin-Aktualisierung muss durch den nächsten CI-Lauf bestätigt werden.
+
+Quellen:
+- [Protobuf-Gradle-Plugin 0.8.18](https://github.com/google/protobuf-gradle-plugin/releases/tag/v0.8.18)
+- [Quellcode ProtobufExtract 0.8.18](https://github.com/google/protobuf-gradle-plugin/blob/v0.8.18/src/main/groovy/com/google/protobuf/gradle/ProtobufExtract.groovy)
