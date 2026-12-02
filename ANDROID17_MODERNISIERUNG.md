@@ -960,3 +960,36 @@ Quellen:
 - [AGP 8.5 Release Notes und Kompatibilität](https://developer.android.com/build/releases/agp-8-5-0-release-notes)
 - [AGP-/Gradle-Kompatibilitätstabelle](https://developer.android.com/build/releases/about-agp)
 - [Gradle 8.7 – offizielle Release-Prüfsumme](https://gradle.org/release-checksums/)
+
+
+## 37. Build 44 erfolgreich und nächste Toolchain-Stufe: AGP 8.6.1 (02.12.2026)
+
+### 37.1 Build 44 bestätigt
+
+Build 44 wurde auf Commit `416fdb93bd27b793ea7d2ce99863adb71e3d05bf` vollständig erfolgreich abgeschlossen:
+
+- AGP 8.5.2 und Gradle 8.7 bauten das Projekt.
+- Java-Kompilierung und APK-Erstellung waren erfolgreich.
+- Die DSK-Zertifikatsprüfung war erfolgreich.
+- Das Artefakt `Shade-android17-compat-debug` wurde hochgeladen (3.118.840 Bytes).
+
+### 37.2 Nächster isolierter Toolchain-Schritt
+
+Für Build 45 wird ausschließlich das Android Gradle Plugin aktualisiert:
+
+- Android Gradle Plugin: 8.5.2 → 8.6.1
+- Gradle bleibt 8.7.
+- JDK bleibt 17.
+- Build Tools bleiben 34.0.0.
+- Compile SDK bleibt android-30.
+- Protobuf-Gradle-Plugin 0.9.4, Protobuf-Compiler, Nano-Abhängigkeit, Build-Features, Source-Sets, minSdk, targetSdk und Anwendungscode bleiben unverändert.
+
+**Kompatibilität:** AGP 8.6 benötigt mindestens Gradle 8.7, JDK 17 und Build Tools 34.0.0. AGP 8.6 unterstützt maximal API-Level 35. Die vorhandene Kombination mit Gradle 8.7 und Build Tools 34.0.0 ist daher passend; das bisherige Compile-SDK 30 liegt innerhalb des unterstützten Bereichs. Verwendet wird die Patchversion AGP 8.6.1.
+
+Es erfolgen keine Änderungen an Anwendungscode oder Laufzeitverhalten.
+
+**Prüfpunkte:** Gradle-/AGP-Konfiguration, Protobuf- und Smali-/DEX-Tasks, Java-Kompilierung, APK-Erstellung, unveränderte DSK-Zertifikatsprüfung und Artefakt-Upload.
+
+Quellen:
+- [AGP 8.6 Release Notes und Kompatibilität](https://developer.android.com/build/releases/agp-8-6-0-release-notes)
+- [AGP-/Gradle-Kompatibilitätstabelle](https://developer.android.com/build/releases/about-agp)
