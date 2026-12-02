@@ -1110,3 +1110,38 @@ Quellen:
 - [AGP 8.9 Release Notes und Kompatibilität](https://developer.android.com/build/releases/agp-8-9-0-release-notes)
 - [AGP-/Gradle-Kompatibilitätstabelle](https://developer.android.com/build/releases/about-agp)
 - [Gradle 8.11.1 – offizielle Release-Prüfsumme](https://gradle.org/release-checksums/)
+
+
+## 41. Build 48 erfolgreich und nächste Toolchain-Stufe: AGP 8.10.2 (02.12.2026)
+
+### 41.1 Build 48 bestätigt
+
+Build 48 wurde auf Commit `41e2082b9986d6d13d8e40774a151da0809cd9a8` vollständig erfolgreich abgeschlossen:
+
+- AGP 8.9.2 und Gradle 8.11.1 bauten das Projekt.
+- SDK-/Build-Tools-Installation und Java-Kompilierung waren erfolgreich.
+- APK-Erstellung und DSK-Zertifikatsprüfung waren erfolgreich.
+- Das Artefakt `Shade-android17-compat-debug` wurde hochgeladen (3.118.883 Bytes).
+- [GitHub Actions – Build 48](https://github.com/Chialya/Shade/actions/runs/46886142725)
+
+### 41.2 Nächster isolierter Toolchain-Schritt
+
+Für Build 49 wird ausschließlich Android Gradle Plugin aktualisiert:
+
+- Android Gradle Plugin: 8.9.2 → 8.10.2
+- Gradle bleibt 8.11.1.
+- Build Tools bleiben 35.0.0.
+- JDK bleibt 17.
+- Compile SDK bleibt android-30.
+- Protobuf-Gradle-Plugin 0.9.4, Protobuf-Compiler, Nano-Abhängigkeit, Build-Features, Source-Sets, minSdk, targetSdk und Anwendungscode bleiben unverändert.
+
+**Kompatibilität:** AGP 8.10 benötigt mindestens Gradle 8.11.1, Build Tools 35.0.0 und JDK 17. AGP 8.10 unterstützt maximal API-Level 36. Das bestehende Compile-SDK 30 liegt innerhalb dieses Bereichs. Verwendet wird die Patchversion AGP 8.10.2.
+
+Die Gradle-8.11.1-Binärdistribution wird weiterhin mit der offiziellen SHA-256-Prüfsumme `f397b287023acdba1e9f6fc5ea72d22dd63669d59ed4a289a29b1a76eee151c6` geprüft. Es erfolgen keine Änderungen an Anwendungscode oder Laufzeitverhalten.
+
+**Prüfpunkte:** Gradle-/AGP-Konfiguration, SDK- und Build-Tools-Installation, Protobuf- und Smali-/DEX-Tasks, Java-Kompilierung, APK-Erstellung, unveränderte DSK-Zertifikatsprüfung und Artefakt-Upload.
+
+Quellen:
+- [AGP 8.10 Release Notes und Kompatibilität](https://developer.android.com/build/releases/agp-8-10-0-release-notes)
+- [AGP-/Gradle-Kompatibilitätstabelle](https://developer.android.com/build/releases/about-agp)
+- [Gradle 8.11.1 – offizielle Release-Prüfsumme](https://gradle.org/release-checksums/)
