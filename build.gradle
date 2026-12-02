@@ -19,6 +19,12 @@ android {
     compileSdkVersion COMPILE_SDK
     buildToolsVersion BUILD_TOOLS_VERSION
 
+    // AGP 8 disables these generators by default; Shade still consumes both.
+    buildFeatures {
+        buildConfig true
+        aidl true
+    }
+
     defaultConfig {
         minSdkVersion 24
         targetSdkVersion 33

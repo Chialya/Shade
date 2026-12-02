@@ -755,3 +755,23 @@ Build 37 hat die Projektkonfiguration und die Protobuf-Task-Erzeugung nach dem P
 
 Build 37 erreichte die Ressourcenverarbeitung, aber weder APK-Erstellung noch DSK-Signaturprüfung oder Artefakt-Upload. Der nächste Build prüft diese Abhängigkeitskorrektur.
 
+
+
+
+## 31. Build 38: BuildConfig- und AIDL-Generierung unter AGP 8 explizit aktivieren (02.12.2026)
+
+Build 38 hat die Gradle-Konfiguration, Protobuf-Verarbeitung, Smali-/DEX-Erzeugung und Ressourcenverarbeitung erfolgreich durchlaufen. Der Fehler trat erst bei `:compileShadeCustomUIDebugJavaWithJavac` auf.
+
+**Konkrete Ursache:** AGP 8 aktiviert die Build-Funktionen `BuildConfig` und AIDL nicht mehr automatisch. Shade verwendet jedoch weiterhin `com.android.launcher3.BuildConfig` an mehreren Stellen und benötigt die aus `shade/aidl` generierten Schnittstellen `IBridge` und `IBridgeCallback`. Deshalb entstanden 24 Folgefehler durch fehlende generierte Klassen. Die vorhandenen Java- und AIDL-Quellen sind nicht der Auslöser.
+
+**Gezielte Korrektur:** Im Root-`build.gradle` werden innerhalb von `android` die beiden benötigten Funktionen explizit aktiviert:
+
+- `buildFeatures { buildConfig true }`
+- `buildFeatures { aidl true }`
+
+Keine AIDL-Datei, Java-Klasse, Paket-ID, Manifest-Einstellung oder Anwendungscode wird geändert. Die Aktivierung stellt die bisherige Build-Generierung für den bestehenden Shade-Code wieder her.
+
+Build 38 erreichte die Java-Kompilierung, aber weder APK-Erstellung noch DSK-Signaturprüfung oder Artefakt-Upload. Der nächste CI-Lauf prüft, ob beide generierten Klassenfamilien wieder verfügbar sind und der Build anschließend weiterkommt.
+
+Quelle:
+- [Android Gradle Plugin 8.0 – Build Features und Migrationshinweise](https://developer.android.com/build/releases/agp-8-0-0-release-notes)
