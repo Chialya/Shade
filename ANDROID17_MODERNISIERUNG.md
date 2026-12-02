@@ -882,3 +882,41 @@ Quellen:
 - [AGP 8.3 Release Notes und Kompatibilität](https://developer.android.com/build/releases/agp-8-3-0-release-notes)
 - [AGP-/Gradle-Kompatibilitätstabelle](https://developer.android.com/build/releases/about-agp)
 - [Gradle Release Checksums](https://gradle.org/release-checksums/)
+
+
+## 35. Build 42 erfolgreich und nächste Toolchain-Stufe: AGP 8.4.2 / Gradle 8.6 (02.12.2026)
+
+### 35.1 Build 42 bestätigt
+
+Build 42 wurde auf Commit `4864d5f2652b354f9beb353e9549e426e7239afb` vollständig erfolgreich abgeschlossen:
+
+- AGP 8.3.2 und Gradle 8.4 bauten das Projekt.
+- Java-Kompilierung und APK-Erstellung waren erfolgreich.
+- Die DSK-Zertifikatsprüfung war erfolgreich.
+- Das Artefakt `Shade-android17-compat-debug` wurde hochgeladen (3.117.146 Bytes).
+
+### 35.2 Nächster isolierter Toolchain-Schritt
+
+Für Build 43 werden die zueinander passenden Versionen aktualisiert:
+
+- Android Gradle Plugin: 8.3.2 → 8.4.2
+- Gradle: 8.4 → 8.6
+- JDK bleibt 17.
+- Build Tools bleiben 34.0.0.
+- Compile SDK bleibt android-30.
+- Protobuf-Gradle-Plugin 0.9.4, Protobuf-Compiler, Nano-Abhängigkeit, Build-Features, Source-Sets, minSdk, targetSdk und Anwendungscode bleiben unverändert.
+
+**Kompatibilität:** AGP 8.4 benötigt mindestens Gradle 8.6, JDK 17 und Build Tools 34.0.0. Die offizielle AGP-Kompatibilitätstabelle bestätigt Gradle 8.6 als Mindestversion. Die Release Notes nennen API 34 als maximales unterstütztes API-Level; das vorhandene Compile-SDK 30 bleibt daher innerhalb dieses Bereichs.
+
+Die offizielle SHA-256-Prüfsumme der Gradle-8.6-Binärdistribution lautet:
+
+`9631d53cf3e74bfa726893aee1f8994fee4e060c401335946dba2156f440f24c`.
+
+Der Workflow prüft die heruntergeladene Gradle-Distribution vor der Ausführung. Build Tools 34.0.0 bleiben auch für `apksigner` aktiv. Anwendungscode und Laufzeitverhalten werden nicht verändert.
+
+**Prüfpunkte:** Gradle-/AGP-Konfiguration, Protobuf- und Smali-/DEX-Tasks, Java-Kompilierung, APK-Erstellung, unveränderte DSK-Zertifikatsprüfung und Artefakt-Upload.
+
+Quellen:
+- [AGP 8.4 Release Notes und Kompatibilität](https://developer.android.com/build/releases/agp-8-4-0-release-notes)
+- [AGP-/Gradle-Kompatibilitätstabelle](https://developer.android.com/build/releases/about-agp)
+- [Gradle 8.6 – offizielle Release-Prüfsumme](https://gradle.org/release-checksums/)
