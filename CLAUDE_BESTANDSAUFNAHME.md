@@ -1,7 +1,44 @@
 # Shade – Bestandsaufnahme zur Quelltextmodernisierung
 
-Stand: 2026-12-02 · Branch `claude/source-modernization` · Basis `89388647c` (Build 60)
-Auftrag: `CLAUDE_MODERNISIERUNG.md`, Abschnitt 3 und 4. **Es wurde kein Quelltext geändert.** Dieser Bericht ist die einzige Änderung.
+Stand: 2026-12-03 (erstmals 2026-12-02) · Branch `claude/source-modernization` · Basis `89388647c` (Build 60)
+Auftrag: `CLAUDE_MODERNISIERUNG.md`, Abschnitt 3 und 4.
+
+## Aktualisierung 2026-12-03 (bitte zuerst lesen)
+
+### a) Status der Arbeitspakete
+
+| AP | Status |
+|---|---|
+| **AP1** Backup-Regeln Android 12+ | **Umgesetzt**, Commit `45d6620`. Drei Dateien, +16 Zeilen: neue `res/xml/data_extraction_rules.xml` (gleiche Einträge wie `backupscheme.xml`, je für `cloud-backup` und `device-transfer`), je eine Zeile `android:dataExtractionRules` in `AndroidManifest-common.xml` und `shade/AndroidManifest.xml`. **Nicht verifiziert:** Es gibt keinen CI-Lauf für diesen Commit und keinen Gerätetest. Die Manifeste `AndroidManifest.xml`, `go/` und `quickstep/` habe ich nicht angefasst. Sie sollen das Attribut über das Main-Manifest erben (`build.gradle:119`). Das ist eine Annahme aus der Konfiguration. |
+| AP2–AP5 | Nicht begonnen, keine Freigabe. |
+
+### b) Neue Vorgabe des Nutzers (2026-12-03)
+
+- **Mindestversion Android 16 (API 36).** Die App wird hauptsächlich für Android 17 (API 37) konzipiert. **Altlasten unter Android 16 werden entfernt.**
+- Das **überholt** die bisherigen Vorgaben `minSdk 24` und `targetSdk 33` (in `CLAUDE_MODERNISIERUNG.md` und in Abschnitt 7 dieses Berichts). Der Auftrag müsste entsprechend angepasst werden. Ich habe ihn nicht selbst geändert.
+- Die Verteilung bleibt vorerst Sideload (kein Play Store).
+
+### c) Folge: `targetSdk` muss mit steigen
+
+- `minSdk 36` bei `targetSdk 33` ist nicht zulässig. Googles Vorgabe ist `minSdk` ≤ `targetSdk`, Gradle meldet sonst eine Warnung (z. B. „minSdkVersion (32) is greater than targetSdkVersion (9)“). Also muss `targetSdk` mindestens 36 werden.
+- Bei `targetSdk 36` greifen laut [Behavior changes: apps targeting Android 16](https://developer.android.com/about/versions/16/behavior-changes-16):
+  - **Edge-to-Edge** erzwungen, das Opt-out `windowOptOutEdgeToEdgeEnforcement` ist wirkungslos. Der Launcher selbst dürfte klarkommen, die Einstellungsscreens (`ShadeSettings`) müssen geprüft werden. Das kann das Design sichtbar berühren.
+  - **Predictive Back** standardmäßig an: `onBackPressed()` wird nicht mehr aufgerufen, `KEYCODE_BACK` nicht mehr verteilt. `onBackPressed()` kommt 14-mal in den Shade-Quellen vor (u. a. `Launcher.java`, `Folder.java`, `ShadeLauncherCallbacks.java`, `ShadeSettings.java`). `enableOnBackInvokedCallback` ist in keinem Manifest gesetzt. Entweder auf `OnBackInvokedCallback` umbauen oder vorübergehend `android:enableOnBackInvokedCallback="false"` setzen.
+  - **Große Bildschirme (smallest width ≥ 600 dp):** `screenOrientation`, `resizeableActivity` und Seitenverhältnis-Vorgaben werden ignoriert. Kann u. a. die Rotationssperre des Launchers auf Tablets und Foldables betreffen (nicht geprüft).
+  - `elegantTextHeight` wird ignoriert, die geänderte Ausführung von `scheduleAtFixedRate` ist vermutlich unkritisch.
+- Zusätzlich greifen die Änderungen von `targetSdk 34` und `35` (z. B. Export-Flags für `registerReceiver`, siehe Abschnitt 6, `DeveloperOptionsFragment.java:85-86`). **Diese habe ich nicht gegen die Dokumentation geprüft**, sondern aus dem Gedächtnis. Vor der Umsetzung nachprüfen.
+- Für `targetSdk 37` (Android 17) gelten weitere Änderungen ([Behavior changes: apps targeting Android 17](https://developer.android.com/about/versions/17/behavior-changes-17)). Sie sind noch nicht im Detail bewertet.
+
+### d) Umfang der Altlasten unter API 36 (gezählt im Quelltext der Shade-Quellen)
+
+- **59** Stellen mit `SDK_INT` bzw. `VERSION_CODES` in 25 Dateien (u. a. `Utilities.java` 6, `BaseIconFactory.java` 6, `FloatingIconView.java` 3)
+- **81** Nutzungen der `ATLEAST_*`-Konstanten (definiert in `Utilities.java:100-111`)
+- **44** `@TargetApi`/`@RequiresApi`
+- **Compat-Klassen:** `LauncherAppsCompatVL/VO/VQ`, `UserManagerCompatVNMr1/VP`, `AppWidgetManagerCompatVL/VO`, `PackageInstallerCompatVL` sowie `WallpaperManagerCompatVL` und `WallpaperManagerCompatVOMR1`. Mit `WallpaperManagerCompatVL` entfällt auch der Manifest-Service `ColorExtractionService`.
+- **16 versionierte Ressourcenordner:** u. a. `res/values-v22/v26/v28/v29`, `res/drawable-v24/v26/v28`, `res/animator-v23`, `res/color-v24`, `shade/res/values-v22/v23/v26/v28/v29`, `iconloaderlib/res/drawable-v26`. Dazu das Bool `atleast_p` (`shade/res/values*/bools.xml`).
+- **`minSdk`-Stellen:** `build.gradle:29` (28 in den Flavors Zeile 94 und 100) und `iconloaderlib/build.gradle:10`.
+- **Backup:** `backupscheme.xml` und `fullBackupContent` werden bei `minSdk 36` überflüssig und können entfallen (Android 12+ liest nur `data_extraction_rules.xml`).
+- Die Quickstep-/Go-/AOSP-Flavors haben eigene `minSdk`-Werte. Der Auftrag schützt die Varianten ausdrücklich. Ob sie mit angehoben werden, ist offen (siehe Abschnitt 8).
 
 ## 0. Grenzen dieser Prüfung
 
@@ -18,7 +55,7 @@ Eine Abweichung zwischen Absicht und tatsächlichem Verhalten ist belegt:
 
 | ID | Befund | Beleg | Risiko | Kleinste Korrektur | Seiteneffekt | Nachweis | Prio |
 |---|---|---|---|---|---|---|---|
-| A1 | **Backup-Regeln greifen auf Android 12+ nicht.** Das Manifest nutzt nur `android:fullBackupContent`. Bei `targetSdk 33` verwendet Android 12+ stattdessen `android:dataExtractionRules`. Ist es nicht gesetzt, gilt die Standard-Sicherung der gesamten App-Daten. | `shade/AndroidManifest.xml:64-66`, `AndroidManifest-common.xml:73-75`, `res/xml/backupscheme.xml` (nur `launcher.db`, Prefs, `downgrade_schema.json`), kein `dataExtractionRules` im Repo. Dokumentation: [developer.android.com/identity/data/autobackup](https://developer.android.com/identity/data/autobackup) | mittel: Icon-Cache-DB und weitere Dateien landen im Backup, der Umfang entspricht nicht der Absicht von `LauncherBackupAgent` | Neue Datei `res/xml/data_extraction_rules.xml` mit denselben `include`-Einträgen für `cloud-backup` und `device-transfer`, Attribut im Manifest ergänzen | Ändert den Backup-Umfang auf Android 12+ (Absicht von Upstream wird wiederhergestellt) | Gerät: `adb shell bmgr`-Lauf bzw. Geräteübertragung, plus CI-Build | mittel |
+| A1 | **[AP1 umgesetzt, `45d6620`, nicht verifiziert]** **Backup-Regeln greifen auf Android 12+ nicht.** Das Manifest nutzt nur `android:fullBackupContent`. Bei `targetSdk 33` verwendet Android 12+ stattdessen `android:dataExtractionRules`. Ist es nicht gesetzt, gilt die Standard-Sicherung der gesamten App-Daten. | `shade/AndroidManifest.xml:64-66`, `AndroidManifest-common.xml:73-75`, `res/xml/backupscheme.xml` (nur `launcher.db`, Prefs, `downgrade_schema.json`), kein `dataExtractionRules` im Repo. Dokumentation: [developer.android.com/identity/data/autobackup](https://developer.android.com/identity/data/autobackup) | mittel: Icon-Cache-DB und weitere Dateien landen im Backup, der Umfang entspricht nicht der Absicht von `LauncherBackupAgent` | Neue Datei `res/xml/data_extraction_rules.xml` mit denselben `include`-Einträgen für `cloud-backup` und `device-transfer`, Attribut im Manifest ergänzen | Ändert den Backup-Umfang auf Android 12+ (Absicht von Upstream wird wiederhergestellt) | Gerät: `adb shell bmgr`-Lauf bzw. Geräteübertragung, plus CI-Build | mittel |
 
 ## 2. Technisch veraltet, aktuell funktionsfähig
 
@@ -68,18 +105,32 @@ Alle folgenden Stellen sind abgefangen. Es drohen stiller Funktionsverlust, kein
 
 ## 7. Korrektur zu meiner früheren Analyse (`ANDROID17_ANALYSE.md`)
 
-Ich hatte empfohlen, Quickstep, Go, AOSP-Varianten, Tests und `SecondaryDisplayLauncher` zu löschen. **Diese Empfehlung ziehe ich zurück.** Der Auftrag schützt ausdrücklich die modulare Quickstep-Struktur und die bestehenden Build-Varianten (`CLAUDE_MODERNISIERUNG.md`, Abschnitt 6). Sie bleiben unangetastet. Ebenso entfallen meine Vorschläge zu `targetSdk 29` und zur `applicationId`, die zum damaligen Stand gehörten. Die jetzigen Vorgaben (minSdk 24, targetSdk 33, Debug-Suffix, DSK-Signatur) bleiben unverändert.
+Ich hatte empfohlen, Quickstep, Go, AOSP-Varianten, Tests und `SecondaryDisplayLauncher` zu löschen. **Diese Empfehlung ziehe ich zurück.** Der Auftrag schützt ausdrücklich die modulare Quickstep-Struktur und die bestehenden Build-Varianten (`CLAUDE_MODERNISIERUNG.md`, Abschnitt 6). Sie bleiben unangetastet. Ebenso entfallen meine Vorschläge zu `targetSdk 29` und zur `applicationId`, die zum damaligen Stand gehörten. Die damaligen Vorgaben (minSdk 24, targetSdk 33) sind durch die neue Vorgabe vom 2026-12-03 überholt (siehe Aktualisierung oben). Debug-Suffix und DSK-Signatur bleiben unverändert.
 
 ## 8. Vorschlag: priorisierte Arbeitspakete (zur Freigabe)
 
-| AP | Inhalt | Dateien | Prio | Nachweis |
+| AP | Inhalt | Dateien | Prio | Status / Nachweis |
 |---|---|---|---|---|
-| **AP1** | Backup-Regeln für Android 12+ (A1) | `shade/AndroidManifest.xml`, `AndroidManifest-common.xml`, neue `res/xml/data_extraction_rules.xml` | mittel | CI-Debug-Build; Backup auf dem Gerät prüfen |
+| **AP1** | Backup-Regeln für Android 12+ (A1) | `shade/AndroidManifest.xml`, `AndroidManifest-common.xml`, `res/xml/data_extraction_rules.xml` | mittel | **Umgesetzt** (`45d6620`), CI und Gerät offen |
+| **AP6** *(neu)* | `minSdk` und `targetSdk` auf 36 anheben, mit den dafür nötigen Anpassungen: Predictive Back (zunächst Opt-out, später Umbau), Edge-to-Edge in den Einstellungsscreens prüfen, Receiver-Flags, Verhalten auf großen Bildschirmen | `build.gradle`, `iconloaderlib/build.gradle`, Manifeste, Back-Behandlung in `Launcher`/`ShadeLauncher`, Settings-Screens | **hoch, riskant** | Braucht CI-Build **und** Gerätetest unter Android 16/17 |
+| **AP7a** *(neu)* | Backup-Altlast (`backupscheme.xml`, `fullBackupContent`) entfernen. `*Compat*VL/VO/VQ`-Klassen und Factories vereinfachen, `WallpaperManagerCompatVL` samt Manifest-Service entfernen | `res/xml/backupscheme.xml`, Manifeste, `src/.../compat/*`, `shade/src_ui_overrides/.../dynamicui/*` | mittel | CI-Build, danach Gerätetest (Widgets, Benutzerprofile, Wallpaper-Farben) |
+| **AP7b** *(neu)* | `ATLEAST_*`-Konstanten und `SDK_INT`-Zweige auflösen (81 + 59 Stellen), `@TargetApi`/`@RequiresApi` entfernen | `Utilities.java` und die in Abschnitt d genannten Dateien | mittel | CI-Build nach jeder Teilmenge |
+| **AP7c** *(neu)* | Versionierte Ressourcenordner (`values-v22` bis `-v29` usw.) in die Standardordner zusammenführen, Bool `atleast_p` entfernen | `res/*-v*`, `shade/res/*-v*`, `iconloaderlib/res/drawable-v26` | niedrig, aber viele Dateien | CI-Build; `aapt2` meldet Duplikate sofort |
 | **AP2** | Proto-Task-Abhängigkeit variantenunabhängig machen (B2) | `shade/smali.gradle:17` | mittel | Braucht Release-Build in CI (Workflow-Freigabe) |
 | **AP3** | Manifest-Hygiene ohne Verhaltensänderung: `uses-sdk`/`package`, `READ_DEVICE_CONFIG`, `SYSTEM_ALERT_WINDOW` (B6, B7) | `AndroidManifest.xml`, `shade/AndroidManifest.xml`, `AndroidManifest-common.xml`, `iconloaderlib/AndroidManifest.xml` | niedrig | Merged-Manifest-Vergleich; Gesten-Overlay auf dem Gerät |
 | **AP4** | Einfache DSL-Ersetzungen und Jetifier (B1, B5) | `build.gradle`, `iconloaderlib/build.gradle`, `shade/shade.gradle`, `gradle.properties` | niedrig | CI-Debug-Build |
 | **AP5** | Warnungs-Log beschaffen (Abschnitt 5), danach über B1-Rest/B3 entscheiden | Workflow (Freigabe) oder Log | – | – |
 
+Vorgeschlagene Reihenfolge: **AP1 verifizieren → AP6 → AP7a → AP7b → AP7c**, dazwischen jeweils ein CI-Lauf. AP2–AP5 können parallel oder danach folgen. Ich kann lokal nicht bauen, daher ist jeder Schritt klein zu halten.
+
 Die Laufzeitfragen (Abschnitt 4) brauchen zuerst einen Gerätetest und erzeugen nur bei konkretem Fehlverhalten ein Arbeitspaket.
 
-**Ich beginne mit keinem Paket, bevor du es freigibst.**
+### Offene Entscheidungen (vom Nutzer bzw. der Bewertung)
+
+1. **`targetSdk`:** zuerst 36 oder direkt 37? Empfehlung: erst 36, dann 37 als eigener Schritt.
+2. **Varianten Quickstep/Go/AOSP:** ebenfalls auf `minSdk 36` anheben oder unverändert lassen? Der Auftrag schützt sie.
+3. **Predictive Back:** zuerst per Manifest abschalten und später umbauen, oder gleich auf `OnBackInvokedCallback` umbauen?
+4. **Edge-to-Edge:** Falls die Einstellungsscreens dadurch sichtbar verschoben werden, ist eine Designänderung unvermeidbar. Ist das akzeptabel?
+5. **Auftrag aktualisieren:** `CLAUDE_MODERNISIERUNG.md` nennt noch `minSdk 24`/`targetSdk 33`.
+
+**Ich beginne mit keinem weiteren Paket, bevor es freigegeben ist.**
