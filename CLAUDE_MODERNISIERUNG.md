@@ -32,8 +32,8 @@ Toolchain des Ausgangsstands:
 | JDK | 17 |
 | Compile SDK | Android 17 / API 37 |
 | Build Tools | 36.0.0 |
-| minSdk | 24 |
-| targetSdk | 33 |
+| minSdk | 37 |
+| targetSdk | 37 |
 | Sprache | Java |
 | Protobuf Gradle Plugin | 0.9.4 |
 
@@ -41,9 +41,11 @@ Die API-37-SDK-Installation in CI benötigt derzeit das Paket `platforms;android
 
 AGP 9 verwendet derzeit bewusst die Übergangseinstellungen `android.newDsl=false` und `android.builtInKotlin=false`. Die alte Variant-DSL bleibt vorerst aktiv.
 
-## 3. Zuerst nur analysieren – noch keine Codeänderungen
+## 3. Bestandsaufnahme – bereits abgeschlossen
 
-Führe zunächst eine systematische Bestandsaufnahme durch. Lies insbesondere die Build-Konfiguration, die Module, die Manifeste, die Abhängigkeiten, die Java-Quelltexte sowie die vorhandene Datei `ANDROID17_MODERNISIERUNG.md`.
+Die technische Bestandsaufnahme liegt bereits in `CLAUDE_BESTANDSAUFNAHME.md`. Wiederhole sie nicht vollständig. Nutze den Bericht als Grundlage und prüfe einzelne Befunde bei Bedarf direkt im Quelltext.
+
+Die bisherige Anweisung, zunächst ausschließlich zu analysieren und keinerlei Code zu ändern, ist für die bereits abgeschlossene Bestandsaufnahme aufgehoben. Für die ausdrücklich freigegebene SDK-Umstellung gilt Abschnitt 5. Für alle weiteren Arbeitspakete gelten weiterhin die dort beschriebenen kleinen, kontrollierten Schritte und Freigaben.
 
 Untersuche mindestens diese Bereiche:
 
@@ -77,9 +79,11 @@ Untersuche mindestens diese Bereiche:
    - Fehlerbehandlung und Datenverlust-Risiken.
    - Netzwerk-, Datei- und Prozesszugriffe, soweit vorhanden.
 
-## 4. Ergebnis der Bestandsaufnahme
+## 4. Vorliegender Analysebericht
 
-Erstelle zunächst einen Bericht mit:
+`CLAUDE_BESTANDSAUFNAHME.md` ist der vorhandene Analysebericht. Halte ihn aktuell, wenn sich durch Prüfungen oder Umsetzung neue Erkenntnisse ergeben. Erstelle nicht erneut einen vollständigen Bestandsaufnahmebericht.
+
+Der Bericht soll weiterhin folgende Informationen enthalten:
 
 - konkretem Dateipfad und betroffenen Klassen/Methoden,
 - beobachtetem Ist-Zustand,
@@ -97,7 +101,7 @@ Trenne zwingend zwischen:
 
 Nenne keine pauschalen Modernisierungsbehauptungen. Belege jeden Befund durch konkrete Stellen im Repository. Wenn etwas nicht verifiziert werden kann, kennzeichne es ausdrücklich als offen.
 
-**Warte nach diesem Bericht auf die Prüfung und Freigabe.** Beginne nicht eigenständig mit einem großen Umbau.
+Die Bestandsaufnahme ist erfolgt. Beginne nicht erneut bei null und blockiere die bereits ausdrücklich freigegebene SDK-Umstellung nicht durch eine weitere allgemeine Freigabeabfrage. Für andere Arbeitspakete ist vor der Umsetzung weiterhin eine konkrete Freigabe erforderlich.
 
 ## 5. Regeln für die anschließende Umsetzung
 
@@ -107,8 +111,9 @@ Nach Freigabe dürfen Änderungen nur schrittweise und in kleinen, fachlich zusa
 - Vorhandenes Verhalten und bestehende APIs erhalten, sofern kein zwingender Grund dagegen spricht.
 - Keine großflächigen Umbenennungen, Formatierungsaktionen oder Architekturwechsel als Nebenarbeit.
 - Keine Umstellung von Java auf Kotlin. Kotlin ist derzeit ausdrücklich nicht Teil des Auftrags.
-- Keine Änderung von minSdk 24 oder targetSdk 33 ohne separate Begründung und Freigabe.
-- Compile SDK 37 und die funktionierende AGP-/Gradle-Kombination zunächst beibehalten.
+- **Verbindlich freigegeben: minSdk 37 und targetSdk 37.** Android 16 und ältere Versionen sollen nicht mehr unterstützt werden. Setze diese Werte als eigenes, eng begrenztes Arbeitspaket in der Build-Konfiguration um; dafür ist keine weitere Freigabe erforderlich.
+- Compile SDK 37 beibehalten. Die funktionierende AGP-/Gradle-Kombination zunächst nicht verändern.
+- Die SDK-Umstellung allein ist keine pauschale Freigabe für weitere API-, Manifest-, Berechtigungs- oder Architekturänderungen. Prüfe deren Notwendigkeit separat und hole vor jedem weiteren Arbeitspaket die konkrete Freigabe ein.
 - Keine Änderung an Application IDs, Paketnamen, Versionierung, Signierung oder DSK-Schlüsseln.
 - Keine Secrets auslesen, ausgeben, ersetzen oder in Dateien schreiben.
 - Keine Änderungen an GitHub-Actions-Workflows oder CI-Signierung ohne gesonderte Freigabe.
@@ -130,7 +135,7 @@ Ein lokaler Build ist kein Ersatz für den offiziellen GitHub-Actions-Build. Beh
 
 - Ursprüngliche Shade-Oberfläche und Bedienlogik.
 - Modulare Launcher-/Quickstep-Struktur und die vorhandenen Build-Varianten.
-- Unterstützung ab minSdk 24, soweit technisch möglich.
+- Mindestunterstützung Android 17 / API 37 (minSdk 37); ältere Android-Versionen sind ausdrücklich nicht mehr Ziel.
 - Installierbarkeit der Testversion parallel zur Original-App über den bestehenden Debug-Suffix.
 - DSK-Signatur und Updatefähigkeit der DSK-Testversion.
 - Bestehende Funktionen, die bereits funktionieren.
@@ -141,6 +146,6 @@ Nicht jede alte Implementierung ist automatisch schlecht. Dass eine ältere App 
 
 Der Nutzer möchte kurze, konkrete und nachvollziehbare Rückmeldungen auf Deutsch. Verwende klare Ankerpunkte und Dateipfade. Keine langen allgemeinen Erklärungen.
 
-Beginne mit der Bestandsaufnahme und liefere zuerst den Bericht. Empfiehl daraus eine priorisierte Reihenfolge kleiner Arbeitspakete. Warte auf die Freigabe, bevor du den Quelltext veränderst.
+Die Bestandsaufnahme und der Bericht liegen bereits vor. Setze jetzt zuerst ausschließlich die ausdrücklich freigegebene Umstellung auf minSdk 37 und targetSdk 37 um. Prüfe den Diff und führe den verfügbaren Build aus. Dokumentiere Ergebnis und Commit. Für alle weiteren Arbeitspakete erstelle einen konkreten, kleinen Vorschlag und warte auf dessen Freigabe.
 
 **Leitprinzip: Nur nachweislich notwendige Änderungen, möglichst kleine Diffs, vollständige Build-Verifikation und Erhalt des ursprünglichen Shade-Projekts.**
