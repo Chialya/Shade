@@ -12,15 +12,18 @@ Auftrag: `CLAUDE_MODERNISIERUNG.md`, Abschnitt 3 und 4.
 | **AP1** Backup-Regeln Android 12+ | **Umgesetzt**, Commit `45d6620`. Drei Dateien, +16 Zeilen: neue `res/xml/data_extraction_rules.xml` (gleiche Einträge wie `backupscheme.xml`, je für `cloud-backup` und `device-transfer`), je eine Zeile `android:dataExtractionRules` in `AndroidManifest-common.xml` und `shade/AndroidManifest.xml`. **Nicht verifiziert:** Es gibt keinen CI-Lauf für diesen Commit und keinen Gerätetest. Die Manifeste `AndroidManifest.xml`, `go/` und `quickstep/` habe ich nicht angefasst. Sie sollen das Attribut über das Main-Manifest erben (`build.gradle:119`). Das ist eine Annahme aus der Konfiguration. |
 | AP2–AP5 | Nicht begonnen, keine Freigabe. |
 
-### b) Neue Vorgabe des Nutzers (2026-12-03)
+### b) Verbindliche, zuletzt bestätigte Vorgabe des Nutzers (2026-12-03)
 
-- **Mindestversion Android 16 (API 36).** Die App wird hauptsächlich für Android 17 (API 37) konzipiert. **Altlasten unter Android 16 werden entfernt.**
-- Das **überholt** die bisherigen Vorgaben `minSdk 24` und `targetSdk 33` (in `CLAUDE_MODERNISIERUNG.md` und in Abschnitt 7 dieses Berichts). Der Auftrag müsste entsprechend angepasst werden. Ich habe ihn nicht selbst geändert.
+- **minSdk 37 und targetSdk 37.** Android 17 (API 37) ist die Mindestversion. Android 16 und ältere Versionen werden ausdrücklich nicht mehr unterstützt.
+- **compileSdk 37** bleibt bestehen. Alle App-Varianten des Forks müssen die Mindestversion 37 erhalten; keine Quickstep-/Go-/AOSP-Variante darf weiterhin ältere Android-Versionen unterstützen.
+- Diese Entscheidung ersetzt die zwischenzeitliche Überlegung `minSdk 36` vollständig und überholt die ursprünglichen Werte `minSdk 24` / `targetSdk 33`.
+- Die Änderung von `minSdk` und `targetSdk` auf 37 ist ausdrücklich freigegeben und soll als erstes eng begrenztes Umsetzungspaket erfolgen. Sie ist noch nicht durch einen Build oder Gerätetest verifiziert.
 - Die Verteilung bleibt vorerst Sideload (kein Play Store).
 
-### c) Folge: `targetSdk` muss mit steigen
+### c) Folgen der Zielversion `targetSdk 37`
 
-- `minSdk 36` bei `targetSdk 33` ist nicht zulässig. Googles Vorgabe ist `minSdk` ≤ `targetSdk`, Gradle meldet sonst eine Warnung (z. B. „minSdkVersion (32) is greater than targetSdkVersion (9)“). Also muss `targetSdk` mindestens 36 werden.
+- `targetSdk` wird direkt auf 37 gesetzt; ein Zwischenstopp bei 36 ist nicht vorgesehen.
+- Die Änderungen für targetSdk 36 bleiben relevant, soweit sie auch bei targetSdk 37 gelten. Zusätzlich müssen die Android-17-spezifischen Verhaltensänderungen geprüft werden.
 - Bei `targetSdk 36` greifen laut [Behavior changes: apps targeting Android 16](https://developer.android.com/about/versions/16/behavior-changes-16):
   - **Edge-to-Edge** erzwungen, das Opt-out `windowOptOutEdgeToEdgeEnforcement` ist wirkungslos. Der Launcher selbst dürfte klarkommen, die Einstellungsscreens (`ShadeSettings`) müssen geprüft werden. Das kann das Design sichtbar berühren.
   - **Predictive Back** standardmäßig an: `onBackPressed()` wird nicht mehr aufgerufen, `KEYCODE_BACK` nicht mehr verteilt. `onBackPressed()` kommt 14-mal in den Shade-Quellen vor (u. a. `Launcher.java`, `Folder.java`, `ShadeLauncherCallbacks.java`, `ShadeSettings.java`). `enableOnBackInvokedCallback` ist in keinem Manifest gesetzt. Entweder auf `OnBackInvokedCallback` umbauen oder vorübergehend `android:enableOnBackInvokedCallback="false"` setzen.
@@ -29,7 +32,7 @@ Auftrag: `CLAUDE_MODERNISIERUNG.md`, Abschnitt 3 und 4.
 - Zusätzlich greifen die Änderungen von `targetSdk 34` und `35` (z. B. Export-Flags für `registerReceiver`, siehe Abschnitt 6, `DeveloperOptionsFragment.java:85-86`). **Diese habe ich nicht gegen die Dokumentation geprüft**, sondern aus dem Gedächtnis. Vor der Umsetzung nachprüfen.
 - Für `targetSdk 37` (Android 17) gelten weitere Änderungen ([Behavior changes: apps targeting Android 17](https://developer.android.com/about/versions/17/behavior-changes-17)). Sie sind noch nicht im Detail bewertet.
 
-### d) Umfang der Altlasten unter API 36 (gezählt im Quelltext der Shade-Quellen)
+### d) Umfang der Kompatibilitäts-Altlasten unterhalb API 37 (gezählt im Quelltext der Shade-Quellen)
 
 - **59** Stellen mit `SDK_INT` bzw. `VERSION_CODES` in 25 Dateien (u. a. `Utilities.java` 6, `BaseIconFactory.java` 6, `FloatingIconView.java` 3)
 - **81** Nutzungen der `ATLEAST_*`-Konstanten (definiert in `Utilities.java:100-111`)
@@ -37,8 +40,8 @@ Auftrag: `CLAUDE_MODERNISIERUNG.md`, Abschnitt 3 und 4.
 - **Compat-Klassen:** `LauncherAppsCompatVL/VO/VQ`, `UserManagerCompatVNMr1/VP`, `AppWidgetManagerCompatVL/VO`, `PackageInstallerCompatVL` sowie `WallpaperManagerCompatVL` und `WallpaperManagerCompatVOMR1`. Mit `WallpaperManagerCompatVL` entfällt auch der Manifest-Service `ColorExtractionService`.
 - **16 versionierte Ressourcenordner:** u. a. `res/values-v22/v26/v28/v29`, `res/drawable-v24/v26/v28`, `res/animator-v23`, `res/color-v24`, `shade/res/values-v22/v23/v26/v28/v29`, `iconloaderlib/res/drawable-v26`. Dazu das Bool `atleast_p` (`shade/res/values*/bools.xml`).
 - **`minSdk`-Stellen:** `build.gradle:29` (28 in den Flavors Zeile 94 und 100) und `iconloaderlib/build.gradle:10`.
-- **Backup:** `backupscheme.xml` und `fullBackupContent` werden bei `minSdk 36` überflüssig und können entfallen (Android 12+ liest nur `data_extraction_rules.xml`).
-- Die Quickstep-/Go-/AOSP-Flavors haben eigene `minSdk`-Werte. Der Auftrag schützt die Varianten ausdrücklich. Ob sie mit angehoben werden, ist offen (siehe Abschnitt 8).
+- **Backup:** `backupscheme.xml` und `fullBackupContent` werden bei `minSdk 37` überflüssig und können entfallen (Android 12+ liest nur `data_extraction_rules.xml`).
+- Die Quickstep-/Go-/AOSP-Flavors haben eigene `minSdk`-Werte. Alle Varianten müssen auf `minSdk 37` angehoben werden; Android 16 und älter sind kein Unterstützungsziel.
 
 ## 0. Grenzen dieser Prüfung
 
@@ -100,19 +103,19 @@ Alle folgenden Stellen sind abgefangen. Es drohen stiller Funktionsverlust, kein
 - **Exportierte Komponenten:** Alle Komponenten mit Intent-Filter haben ein explizites `android:exported`. Die Accessibility-Dienste und der `NotificationListener` sind mit `BIND_*`-Berechtigungen abgesichert. `InstallShortcutReceiver` verlangt eine Berechtigung. `TestInformationProvider` ist `enabled="false"` (`AndroidManifest-common.xml:188-194`).
 - **`SessionCommitReceiver`** (`AndroidManifest-common.xml:95-97`) ist ohne Berechtigung exportiert. Er prüft Action, Session-Daten und `INSTALL_REASON_USER` (`SessionCommitReceiver.java`). Das ist Upstream-Verhalten, der Schaden wäre nur ein zusätzliches Symbol für eine installierte App. **Nicht ändern.**
 - **PendingIntents** (`ShadeRestarter`, `FirstScreenBroadcast`) nutzen `FLAG_IMMUTABLE`.
-- **Nicht-SDK-Imports:** Der Abgleich aller `android.*`-Imports der Shade-Quellen gegen das öffentliche SDK 36 ergibt **0 Treffer**. Das ist eine Prüfung auf Klassenebene. Hidden-API-Methoden auf öffentlichen Klassen erfasst sie nicht.
+- **Nicht-SDK-Imports:** Der Abgleich aller `android.*`-Imports der Shade-Quellen gegen das öffentliche SDK 37 ergibt **0 Treffer**. Das ist eine Prüfung auf Klassenebene. Hidden-API-Methoden auf öffentlichen Klassen erfasst sie nicht.
 - **Receiver-Flags (`RECEIVER_EXPORTED/NOT_EXPORTED`)** sind bei `targetSdk 33` nicht erforderlich. Erst bei Anhebung auf 34 relevant (z. B. `DeveloperOptionsFragment.java:85-86`).
 
 ## 7. Korrektur zu meiner früheren Analyse (`ANDROID17_ANALYSE.md`)
 
-Ich hatte empfohlen, Quickstep, Go, AOSP-Varianten, Tests und `SecondaryDisplayLauncher` zu löschen. **Diese Empfehlung ziehe ich zurück.** Der Auftrag schützt ausdrücklich die modulare Quickstep-Struktur und die bestehenden Build-Varianten (`CLAUDE_MODERNISIERUNG.md`, Abschnitt 6). Sie bleiben unangetastet. Ebenso entfallen meine Vorschläge zu `targetSdk 29` und zur `applicationId`, die zum damaligen Stand gehörten. Die damaligen Vorgaben (minSdk 24, targetSdk 33) sind durch die neue Vorgabe vom 2026-12-03 überholt (siehe Aktualisierung oben). Debug-Suffix und DSK-Signatur bleiben unverändert.
+Ich hatte empfohlen, Quickstep, Go, AOSP-Varianten, Tests und `SecondaryDisplayLauncher` zu löschen. **Diese Empfehlung ziehe ich zurück.** Der Auftrag schützt ausdrücklich die modulare Quickstep-Struktur und die bestehenden Build-Varianten (`CLAUDE_MODERNISIERUNG.md`, Abschnitt 6). Sie bleiben unangetastet. Ebenso entfallen meine Vorschläge zu `targetSdk 29` und zur `applicationId`, die zum damaligen Stand gehörten. Die damaligen Vorgaben (minSdk 24, targetSdk 33) und die zwischenzeitliche Überlegung minSdk 36 sind durch die endgültige Vorgabe minSdk 37 / targetSdk 37 überholt (siehe Aktualisierung oben). Debug-Suffix und DSK-Signatur bleiben unverändert.
 
 ## 8. Vorschlag: priorisierte Arbeitspakete (zur Freigabe)
 
 | AP | Inhalt | Dateien | Prio | Status / Nachweis |
 |---|---|---|---|---|
 | **AP1** | Backup-Regeln für Android 12+ (A1) | `shade/AndroidManifest.xml`, `AndroidManifest-common.xml`, `res/xml/data_extraction_rules.xml` | mittel | **Umgesetzt** (`45d6620`), CI und Gerät offen |
-| **AP6** *(neu)* | `minSdk` und `targetSdk` auf 36 anheben, mit den dafür nötigen Anpassungen: Predictive Back (zunächst Opt-out, später Umbau), Edge-to-Edge in den Einstellungsscreens prüfen, Receiver-Flags, Verhalten auf großen Bildschirmen | `build.gradle`, `iconloaderlib/build.gradle`, Manifeste, Back-Behandlung in `Launcher`/`ShadeLauncher`, Settings-Screens | **hoch, riskant** | Braucht CI-Build **und** Gerätetest unter Android 16/17 |
+| **AP6** *(freigegeben)* | `minSdk` für alle Varianten und `targetSdk` auf 37 anheben. Dabei notwendige API-37-Anpassungen gezielt prüfen: Predictive Back, Edge-to-Edge, Receiver-Flags und Verhalten auf großen Bildschirmen. Keine unnötigen Refactorings anhängen. | `build.gradle`, `iconloaderlib/build.gradle`, Flavor-Konfigurationen, Manifeste, Back-Behandlung, Settings-Screens | **hoch, riskant** | Als erstes umsetzen; CI-Build und Gerätetest auf Android 17 erforderlich |
 | **AP7a** *(neu)* | Backup-Altlast (`backupscheme.xml`, `fullBackupContent`) entfernen. `*Compat*VL/VO/VQ`-Klassen und Factories vereinfachen, `WallpaperManagerCompatVL` samt Manifest-Service entfernen | `res/xml/backupscheme.xml`, Manifeste, `src/.../compat/*`, `shade/src_ui_overrides/.../dynamicui/*` | mittel | CI-Build, danach Gerätetest (Widgets, Benutzerprofile, Wallpaper-Farben) |
 | **AP7b** *(neu)* | `ATLEAST_*`-Konstanten und `SDK_INT`-Zweige auflösen (81 + 59 Stellen), `@TargetApi`/`@RequiresApi` entfernen | `Utilities.java` und die in Abschnitt d genannten Dateien | mittel | CI-Build nach jeder Teilmenge |
 | **AP7c** *(neu)* | Versionierte Ressourcenordner (`values-v22` bis `-v29` usw.) in die Standardordner zusammenführen, Bool `atleast_p` entfernen | `res/*-v*`, `shade/res/*-v*`, `iconloaderlib/res/drawable-v26` | niedrig, aber viele Dateien | CI-Build; `aapt2` meldet Duplikate sofort |
@@ -121,16 +124,15 @@ Ich hatte empfohlen, Quickstep, Go, AOSP-Varianten, Tests und `SecondaryDisplayL
 | **AP4** | Einfache DSL-Ersetzungen und Jetifier (B1, B5) | `build.gradle`, `iconloaderlib/build.gradle`, `shade/shade.gradle`, `gradle.properties` | niedrig | CI-Debug-Build |
 | **AP5** | Warnungs-Log beschaffen (Abschnitt 5), danach über B1-Rest/B3 entscheiden | Workflow (Freigabe) oder Log | – | – |
 
-Vorgeschlagene Reihenfolge: **AP1 verifizieren → AP6 → AP7a → AP7b → AP7c**, dazwischen jeweils ein CI-Lauf. AP2–AP5 können parallel oder danach folgen. Ich kann lokal nicht bauen, daher ist jeder Schritt klein zu halten.
+Vorgeschlagene Reihenfolge: **AP6 (minSdk/targetSdk 37) → AP1 verifizieren → AP7a → AP7b → AP7c**, dazwischen jeweils ein CI-Lauf. AP2–AP5 können parallel oder danach folgen. Ich kann lokal nicht bauen, daher ist jeder Schritt klein zu halten.
 
 Die Laufzeitfragen (Abschnitt 4) brauchen zuerst einen Gerätetest und erzeugen nur bei konkretem Fehlverhalten ein Arbeitspaket.
 
 ### Offene Entscheidungen (vom Nutzer bzw. der Bewertung)
 
-1. **`targetSdk`:** zuerst 36 oder direkt 37? Empfehlung: erst 36, dann 37 als eigener Schritt.
-2. **Varianten Quickstep/Go/AOSP:** ebenfalls auf `minSdk 36` anheben oder unverändert lassen? Der Auftrag schützt sie.
-3. **Predictive Back:** zuerst per Manifest abschalten und später umbauen, oder gleich auf `OnBackInvokedCallback` umbauen?
-4. **Edge-to-Edge:** Falls die Einstellungsscreens dadurch sichtbar verschoben werden, ist eine Designänderung unvermeidbar. Ist das akzeptabel?
-5. **Auftrag aktualisieren:** `CLAUDE_MODERNISIERUNG.md` nennt noch `minSdk 24`/`targetSdk 33`.
+### Noch offene technische Entscheidungen
 
-**Ich beginne mit keinem weiteren Paket, bevor es freigegeben ist.**
+1. **Predictive Back:** zuerst per Manifest abschalten und später umbauen, oder gleich auf `OnBackInvokedCallback` umbauen?
+2. **Edge-to-Edge:** Falls die Einstellungsscreens dadurch sichtbar verschoben werden, ist eine Designänderung unvermeidbar. Vor einer solchen Designänderung ist eine separate Freigabe erforderlich.
+
+**AP6 ist ausdrücklich freigegeben.** Die SDK-Umstellung auf minSdk 37 / targetSdk 37 ist der nächste Umsetzungsschritt. Für weitere Pakete bleibt die Einzel-Freigabe erforderlich.
