@@ -7,8 +7,8 @@ android {
     publishNonDefault true
 
     defaultConfig {
-        minSdkVersion 24
-        targetSdkVersion 29
+        minSdkVersion 37
+        targetSdkVersion 37
         versionCode 1
         versionName "1.0"
     }

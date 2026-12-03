@@ -26,8 +26,8 @@ android {
     }
 
     defaultConfig {
-        minSdkVersion 24
-        targetSdkVersion 33
+        minSdkVersion 37
+        targetSdkVersion 37
         versionCode 1
         versionName "1.0"
 
@@ -91,13 +91,13 @@ android {
         withQuickstep {
             dimension "recents"
 
-            minSdkVersion 28
+            minSdkVersion 37
         }
 
         withQuickstepIconRecents {
             dimension "recents"
 
-            minSdkVersion 28
+            minSdkVersion 37
         }
 
         withoutQuickstep {
