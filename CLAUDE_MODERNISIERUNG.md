@@ -116,6 +116,51 @@ Nicht jede alte Implementierung ist automatisch schlecht. Dass eine ältere App 
 
 Der Nutzer möchte kurze, konkrete und nachvollziehbare Rückmeldungen auf Deutsch. Verwende klare Ankerpunkte und Dateipfade. Keine langen allgemeinen Erklärungen.
 
-Die Bestandsaufnahme und der Bericht liegen bereits vor. Setze jetzt zuerst ausschließlich die ausdrücklich freigegebene Umstellung auf minSdk 37 und targetSdk 37 um. Prüfe den Diff und führe den verfügbaren Build aus. Dokumentiere Ergebnis und Commit. Für alle weiteren Arbeitspakete erstelle einen konkreten, kleinen Vorschlag und warte auf dessen Freigabe.
+Die Bestandsaufnahme und die ausdrücklich freigegebene SDK-Umstellung liegen bereits vor. Setze die noch offenen Arbeitspakete nur im Umfang der jeweils erteilten Freigabe um. Wenn der Nutzer mehrere Arbeitspakete gemeinsam freigibt, bearbeite sie in derselben Session nacheinander, ohne nach jedem Paket erneut anzufragen. Details dazu stehen in Abschnitt 8.
 
 **Leitprinzip: Nur nachweislich notwendige Änderungen, möglichst kleine Diffs, vollständige Build-Verifikation und Erhalt des ursprünglichen Shade-Projekts.**
+
+
+## 8. Effizienter Arbeitsablauf und Kontingentschonung
+
+Ziel ist, unnötige Wiederholungen und große Kontext-/Tokenmengen zu vermeiden, ohne Analysequalität, Sicherheit oder Prüfbarkeit zu reduzieren.
+
+### 8.1 Vorhandenen Arbeitsstand wiederverwenden
+- Prüfe zu Beginn kurz, ob ein Repository-Klon und ein Arbeitsverzeichnis aus einer vorherigen Session noch vorhanden und verwendbar sind.
+- Wenn ja: vorhandenen Klon weiterverwenden. Nicht erneut klonen und keinen vollständigen Repository-Scan starten.
+- Prüfe nur den aktuellen Branch, `git status`, den letzten Commit und gegebenenfalls die Änderungen seit dem letzten bekannten Stand.
+- Klone nur, wenn kein verwendbarer Klon existiert oder der vorhandene nachweislich unbrauchbar/veraltet ist.
+- Falls die Umgebung zwischen Sessions zurückgesetzt wurde und kein Klon mehr existiert, teile das knapp mit und klone dann einmal. Behaupte niemals, einen früheren Klon weiterzuverwenden, wenn er nicht vorhanden ist.
+
+### 8.2 Vorhandene Analyse als Arbeitsgrundlage
+- Lies zu Beginn nur die relevanten Status-/Ergebnisabschnitte aus `CLAUDE_BESTANDSAUFNAHME.md` und die konkreten betroffenen Quelltextstellen.
+- Die Bestandsaufnahme nicht erneut vollständig lesen, schreiben oder durchführen, sofern ein konkreter Befund nicht infrage steht.
+- Keine erneute allgemeine Suche nach bereits dokumentierten Befunden. Prüfe gezielt nur die Stellen, die für das freigegebene Arbeitspaket nötig sind.
+- Eine vollständige Projektanalyse ist nur zulässig, wenn eine konkrete Änderung sie technisch erforderlich macht.
+
+### 8.3 Mehrere Arbeitspakete in einer Freigabe bündeln
+- Der Nutzer kann mehrere Arbeitspakete ausdrücklich in einer Nachricht freigeben. Diese Freigabe gilt für alle darin eindeutig genannten Pakete.
+- In diesem Fall alle freigegebenen Pakete in derselben Session abarbeiten. Nicht nach jedem einzelnen Paket anhalten oder erneut um Freigabe bitten.
+- Die fachlichen Grenzen bleiben bestehen: jedes Paket klein halten, Änderungen getrennt nachvollziehbar halten und keine nicht genannten Pakete eigenmächtig ergänzen.
+- Ist eine Abhängigkeit oder ein neuer, nicht freigegebener Befund aufgetaucht, der eine zusätzliche Änderung erfordern würde, diese Änderung nicht stillschweigend durchführen. Nur diesen Punkt zurückstellen und mit knapper Begründung melden; die übrigen freigegebenen Pakete weiterbearbeiten, sofern sie davon unabhängig sind.
+- Nicht mehrere Freigaben voraussetzen: Eine allgemeine Bitte um Kontingentoptimierung ist keine Freigabe für konkrete Codeänderungen. Maßgeblich ist immer der tatsächliche Wortlaut der Nutzerfreigabe.
+
+### 8.4 Änderungen und Builds bündeln, ohne Qualität zu verlieren
+- Innerhalb einer Session zuerst alle freigegebenen, voneinander unabhängigen Änderungen umsetzen und anschließend die gemeinsame Prüfung durchführen.
+- Nicht nach jedem kleinen, unabhängigen Paket einen vollständigen Build starten, wenn ein gemeinsamer Build am Ende denselben Nachweis liefert. Notwendige gezielte Tests dürfen weiterhin unmittelbar nach einer Änderung laufen.
+- Pro Paket den Diff prüfen und die betroffenen Dateien/Änderungen eindeutig dokumentieren. Unbeabsichtigte Änderungen vor dem Commit entfernen.
+- Commits sollen fachlich nachvollziehbar bleiben. Mehrere Pakete dürfen in einem Commit zusammengefasst werden, wenn sie eng zusammengehören; ansonsten getrennte Commits in derselben Session erstellen.
+- Einen vollständigen Build nach dem letzten freigegebenen Paket ausführen, sofern die Umgebung dies ermöglicht. CI- und Gerätetests weiterhin klar als erfolgt oder offen kennzeichnen.
+
+### 8.5 Dokumentation nur gezielt aktualisieren
+- `CLAUDE_BESTANDSAUFNAHME.md` ist ein fortlaufender Bericht, kein Dokument, das bei jedem Schritt neu erstellt werden soll.
+- Bei neuen Erkenntnissen nur den betroffenen Status, Absatz oder Tabelleneintrag ergänzen bzw. gezielt ändern (kleiner Patch / gezieltes Ersetzen).
+- Vorhandene Befunde, Historie, Links und bereits dokumentierte Details nicht löschen oder neu formulieren, nur um den Bericht stilistisch zu vereinheitlichen.
+- Keine vollständige Neufassung des Berichts und keine erneute Wiedergabe bereits bekannter Inhalte, wenn eine kurze Aktualisierung ausreicht.
+- Nach Abschluss einer Session eine knappe Zusammenfassung ergänzen: geänderte Pakete, Dateien, Commit(s), Build-/Teststatus und offene Punkte.
+
+### 8.6 Kurze Kommunikation
+- Vor Beginn einer gebündelten Umsetzung genügt eine kurze Bestätigung des Umfangs und der freigegebenen AP-Nummern.
+- Keine langen Wiedergaben der Bestandsaufnahme oder der bekannten Projektarchitektur.
+- Am Ende eine kompakte Statusliste mit Änderungen, Commit(s), Build-/Testnachweis und offenen Punkten.
+- Nur bei echten Blockern oder erforderlicher zusätzlicher Freigabe unterbrechen.
