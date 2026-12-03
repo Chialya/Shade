@@ -23,7 +23,7 @@ Dieser Feature-Branch wurde vom gesicherten Build-60-Stand abgezweigt:
 
 Build 60 wurde erfolgreich erstellt. Die APK wurde mit dem vorhandenen DSK-Zertifikat signiert, die Signatur geprüft und die APK anschließend vom Nutzer auf Android 17 installiert. Play Protect hat die Installation akzeptiert.
 
-Toolchain des Ausgangsstands:
+Verbindliche Zielkonfiguration für den Fork (die tatsächlichen Werte im Quelltext werden im ersten Umsetzungsschritt angepasst):
 
 | Bestandteil | Stand |
 |---|---|
@@ -47,37 +47,7 @@ Die technische Bestandsaufnahme liegt bereits in `CLAUDE_BESTANDSAUFNAHME.md`. W
 
 Die bisherige Anweisung, zunächst ausschließlich zu analysieren und keinerlei Code zu ändern, ist für die bereits abgeschlossene Bestandsaufnahme aufgehoben. Für die ausdrücklich freigegebene SDK-Umstellung gilt Abschnitt 5. Für alle weiteren Arbeitspakete gelten weiterhin die dort beschriebenen kleinen, kontrollierten Schritte und Freigaben.
 
-Untersuche mindestens diese Bereiche:
-
-1. **Android- und Java-APIs**
-   - Veraltete oder entfernte APIs und ihre tatsächliche Verwendung.
-   - Neue Android-17-Einschränkungen, die den vorhandenen Code betreffen.
-   - Berechtigungen, Hintergrunddienste, Broadcasts, Speicherzugriffe und Komponentenexport.
-   - Reflection, Hidden APIs und nicht öffentliche Schnittstellen.
-
-2. **Gradle-/AGP-Kompatibilität**
-   - Veraltete Gradle-APIs und DSL-Verwendung.
-   - Gradle-10-relevante Deprecation-Warnungen.
-   - Eigene Tasks, insbesondere Smali-/Dex2Jar- und Protobuf-Verarbeitung.
-   - Namespace- und Manifest-Konfiguration.
-   - Prüfe, welche Warnungen tatsächlich aus unserem Projekt stammen und welche aus Plugins oder Abhängigkeiten.
-
-3. **Abhängigkeiten**
-   - Veraltete Bibliotheken, bekannte Inkompatibilitäten und doppelte/transitive Abhängigkeiten.
-   - Prüfe vor jedem Versionsvorschlag die tatsächliche API-/minSdk-/compileSdk-Kompatibilität.
-   - Keine Aktualisierung nur deshalb, weil eine neuere Version existiert.
-
-4. **Architektur und Quelltext**
-   - Verantwortlichkeiten der Module und Abhängigkeiten zwischen ihnen.
-   - Doppelte oder unnötig komplexe Implementierungen.
-   - Fehleranfällige Stellen, Ressourcenlecks, Threading- und Lifecycle-Probleme.
-   - Testabdeckung und fehlende sinnvolle Tests.
-   - Auswirkungen jeder möglichen Änderung auf die bisherigen Launcher-Funktionen.
-
-5. **Sicherheit und Stabilität**
-   - Exportierte Komponenten, Intent-Verarbeitung und Berechtigungsprüfungen.
-   - Fehlerbehandlung und Datenverlust-Risiken.
-   - Netzwerk-, Datei- und Prozesszugriffe, soweit vorhanden.
+Die folgenden Prüffelder aus der Bestandsaufnahme bleiben für gezielte Nachprüfungen relevant; eine erneute vollständige Analyse ist nicht erforderlich.
 
 ## 4. Vorliegender Analysebericht
 
