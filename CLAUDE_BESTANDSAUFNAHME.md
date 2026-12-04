@@ -162,3 +162,13 @@ Geprüft wurden nur die bereits in Abschnitt 1 und 4 dokumentierten Stellen, kei
 - Manifest-Service `ColorExtractionService` entfernt.
 - Commits: `5241665`, `bc82f52`, `15ae905`, `4863693`, `6cda4f3`, `1111e22`, `46f5586`, `c3b3782`.
 - CI und Gerätetest stehen noch aus.
+
+
+### AP7a Verifikation (2026-12-04, Build 72)
+
+- **CI:** erfolgreich für Commit `7391712d6394489433379933e47ec8d5e6058b9a`; Workflow #72, Run ID `47285458651`. Build, Signaturprüfung und Artifact-Upload waren erfolgreich.
+- **Artifact:** `Shade-android17-compat-debug`, ID `15816702935`, SHA-256 `8d77d731944829a0be753e96184985047249226749d045689c964693e3ee4c41`.
+- **Gerät:** Nutzer hat Build 72 installiert und bestätigt, dass die App startet und die Einstellungen funktionieren.
+- **Noch nicht auf dem Gerät geprüft:** Widgets und Benutzerprofile. Diese beiden Punkte bleiben offen.
+- **Wallpaper-Farbtest entfällt:** Eine sichtbare Wallpaper-Farbüberblendung ist kein Ziel der Modernisierung. Das ursprüngliche Erscheinungsbild der App-Auswahl und des Übergangs soll erhalten bleiben; keine zusätzlichen Farbverläufe oder Effekte einbauen.
+- **Status:** AP7a ist umgesetzt und der CI-Build ist erfolgreich. Die begrenzte Geräteprüfung ist teilweise erfolgt; Widgets und Benutzerprofile sind noch nicht verifiziert.
