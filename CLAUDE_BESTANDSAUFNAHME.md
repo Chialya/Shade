@@ -126,7 +126,7 @@ Ich hatte empfohlen, Quickstep, Go, AOSP-Varianten, Tests und `SecondaryDisplayL
 | **AP7c** *(neu)* | Versionierte Ressourcenordner (`values-v22` bis `-v29` usw.) in die Standardordner zusammenführen, Bool `atleast_p` entfernen | `res/*-v*`, `shade/res/*-v*`, `iconloaderlib/res/drawable-v26` | niedrig, aber viele Dateien | CI-Build; `aapt2` meldet Duplikate sofort |
 | **AP2** | Proto-Task-Abhängigkeit variantenunabhängig machen (B2) | `shade/smali.gradle:17` | mittel | Braucht Release-Build in CI (Workflow-Freigabe) |
 | **AP3** | Manifest-Hygiene ohne Verhaltensänderung: `uses-sdk`/`package`, `READ_DEVICE_CONFIG`, `SYSTEM_ALERT_WINDOW` (B6, B7) | `AndroidManifest.xml`, `shade/AndroidManifest.xml`, `AndroidManifest-common.xml`, `iconloaderlib/AndroidManifest.xml` | niedrig | Merged-Manifest-Vergleich; Gesten-Overlay auf dem Gerät |
-| **AP4** | Einfache DSL-Ersetzungen und Jetifier (B1, B5) | `build.gradle`, `iconloaderlib/build.gradle`, `shade/shade.gradle`, `gradle.properties` | niedrig | CI-Debug-Build |
+| **AP4** *(Teil AP4a umgesetzt, `f819cc2`)* | Einfache DSL-Ersetzungen und Jetifier (B1, B5). **AP4a umgesetzt:** `compileSdk`, `lint {}`, `dexOptions` entfernt. Jetifier-Entfernung und alles Weitere sind **nicht** Teil von AP4a und weiter offen. | `build.gradle`, `iconloaderlib/build.gradle`, `shade/shade.gradle`, `gradle.properties` | niedrig | CI-Debug-Build offen, siehe Abschnitt AP4a am Ende |
 | **AP5** | Warnungs-Log beschaffen (Abschnitt 5), danach über B1-Rest/B3 entscheiden | Workflow (Freigabe) oder Log | – | – |
 
 Vorgeschlagene Reihenfolge: **AP6 (minSdk/targetSdk 37) → AP1 verifizieren → AP7a → AP7b → AP7c**, dazwischen jeweils ein CI-Lauf. AP2–AP5 können parallel oder danach folgen. Ich kann lokal nicht bauen, daher ist jeder Schritt klein zu halten.
@@ -194,3 +194,17 @@ Geprüft wurden nur die bereits in Abschnitt 1 und 4 dokumentierten Stellen, kei
   3. App-Ordner mit Zurück schließen.
 - **Ergebnis:** Zurück-Button funktioniert in allen drei Szenarien; keine Auffälligkeiten gemeldet.
 - **Status:** AP8 abgeschlossen. Die bisherige Zurück-Behandlung ist auf dem Gerät bestätigt. Predictive-Back-Systemanimationen bleiben durch den Opt-out deaktiviert; eine vollständige Migration auf die neuen Back-APIs ist nicht Teil dieses Arbeitspakets.
+
+
+### AP4a – Gradle-DSL bereinigt (2026-12-04)
+
+- **Commit:** `f819cc27eed896d5be6de0c9bd5008ab6be182e3`, direkter Nachfolger von `0099856`. Drei Dateien, +4 −8 Zeilen. Der gepushte Stand wurde gegen meinen lokalen Diff abgeglichen und ist identisch.
+- **Änderungen (B1, nur die freigegebenen Teile):**
+  - `build.gradle`: `compileSdkVersion COMPILE_SDK` → `compileSdk COMPILE_SDK`; `lintOptions { abortOnError false }` → `lint { abortOnError false }`.
+  - `iconloaderlib/build.gradle`: dieselben zwei Umstellungen, Inhalt der Einstellungen unverändert.
+  - `shade/shade.gradle`: wirkungslosen Block `dexOptions { javaMaxHeapSize "3g" }` entfernt.
+- **Bewusst nicht angefasst:** `applicationVariants`/`versionNameOverride` (`shade/shade.gradle`), `android.variantFilter`, `android.newDsl=false`, `android.builtInKotlin=false`, Jetifier, Testabhängigkeiten, Abhängigkeiten, SDK-Versionen, Manifeste, Code, CI-Workflow. `buildToolsVersion` bleibt ebenfalls unverändert, es war nicht Teil des Auftrags.
+- **Lokaler Build:** **nicht durchgeführt.** In meiner Umgebung fehlen Android-SDK und Zugriff auf Google-Maven (siehe Abschnitt 0). Der im Auftrag vorgesehene lokale Lauf `assembleShadeCustomUIDebug` war deshalb nicht möglich.
+- **CI:** **Ergebnis noch nicht bekannt.** Der Branch löst CI-Builds aus (`c69c588`), aber die unauthentifizierte GitHub-API war rate-limitiert und ich habe keinen Zugriff auf Workflow-Logs. Bitte Build-Nummer und Ergebnis für `f819cc2` bzw. den Dokumentations-Commit danach hier nachtragen.
+- **Erwartetes Risiko:** gering. `compileSdk` und `lint {}` sind die in AGP 9 vorgesehenen Schreibweisen; `dexOptions` war laut AGP wirkungslos. Dass der Build dadurch unverändert grün bleibt, ist **nicht verifiziert** und hängt am CI-Ergebnis.
+- **Status:** AP4a umgesetzt, **Verifikation offen** (CI-Build; Gerätetest nicht nötig, da keine Laufzeitänderung beabsichtigt). Falls der Build fehlschlägt: Ursache zuerst untersuchen, keine zusätzlichen Modernisierungen anhängen.
