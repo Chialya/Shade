@@ -33,6 +33,7 @@ import android.content.pm.PackageManager;
 import android.os.Bundle;
 import android.provider.Settings;
 import android.text.TextUtils;
+import android.view.View;
 
 import androidx.annotation.NonNull;
 import androidx.preference.Preference;
@@ -76,6 +77,15 @@ public class SettingsActivity extends Activity
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        // Keep the settings list clear of the system status and navigation bars.
+        // On current Android versions the app is laid out edge-to-edge by default.
+        View content = findViewById(android.R.id.content);
+        content.setOnApplyWindowInsetsListener((view, insets) -> {
+            view.setPadding(view.getPaddingLeft(), insets.getSystemWindowInsetTop(),
+                    view.getPaddingRight(), insets.getSystemWindowInsetBottom());
+            return insets;
+        });
 
         if (savedInstanceState == null) {
             Bundle args = new Bundle();
