@@ -16,7 +16,7 @@ apply plugin: 'com.google.protobuf'
 
 android {
     namespace 'com.android.launcher3'
-    compileSdkVersion COMPILE_SDK
+    compileSdk COMPILE_SDK
     buildToolsVersion BUILD_TOOLS_VERSION
 
     // AGP 8 disables these generators by default; Shade still consumes both.
@@ -62,7 +62,7 @@ android {
         }
     }
 
-    lintOptions {
+    lint {
         abortOnError false
     }
 
