@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - android17-compat
+      - claude/source-modernization
   workflow_dispatch:
 
 permissions:
