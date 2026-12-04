@@ -172,3 +172,13 @@ Geprüft wurden nur die bereits in Abschnitt 1 und 4 dokumentierten Stellen, kei
 - **Noch nicht auf dem Gerät geprüft:** Widgets und Benutzerprofile. Diese beiden Punkte bleiben offen.
 - **Wallpaper-Farbtest entfällt:** Eine sichtbare Wallpaper-Farbüberblendung ist kein Ziel der Modernisierung. Das ursprüngliche Erscheinungsbild der App-Auswahl und des Übergangs soll erhalten bleiben; keine zusätzlichen Farbverläufe oder Effekte einbauen.
 - **Status:** AP7a ist umgesetzt und der CI-Build ist erfolgreich. Die begrenzte Geräteprüfung ist teilweise erfolgt; Widgets und Benutzerprofile sind noch nicht verifiziert.
+
+
+### AP8 – Predictive-Back-Übergangslösung (2026-12-04)
+
+- **Befund:** Shade verwendet weiterhin eigene `onBackPressed()`-Logik, unter anderem in `src/com/android/launcher3/Launcher.java`, `src/com/android/launcher3/folder/Folder.java` und `shade/src/amirz/shade/ShadeSettings.java`.
+- **Risiko:** Bei targetSdk 36+ auf Android 16+ wird `onBackPressed()` nicht mehr aufgerufen; die bisherige Zurück-Logik könnte dadurch ausfallen.
+- **Kleinste Korrektur:** In `shade/AndroidManifest.xml` auf Anwendungsebene `android:enableOnBackInvokedCallback="false"` gesetzt (Commit `1242764`). Das erhält vorerst die bisherige Zurück-Behandlung und deaktiviert die neue Systemanimation. Keine Änderungen an Java-Klassen oder anderen App-Varianten.
+- **Begründung:** Android Developers dokumentiert diesen Opt-out ausdrücklich als temporäre Lösung, bis die App auf die unterstützten Back-APIs migriert ist.
+- **Seiteneffekt:** Predictive-Back-Systemanimationen sind für die Shade-App deaktiviert. Die bestehende App-eigene Zurück-Logik soll dadurch weiter aufgerufen werden.
+- **Nachweis:** CI-Build und Gerätetest stehen aus.
