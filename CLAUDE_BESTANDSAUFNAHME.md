@@ -12,7 +12,7 @@ Auftrag: `CLAUDE_MODERNISIERUNG.md`, Abschnitt 3 und 4.
 | **AP1** Backup-Regeln Android 12+ | **Umgesetzt**, Commit `45d6620`. Drei Dateien, +16 Zeilen: neue `res/xml/data_extraction_rules.xml` (gleiche Einträge wie `backupscheme.xml`, je für `cloud-backup` und `device-transfer`), je eine Zeile `android:dataExtractionRules` in `AndroidManifest-common.xml` und `shade/AndroidManifest.xml`. **Nicht verifiziert:** Es gibt keinen CI-Lauf für diesen Commit und keinen Gerätetest. Die Manifeste `AndroidManifest.xml`, `go/` und `quickstep/` habe ich nicht angefasst. Sie sollen das Attribut über das Main-Manifest erben (`build.gradle:119`). Das ist eine Annahme aus der Konfiguration. |
 | **AP6** SDK-Umstellung | **Umgesetzt**, Commit `a9eb892` (nur `build.gradle` und `iconloaderlib/build.gradle`, +6 −6 Zeilen). `minSdkVersion` und `targetSdkVersion` jetzt überall 37: `defaultConfig` (24/33 → 37/37), die Flavors `withQuickstep` und `withQuickstepIconRecents` (`minSdk` 28 → 37) und `IconLoader` (24/29 → 37/37). Die `uses-sdk`-Altwerte in den Manifesten sind unverändert (AGP ignoriert sie, Bereinigung in AP3). **Nicht verifiziert:** kein CI-Lauf, kein Gerätetest. Dass `targetSdk 37` baut, ist offen. |
 | **AP6b** | **Umgesetzt**, Commit `f233832`. Eine Zeile: `GlobalActionService.java:53` registriert `mSleepReceiver` jetzt mit `Context.RECEIVER_NOT_EXPORTED`. Diff geprüft, keine Nebenänderung. **Nicht verifiziert:** kein CI-Lauf, kein Gerätetest. |
-| **AP7a** *(Freigabe angefragt)* | Als kleinster Einstieg: `backupscheme.xml` samt `fullBackupContent` (drei Manifeste) und `WallpaperManagerCompatVL` samt Manifest-Service `ColorExtractionService` entfernen. Noch nicht umgesetzt. |
+| **AP7a** | **Umgesetzt**, Commits `5241665` bis `c3b3782`: `fullBackupContent` aus den drei Manifesten entfernt, `res/xml/backupscheme.xml` gelöscht, beide Quellkopien von `WallpaperManagerCompatVL` entfernt, beide Factories auf `WallpaperManagerCompatVOMR1` umgestellt und den Manifest-Service `ColorExtractionService` entfernt. **CI-Build und Gerätetest offen.** |
 | AP2–AP5, AP7b, AP7c | Nicht begonnen, keine Freigabe. |
 
 ### b) Verbindliche, zuletzt bestätigte Vorgabe des Nutzers (2026-12-03)
@@ -121,7 +121,7 @@ Ich hatte empfohlen, Quickstep, Go, AOSP-Varianten, Tests und `SecondaryDisplayL
 | **AP1** | Backup-Regeln für Android 12+ (A1) | `shade/AndroidManifest.xml`, `AndroidManifest-common.xml`, `res/xml/data_extraction_rules.xml` | mittel | **Umgesetzt** (`45d6620`), CI und Gerät offen |
 | **AP6** *(umgesetzt, `a9eb892`, nicht verifiziert)* | `minSdk` für alle Varianten und `targetSdk` auf 37 anheben. Dabei notwendige API-37-Anpassungen gezielt prüfen: Predictive Back, Edge-to-Edge, Receiver-Flags und Verhalten auf großen Bildschirmen. Keine unnötigen Refactorings anhängen. | `build.gradle`, `iconloaderlib/build.gradle`, Flavor-Konfigurationen, Manifeste, Back-Behandlung, Settings-Screens | **hoch, riskant** | Als erstes umsetzen; CI-Build und Gerätetest auf Android 17 erforderlich |
 | **AP6b** *(umgesetzt, `f233832`, nicht verifiziert)* | Befund A2: `Context.RECEIVER_NOT_EXPORTED` in `GlobalActionService.registerReceiver` ergänzen | `shade/src/amirz/shade/services/GlobalActionService.java:53` | **hoch** (Absturz bei aktivem Dienst) | CI-Build; Gerät: Dienst aktivieren, Doppeltipp-Sperre testen |
-| **AP7a** *(neu, Freigabe angefragt)* | Backup-Altlast (`backupscheme.xml`, `fullBackupContent`) entfernen. `*Compat*VL/VO/VQ`-Klassen und Factories vereinfachen, `WallpaperManagerCompatVL` samt Manifest-Service entfernen | `res/xml/backupscheme.xml`, Manifeste, `src/.../compat/*`, `shade/src_ui_overrides/.../dynamicui/*` | mittel | CI-Build, danach Gerätetest (Widgets, Benutzerprofile, Wallpaper-Farben) |
+| **AP7a** *(umgesetzt)* | Backup-Altlast (`backupscheme.xml`, `fullBackupContent`) entfernen. `WallpaperManagerCompatVL` samt Manifest-Service entfernen und Factories auf API 27+ vereinfachen | `res/xml/backupscheme.xml`, Manifeste, `src/.../compat/*`, `shade/src_ui_overrides/.../dynamicui/*` | mittel | CI-Build, danach Gerätetest (Widgets, Benutzerprofile, Wallpaper-Farben) |
 | **AP7b** *(neu)* | `ATLEAST_*`-Konstanten und `SDK_INT`-Zweige auflösen (81 + 59 Stellen), `@TargetApi`/`@RequiresApi` entfernen | `Utilities.java` und die in Abschnitt d genannten Dateien | mittel | CI-Build nach jeder Teilmenge |
 | **AP7c** *(neu)* | Versionierte Ressourcenordner (`values-v22` bis `-v29` usw.) in die Standardordner zusammenführen, Bool `atleast_p` entfernen | `res/*-v*`, `shade/res/*-v*`, `iconloaderlib/res/drawable-v26` | niedrig, aber viele Dateien | CI-Build; `aapt2` meldet Duplikate sofort |
 | **AP2** | Proto-Task-Abhängigkeit variantenunabhängig machen (B2) | `shade/smali.gradle:17` | mittel | Braucht Release-Build in CI (Workflow-Freigabe) |
@@ -140,7 +140,7 @@ Die Laufzeitfragen (Abschnitt 4) brauchen zuerst einen Gerätetest und erzeugen 
 1. **Predictive Back:** zuerst per Manifest abschalten und später umbauen, oder gleich auf `OnBackInvokedCallback` umbauen?
 2. **Edge-to-Edge:** Falls die Einstellungsscreens dadurch sichtbar verschoben werden, ist eine Designänderung unvermeidbar. Vor einer solchen Designänderung ist eine separate Freigabe erforderlich.
 
-**AP6 und AP6b sind umgesetzt** (`a9eb892`, `f233832`, beide nicht verifiziert). **Nächster Schritt:** gesammelter CI-Lauf für diesen Branch-Stand, danach Freigabe für AP7a (Backup-Altlast und `WallpaperManagerCompatVL`). Für alle weiteren Pakete bleibt die Einzel-Freigabe erforderlich.
+**AP6 und AP6b sind umgesetzt** (`a9eb892`, `f233832`, beide nicht verifiziert). **Nächster Schritt:** CI-Build und Gerätetest für AP7a; danach nächste Freigabeentscheidung. Für alle weiteren Pakete bleibt die Einzel-Freigabe erforderlich.
 
 ### Nachprüfung nach AP6b (2026-12-04): weitere hoch priorisierte, unmittelbar relevante Befunde?
 
@@ -152,3 +152,13 @@ Geprüft wurden nur die bereits in Abschnitt 1 und 4 dokumentierten Stellen, kei
 - Kein weiterer `registerReceiver`-Fund mit eigener Action und fehlendem Flag identifiziert; die Prüfung in Abschnitt 6 (alle Aufrufe in `src`, `shade/src`, `shade/src_ui_overrides`, `iconloaderlib`) bleibt gültig.
 
 **Ergebnis:** Kein weiteres hoch priorisiertes, unmittelbar freizugebendes Einzeilen-Paket wie AP6b gefunden. Die nächsten sachlich naheliegenden Schritte (Predictive-Back-Opt-out, AP7a) sind vorgeschlagen, aber nicht umgesetzt.
+
+
+### AP7a umgesetzt (2026-12-04)
+
+- `AndroidManifest.xml`, `AndroidManifest-common.xml`, `shade/AndroidManifest.xml`: `android:fullBackupContent` entfernt; `android:dataExtractionRules` bleibt erhalten.
+- `res/xml/backupscheme.xml` gelöscht.
+- `WallpaperManagerCompatVL.java` in beiden Quellpfaden gelöscht; beide `WallpaperManagerCompat`-Factories instanziieren jetzt direkt `WallpaperManagerCompatVOMR1`, da `minSdk 37` gilt.
+- Manifest-Service `ColorExtractionService` entfernt.
+- Commits: `5241665`, `bc82f52`, `15ae905`, `4863693`, `6cda4f3`, `1111e22`, `46f5586`, `c3b3782`.
+- CI und Gerätetest stehen noch aus.
