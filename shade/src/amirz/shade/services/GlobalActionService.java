@@ -50,7 +50,7 @@ public class GlobalActionService extends AccessibilityService {
     @Override
     public void onCreate() {
         super.onCreate();
-        registerReceiver(mSleepReceiver, mSleepFilter, PERM, new Handler());
+        registerReceiver(mSleepReceiver, mSleepFilter, PERM, new Handler(), Context.RECEIVER_NOT_EXPORTED);
         sRunning = true;
     }
 
