@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <bool name="atleast_p">false</bool>
+
+    <!-- Shade must expose the notification-dots preference on supported Android versions. -->
+    <bool name="notification_dots_enabled">true</bool>
 </resources>
