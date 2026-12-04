@@ -12,7 +12,7 @@ Auftrag: `CLAUDE_MODERNISIERUNG.md`, Abschnitt 3 und 4.
 | **AP1** Backup-Regeln Android 12+ | **Umgesetzt**, Commit `45d6620`. Drei Dateien, +16 Zeilen: neue `res/xml/data_extraction_rules.xml` (gleiche Einträge wie `backupscheme.xml`, je für `cloud-backup` und `device-transfer`), je eine Zeile `android:dataExtractionRules` in `AndroidManifest-common.xml` und `shade/AndroidManifest.xml`. **Nicht verifiziert:** Es gibt keinen CI-Lauf für diesen Commit und keinen Gerätetest. Die Manifeste `AndroidManifest.xml`, `go/` und `quickstep/` habe ich nicht angefasst. Sie sollen das Attribut über das Main-Manifest erben (`build.gradle:119`). Das ist eine Annahme aus der Konfiguration. |
 | **AP6** SDK-Umstellung | **Umgesetzt**, Commit `a9eb892` (nur `build.gradle` und `iconloaderlib/build.gradle`, +6 −6 Zeilen). `minSdkVersion` und `targetSdkVersion` jetzt überall 37: `defaultConfig` (24/33 → 37/37), die Flavors `withQuickstep` und `withQuickstepIconRecents` (`minSdk` 28 → 37) und `IconLoader` (24/29 → 37/37). Die `uses-sdk`-Altwerte in den Manifesten sind unverändert (AGP ignoriert sie, Bereinigung in AP3). **Nicht verifiziert:** kein CI-Lauf, kein Gerätetest. Dass `targetSdk 37` baut, ist offen. |
 | **AP6b** | **Umgesetzt**, Commit `f233832`. Eine Zeile: `GlobalActionService.java:53` registriert `mSleepReceiver` jetzt mit `Context.RECEIVER_NOT_EXPORTED`. Diff geprüft, keine Nebenänderung. **Nicht verifiziert:** kein CI-Lauf, kein Gerätetest. |
-| **AP7a** | **Umgesetzt**, Commits `5241665` bis `c3b3782`: `fullBackupContent` aus den drei Manifesten entfernt, `res/xml/backupscheme.xml` gelöscht, beide Quellkopien von `WallpaperManagerCompatVL` entfernt, beide Factories auf `WallpaperManagerCompatVOMR1` umgestellt und den Manifest-Service `ColorExtractionService` entfernt. **CI-Build und Gerätetest offen.** |
+| **AP7a** | **Umgesetzt**, Commits `5241665` bis `c3b3782`: `fullBackupContent` aus den drei Manifesten entfernt, `res/xml/backupscheme.xml` gelöscht, beide Quellkopien von `WallpaperManagerCompatVL` entfernt, beide Factories auf `WallpaperManagerCompatVOMR1` umgestellt und den Manifest-Service `ColorExtractionService` entfernt. **CI-Build erfolgreich (Build 72); Gerätetest teilweise erfolgt. Widgets und Benutzerprofile noch offen.** |
 | AP2–AP5, AP7b, AP7c | Nicht begonnen, keine Freigabe. |
 
 ### b) Verbindliche, zuletzt bestätigte Vorgabe des Nutzers (2026-12-03)
@@ -161,7 +161,7 @@ Geprüft wurden nur die bereits in Abschnitt 1 und 4 dokumentierten Stellen, kei
 - `WallpaperManagerCompatVL.java` in beiden Quellpfaden gelöscht; beide `WallpaperManagerCompat`-Factories instanziieren jetzt direkt `WallpaperManagerCompatVOMR1`, da `minSdk 37` gilt.
 - Manifest-Service `ColorExtractionService` entfernt.
 - Commits: `5241665`, `bc82f52`, `15ae905`, `4863693`, `6cda4f3`, `1111e22`, `46f5586`, `c3b3782`.
-- CI und Gerätetest stehen noch aus.
+- CI-Build erfolgreich (Build 72); App-Start und Einstellungen auf dem Gerät bestätigt. Widgets und Benutzerprofile noch offen; Wallpaper-Farbtest entfällt.
 
 
 ### AP7a Verifikation (2026-12-04, Build 72)
