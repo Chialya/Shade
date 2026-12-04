@@ -18,8 +18,6 @@ package com.android.launcher3.uioverrides.dynamicui;
 
 import android.content.Context;
 
-import com.android.launcher3.Utilities;
-
 import androidx.annotation.Nullable;
 
 public abstract class WallpaperManagerCompat {
@@ -31,22 +29,17 @@ public abstract class WallpaperManagerCompat {
         synchronized (sInstanceLock) {
             if (sInstance == null) {
                 context = context.getApplicationContext();
-
-                if (Utilities.ATLEAST_OREO_MR1) {
-                    try {
-                        sInstance = new WallpaperManagerCompatVOMR1(context);
-                    } catch (Throwable e) {
-                        // The wallpaper APIs do not yet exist
-                    }
-                }
-                if (sInstance == null) {
-                    sInstance = new WallpaperManagerCompatVL(context);
+                try {
+                    sInstance = new WallpaperManagerCompatVOMR1(context);
+                } catch (Throwable e) {
+                    throw new IllegalStateException(
+                            "Wallpaper color APIs are unavailable on the supported Android version",
+                            e);
                 }
             }
             return sInstance;
         }
     }
-
 
     public abstract @Nullable WallpaperColorsCompat getWallpaperColors(int which);
 
