@@ -182,3 +182,15 @@ Geprüft wurden nur die bereits in Abschnitt 1 und 4 dokumentierten Stellen, kei
 - **Begründung:** Android Developers dokumentiert diesen Opt-out ausdrücklich als temporäre Lösung, bis die App auf die unterstützten Back-APIs migriert ist.
 - **Seiteneffekt:** Predictive-Back-Systemanimationen sind für die Shade-App deaktiviert. Die bestehende App-eigene Zurück-Logik soll dadurch weiter aufgerufen werden.
 - **Nachweis:** CI-Build und Gerätetest stehen aus.
+
+
+### AP8 – Verifikation abgeschlossen (2026-12-04, Build 76)
+
+- **CI:** Build #76 erfolgreich für Dokumentations-Commit `b8173c1befe39c0bd22346e10d392ef0e1d929b1`; Run ID `47297891720`.
+- **Code:** Manifest-Opt-out `android:enableOnBackInvokedCallback="false"` in `shade/AndroidManifest.xml`, Code-Commit `12427646dbfe1f9ac97649a658cd4b691b79026d`.
+- **Gerätetest:** Nutzer hat alle drei Fälle unter Android 17 geprüft:
+  1. Zurück-Navigation aus einem Einstellungs-Untermenü.
+  2. App-Drawer mit Zurück schließen.
+  3. App-Ordner mit Zurück schließen.
+- **Ergebnis:** Zurück-Button funktioniert in allen drei Szenarien; keine Auffälligkeiten gemeldet.
+- **Status:** AP8 abgeschlossen. Die bisherige Zurück-Behandlung ist auf dem Gerät bestätigt. Predictive-Back-Systemanimationen bleiben durch den Opt-out deaktiviert; eine vollständige Migration auf die neuen Back-APIs ist nicht Teil dieses Arbeitspakets.
