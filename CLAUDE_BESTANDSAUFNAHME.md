@@ -128,8 +128,9 @@ Ich hatte empfohlen, Quickstep, Go, AOSP-Varianten, Tests und `SecondaryDisplayL
 | **AP3** | Manifest-Hygiene ohne Verhaltensänderung: `uses-sdk`/`package`, `READ_DEVICE_CONFIG`, `SYSTEM_ALERT_WINDOW` (B6, B7) | `AndroidManifest.xml`, `shade/AndroidManifest.xml`, `AndroidManifest-common.xml`, `iconloaderlib/AndroidManifest.xml` | niedrig | Merged-Manifest-Vergleich; Gesten-Overlay auf dem Gerät |
 | **AP4** *(AP4a abgeschlossen: `f819cc2` + Korrektur `c3745f4`, CI #80 erfolgreich)* | Einfache DSL-Ersetzungen und Jetifier (B1, B5). **AP4a umgesetzt:** `lint {}` statt `lintOptions` (beide Dateien), `dexOptions` entfernt. **`compileSdk` wurde zurückgenommen** (siehe Abschnitt AP4a). Jetifier-Entfernung und alles Weitere sind **nicht** Teil von AP4a und weiter offen. | `build.gradle`, `iconloaderlib/build.gradle`, `shade/shade.gradle`, `gradle.properties` | niedrig | CI #80 erfolgreich, siehe Abschnitt AP4a am Ende |
 | **AP5** | Gradle-Warnungen auswerten und Toolchain-/Manifestwarnungen dokumentieren | CI-Joblogs #80/#81 | – | **Teilweise ausgewertet:** Gradle-Einzelwarnungen bleiben ohne `--warning-mode all` offen; D8/API-37-Warnung, Manifest- und Ressourcenwarnung dokumentiert (siehe AP5 am Ende). Keine Code-/Workflowänderung. |
+| **AP9** | D8 / Android API 37-Kompatibilität untersuchen (61 D8-Warnungen pro Build) | nur Dokumentation | mittel | **Untersucht (2026-12-05), nur Dokumentation.** D8-Version ungeklärt; kleinste Korrektur empfohlen, **keine Freigabe zur Umsetzung**. Siehe Abschnitt AP9 am Ende. |
 
-Stand: AP1, AP6, AP6b, AP7a, AP8 und AP4a sind abgeschlossen (CI grün: #72, #76, #80). AP5 ist der aktuelle Arbeitsschritt. Offen sind die Gerätetests für AP1, AP6 und AP6b sowie die Pakete AP2, AP3, AP4 (Jetifier), AP7b und AP7c, jeweils nur mit Einzelfreigabe und einem CI-Lauf dazwischen. Ich kann lokal nicht bauen, daher ist jeder Schritt klein zu halten.
+Stand: AP1, AP6, AP6b, AP7a, AP8 und AP4a sind abgeschlossen (CI grün: #72, #76, #80). AP5 ist teilweise ausgewertet; AP9 (D8/API 37, reine Untersuchung) ist dokumentiert, für eine Umsetzung liegt keine Freigabe vor. Offen sind die Gerätetests für AP1, AP6 und AP6b sowie die Pakete AP2, AP3, AP4 (Jetifier), AP7b und AP7c, jeweils nur mit Einzelfreigabe und einem CI-Lauf dazwischen. Ich kann lokal nicht bauen, daher ist jeder Schritt klein zu halten.
 
 Die Laufzeitfragen (Abschnitt 4) brauchen zuerst einen Gerätetest und erzeugen nur bei konkretem Fehlverhalten ein Arbeitspaket.
 
@@ -231,6 +232,107 @@ Geprüft wurden nur die bereits in Abschnitt 1 und 4 dokumentierten Stellen, kei
 ### Nachtrag nach AP5 – D8/API 37 und AP3-Vorprüfung (2026-12-05)
 
 - **D8/API 37:** Die 61-fach pro Build auftretende Meldung „An API level of 37 is not supported by this compiler“ ist ein eigenständiger Toolchain-Befund und keine Gradle-Deprecation. Die genaue D8-Version und die konkrete Ursache sind noch nicht abschließend belegt. `minSdk 37` bleibt unverändert; die Warnung darf nicht durch Absenken des SDK-Werts umgangen werden. Vor einer Änderung zuerst die tatsächlich aufgelöste D8/R8-Version und deren API-37-Unterstützung ermitteln.
-- **AGP/API 37:** Die vorherige Einschätzung, dass AGP 9.1.1 grundsätzlich API 37 unterstützt, ist noch nicht mit einem konkreten Versions-/Release-Nachweis in diesem Bericht hinterlegt. Nicht als abschließend verifizierte Ursache oder Lösung behandeln.
+- **AGP/API 37:** Die vorherige Einschätzung, dass AGP 9.1.1 grundsätzlich API 37 unterstützt, ist noch nicht mit einem konkreten Versions-/Release-Nachweis in diesem Bericht hinterlegt. Nicht als abschließend verifizierte Ursache oder Lösung behandeln. **Aktualisierung (AP9):** Der Release-Nachweis liegt jetzt vor (AGP 9.1.1 unterstützt laut Google API 37.0, siehe Abschnitt AP9). Die konkrete D8-Version und die Ursache der 61 Meldungen bleiben dort als ungeklärt gekennzeichnet.
 - **AP3-Vorprüfung:** Als Kandidaten für die Manifest-Bereinigung wurden erneut `package`/ `uses-sdk`, `READ_DEVICE_CONFIG` und `SYSTEM_ALERT_WINDOW` betrachtet. Die bisherige Quelltextprüfung fand für `SYSTEM_ALERT_WINDOW` keine Verwendung von `canDrawOverlays` oder `TYPE_APPLICATION_OVERLAY`; `BarView` verwendet `TYPE_ACCESSIBILITY_OVERLAY`. Vor einer Entfernung sind sämtliche Manifest-Varianten und das tatsächlich gemergte Manifest zu prüfen. Es wurde noch nichts entfernt und AP3 ist nicht umgesetzt.
 - **Status:** Dieser Nachtrag dokumentiert nur Prüfbedarf und Vorbefunde. Keine Code-, Manifest-, Gradle- oder Workflowänderung; keine neue Freigabe wurde daraus abgeleitet.
+
+
+### AP9 – D8 / Android API 37-Kompatibilität (2026-12-05)
+
+**Art:** reine Untersuchung und Dokumentation. Keine Änderung an Code, Gradle, `gradle.properties`, Manifesten, Ressourcen, Workflow oder Abhängigkeiten, keine Builds ausgelöst. Einzige geänderte Datei: diese.
+
+**Statuskennzeichnung:** *Nachgewiesen* = durch Repo-Stand oder zitierte Quelle belegt. *Wahrscheinlich* = plausibel, aber nicht belegt. *Nicht ermittelbar* = mit den mir zugänglichen Mitteln nicht feststellbar. *Empfehlung* = mein Vorschlag, nicht umgesetzt.
+
+#### Untersuchungsumfang
+
+- **Geprüft:** `gradle.properties`, `settings.gradle`, `build.gradle`, `buildSrc/build.gradle`, `.github/workflows/shade-ci.yml`; die im Bericht festgehaltenen Logbefunde von Build #80/#81 (**ich habe die Logs selbst nicht gesehen**, sie wurden von ChatGPT über authentifizierten Zugriff ausgewertet); offizielle Android-Developers-Release-Notes (AGP 9.1.1, 9.2.0, 9.3.0); R8-README auf `r8.googlesource.com`; öffentliche Drittquellen.
+- **Nicht möglich:** Auflösung der Maven-Artefakte (kein Zugriff auf Google-Maven), eigener Build, Einsicht in die CI-Logs.
+- **Wortlaut der Meldung:** Der Arbeitsauftrag nennt „API 37 is not supported by this version of the compiler …“. Der im Bericht aus dem Log übernommene Wortlaut lautet „An API level of 37 is not supported by this compiler. Please use an API level of 36 or earlier“ (61-mal pro Build, #80 und #81). Ich gehe vom Wortlaut des Berichts aus. *Nachgewiesen* (laut Bericht, von mir nicht am Log geprüft).
+
+#### Antworten auf die neun Fragen
+
+| # | Frage | Antwort | Status |
+|---|---|---|---|
+| 1 | Welche D8-Version wird tatsächlich verwendet? | **Unbekannt.** *Deklariert:* keine, `gradle.properties`, `build.gradle`, `settings.gradle` und `buildSrc/build.gradle` enthalten keine R8/D8-Angabe. *Transitiv:* kommt mit AGP (siehe 2). *Tatsächlich verwendet:* aus den vorliegenden Daten nicht ablesbar. | Deklariert: *Nachgewiesen* (keine). Tatsächlich: **Nicht ermittelbar** |
+| 2 | Über welche Abhängigkeit und welchen Mechanismus? | AGP bringt R8/D8 **eingebettet** mit, als Teil der `builder.jar` aus `com.android.tools.build:builder:<AGP-Version>`. Im Projekt ist das AGP `com.android.tools.build:gradle:9.1.1` (`gradle.properties:GRADLE_CLASS_PATH`, eingebunden im `buildscript`-Block von `build.gradle`). Das `d8` aus den SDK Build Tools (36.0.0) ist für das Dexing durch AGP vermutlich nicht beteiligt. | Mechanismus: *Nachgewiesen* (R8-README). Build-Tools-`d8` nicht beteiligt: *Wahrscheinlich* |
+| 3 | Welche D8-Version enthält AGP 9.1.1? | Die offiziellen Release-Notes nennen für 9.1.x **keine** D8/R8-Versionsnummer. Indiz: Die Notes zu AGP 9.3.0 führen unter „Fixed issues“ einen Eintrag zu „D8 9.2.14“ und einen zu „R8 9.1“ (siehe Quellen). Daraus lässt sich nur vermuten, dass AGP 9.3 ein D8 der Linie 9.2.x nutzt. Für 9.1.1 ist nichts belegt. | **Nicht ermittelbar** |
+| 4 | Ab welcher D8-Version wird API 37 offiziell unterstützt? | Aus offiziellen Quellen **nicht ermittelbar**. Eine Drittquelle (GitHub-PR, siehe Quellen) berichtet: Build Tools 37.0.0 bündeln „D8 9.2.4-dev“ und warnen vor nicht unterstütztem API 37; ein stabiles Standalone-D8 „9.5.29“ liefere keine Diagnose. Das legt nahe, dass die erste unterstützende Version zwischen 9.2.4-dev und 9.5.29 liegt. | **Nicht ermittelbar**; Drittquelle: *Wahrscheinlich, aber nicht belegt* |
+| 5 | Welche AGP-Version stellt diese D8-Version bereit? | **Nicht ermittelbar**, da Frage 4 offen ist. Hinweis: Die Notes zu AGP 9.3.0 nennen „D8 9.2.14“. Wenn die Drittquelle stimmt, wäre auch das noch vor der unterstützenden Version. Ein reines AGP-Update beseitigt die Meldung daher **möglicherweise nicht**. | **Nicht ermittelbar**; Hinweis: *Wahrscheinlich, aber nicht belegt* |
+| 6 | Ist AGP 9.1.1 für API 37 vollständig geeignet? | Google erklärt: „Android Gradle plugin 9.1.1 supports Android API level 37.0 and lower.“ (Abschnitt „Compatibility“; Gradle 9.3.1, SDK Build Tools 36.0.0, JDK 17). Die Aussage betrifft die Unterstützung des API-Levels durch das Plugin (u. a. `compileSdk`). In den Notes steht **keine** Einschränkung zu D8 oder `minSdk 37`. Dass D8 in unserem Build trotzdem `min-api 37` bemängelt, ist durch die Logs belegt. Ob dieses Verhalten bei Google bekannt ist, habe ich nicht gefunden. Dieselbe Meldung trat früher bei „altem Plugin mit neuem SDK“ auf (Issue Tracker 225213321, API 31), ein bekanntes Muster. | Offizielle Aussage: *Nachgewiesen*. „Vollständig geeignet“ für `min-api 37`: **Nicht ermittelbar** (Log-Befund spricht dagegen) |
+| 7 | Warum genau 61 Meldungen? | **Nicht ermittelbar.** *Wahrscheinlich, aber nicht belegt:* D8 meldet die Warnung pro eigenem Aufruf. AGP ruft D8 mehrfach auf, u. a. in `dexBuilder…` (je Eingabe bzw. Bucket), `mergeExtDex…`, `mergeProjectDex…` und gegebenenfalls `mergeLibDex…`. Drittlogs zeigen dasselbe Muster: dieselbe Meldung mehrfach hintereinander in `dexBuilder` (stripe-terminal-react-native #66) und zusätzlich in `mergeProjectDex`/`mergeExtDex` (Issue Tracker 225213321). 61 ist dann die Summe der D8-Aufrufe in diesen Tasks, keine feste Zahl pro Build. | **Nicht ermittelbar**; Muster: *Wahrscheinlich, aber nicht belegt* |
+| 8 | Mehrere Module, Varianten oder wiederholte Aufrufe? | *Nachgewiesen:* Die CI baut nur **eine** Variante (`assembleShadeCustomUIDebug`). Beteiligt sind mindestens zwei Module (Hauptmodul mit `namespace com.android.launcher3` und `:IconLoader`) sowie externe Eingaben (`dynamicanimation`, `recyclerview`, `preference` samt transitiven AndroidX-Bibliotheken, `launcher_protos.jar`, `plugin_core.jar` über `customUIImplementation`). *Wahrscheinlich, aber nicht belegt:* Die Zahl der Dexing-Eingaben dieser Konfiguration erklärt Größenordnung und Wiederholung. Eine Aufschlüsselung pro Task ist ohne die Logs mit Task-Kopfzeilen nicht möglich. | Variante/Module: *Nachgewiesen*. Aufschlüsselung: **Nicht ermittelbar** |
+| 9 | Kleinste technische Korrektur? | Siehe Abschnitt „Empfohlene Korrektur“. | *Empfehlung* |
+
+#### Wahrscheinliche Auslösung durch `minSdk 37`
+
+- **Wahrscheinlich, aber nicht belegt:** D8 erhält `--min-api` aus `minSdk` und meldet, dass 37 für diese D8-Version nicht unterstützt ist. Vor AP6 stand `minSdk` auf 24 (bzw. 28), nach AP6 auf 37. Die Meldung wurde im Bericht erst nach AP6 erfasst. Die älteren Logs habe ich nicht gesehen.
+- **Nachgewiesen:** Das Absenken von `minSdk` ist durch die Vorgabe ausgeschlossen (`minSdk 37` verbindlich).
+
+#### Folgen der Meldung
+
+- **Nachgewiesen:** Die Builds #72 bis #81 sind trotz der Meldung erfolgreich, und die App läuft laut Gerätetests auf Android 17 (AP7a und AP8, teilweise).
+- **Nicht ermittelbar:** Ob ein D8 ohne API-37-Kenntnis Dex-Ausgaben mit Einschränkungen erzeugt (z. B. fehlende Desugaring- oder Plattformdaten für API 37). Dazu habe ich keine Quelle.
+
+#### Ermittlungsweg für die exakte D8-Version (ohne Workflow- oder Codeänderung)
+
+- **Wahrscheinlich, aber nicht belegt für das aktuelle Projekt; am 2020er Release-APK aber nachvollzogen:** D8 schreibt in jede DEX-Datei eine Markerzeile mit Version, Modus und `min-api`. In einem Shade-Release-APK aus dem Jahr 2020 steht z. B. `~~D8{"compilation-mode":"release","min-api":24,"version":"1.3.49"}`.
+- **Empfehlung:** Aus der CI-Debug-APK (Artifact `Shade-android17-compat-debug`) mit `unzip -p <apk> classes.dex | strings | grep '~~D8'` die tatsächliche D8-Version und `min-api` auslesen. Das beantwortet Frage 1 verbindlich. Wenn du das APK hier hochlädst, lese ich den Marker aus.
+- **Alternative:** Lokal `gradle buildEnvironment` ausführen und den transitiv aufgelösten `com.android.tools:r8` bzw. die Version von `builder` prüfen.
+- **Zusätzlich nötig für Frage 7:** Aus den vorhandenen Logs die Zeilen mit `"tool":"D8"` pro Task zählen (`> Task :…` davor). Das kann ChatGPT mit seinem Logzugriff tun, ohne Workflowänderung.
+
+#### Empfohlene Korrektur (*Empfehlung*, nicht umgesetzt)
+
+**Option A, kleinster Eingriff (empfohlen als erster Versuch):** Die eingebettete R8/D8-Version von AGP gezielt durch eine API-37-fähige ersetzen, ohne AGP, Gradle oder Architektur zu ändern.
+
+- **Mechanismus:** *Nachgewiesen* (R8-README, Tag `agp-9.5.0-alpha02`): „To override the embedded version with a prebuilt R8 stable or -dev version“ wird `com.android.tools:r8:<version>` in den `buildscript`-Classpath aufgenommen (laut README in `pluginManagement` der `settings.gradle`). Ein Google-Dokument zeigt dasselbe Muster mit klassischem `buildscript`-Block: `classpath 'com.android.tools:r8:8.0.46'` direkt neben `classpath 'com.android.tools.build:gradle:7.4.1'`. Shade nutzt den klassischen `buildscript`-Block mit `apply plugin`, daher passt dieses Muster.
+- **Betroffene Dateien und Werte:** `build.gradle` (Block `buildscript { dependencies { … } }`, Zeilen 1 bis 10): eine zusätzliche Zeile `classpath R8_CLASS_PATH` **vor** `classpath GRADLE_CLASS_PATH`. `gradle.properties`: eine zusätzliche Zeile `R8_CLASS_PATH=com.android.tools:r8:<Version>` im Stil der vorhandenen `GRADLE_CLASS_PATH`. `google()` ist im `buildscript` bereits eingetragen. Der Workflow bleibt unverändert.
+- **Welche Version:** **Nicht ermittelbar.** Kandidat laut Drittquelle: stabile `9.5.x` (D8 9.5.29 diagnosefrei). Ob `com.android.tools:r8:9.5.29` auf Google-Maven existiert und mit AGP 9.1.1 zusammenarbeitet, habe ich **nicht** geprüft. Vor einer Umsetzung zuerst die tatsächlich verfügbaren stabilen Versionen und die D8-Markerangabe (siehe oben) feststellen.
+- **Risiken und Nebenwirkungen:**
+  - *Wahrscheinlich, aber nicht belegt:* AGP und R8 sind eng gekoppelt. Beispiel: AGP 9.2.0 lieferte zunächst `ClassNotFoundException: com.android.tools.r8.RecordTag` und erhielt dafür den Fix 9.2.1 (Issue #504996348). Eine deutlich neuere R8 unter AGP 9.1.1 kann zu Inkompatibilitäten führen.
+  - Die erzeugten DEX-Dateien ändern sich. Das App-Verhalten sollte gleich bleiben, ein Gerätetest-Smoketest (Start, Einstellungen, Back, Widgets) wäre trotzdem nötig.
+  - Bei Verwendung einer `-dev`-Version ginge Reproduzierbarkeit verloren. Nur stabile Versionen verwenden.
+  - `minSdk`, `targetSdk` und `compileSdk` bleiben unverändert.
+- **Erfolgskriterium:** CI-Build grün und die D8-Meldung von 61 auf 0 (oder mindestens deutlich geringer). Auswertung am Log durch ChatGPT, kein Workflow-Eingriff.
+
+**Option B, größerer Eingriff (nicht als Erstes empfohlen):** AGP aktualisieren.
+
+- *Nachgewiesen* (Release-Notes): AGP 9.2.x verlangt mindestens Gradle 9.4.1, AGP 9.3.x mindestens Gradle 9.5.0; der Workflow nutzt Gradle 9.3.1. Ein AGP-Update erzwingt also zusätzlich eine **Workflow-Änderung** (`shade-ci.yml`, Variable `VERSION`) und hat größere Auswirkungen auf die Legacy-DSL (`android.newDsl=false`, `applicationVariants`).
+- **Nicht belegt**, dass 9.2/9.3 die Meldung beseitigen (siehe Frage 5). Aktualisierung weiterer Komponenten ist laut Auftrag zu vermeiden.
+
+**Option C: nichts ändern.** Die Builds sind grün und die App läuft. Der Nutzen der Korrektur ist offen, solange unbekannt ist, ob die Meldung Folgen für die DEX-Ausgabe hat.
+
+**Nicht empfohlen:** `minSdk` senken, Warnungen als Fehler behandeln, `--warning-mode` oder Workflow ändern, nur um Details zu sehen.
+
+#### Gesicherte Erkenntnisse
+
+1. *Nachgewiesen:* AGP 9.1.1 (offiziell „April 2026“) unterstützt laut Google Android API 37.0 und niedriger, mit Gradle ≥ 9.3.1, SDK Build Tools 36.0.0 und JDK 17. Das passt zu CI und `BUILD_TOOLS_VERSION=36.0.0`.
+2. *Nachgewiesen:* R8/D8 stammen in unserem Build aus AGP (eingebettet in `builder.jar`), nicht aus einer Projektabhängigkeit.
+3. *Nachgewiesen:* Das Projekt deklariert keine D8/R8-Version.
+4. *Nachgewiesen:* Es wird nur eine Variante gebaut, die Builds sind trotz der Meldung grün.
+5. *Nachgewiesen:* Es gibt einen read-only Weg, die tatsächliche D8-Version und `min-api` aus dem APK zu lesen (Marker in `classes.dex`, an einem 2020er APK demonstriert).
+
+#### Offene Fragen
+
+1. Tatsächlich verwendete D8-Version in Build #80/#81 (Frage 1).
+2. D8-Version in AGP 9.1.1 und in 9.2/9.3/9.4 (Fragen 3 und 5).
+3. Erste D8-Version, die `min-api 37` ohne Warnung akzeptiert (Frage 4).
+4. Aufschlüsselung der 61 Meldungen nach Task (Fragen 7 und 8).
+5. Ob die Meldung Auswirkungen auf die DEX-Ausgabe hat.
+6. Ob eine passende `com.android.tools:r8`-Version auf Google-Maven verfügbar und mit AGP 9.1.1 verträglich ist.
+
+#### Quellen
+
+- AGP 9.1.1 Release Notes („Android Gradle plugin 9.1.1 (April 2026)“), Abschnitt „Compatibility“: <https://developer.android.com/build/releases/agp-9-1-0-release-notes>. Seitenstand je Sprachfassung zwischen 2026-06-06 und 2026-07-04.
+- AGP 9.2.0 Release Notes („April 2026“, Seitenstand 2026-12-03 UTC), „maximum API level … 37.0“, Gradle min 9.4.1, Fix 9.2.1 (Issue #504996348): <https://developer.android.com/build/releases/past-releases/agp-9-2-0-release-notes>. Eine ältere Fassung derselben Seite nannte „36.1“; maßgeblich ist die aktuelle.
+- AGP 9.3.0 Release Notes („July 2026“), „maximum API level … 37“, Gradle min 9.5.0, Fixed Issues mit „D8 9.2.14“ (#558810278) und „Duplicate mapping with R8 9.1“: <https://developer.android.com/build/releases/agp-9-3-0-release-notes>
+- R8-README (Override der eingebetteten R8, Tag `agp-9.5.0-alpha02`): <https://r8.googlesource.com/r8/+/refs/tags/agp-9.5.0-alpha02>. R8-README (AGP bringt R8 in `builder.jar` mit): <https://r8.googlesource.com/r8/+/fd1663fa865c1c779ffaa7cebe59829cee790145/README.md>
+- Google-Dokument mit `classpath 'com.android.tools:r8:8.0.46'` im klassischen `buildscript`-Block: <https://developers.google.com/maps/documentation/mobility/driver-sdk/on-demand/android/migration-guide-v5>
+- Google Issue Tracker 225213321 (gleiche Meldung bei API 31, in `dexBuilder`, `mergeProjectDex`, `mergeExtDex`): <https://issuetracker.google.com/issues/225213321>
+- GitHub-Issue stripe-terminal-react-native #66 (mehrfache Meldung in `:app:dexBuilderDebug`): <https://github.com/stripe/stripe-terminal-react-native/issues/66>
+- Drittquelle (nicht von Google): GitHub-PR kieranlittle667/sim-ringtones #5 (Build Tools 37.0.0 mit „D8 9.2.4-dev“ warnt, Standalone-D8 „9.5.29“ nicht): <https://github.com/kieranlittle667/sim-ringtones/pull/5>
+
+#### Nächster Schritt (*Empfehlung*)
+
+1. Exakte D8-Version aus dem APK-Marker bestimmen (APK hier hochladen oder lokal ausführen) und die Meldungen pro Task aus dem vorhandenen Log zählen (ChatGPT).
+2. Danach eigenes, freizugebendes Arbeitspaket für Option A mit einem CI-Lauf.
+3. Keine Umsetzung ohne diese Freigabe.
