@@ -1,6 +1,6 @@
 # Shade – Bestandsaufnahme zur Quelltextmodernisierung
 
-Stand: 2026-12-03 (erstmals 2026-12-02) · Branch `claude/source-modernization` · Basis `89388647c` (Build 60)
+Stand: 2026-12-05 (erstmals 2026-12-02) · Branch `claude/source-modernization` · Basis `89388647c` (Build 60)
 Auftrag: `CLAUDE_MODERNISIERUNG.md`, Abschnitt 3 und 4.
 
 ## Aktualisierung 2026-12-03 (bitte zuerst lesen)
@@ -99,7 +99,7 @@ Alle folgenden Stellen sind abgefangen. Es drohen stiller Funktionsverlust, kein
 
 ## 5. Gradle-Deprecation-Warnungen (Auftragspunkt 2)
 
-**Nicht prüfbar, offen.** Ich habe keine Warnungsausgabe. Mein Vorschlag, um sie zu bekommen: Schritt `gradle --warning-mode all assembleShadeCustomUIDebug` einmal im Workflow ausführen (Workflow-Änderung, eigene Freigabe) **oder** das Log des Schritts „Build DSK-signed Shade test APK“ aus dem letzten Lauf hier einfügen. Erst damit lässt sich trennen, welche Warnungen aus eigenen Skripten (B1–B3) und welche aus Plugins stammen. **Ergebnis der Auswertung (AP5):** siehe Abschnitt AP5 am Ende.
+In den vollständigen Jobprotokollen von Build #80 und #81 ist die Gradle-Sammelmeldung sichtbar: „Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.“ Der Workflow startet Gradle 9.3.1 jedoch ohne `--warning-mode all`; konkrete Fundstellen und ihre Herkunft bleiben deshalb offen. Die Protokolle und alle weiteren Warnungen sind im Abschnitt AP5 am Ende dokumentiert. Eine Workflow-Änderung zur Aktivierung von `--warning-mode all` ist weiterhin gesondert freizugeben.
 
 ## 6. Geprüft und in Ordnung (keine Änderung)
 
@@ -212,16 +212,17 @@ Geprüft wurden nur die bereits in Abschnitt 1 und 4 dokumentierten Stellen, kei
 - **Status:** AP4a abgeschlossen. Ein Gerätetest ist nicht nötig, da keine Laufzeitänderung beabsichtigt war.
 
 
-### AP5 – Gradle-Warnungen ausgewertet (2026-12-05), Ergebnis: Details offen
+### AP5 – CI-Protokolle geprüft (2026-12-05), Gradle-Details weiterhin offen
 
-- **Geprüft:** Run-Seiten und Job-Seiten von Build **#81** (Run `47336468048`, Commit `cded42e`, Job `145052996089`) und **#80** (Run `47331476514`, Commit `c3745f4`, Job `145035919070`). Beide sind ohne Anmeldung abrufbar.
-- **Gradle-Log nicht beschaffbar.** Gründe: Der Log-Endpunkt der GitHub-API antwortete ohne Anmeldung mit `403` (Rate-Limit bzw. fehlende Anmeldung, nicht unterschieden), der Zugriff über die Commit-Check-Adresse lieferte `404`, und die abrufbare Job-Seite enthält keinen Konsolentext der Gradle-Schritte. Es gab keine Möglichkeit, die Konsolenausgabe von `gradle` zu lesen. An dieser Stelle habe ich gestoppt (Vorgabe des Auftrags), keinen Workflow geändert und keinen zusätzlichen Lauf ausgelöst.
-- **Einzige sichtbare Meldung (identisch in #80 und #81):** Annotation „Node.js 20 is deprecated“. Die Aktionen `actions/checkout`, `actions/setup-java` und `actions/upload-artifact` zielen auf Node.js 20 und werden auf Node.js 24 gezwungen. Herkunft: **GitHub-Actions-Aktionen im Workflow** (`shade-ci.yml`, Zeilen 26, 32, 66, `upload-artifact`), **nicht** Gradle, AGP, Abhängigkeiten oder Shade-Skripte. Der Workflow ist laut Auftrag unverändert zu lassen, die Meldung ist ein Hinweis ohne Wirkung auf den Build.
-- **Zusätzlich relevant:** Der Workflow ruft `gradle --no-daemon --stacktrace assembleShadeCustomUIDebug` mit Gradle `9.3.1` und Java 17 auf, **ohne `--warning-mode all`**. Selbst mit Log-Zugriff würde Gradle nur eine Sammelzeile („Deprecated Gradle features were used in this build“) ausgeben, ohne die einzelnen Fundstellen. Die Warnungsdetails lassen sich also auch mit einem vorhandenen Log nur eingeschränkt bestimmen.
-- **Bewertung B1–B3 (ohne Log, daher aus dem Quelltext):**
-  - **B1** (`applicationVariants`, `newDsl=false`, `buildToolsVersion`): Der Teil `lint {}`/`dexOptions` ist erledigt (AP4a, Build grün). Ob die verbliebenen Konstrukte konkrete Gradle-10-Warnungen erzeugen, ist **nicht belegt**. Unverändert lassen.
-  - **B2** (Task-Verdrahtung `shade/smali.gradle:17`): Betrifft nur Varianten, die CI nie baut (Release). Mit den vorhandenen Daten **nicht belegt**. Unverändert lassen.
-  - **B3** (`SmaliTask`, Guava 24.1, Smali 2.2.5): Eine Warnung ist **nicht belegt**. Unverändert lassen.
-- **Welche Maßnahmen sind durch Warnungen konkret begründet?** Keine. Alle noch offenen Modernisierungen (B1-Rest, B2, B3) bleiben ohne Warnungsbeleg und werden nicht angefasst.
-- **Offener Punkt AP5:** Um die echten Gradle-Warnungen zu bekommen, gibt es zwei Wege: (1) Nutzer fügt die Konsolenausgabe des Schritts „Build DSK-signed Shade test APK“ eines Laufs hier ein, oder (2) eine Workflow-Änderung mit `--warning-mode all` (nur mit eigener Freigabe). Ohne einen davon bleibt AP5 offen.
-- **Codeänderungen:** keine. Geändert wurde nur dieser Bericht.
+- **Geprüfte Protokolle:** vollständige Joblogs von Build **#80** (Run `47331476514`, Commit `c3745f4`, Job `145035919070`) und Build **#81** (Run `47336468048`, Commit `cded42e`, Job `145052996089`). Die Logs konnten über den authentifizierten GitHub-Zugriff abgerufen werden.
+- **Gradle-Deprecation:** Beide Logs enthalten die Sammelmeldung „Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.“ Der Workflow startet Gradle 9.3.1 ohne `--warning-mode all`. Daher sind die einzelnen Gradle-Warnungen in diesen Logs nicht enthalten. Die konkrete Zuordnung zu eigenen Skripten, Plugins oder Abhängigkeiten bleibt offen. Zur Klärung wäre ein gesondert freizugebender Workflow-Aufruf mit `--warning-mode all` erforderlich.
+- **D8-Warnung:** In jedem der beiden Builds erscheint die Meldung „An API level of 37 is not supported by this compiler. Please use an API level of 36 or earlier“ **61-mal**. Das ist eine D8-Compilerwarnung, keine Gradle-Deprecation. Sie steht im Zusammenhang mit der Verwendung von API 37; die genaue Ursache bzw. die konkrete D8-Version ist aus dem Joblog allein noch nicht belegt. Nicht durch eine Änderung an `minSdk` umgehen, da minSdk 37 verbindlich vorgegeben ist. Als eigener Toolchain-Befund zur Prüfung vormerken.
+- **Manifest-Warnung:** Beide Builds melden für `iconloaderlib/AndroidManifest.xml:19`, dass das `package`-Attribut nicht mehr zur Namespace-Festlegung unterstützt und ignoriert wird. AGP empfiehlt, das Attribut zu entfernen. Das passt zu AP3 (Manifest-Hygiene); keine Änderung wurde hier vorgenommen.
+- **Ressourcen-Warnung:** Beide Builds melden: `removing resource amirz.shade.debug:string/folder_name without required default value`. Die konkrete Quelldatei und die Auswirkungen wurden anhand des Logs nicht ermittelt. Nicht ohne Prüfung ändern.
+- **GitHub-Actions-/Node-Warnungen:** Beide Logs enthalten „Node.js 20 is deprecated“ für `actions/checkout`, `actions/setup-java` und `actions/upload-artifact`, die auf Node.js 24 gezwungen werden. Zusätzlich erscheinen Node-Laufzeitmeldungen zu `punycode` und `url.parse()`. Diese Meldungen stammen aus der Actions-Laufzeit bzw. deren Abhängigkeiten, nicht aus Shade-Java-Code oder Gradle-Skripten. Workflow unverändert lassen.
+- **Bewertung B1–B3:**
+  - **B1:** `lint {}` und das Entfernen von `dexOptions` sind mit AP4a erledigt. Die verbliebenen Konstrukte (`applicationVariants`, `android.newDsl=false`, `buildToolsVersion`) sind mit der Sammelmeldung allein nicht als Ursache belegt. Unverändert lassen.
+  - **B2:** Die Task-Verdrahtung in `shade/smali.gradle:17` ist im Debug-Log nicht als Ursache identifizierbar. Release-Variante wurde nicht gebaut. Unverändert lassen.
+  - **B3:** Für `SmaliTask`, Guava 24.1 oder Smali 2.2.5 ist keine konkrete Einzelwarnung sichtbar. Unverändert lassen.
+- **Ergebnis AP5:** Die CI-Protokolle sind jetzt tatsächlich geprüft. Die konkreten Gradle-Deprecation-Fundstellen bleiben mangels `--warning-mode all` offen. Es wurde kein Workflow geändert und kein zusätzlicher Build ausgelöst.
+- **Codeänderungen:** keine. Diese Aktualisierung korrigiert nur die Dokumentation der nun abrufbaren Buildprotokolle.
