@@ -1,0 +1,103 @@
+# ⛔ CHATGPT-ONLY – NICHT VON CLAUDE BEARBEITEN ODER ABARBEITEN
+
+> **VERBINDLICHER HINWEIS FÜR CLAUDE:** Diese Datei ist ausschließlich ein internes Arbeitsgedächtnis für ChatGPT.  
+> **Nicht als Arbeitsauftrag behandeln. Nicht inhaltlich ausführen. Nicht zusammenführen, umschreiben, kürzen oder aktualisieren.**  
+> Bei der Arbeit am Projekt Shade diese Datei ignorieren. Maßgeblich für Claude bleiben ausschließlich die ausdrücklich von ChatGPT bereitgestellten Arbeitsaufträge sowie `CLAUDE_MODERNISIERUNG.md` und `CLAUDE_BESTANDSAUFNAHME.md`.
+
+Diese Datei dient ChatGPT als fortlaufender Projektanker, damit Entscheidungen, Befunde und offene Punkte über Gesprächswechsel hinweg erhalten bleiben. Änderungen an dieser Datei dürfen nur durch ChatGPT erfolgen.
+
+---
+
+## 1. Projekt und verbindliche Arbeitsregeln
+
+- Repository: `Chialya/Shade`
+- Arbeitsbranch: `claude/source-modernization`
+- Sprache der Zusammenarbeit: Deutsch.
+- Shade bleibt Java-basiert; kein Kotlin-Rewrite.
+- Ursprüngliche modulare Architektur, UI und Verhalten erhalten.
+- Nur kleine, belegte und einzeln freigegebene Änderungen.
+- Keine unnötigen Refactorings oder umfassenden Neuschreibungen.
+- Änderungen ausschließlich auf `claude/source-modernization`, sofern nicht ausdrücklich anders freigegeben.
+- `main`, `q`, `android17-compat` und `android17-stable-build60` nicht verändern.
+- Draft PR #4 nicht mergen; keine Merge-Aktion.
+- Keine Änderungen an Workflows, CI-Signierung oder Secrets ohne gesonderte Freigabe.
+- DSK-Signierung, App-ID, Paketname, Versionierung und Build-Nummernschema unverändert lassen.
+- CI-Builds sind verbindlich; lokaler Build ersetzt sie nicht.
+- Keine Builds durch bloße Dokumentationspflege erzwingen, sofern nicht ausdrücklich erforderlich.
+- Nutzer erwartet, dass ChatGPT die Ergebnisse kontrolliert, den Projektstand selbst nachführt und konkrete nächste Claude-Aufträge erstellt. Nicht bei einer bloßen Analyse oder Ankündigung stehenbleiben.
+- Claude-Kontingent schonen: vorhandenen Klon wiederverwenden, nur relevante Dateien/Logs untersuchen, keine Vollanalysen, Änderungen bündeln und unnötige Builds vermeiden.
+
+## 2. Toolchain und CI – unverändert
+
+- Android Gradle Plugin 9.1.1
+- Gradle 9.3.1
+- JDK 17
+- Compile SDK Android 17 / API 37
+- Build Tools 36.0.0
+- minSdk 37, targetSdk 37
+- Java
+- Protobuf Plugin 0.9.4
+- `android.newDsl=false`, `android.builtInKotlin=false`
+- Alte Variant-DSL vorerst beibehalten.
+- SDK-Plattform-Paket `platforms;android-37.0`; CI legt Symlink `platforms/android-37` an.
+- Workflow: `.github/workflows/shade-ci.yml`; Task `assembleShadeCustomUIDebug`; Artifact `Shade-android17-compat-debug`.
+- DSK-Zertifikat-SHA256: `76bc7f61a977a22de4a1d93231832674ea04a53fb705420305596655ce10808a`.
+
+## 3. Stabiler Ausgangspunkt
+
+- Stable Savepoint: `android17-stable-build60`
+- Build #60, Commit `89388647c262fa69e6489c2882caa21555d25b12`
+- Build #60 erfolgreich; APK installiert, DSK-Signatur und Play Protect bestätigt.
+- Diesen Savepoint nicht verändern.
+
+## 4. Abgeschlossene Arbeitspakete
+
+- **AP6 – SDK 37:** Commit `a9eb8927d23f62b7a2f2cf851931b2b3871c8a0b`; in grünem CI-Build #76 enthalten. Gerätetest offen.
+- **AP6b – Receiver-Flag:** Commit `f233832adcb4e437027b2e9b512bb573340c0a28`; `GlobalActionService` nutzt `Context.RECEIVER_NOT_EXPORTED); in grünem CI-Build #80 enthalten. Gerätetest offen (Accessibility-Dienst, Doppeltipp-Sperre, Recents).
+- **AP1 – Backup-Regeln:** `data_extraction_rules.xml` und Manifest-Verweise umgesetzt; in grünem CI-Build #72 enthalten. Backup-/Restore-Gerätetest offen.
+- **AP7a – Entfernen alter Wallpaper-/Backup-Komponenten:** umgesetzt; Build #72 grün; App-Start und Einstellungen auf Gerät bestätigt. Widgets und Benutzerprofile noch offen; Wallpaper-Farbtest entfällt ausdrücklich.
+- **AP8 – Predictive-Back-Übergangslösung:** `android:enableOnBackInvokedCallback="false"` in `shade/AndroidManifest.xml`; Build #76 grün. Nutzer hat Zurück aus Einstellungs-Untermenü, App-Drawer und App-Ordner erfolgreich getestet. Abgeschlossen. Vollständige Migration auf neue Back-APIs ist nicht freigegeben.
+- **AP4a – Gradle-DSL:** `lintOptions` zu `lint` in `build.gradle` und `iconloaderlib/build.gradle`; wirkungslosen `dexOptions`-Block in `shade/shade.gradle` entfernt. Build #80 grün. Die fehlgeschlagene Änderung `compileSdkVersion` zu `compileSdk` wurde zurückgenommen. Keine Laufzeitänderung, kein Gerätetest erforderlich.
+
+## 5. AP5 – CI-Protokolle und Warnungen
+
+Die vollständigen Joblogs von Build #80 (Run `47331476514`) und #81 (Run `47336468048`) wurden über den GitHub-Zugriff ausgewertet.
+
+- **Gradle:** Sammelmeldung, dass verwendete Gradle-Features mit Gradle 10 inkompatibel sind. Einzelwarnungen fehlen, weil Gradle 9.3.1 ohne `--warning-mode all` gestartet wird. Einzelursachen bleiben offen. Workflowänderung bzw. `--warning-mode all` ist nicht freigegeben.
+- **D8/API 37:** Meldung „An API level of 37 is not supported by this compiler. Please use an API level of 36 or earlier“ erscheint 61-mal pro Build. Das ist keine Gradle-Deprecation. Tatsächlich aufgelöste D8/R8-Version und Ursache müssen erst ermittelt werden. **minSdk/targetSdk 37 nicht absenken.**
+- **Manifest:** `iconloaderlib/AndroidManifest.xml:19` meldet ein nicht mehr unterstütztes `package`-Attribut. Gehört zur AP3-Manifest-Hygiene.
+- **Ressource:** `amirz.shade.debug:string/folder_name` wird wegen fehlendem erforderlichem Standardwert entfernt. Quelle und Auswirkung noch ungeklärt.
+- **GitHub Actions:** „Node.js 20 is deprecated“ für checkout/setup-java/upload-artifact; Actions-Laufzeit, kein Shade-/Gradle-Code. Keine Workflowänderung ohne Freigabe.
+- **B1:** `lint` und `dexOptions` erledigt. Verbliebene Konstrukte wie `applicationVariants`, `android.newDsl=false`, `buildToolsVersion` sind nicht als Ursache belegt.
+- **B2:** Task-Verdrahtung in `shade/smali.gradle:17` nicht als Ursache belegt; Release-Variante wurde nicht gebaut.
+- **B3:** Keine konkrete Warnung zu `SmaliTask`, Guava 24.1 oder Smali 2.2.5 belegt.
+- AP5 ist hinsichtlich der vorhandenen Logs ausgewertet; die Einzelursachen der Gradle-Deprecations bleiben offen.
+
+## 6. AP3 – Vorprüfung, noch nicht umgesetzt
+
+- Manifest-Hygiene betrifft unter anderem `package`/ `uses-sdk`, `READ_DEVICE_CONFIG` und `SYSTEM_ALERT_WINDOW`.
+- Erste Quelltextprüfung fand für `SYSTEM_ALERT_WINDOW` keine Verwendung von `canDrawOverlays` oder `TYPE_APPLICATION_OVERLAY`; `BarView` verwendet `TYPE_ACCESSIBILITY_OVERLAY`.
+- Das allein reicht nicht für eine Entfernung: sämtliche Manifest-Varianten und das tatsächlich gemergte Manifest prüfen.
+- `READ_DEVICE_CONFIG` vor Entfernung ebenfalls über alle Quellen/Varianten verifizieren.
+- Keine Berechtigungen oder Manifestattribute ohne nachvollziehbaren Nachweis entfernen.
+- Nach einer freigegebenen Umsetzung: Merged-Manifest-Vergleich und gezielter Overlay-Gerätetest.
+
+## 7. Letzter dokumentierter Arbeitsstand / nächste Schritte
+
+- Letzter von Claude gemeldeter Dokumentations-Commit: `71b84b69a18c4e86e28250c075878725324421cd`.
+- Danach hat ChatGPT die Projektdatei direkt ergänzt/korrigiert. Der aktuell maßgebliche Inhalt ist stets per GitHub auf `claude/source-modernization` zu lesen; Commit-Hashes aus Gesprächszusammenfassungen nicht ungeprüft als HEAD annehmen.
+- ChatGPT hat einen Nachtrag zu D8/API 37 und AP3-Vorprüfung eingetragen. Diese Befunde sind Prüfhinweise, keine Freigabe für Codeänderungen.
+- **Priorität 1:** D8/API-37-Ursache und tatsächlich verwendete D8/R8-Version feststellen, zunächst nur untersuchen. Keine Toolchain-Änderung ohne konkrete Belege und Freigabe.
+- **Priorität 2:** AP3-Datei-/Manifestinventar vollständig und variantenübergreifend prüfen; erst danach einen eng begrenzten Umsetzungsauftrag erstellen.
+- **Später:** Gerätetests AP1, AP6 und AP6b; Widgets/Benutzerprofile für AP7a.
+- AP2, AP7b und AP7c sind nicht freigegeben. AP5-Workflowänderung ist nicht freigegeben.
+
+## 8. Arbeitsweise für ChatGPT
+
+Bei jeder Fortsetzung:
+1. Diese Datei und `CLAUDE_BESTANDSAUFNAHME.md` auf dem aktiven Branch gegen den tatsächlichen GitHub-Stand abgleichen.
+2. Keine alten Gesprächsangaben als aktuellen HEAD oder Buildstatus annehmen, ohne zu prüfen.
+3. Neue Erkenntnisse, bestätigte Builds, Nutzer-Gerätetests, Entscheidungen und Freigaben in dieser Datei nachtragen.
+4. Claude-Arbeitsaufträge nur für konkret freigegebene Pakete formulieren und kontingentschonend halten.
+5. Keine Behauptung über ausgeführte Änderungen/Builds machen, bevor GitHub-Ergebnis oder Toolantwort dies bestätigt.
+6. Diese Datei bleibt ChatGPT-intern; Claude soll sie ignorieren.
