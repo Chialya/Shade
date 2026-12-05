@@ -101,3 +101,58 @@ Bei jeder Fortsetzung:
 4. Claude-Arbeitsaufträge nur für konkret freigegebene Pakete formulieren und kontingentschonend halten.
 5. Keine Behauptung über ausgeführte Änderungen/Builds machen, bevor GitHub-Ergebnis oder Toolantwort dies bestätigt.
 6. Diese Datei bleibt ChatGPT-intern; Claude soll sie ignorieren.
+
+
+## 9. AP9 – unabhängige Nachprüfung durch ChatGPT (2026-12-05)
+
+### Claude-Bericht / Commitprüfung
+- Claude-Dokumentationscommit: `d86cae786eef28796c820be7cdcb6b55c6fbe38f`.
+- GitHub-Commitdiff geprüft: **einzige geänderte Datei ist `CLAUDE_BESTANDSAUFNAHME.md`**. Keine Code-, Gradle-, Manifest-, Ressourcen- oder Workflowänderung.
+- Aktueller Blob von `CLAUDE_BESTANDSAUFNAHME.md` nach Claude-Commit: `aa62fe8bc5a4131a245f7bfd2b85489328b6f048`.
+- AP9-Bericht wurde gelesen. Die Aussage, dass D8-Version und Ursache nicht ermittelbar seien, war aus Claudes Zugriffsbeschränkung heraus korrekt; ChatGPT konnte diese Lücke anschließend mit dem vorhandenen GitHub-Artefakt schließen.
+
+### Tatsächlich verwendete D8-Version – jetzt nachgewiesen
+- GitHub Actions Build #81, Run `47336468048`, Artifact-ID `15840083973`, APK `Shade-android17-compat-debug.apk`.
+- APK wurde heruntergeladen und entpackt. Versionsmarker aus `classes.dex` sowie allen weiteren DEX-Dateien:
+  `~~D8{"backend":"dex","compilation-mode":"debug","has-checksums":true,"min-api":37,"version":"9.1.31"}`
+- **Nachgewiesen:** tatsächlich verwendetes D8 ist **9.1.31**; tatsächlich verwendetes `min-api` ist **37**. Alle 20 DEX-Dateien enthalten denselben Marker.
+- Die R8-Tagseite weist Version 9.1.31 als Release vom 18. März 2026 aus: https://r8.googlesource.com/r8/+/refs/tags/9.1.31
+- Der D8/R8-Upstream-Commit `e2b5855c934224889762e8de0515c43102d9d695` trägt die ausdrückliche Commit-Nachricht **„Add support for API level 37“** und stammt vom 31. März 2026: https://r8.googlesource.com/r8/+/e2b5855c934224889762e8de0515c43102d9d695
+- **Schlussfolgerung:** Die in Shade enthaltene D8-Version 9.1.31 liegt zeitlich vor dem dokumentierten Upstream-Commit zur API-37-Unterstützung. Das ist eine starke, konkrete Erklärung für die Warnung. Noch nicht nachgewiesen ist, welche erste stabile R8-Version diesen Commit enthält und mit AGP 9.1.1 kompatibel ist.
+
+### 61 Warnungen – jetzt nach Task aufgeschlüsselt
+Die vollständigen Joblogs wurden erneut über GitHub geladen und ausgewertet:
+- Build #80, Run `47331476514`, Job `145035919070`: exakt 61 D8-Warnungen.
+- Build #81, Run `47336468048`, Job `145052996089`: exakt 61 D8-Warnungen.
+- Beide Builds haben dieselbe Verteilung:
+
+| Gradle-Task | D8-Warnungen |
+|---|---:|
+| `:desugarShadeCustomUIDebugFileDependencies` | 6 |
+| `:mergeExtDexShadeCustomUIDebug` | 32 |
+| `:mergeLibDexShadeCustomUIDebug` | 3 |
+| `:dexBuilderShadeCustomUIDebug` | 4 |
+| `:mergeProjectDexShadeCustomUIDebug` | 16 |
+| **Gesamt** | **61** |
+
+- **Nachgewiesen:** Es wird in diesen CI-Läufen nur die Variante `assembleShadeCustomUIDebug` gebaut. Die 61 Warnungen entstehen durch wiederholte D8-Aufrufe innerhalb mehrerer Dexing-/Desugaring-Tasks, nicht durch 61 verschiedene Build-Varianten.
+- Die identische Task-Verteilung in #80 und #81 bestätigt, dass das reproduzierbar ist.
+
+### Offizielle AGP-Kompatibilität richtig einordnen
+- Google nennt für AGP 9.1.1 ausdrücklich Unterstützung bis Android API 37.0; Mindest-Gradle 9.3.1, SDK Build Tools 36.0.0, JDK 17: https://developer.android.com/build/releases/agp-9-1-0-release-notes
+- Das bestätigt die grundsätzliche AGP-/compileSdk-Kompatibilität. Es hebt die konkrete D8-Warnung nicht auf: AGP 9.1.1 verwendet hier nachweislich D8 9.1.31, dessen Upstream-Version vor dem dokumentierten API-37-Support-Commit liegt.
+- Der Upstream-Commit vom 31. März 2026 ist ein belastbarer Hinweis auf die Ursache, aber noch kein Nachweis der ersten stabilen, mit AGP 9.1.1 kompatiblen D8-Version.
+
+### Bewertung der von Claude vorgeschlagenen R8-Übersteuerung
+- R8 dokumentiert grundsätzlich das Überschreiben der in AGP eingebetteten Version: https://r8.googlesource.com/r8/+/refs/tags/9.1.31
+- Die aktuelle R8-README beschreibt den Mechanismus über `pluginManagement { buildscript { ... dependencies { classpath("com.android.tools:r8:<version>") } } }` in `settings.gradle(.kts)`. Claude nennt zusätzlich einen klassischen `buildscript`-Classpath-Ansatz in `build.gradle`; dessen konkrete Verträglichkeit mit diesem Projekt/AGP 9.1.1 muss vor einer Umsetzung geprüft werden.
+- **Noch nicht freigegeben:** keine R8-Version festlegen oder eintragen. Erst ermitteln, welche stabile Version den API-37-Support-Commit enthält, ob das Artefakt verfügbar ist und ob diese Version mit AGP 9.1.1 kompatibel ist.
+- Keine automatische Empfehlung, AGP zu aktualisieren: AGP 9.2+ erfordert laut Google eine neuere Gradle-Version als die derzeit verwendete 9.3.1; das würde eine zusätzliche Workflow-/Wrapper-Änderung bedeuten.
+- Keine Absenkung von minSdk/targetSdk/compileSdk 37.
+
+### Nächster Schritt
+1. Die erste stabile R8-Version ermitteln, die den API-37-Support-Commit enthält.
+2. Prüfen, ob diese Version als stabiles `com.android.tools:r8`-Artefakt verfügbar ist und ob sie zu AGP 9.1.1 passt.
+3. Den konkreten Override-Mechanismus anhand des aktuellen `settings.gradle` und `build.gradle` des Shade-Repos prüfen.
+4. Erst danach eine eng begrenzte Änderung zur ausdrücklichen Freigabe vorlegen. Bis dahin keinerlei Projektdatei außer dieser ChatGPT-internen Gedächtnisdatei ändern.
+
