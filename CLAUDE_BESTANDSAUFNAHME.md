@@ -48,10 +48,10 @@ Auftrag: `CLAUDE_MODERNISIERUNG.md`, Abschnitt 3 und 4.
 
 ## 0. Grenzen dieser Prüfung
 
-- **Kein Build und kein Gerätetest möglich.** In meiner Umgebung fehlen das Android-SDK 37 und Zugriff auf Google-Maven. Alle Laufzeitaussagen sind daher **offen**, solange sie nicht ausdrücklich belegt sind.
-- **Gradle-Warnungen nicht prüfbar.** Es liegt kein CI-Log vor. Welche Deprecation-Warnungen aus dem Projekt und welche aus Plugins stammen, ist **offen** (siehe Abschnitt 5).
+- **Lokaler Build nicht möglich.** In der Claude-Arbeitsumgebung fehlen das Android-SDK 37 und Zugriff auf Google-Maven. CI-Builds und deren Protokolle wurden später über den GitHub-Zugriff geprüft; siehe AP5 am Ende.
+- **Gradle-Deprecations:** Die Jobprotokolle von Build #80 und #81 wurden inzwischen ausgewertet. Sichtbar ist die Sammelmeldung zur Gradle-10-Kompatibilität, aber keine Einzelwarnung, da `--warning-mode all` fehlt. Die Einzelursachen bleiben offen (siehe Abschnitt 5 und AP5 am Ende).
 - **Statische Prüfung:** Quelltext, Manifeste, Gradle-Dateien, Diff `6293fcc..89388647c` und ein Klassenabgleich aller `android.*`-Imports der Shade-Source-Sets gegen das öffentliche SDK 36 (SDK 37 lag mir nicht vor).
-- **CI-Hinweis:** `.github/workflows/shade-ci.yml` startet nur bei Push auf `android17-compat` oder per `workflow_dispatch`. Für meinen Branch gibt es einen CI-Nachweis nur, wenn du den Workflow manuell auf `claude/source-modernization` startest. Er baut ausschließlich `assembleShadeCustomUIDebug`.
+- **CI-Hinweis (historischer Stand):** Der Workflow wurde inzwischen so verwendet, dass Builds für `claude/source-modernization` vorliegen. Er baut weiterhin ausschließlich `assembleShadeCustomUIDebug`; die in AP5 dokumentierten Runs #80 und #81 wurden ausgewertet.
 
 ## 1. Nachweislich fehlerhaft oder inkompatibel
 
@@ -127,7 +127,7 @@ Ich hatte empfohlen, Quickstep, Go, AOSP-Varianten, Tests und `SecondaryDisplayL
 | **AP2** | Proto-Task-Abhängigkeit variantenunabhängig machen (B2) | `shade/smali.gradle:17` | mittel | Braucht Release-Build in CI (Workflow-Freigabe) |
 | **AP3** | Manifest-Hygiene ohne Verhaltensänderung: `uses-sdk`/`package`, `READ_DEVICE_CONFIG`, `SYSTEM_ALERT_WINDOW` (B6, B7) | `AndroidManifest.xml`, `shade/AndroidManifest.xml`, `AndroidManifest-common.xml`, `iconloaderlib/AndroidManifest.xml` | niedrig | Merged-Manifest-Vergleich; Gesten-Overlay auf dem Gerät |
 | **AP4** *(AP4a abgeschlossen: `f819cc2` + Korrektur `c3745f4`, CI #80 erfolgreich)* | Einfache DSL-Ersetzungen und Jetifier (B1, B5). **AP4a umgesetzt:** `lint {}` statt `lintOptions` (beide Dateien), `dexOptions` entfernt. **`compileSdk` wurde zurückgenommen** (siehe Abschnitt AP4a). Jetifier-Entfernung und alles Weitere sind **nicht** Teil von AP4a und weiter offen. | `build.gradle`, `iconloaderlib/build.gradle`, `shade/shade.gradle`, `gradle.properties` | niedrig | CI #80 erfolgreich, siehe Abschnitt AP4a am Ende |
-| **AP5** | Warnungs-Log beschaffen (Abschnitt 5), danach über B1-Rest/B3 entscheiden | Workflow (Freigabe) oder Log | – | – |
+| **AP5** | Gradle-Warnungen auswerten und Toolchain-/Manifestwarnungen dokumentieren | CI-Joblogs #80/#81 | – | **Teilweise ausgewertet:** Gradle-Einzelwarnungen bleiben ohne `--warning-mode all` offen; D8/API-37-Warnung, Manifest- und Ressourcenwarnung dokumentiert (siehe AP5 am Ende). Keine Code-/Workflowänderung. |
 
 Stand: AP1, AP6, AP6b, AP7a, AP8 und AP4a sind abgeschlossen (CI grün: #72, #76, #80). AP5 ist der aktuelle Arbeitsschritt. Offen sind die Gerätetests für AP1, AP6 und AP6b sowie die Pakete AP2, AP3, AP4 (Jetifier), AP7b und AP7c, jeweils nur mit Einzelfreigabe und einem CI-Lauf dazwischen. Ich kann lokal nicht bauen, daher ist jeder Schritt klein zu halten.
 
@@ -137,8 +137,8 @@ Die Laufzeitfragen (Abschnitt 4) brauchen zuerst einen Gerätetest und erzeugen 
 
 ### Noch offene technische Entscheidungen
 
-1. **Predictive Back:** zuerst per Manifest abschalten und später umbauen, oder gleich auf `OnBackInvokedCallback` umbauen?
-2. **Edge-to-Edge:** Falls die Einstellungsscreens dadurch sichtbar verschoben werden, ist eine Designänderung unvermeidbar. Vor einer solchen Designänderung ist eine separate Freigabe erforderlich.
+1. **Predictive Back:** Der temporäre Manifest-Opt-out ist mit AP8 umgesetzt und getestet. Eine vollständige Migration auf `OnBackInvokedCallback` ist nicht Teil des bisherigen Umfangs.
+2. **Edge-to-Edge:** Falls Einstellungsscreens sichtbar verschoben werden, ist eine Designänderung separat freizugeben. Keine vorsorgliche optische Änderung.
 
 **AP1, AP6 und AP6b sind umgesetzt, die CI-Builds sind grün (#72, #76, #80); die Gerätetests stehen aus.** **Nächster Schritt:** Gerätetests durch den Nutzer und Abschluss von AP5; danach Einzelfreigaben. Für alle weiteren Pakete bleibt die Einzel-Freigabe erforderlich.
 
@@ -181,7 +181,7 @@ Geprüft wurden nur die bereits in Abschnitt 1 und 4 dokumentierten Stellen, kei
 - **Kleinste Korrektur:** In `shade/AndroidManifest.xml` auf Anwendungsebene `android:enableOnBackInvokedCallback="false"` gesetzt (Commit `1242764`). Das erhält vorerst die bisherige Zurück-Behandlung und deaktiviert die neue Systemanimation. Keine Änderungen an Java-Klassen oder anderen App-Varianten.
 - **Begründung:** Android Developers dokumentiert diesen Opt-out ausdrücklich als temporäre Lösung, bis die App auf die unterstützten Back-APIs migriert ist.
 - **Seiteneffekt:** Predictive-Back-Systemanimationen sind für die Shade-App deaktiviert. Die bestehende App-eigene Zurück-Logik soll dadurch weiter aufgerufen werden.
-- **Nachweis:** CI-Build und Gerätetest stehen aus.
+- **Nachweis:** CI-Build #76 und Gerätetest in drei Szenarien erfolgreich (siehe folgenden Abschnitt).
 
 
 ### AP8 – Verifikation abgeschlossen (2026-12-04, Build 76)
@@ -226,3 +226,11 @@ Geprüft wurden nur die bereits in Abschnitt 1 und 4 dokumentierten Stellen, kei
   - **B3:** Für `SmaliTask`, Guava 24.1 oder Smali 2.2.5 ist keine konkrete Einzelwarnung sichtbar. Unverändert lassen.
 - **Ergebnis AP5:** Die CI-Protokolle sind jetzt tatsächlich geprüft. Die konkreten Gradle-Deprecation-Fundstellen bleiben mangels `--warning-mode all` offen. Es wurde kein Workflow geändert und kein zusätzlicher Build ausgelöst.
 - **Codeänderungen:** keine. Diese Aktualisierung korrigiert nur die Dokumentation der nun abrufbaren Buildprotokolle.
+
+
+### Nachtrag nach AP5 – D8/API 37 und AP3-Vorprüfung (2026-12-05)
+
+- **D8/API 37:** Die 61-fach pro Build auftretende Meldung „An API level of 37 is not supported by this compiler“ ist ein eigenständiger Toolchain-Befund und keine Gradle-Deprecation. Die genaue D8-Version und die konkrete Ursache sind noch nicht abschließend belegt. `minSdk 37` bleibt unverändert; die Warnung darf nicht durch Absenken des SDK-Werts umgangen werden. Vor einer Änderung zuerst die tatsächlich aufgelöste D8/R8-Version und deren API-37-Unterstützung ermitteln.
+- **AGP/API 37:** Die vorherige Einschätzung, dass AGP 9.1.1 grundsätzlich API 37 unterstützt, ist noch nicht mit einem konkreten Versions-/Release-Nachweis in diesem Bericht hinterlegt. Nicht als abschließend verifizierte Ursache oder Lösung behandeln.
+- **AP3-Vorprüfung:** Als Kandidaten für die Manifest-Bereinigung wurden erneut `package`/ `uses-sdk`, `READ_DEVICE_CONFIG` und `SYSTEM_ALERT_WINDOW` betrachtet. Die bisherige Quelltextprüfung fand für `SYSTEM_ALERT_WINDOW` keine Verwendung von `canDrawOverlays` oder `TYPE_APPLICATION_OVERLAY`; `BarView` verwendet `TYPE_ACCESSIBILITY_OVERLAY`. Vor einer Entfernung sind sämtliche Manifest-Varianten und das tatsächlich gemergte Manifest zu prüfen. Es wurde noch nichts entfernt und AP3 ist nicht umgesetzt.
+- **Status:** Dieser Nachtrag dokumentiert nur Prüfbedarf und Vorbefunde. Keine Code-, Manifest-, Gradle- oder Workflowänderung; keine neue Freigabe wurde daraus abgeleitet.
