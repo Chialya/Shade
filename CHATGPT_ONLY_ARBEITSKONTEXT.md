@@ -156,3 +156,35 @@ Die vollständigen Joblogs wurden erneut über GitHub geladen und ausgewertet:
 3. Den konkreten Override-Mechanismus anhand des aktuellen `settings.gradle` und `build.gradle` des Shade-Repos prüfen.
 4. Erst danach eine eng begrenzte Änderung zur ausdrücklichen Freigabe vorlegen. Bis dahin keinerlei Projektdatei außer dieser ChatGPT-internen Gedächtnisdatei ändern.
 
+
+
+## 10. AP9 – R8-Override-Folgerecherche (2026-12-05)
+
+### Aktuelle Shade-Gradle-Dateien erneut geprüft
+- `settings.gradle` SHA `b52bd4f7844021f4d9bbc801725cbfb158d69d10`: enthält derzeit nur
+  `include ':IconLoader'` und die Zuordnung `project(':IconLoader').projectDir = ...`; kein `pluginManagement`-Block.
+- `build.gradle` SHA `a711967d8db8b5388f17cf1caa53bf3272ff09d4`: `buildscript` enthält `classpath GRADLE_CLASS_PATH` (AGP 9.1.1) und Protobuf-Plugin 0.9.4; keine R8-Abhängigkeit.
+- `gradle.properties` SHA `a9a05ae52ff5d68a0fea2edd2f3dece8a7a01fba`: AGP 9.1.1, Gradle-Projektvoraussetzung 9.3.1 aus AGP-Dokumentation, Build Tools 36.0.0, Compile SDK android-37; unverändert.
+- Keine Dateien verändert.
+
+### Offizielle R8-Dokumentation zum Override
+- R8-README beschreibt ausdrücklich: AGP liefert R8 eingebettet in `com.android.tools.build:builder:<agp version>`; Override für stabile oder -dev Versionen über den Top-Level-Block `pluginManagement { buildscript { repositories { ... }; dependencies { classpath("com.android.tools:r8:<version>") } } }` in `settings.gradle(.kts)`.
+- Quelle: https://r8.googlesource.com/r8/+/refs/tags/9.5.24 (auch in der 9.1.33-Tag-README sichtbar).
+- Das bestätigt den von Claude in seinem Bericht genannten Override-Ansatz nur dann, wenn er in `settings.gradle` im `pluginManagement`-Block eingebunden wird. Eine einfache Ergänzung des normalen Projekt-`buildscript`-Classpaths in `build.gradle` ist nicht der dokumentierte Weg.
+- Unser `settings.gradle` ist derzeit ein sehr kleines Groovy-Skript. Ein neuer `pluginManagement`-Block müsste an den Anfang, da Gradle diesen Block am Skriptanfang verlangt. Die vorhandenen include-Zeilen müssten danach bestehen bleiben.
+
+### R8-Versionen / API 37
+- D8 aus Shade-Build #81 ist nachgewiesen 9.1.31.
+- R8 Tag 9.1.33 und 9.1.34 sind vom 18. März 2026; beide liegen vor dem Upstream-API-37-Support-Commit vom 31. März 2026.
+  - 9.1.33: https://r8.googlesource.com/r8/+/refs/tags/9.1.33
+  - 9.1.34: https://r8.googlesource.com/r8/+/refs/tags/9.1.34
+- Upstream API-37-Support: Commit `e2b5855c934224889762e8de0515c43102d9d695`, 31. März 2026, Titel „Add support for API level 37“.
+- R8 9.1.35 ist ein stabiler Tag vom 9. April 2026: https://r8.googlesource.com/r8/+/refs/tags/9.1.35
+- Damit ist **9.1.35 ein plausibler erster stabiler Kandidat nach dem API-37-Support-Commit**, aber die genaue Commit-Abstammung/enthaltene Änderung wurde in dieser Recherche noch nicht unmittelbar am Tag-Quelltext verifiziert. Noch nicht als endgültig bestätigte Mindestversion behandeln.
+- Google AGP 9.1.1 Release Notes nennen API 37.0-Unterstützung sowie Gradle 9.3.1, Build Tools 36.0.0 und JDK 17: https://developer.android.com/build/releases/agp-9-1-0-release-notes
+- Es gibt keine offizielle Zusage, dass AGP 9.1.1 mit einem unabhängig überschriebenen R8 9.1.35 getestet/unterstützt wird. Der R8-README-Override ist der offizielle technische Mechanismus; die konkrete Paarung muss in CI geprüft werden.
+
+### Entscheidung / nächster sicherer Schritt
+- Keine R8-Version festlegen und keine Änderung ausführen, bevor die enthaltene API-37-Unterstützung von 9.1.35 direkt bestätigt ist.
+- Nächste gezielte Aufgabe kann Claude als **read-only Prüfung** erhalten: Tag-/Commit-Abstammung von 9.1.35 gegenüber dem API37-Commit verifizieren, Existenz des stabilen Artefakts verifizieren, und einen rein theoretischen Diff für `settings.gradle` ausarbeiten. Keine Dateien ändern außer `CLAUDE_BESTANDSAUFNAHME.md`; keine Builds, keine Commits mit Code.
+- Wenn die Verifikation positiv ist, anschließend gesonderte Freigabe für genau eine Änderung in `settings.gradle` und einen CI-Build einholen. Die übrigen Toolchain-Werte bleiben unverändert.
