@@ -240,3 +240,24 @@ Keine Codeänderung oder Buildfreigabe erfolgt durch diesen Nachtrag.
 - Beim direkten Abgleich der README **im Tag 9.1.35** zeigt sich eine weitere Abweichung im theoretischen Diff von Claudes Bericht: Die offizielle Override-Anleitung verwendet `mavenCentral()` plus das R8-CI-Maven-Repository `https://storage.googleapis.com/r8-releases/raw`, nicht nur `google()` plus `mavenCentral()`.
 - Beleg: Tag-README, Abschnitt „Replacing R8 in Android Gradle plugin“: https://r8.googlesource.com/r8/+/refs/tags/9.1.35 (Zeilen 201–218 im Gitiles-View). Aktuelle README ebenfalls: https://r8.googlesource.com/r8.git/+/a813c6ed622b145e4cc8d39a54392d90f9908073 (Zeilen 186–203).
 - Deshalb ist der theoretische Diff im Claude-Bericht für die Artefaktauflösung noch nicht vollständig quellengetreu. Nicht einfach übernehmen. Erst Repository und Artefaktverfügbarkeit für eine tatsächlich API37-fähige Version verifizieren.
+
+
+## AP9 – R8-Kandidatenprüfung fortgesetzt (2026-12-06)
+
+### Gesicherter neuer Befund: R8 9.2.14 enthält API-37-Unterstützung
+- Der stabile R8-Tag `9.2.14` zeigt als Ziel-Commit `b159b01e1cdc38c1106be42aeebfb7f44397dad1` (Version-Commit 07.04.2026): https://r8.googlesource.com/r8/+/refs/tags/9.2.14
+- Die Commit-Historie dieses Tags enthält ausdrücklich den Upstream-Commit `e2b5855c934224889762e8de0515c43102d9d695` „Add support for API level 37“ (31.03.2026). Der Commit änderte unter anderem `AndroidApiLevel.java`, `DexVersion.java`, API-Datenbank und SDK-37-Referenzen. Damit ist die API-37-Unterstützung in R8 9.2.14 durch die Commit-Abstammung belegt.
+- Gitiles-Historie: https://r8.googlesource.com/r8/+/b159b01e1cdc38c1106be42aeebfb7f44397dad1 (Eintrag „Add support for API level 37“).
+- Der stabile Tag 9.2.14 liegt damit nachweislich auf einem Quellstand mit API-37-Support. Es ist die früheste stabile, von mir bisher belegte Version. Eine vollständige Suche sämtlicher älterer Releasezweige ist damit nicht behauptet.
+- Der R8-9.2.14-Tag dokumentiert weiterhin die offizielle Verfügbarkeit stabiler Releases über Google Maven und den CI-Maven-Repository-Endpunkt `https://storage.googleapis.com/r8-releases/raw`. Die konkrete POM-/JAR-Auflösung für 9.2.14 konnte mit dem Webzugriff nicht direkt bestätigt werden. Der Tag dokumentiert aber den offiziellen R8-CI-Prebuilt-Pfad.
+
+### Einordnung der 9.1-Linie
+- R8 9.1.35 ist bereits nachgewiesen ohne API-37-Support.
+- Die Historie von 9.1.36 zeigt zwischen 9.1.35 und 9.1.36 nur drei Commits (Cache-Verschiebung und LIR-Fix/Reproduktion); der 9.1.37-Tag fügt anschließend ebenfalls nur den Versions-Commit und einen weiteren nicht API-bezogenen Fix hinzu. In der sichtbaren 9.1-Historie erscheint der API-37-Support-Commit nicht. Die 9.1-Linie ist daher derzeit kein belegter Kandidat.
+- 9.2.14 verwendet eine höhere R8-Minor-Linie als AGP 9.1.1. Technische Kompatibilität mit AGP 9.1.1 bleibt ausdrücklich unbewiesen und muss in einem isolierten CI-Versuch getestet werden.
+
+### Nächste konkrete Entscheidung
+- Technisch geeigneter API37-Kandidat für einen Versuch: `com.android.tools:r8:9.2.14` (nicht als bereits AGP-9.1.1-kompatibel behaupten).
+- Vor Codeänderung noch die konkrete Artefaktauflösung/POM/JAR prüfen, soweit möglich, und den Override-Diff auf exakt eine Datei `settings.gradle` beschränken.
+- Danach kann ein einzelner Testbuild mit R8 9.2.14 erfolgen. Erfolgskriterien: Build grün, DEX-Marker zeigt 9.2.14, 61 D8/API37-Warnungen entfallen. Bei Fehler sofort zurücksetzen; keine weiteren Toolchainänderungen.
+- Noch keine R8-Änderung und kein Build freigegeben oder ausgeführt.
