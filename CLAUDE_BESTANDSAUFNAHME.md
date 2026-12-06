@@ -425,3 +425,20 @@ Auswertung: `ENTHALTEN` oder ein Treffer bei `--grep` belegt den Quellstand. `gi
 - R8-`main`, `CINNAMON_BUN`: <https://r8.googlesource.com/r8/+/master/src/main/java/com/android/tools/r8/ir/desugar/BackportedMethodRewriter.java>.
 - CINNAMON_BUN = API 37.0: <https://developer.android.com/reference/androidx/wear/utils/WearApiVersionHelper>.
 - AGP-9.3.0-Release-Notes (R8-Issues, „D8 9.2.14“ #558810278): <https://developer.android.com/build/releases/agp-9-3-0-release-notes>; AGP 9.2.0 (Issue #504996348): <https://developer.android.com/build/releases/past-releases/agp-9-2-0-release-notes>.
+
+
+### AP9 – unabhängiger Nachtrag von ChatGPT (2026-12-06): API37-fähiger stabiler R8-Kandidat gefunden
+
+**Rahmen:** reine Recherche und Dokumentation; keine Shade-Code-/Gradle-/Workflowänderung, kein Build.
+
+- **Nachgewiesen:** Der stabile R8-Tag `9.2.14` zeigt auf Commit `b159b01e1cdc38c1106be42aeebfb7f44397dad1` (Versionscommit 07.04.2026): https://r8.googlesource.com/r8/+/refs/tags/9.2.14
+- **Nachgewiesen:** Die Commit-Historie von 9.2.14 enthält den Upstream-Commit `e2b5855c934224889762e8de0515c43102d9d695` „Add support for API level 37“ (31.03.2026). Dieser Commit ändert ausdrücklich `src/main/java/com/android/tools/r8/utils/AndroidApiLevel.java`, `DexVersion.java`, API-Datenbank und SDK-37-Referenzen. Historie: https://r8.googlesource.com/r8/+/b159b01e1cdc38c1106be42aeebfb7f44397dad1
+- **Ergebnis:** R8 9.2.14 ist ein stabiler, nachweislich API-37-fähiger Kandidat. Dies ist die früheste stabile Version, die in dieser Recherche konkret nachgewiesen wurde; eine vollständige Prüfung aller denkbaren Releasezweige wird nicht behauptet.
+- R8 9.1.35 ist weiterhin nachweislich ungeeignet. Die sichtbare 9.1-Historie bis 9.1.37 enthält den API-37-Support-Commit nicht; damit ist die 9.1-Linie derzeit kein belegter Kandidat.
+- Der Tag 9.2.14 enthält die offizielle R8-README mit dem dokumentierten Override in der Top-Level-`settings.gradle` über `pluginManagement { buildscript { repositories { mavenCentral(); maven { url = uri("https://storage.googleapis.com/r8-releases/raw") } }; dependencies { classpath("com.android.tools:r8:<version>") } } }`.
+- **Noch offen:** Die konkrete Auflösung von POM/JAR für 9.2.14 konnte nicht direkt durch den Webzugriff bestätigt werden. Die README beschreibt stabile Google-Maven-Releases und den R8-CI-Maven-Endpunkt, aber der exakte Artefaktabruf wurde hier nicht erfolgreich ausgeführt.
+- **Noch offen und wesentlich:** R8 9.2.14 mit AGP 9.1.1 ist nicht als kompatible Kombination nachgewiesen. Das kann nur ein isolierter CI-Build belegen. AGP/Gradle bleiben unverändert.
+
+**Nächster Schritt:** vor Umsetzung die Artefaktauflösung für `com.android.tools:r8:9.2.14` bestätigen und dann – nach ausdrücklicher Freigabe – ausschließlich `settings.gradle` um den offiziellen Override ergänzen. Ein einzelner CI-Build soll zeigen: grün, DEX-Marker `version":"9.2.14"`, D8/API37-Warnungen von 61 auf 0. Bei Fehler keine Folgeänderungen, sondern Override zurücknehmen.
+
+**Keine Umsetzung und kein Build freigegeben.**
