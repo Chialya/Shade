@@ -128,7 +128,7 @@ Ich hatte empfohlen, Quickstep, Go, AOSP-Varianten, Tests und `SecondaryDisplayL
 | **AP3** | Manifest-Hygiene ohne Verhaltensänderung: `uses-sdk`/`package`, `READ_DEVICE_CONFIG`, `SYSTEM_ALERT_WINDOW` (B6, B7) | `AndroidManifest.xml`, `shade/AndroidManifest.xml`, `AndroidManifest-common.xml`, `iconloaderlib/AndroidManifest.xml` | niedrig | Merged-Manifest-Vergleich; Gesten-Overlay auf dem Gerät |
 | **AP4** *(AP4a abgeschlossen: `f819cc2` + Korrektur `c3745f4`, CI #80 erfolgreich)* | Einfache DSL-Ersetzungen und Jetifier (B1, B5). **AP4a umgesetzt:** `lint {}` statt `lintOptions` (beide Dateien), `dexOptions` entfernt. **`compileSdk` wurde zurückgenommen** (siehe Abschnitt AP4a). Jetifier-Entfernung und alles Weitere sind **nicht** Teil von AP4a und weiter offen. | `build.gradle`, `iconloaderlib/build.gradle`, `shade/shade.gradle`, `gradle.properties` | niedrig | CI #80 erfolgreich, siehe Abschnitt AP4a am Ende |
 | **AP5** | Gradle-Warnungen auswerten und Toolchain-/Manifestwarnungen dokumentieren | CI-Joblogs #80/#81 | – | **Teilweise ausgewertet:** Gradle-Einzelwarnungen bleiben ohne `--warning-mode all` offen; D8/API-37-Warnung, Manifest- und Ressourcenwarnung dokumentiert (siehe AP5 am Ende). Keine Code-/Workflowänderung. |
-| **AP9** | D8 / Android API 37-Kompatibilität untersuchen (61 D8-Warnungen pro Build) | nur Dokumentation | mittel | **Untersucht (2026-12-05), nur Dokumentation.** D8-Version ungeklärt; kleinste Korrektur empfohlen, **keine Freigabe zur Umsetzung**. Siehe Abschnitt AP9 am Ende. |
+| **AP9** | D8 / Android API 37-Kompatibilität untersuchen (61 D8-Warnungen pro Build) | nur Dokumentation | mittel | **Untersucht (2026-12-05), nur Dokumentation.** D8-Version ungeklärt; kleinste Korrektur empfohlen, **keine Freigabe zur Umsetzung**. Siehe Abschnitt AP9 am Ende und den Nachtrag vom 2026-12-06 (R8 9.1.35: weitere Prüfung erforderlich). |
 
 Stand: AP1, AP6, AP6b, AP7a, AP8 und AP4a sind abgeschlossen (CI grün: #72, #76, #80). AP5 ist teilweise ausgewertet; AP9 (D8/API 37, reine Untersuchung) ist dokumentiert, für eine Umsetzung liegt keine Freigabe vor. Offen sind die Gerätetests für AP1, AP6 und AP6b sowie die Pakete AP2, AP3, AP4 (Jetifier), AP7b und AP7c, jeweils nur mit Einzelfreigabe und einem CI-Lauf dazwischen. Ich kann lokal nicht bauen, daher ist jeder Schritt klein zu halten.
 
@@ -285,7 +285,7 @@ Geprüft wurden nur die bereits in Abschnitt 1 und 4 dokumentierten Stellen, kei
 **Option A, kleinster Eingriff (empfohlen als erster Versuch):** Die eingebettete R8/D8-Version von AGP gezielt durch eine API-37-fähige ersetzen, ohne AGP, Gradle oder Architektur zu ändern.
 
 - **Mechanismus:** *Nachgewiesen* (R8-README, Tag `agp-9.5.0-alpha02`): „To override the embedded version with a prebuilt R8 stable or -dev version“ wird `com.android.tools:r8:<version>` in den `buildscript`-Classpath aufgenommen (laut README in `pluginManagement` der `settings.gradle`). Ein Google-Dokument zeigt dasselbe Muster mit klassischem `buildscript`-Block: `classpath 'com.android.tools:r8:8.0.46'` direkt neben `classpath 'com.android.tools.build:gradle:7.4.1'`. Shade nutzt den klassischen `buildscript`-Block mit `apply plugin`, daher passt dieses Muster.
-- **Betroffene Dateien und Werte:** `build.gradle` (Block `buildscript { dependencies { … } }`, Zeilen 1 bis 10): eine zusätzliche Zeile `classpath R8_CLASS_PATH` **vor** `classpath GRADLE_CLASS_PATH`. `gradle.properties`: eine zusätzliche Zeile `R8_CLASS_PATH=com.android.tools:r8:<Version>` im Stil der vorhandenen `GRADLE_CLASS_PATH`. `google()` ist im `buildscript` bereits eingetragen. Der Workflow bleibt unverändert.
+- **Betroffene Dateien und Werte (korrigiert im Nachtrag vom 2026-12-06: offiziell vorgesehen ist `settings.gradle`, nicht `build.gradle`):** `build.gradle` (Block `buildscript { dependencies { … } }`, Zeilen 1 bis 10): eine zusätzliche Zeile `classpath R8_CLASS_PATH` **vor** `classpath GRADLE_CLASS_PATH`. `gradle.properties`: eine zusätzliche Zeile `R8_CLASS_PATH=com.android.tools:r8:<Version>` im Stil der vorhandenen `GRADLE_CLASS_PATH`. `google()` ist im `buildscript` bereits eingetragen. Der Workflow bleibt unverändert.
 - **Welche Version:** **Nicht ermittelbar.** Kandidat laut Drittquelle: stabile `9.5.x` (D8 9.5.29 diagnosefrei). Ob `com.android.tools:r8:9.5.29` auf Google-Maven existiert und mit AGP 9.1.1 zusammenarbeitet, habe ich **nicht** geprüft. Vor einer Umsetzung zuerst die tatsächlich verfügbaren stabilen Versionen und die D8-Markerangabe (siehe oben) feststellen.
 - **Risiken und Nebenwirkungen:**
   - *Wahrscheinlich, aber nicht belegt:* AGP und R8 sind eng gekoppelt. Beispiel: AGP 9.2.0 lieferte zunächst `ClassNotFoundException: com.android.tools.r8.RecordTag` und erhielt dafür den Fix 9.2.1 (Issue #504996348). Eine deutlich neuere R8 unter AGP 9.1.1 kann zu Inkompatibilitäten führen.
@@ -336,3 +336,92 @@ Geprüft wurden nur die bereits in Abschnitt 1 und 4 dokumentierten Stellen, kei
 1. Exakte D8-Version aus dem APK-Marker bestimmen (APK hier hochladen oder lokal ausführen) und die Meldungen pro Task aus dem vorhandenen Log zählen (ChatGPT).
 2. Danach eigenes, freizugebendes Arbeitspaket für Option A mit einem CI-Lauf.
 3. Keine Umsetzung ohne diese Freigabe.
+
+
+### AP9 – Nachtrag 2026-12-06: R8 9.1.35 verifizieren (reine Untersuchung)
+
+**Rahmen:** nur Dokumentation, kein Build, keine Änderung an Code, Gradle, Manifesten, Ressourcen, Abhängigkeiten oder Workflow. `CHATGPT_ONLY_ARBEITSKONTEXT.md` wurde nicht gelesen und nicht verändert. Kennzeichnung: *Nachgewiesen*, *Wahrscheinlich*, *Nicht ermittelbar*.
+
+**Ausgangslage (aus dem Auftrag, von mir nicht am Log oder Repository nachgeprüft):** Build #81 verwendet D8 **9.1.31** mit `min-api=37`. Upstream-Commit `e2b5855c934224889762e8de0515c43102d9d695` (2026-03-31) „Add support for API level 37“. Stabiler Tag `9.1.35` (2026-04-09).
+
+#### Grenzen dieser Prüfung
+
+- *Nachgewiesen:* Aus meiner Shell sind `r8.googlesource.com`, `dl.google.com`, `maven.google.com` und `storage.googleapis.com` nicht erreichbar (HTTP-Status `000`, geprüft am 2026-12-06). Mein Abrufwerkzeug öffnet nur Adressen, die vorher in einem Suchtreffer oder einer abgerufenen Seite standen. Die Tag-Seite `9.1.35`, die Commit-Seite `e2b5855…` und Log-Vergleiche (`+log/A..B`) erschienen in keiner Suche; ein direkter Abruf wurde abgelehnt (`PERMISSIONS_ERROR`).
+- **Folge:** Ein Git-Nachweis der Abstammung ist mit meinen Mitteln nicht möglich. Ich unterscheide deshalb durchgehend *nicht überprüfbar* (Zugriff fehlte) von *nicht verfügbar* (Zugriff ging, Artefakt fehlt). Letzteres habe ich nirgends festgestellt.
+
+#### Ergebnistabelle
+
+| Prüffrage | Ergebnis | Nachweis |
+|---|---|---|
+| API-37-Support in R8 9.1.35 | **Nicht ermittelbar.** Weder Commit-Abstammung noch Quellstand des Tags konnte ich prüfen. Die Reihenfolge der Daten (31.03. vor 09.04.) beweist nichts: Release-Zweige können Commits per Cherry-Pick mit anderem Hash enthalten oder gar nicht. Sicher ist nur: D8 **9.1.31** meldet API 37 als nicht unterstützt (*Nachgewiesen* laut Build #81 im Auftrag). Ob 9.1.32 bis 9.1.35 das ändern, ist offen. | Grenzen oben; Build #81 (Auftrag) |
+| Erste stabile Version mit API-37-Support | **Nicht ermittelbar.** *Nachgewiesen* (Gitiles-Seiten) sind u. a. diese Tags: `9.1.24-dev`, `9.2.34` (Commit `9f646ae56ba18ca4e6c427f3baaaa9be4bf16e60`, Bug b/558810278), `9.4.28`, `9.4.33`, `9.5.21-dev`, `9.5.21`, `9.5.22` sowie `agp-9.5.0` bis `agp-9.5.3`; die Wurzelseite führt `9.5.22` und `agp-9.5.3` als jüngste. Ob eine davon den API-37-Support enthält, habe ich nicht geprüft. *Nachgewiesen:* R8-`main` kennt `AndroidApiLevel.CINNAMON_BUN` (`BackportedMethodRewriter.java`), und CINNAMON_BUN ist API 37.0 (Android-Developers-Referenz `WearApiVersionHelper`). Ein eigener Upstream-Commit `3619955b1ab9af06a1d7cb503110ed9d37e9e2f1` „Add Android API 37.1 (incl. lib-core, API database, DEX VM, CI)“ zeigt, dass 37.1 getrennt von 37.0 nachgezogen wurde (Datum nicht ermittelt). Shade braucht 37.0. | <https://r8.googlesource.com/r8/+/master/src/main/java/com/android/tools/r8/ir/desugar/BackportedMethodRewriter.java>, <https://r8.googlesource.com/r8/+/3619955b1ab9af06a1d7cb503110ed9d37e9e2f1>, <https://developer.android.com/reference/androidx/wear/utils/WearApiVersionHelper> |
+| Offizielles Maven-Artefakt verfügbar | **Nicht überprüfbar.** *Nachgewiesen* (offizielle README): „Stable release versions and `-dev` versions are available from the Google Maven repository“ unter `maven.google.com/web/index.html#com.android.tools:r8`, zusätzlich als Spiegel `https://storage.googleapis.com/r8-releases/raw/<version>/r8lib.jar`. Ob `com.android.tools:r8:9.1.35` wirklich existiert, POM und JAR abrufbar sind und die Version zum Tag passt, habe ich nicht geprüft. `9.1.35` trägt kein `-dev`-Suffix (*Nachgewiesen* an der Versionsbezeichnung); ob es als stabil veröffentlicht wurde, ist nicht geprüft. | R8-README |
+| Override-Syntax für unser Projekt | **Nachgewiesen** (aktuelle README, Abschnitt „Replacing R8 in Android Gradle plugin“, gleiche Aussage in den Tag-Fassungen `9.5.22`, `9.4.x`, `9.2.34`): AGP bringt R8 eingebettet in der `builder.jar` aus `com.android.tools.build:builder:<AGP-Version>` mit. Der Override gehört in die **oberste `settings.gradle`** (oder `.kts`). Die Beispielsyntax gilt dort ausdrücklich für beide Dateiarten. Der Block ist in Groovy mit Klammer-Aufruf `classpath("…")` gültig. Details im nächsten Abschnitt. | <https://r8.googlesource.com/r8/> |
+| Hinweise auf AGP-9.1.1-Inkompatibilität | **Kein konkreter Hinweis gefunden** (kein Nachweis für Probleme, aber auch kein Nachweis für Verträglichkeit). *Wahrscheinlich geringes Risiko:* AGP 9.1.1 bündelt laut Build #81 D8 9.1.31, `9.1.35` liegt in derselben Minor-Linie. Gegenbeispiel für größere Sprünge: AGP 9.2.0 lieferte `ClassNotFoundException … RecordTag`, Fix in 9.2.1 (Issue #504996348). Die AGP-9.3.0-Release-Notes nennen R8-Issues, u. a. „Duplicate mapping with R8 9.1“ (#485558707), „dex files that fail verification“ (#514117718), „R8: VerifyError on Android 4.4“ (#506912893). Deren Einordnung (bekannt oder behoben) habe ich nicht abschließend geprüft; sie betreffen vermutlich Shrinking, also die nie gebaute Release-Variante (Debug: `minifyEnabled false`). | AGP-Release-Notes (Quellen unten) |
+
+#### Korrektur zu meinem früheren AP9-Abschnitt
+
+Option A nannte `build.gradle` (`buildscript`-Classpath) plus `gradle.properties` als Einbindung. Das stützte sich auf ein Beispiel aus einer Google-Maps-Migrationsanleitung und ist **nicht** der in der R8-Dokumentation vorgesehene Weg. Maßgeblich ist die R8-README: Override in `settings.gradle`. Mein früherer Text bleibt als Verlauf stehen, ist aber für die Einbindung **überholt**.
+
+#### Passende Syntax und theoretischer Diff für `settings.gradle`
+
+Aktueller Stand von `settings.gradle` (*Nachgewiesen*, 2 Zeilen): `include ':IconLoader'` und `project(':IconLoader').projectDir = new File(rootDir, 'iconloaderlib')`. Die Version `9.1.35` ist ein **Platzhalter**: Sie darf erst eingesetzt werden, wenn sie nach dem nächsten Abschnitt bestätigt ist. Nur theoretisch, **nicht umgesetzt**:
+
+```diff
+--- a/settings.gradle
++++ b/settings.gradle
+@@ -1,2 +1,14 @@
++pluginManagement {
++    buildscript {
++        repositories {
++            google()
++            mavenCentral()
++        }
++        dependencies {
++            classpath("com.android.tools:r8:9.1.35")
++        }
++    }
++}
++
+ include ':IconLoader'
+ project(':IconLoader').projectDir = new File(rootDir, 'iconloaderlib')
+```
+
+- **Bleiben die `include`-Zeilen unverändert darunter?** *Wahrscheinlich ja:* Der Block ändert nur die Plugin-/Klassenpfad-Auflösung und berührt weder `include` noch `projectDir`. Er steht oben, weil `pluginManagement` nach der Gradle-Regel vor anderen Anweisungen der Settings-Datei stehen muss (*Wahrscheinlich*, aus Kenntnis, in dieser Sitzung nicht neu belegt).
+- **Nicht ändern:** `build.gradle` (`GRADLE_CLASS_PATH`) und `gradle.properties` bleiben unverändert.
+- *Wahrscheinlich, aber nicht belegt:* Shade lädt AGP über den klassischen `buildscript`-Block in `build.gradle` (`apply plugin`). Die README beschreibt den Override allgemein für AGP. Dass der Classpath aus `settings.gradle` dafür greift (der Settings-Classpath ist Elternschicht der Projektskripte), ist plausibel, aber für genau diese Kombination nicht belegt. Der Erfolg zeigt sich nur im Build, nämlich am D8-Marker im APK (`~~D8{… "version":"…"}`).
+
+#### Definitive Prüfung (*Empfehlung*, read-only, lokal oder durch ChatGPT mit Git-Zugriff)
+
+```
+git clone https://r8.googlesource.com/r8 && cd r8
+git merge-base --is-ancestor e2b5855c934224889762e8de0515c43102d9d695 9.1.35 && echo ENTHALTEN || echo NICHT-ENTHALTEN
+git tag --contains e2b5855c934224889762e8de0515c43102d9d695 | sort -V | head -20
+git log 9.1.35 --oneline --grep="Add support for API level 37"          # falls Cherry-Pick mit anderem Hash
+git show 9.1.35:src/main/java/com/android/tools/r8/utils/AndroidApiLevel.java | grep -n "CINNAMON_BUN\|LATEST"
+curl -sI https://dl.google.com/dl/android/maven2/com/android/tools/r8/9.1.35/r8-9.1.35.pom | head -1
+curl -sI https://dl.google.com/dl/android/maven2/com/android/tools/r8/9.1.35/r8-9.1.35.jar | head -1
+curl -s  https://dl.google.com/dl/android/maven2/com/android/tools/r8/maven-metadata.xml | grep -o "<version>9\.1\.[0-9]*</version>"
+```
+
+Auswertung: `ENTHALTEN` oder ein Treffer bei `--grep` belegt den Quellstand. `git tag --contains` liefert die ersten Tags mit dem Commit. Bei Cherry-Picks bleibt `--is-ancestor` negativ, dann zählt der `--grep`-Treffer. HTTP `200` für POM und JAR belegt die Maven-Verfügbarkeit, `maven-metadata.xml` listet die Versionen der 9.1-Linie.
+
+#### Verbleibende Unsicherheiten
+
+1. Ob Tag `9.1.35` den API-37-Support enthält (Abstammung oder Cherry-Pick) und welche stabile Version ihn zuerst enthält.
+2. Ob `com.android.tools:r8:9.1.35` auf Google-Maven mit POM und JAR existiert und zum Tag passt.
+3. Ob der Settings-Override mit Shades klassischem `buildscript`-Aufbau greift.
+4. Ob R8 9.1.35 mit AGP 9.1.1 problemlos zusammenarbeitet (kein Gegenbeleg gefunden, kein Positivbeleg).
+5. Ob `min-api 37` nach dem Austausch tatsächlich ohne die 61 Meldungen durchläuft.
+
+#### Abschließende Empfehlung
+
+**Weitere Prüfung erforderlich.** Der R8-Override über `settings.gradle` ist als Mechanismus offiziell belegt und technisch passend. Die konkrete Version `9.1.35` ist aber **nicht ausreichend belegt**, weder der API-37-Support noch das Maven-Artefakt. Nächste Schritte: (1) die Prüfbefehle oben ausführen und das Ergebnis eintragen, (2) bei Bestätigung ein eigenes, freizugebendes Arbeitspaket mit genau dem Diff oben und einem CI-Lauf, Erfolgskriterium: D8-Marker zeigt die neue Version und die 61 Meldungen entfallen, danach Gerätetest-Smoke (Start, Einstellungen, Zurück). Wenn `9.1.35` den Commit nicht enthält, die erste Version der 9.1-Linie aus `git tag --contains` wählen (gleiche Minor-Linie wie die gebündelte 9.1.31), erst danach höhere Linien. **Keine Umsetzung ohne gesonderte Freigabe.**
+
+#### Quellen (Nachtrag)
+
+- R8-README (aktuelle Fassung, Override in `settings.gradle`, Google Maven „preferred“): <https://r8.googlesource.com/r8/>; Tag-Fassungen: <https://r8.googlesource.com/r8/+/refs/tags/9.5.22>, <https://r8.googlesource.com/r8/+/refs/tags/9.4.28>, <https://r8.googlesource.com/r8/+/refs/tags/9.4.33>, <https://r8.googlesource.com/r8/+/9f646ae56ba18ca4e6c427f3baaaa9be4bf16e60> (Tag `9.2.34`).
+- R8-Commit „Add Android API 37.1 …“: <https://r8.googlesource.com/r8/+/3619955b1ab9af06a1d7cb503110ed9d37e9e2f1>.
+- R8-`main`, `CINNAMON_BUN`: <https://r8.googlesource.com/r8/+/master/src/main/java/com/android/tools/r8/ir/desugar/BackportedMethodRewriter.java>.
+- CINNAMON_BUN = API 37.0: <https://developer.android.com/reference/androidx/wear/utils/WearApiVersionHelper>.
+- AGP-9.3.0-Release-Notes (R8-Issues, „D8 9.2.14“ #558810278): <https://developer.android.com/build/releases/agp-9-3-0-release-notes>; AGP 9.2.0 (Issue #504996348): <https://developer.android.com/build/releases/past-releases/agp-9-2-0-release-notes>.
