@@ -234,3 +234,9 @@ Die vollständigen Joblogs wurden erneut über GitHub geladen und ausgewertet:
 4. Erst danach konkrete, eng begrenzte Änderung in `settings.gradle` zur Freigabe vorlegen.
 
 Keine Codeänderung oder Buildfreigabe erfolgt durch diesen Nachtrag.
+
+
+### Ergänzung zu AP9 – Repository im Override-Beispiel (2026-12-06)
+- Beim direkten Abgleich der README **im Tag 9.1.35** zeigt sich eine weitere Abweichung im theoretischen Diff von Claudes Bericht: Die offizielle Override-Anleitung verwendet `mavenCentral()` plus das R8-CI-Maven-Repository `https://storage.googleapis.com/r8-releases/raw`, nicht nur `google()` plus `mavenCentral()`.
+- Beleg: Tag-README, Abschnitt „Replacing R8 in Android Gradle plugin“: https://r8.googlesource.com/r8/+/refs/tags/9.1.35 (Zeilen 201–218 im Gitiles-View). Aktuelle README ebenfalls: https://r8.googlesource.com/r8.git/+/a813c6ed622b145e4cc8d39a54392d90f9908073 (Zeilen 186–203).
+- Deshalb ist der theoretische Diff im Claude-Bericht für die Artefaktauflösung noch nicht vollständig quellengetreu. Nicht einfach übernehmen. Erst Repository und Artefaktverfügbarkeit für eine tatsächlich API37-fähige Version verifizieren.
