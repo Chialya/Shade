@@ -1,6 +1,6 @@
 # Shade – Bestandsaufnahme zur Quelltextmodernisierung
 
-Stand: 2026-12-05 (erstmals 2026-12-02) · Branch `claude/source-modernization` · Basis `89388647c` (Build 60)
+Stand: 2026-12-06 (erstmals 2026-12-02) · Branch `claude/source-modernization` · Basis `89388647c` (Build 60)
 Auftrag: `CLAUDE_MODERNISIERUNG.md`, Abschnitt 3 und 4.
 
 ## Aktualisierung 2026-12-03 (bitte zuerst lesen)
@@ -13,7 +13,7 @@ Auftrag: `CLAUDE_MODERNISIERUNG.md`, Abschnitt 3 und 4.
 | **AP6** SDK-Umstellung | **Umgesetzt**, Commit `a9eb892` (nur `build.gradle` und `iconloaderlib/build.gradle`, +6 −6 Zeilen). `minSdkVersion` und `targetSdkVersion` jetzt überall 37: `defaultConfig` (24/33 → 37/37), die Flavors `withQuickstep` und `withQuickstepIconRecents` (`minSdk` 28 → 37) und `IconLoader` (24/29 → 37/37). Die `uses-sdk`-Altwerte in den Manifesten sind unverändert (AGP ignoriert sie, Bereinigung in AP3). **CI:** erfolgreich, enthalten in Build #76; dass `targetSdk 37` baut, ist damit belegt. **Gerätetest offen.** |
 | **AP6b** | **Umgesetzt**, Commit `f233832`. Eine Zeile: `GlobalActionService.java:53` registriert `mSleepReceiver` jetzt mit `Context.RECEIVER_NOT_EXPORTED`. Diff geprüft, keine Nebenänderung. **CI:** erfolgreich, enthalten in Build #80. **Gerätetest offen** (Accessibility-Dienst aktivieren, Doppeltipp-Sperre und Recents). |
 | **AP7a** | **Umgesetzt**, Commits `5241665` bis `c3b3782`: `fullBackupContent` aus den drei Manifesten entfernt, `res/xml/backupscheme.xml` gelöscht, beide Quellkopien von `WallpaperManagerCompatVL` entfernt, beide Factories auf `WallpaperManagerCompatVOMR1` umgestellt und den Manifest-Service `ColorExtractionService` entfernt. **CI-Build erfolgreich (Build 72); Gerätetest teilweise erfolgt. Widgets und Benutzerprofile noch offen.** |
-| AP2, AP3, AP7b, AP7c | Nicht begonnen, keine Freigabe. AP4: nur AP4a umgesetzt (siehe unten), Jetifier offen. **AP5:** in Bearbeitung, Ergebnis im Abschnitt AP5 am Ende. |
+| AP2, AP3, AP7b, AP7c | Nicht begonnen, keine Freigabe. AP4: nur AP4a umgesetzt (siehe unten), Jetifier offen. **AP5:** lokal teilweise ausgewertet (zwei Gradle-10-Warnungen in `buildSrc`, siehe „AP5 – lokaler Diagnoselauf“ am Ende), weitere Warnungen offen. **AP9:** R8-Override 9.2.14 für einen CI-Test in `settings.gradle` eingebunden (`a3f1920`), Ergebnis offen. **AP10** (neu, nur Vorschlag): `buildSrc`-Dependency-Notation, keine Freigabe. |
 
 ### b) Verbindliche, zuletzt bestätigte Vorgabe des Nutzers (2026-12-03)
 
@@ -48,7 +48,7 @@ Auftrag: `CLAUDE_MODERNISIERUNG.md`, Abschnitt 3 und 4.
 
 ## 0. Grenzen dieser Prüfung
 
-- **Lokaler Build nicht möglich.** In der Claude-Arbeitsumgebung fehlen das Android-SDK 37 und Zugriff auf Google-Maven. CI-Builds und deren Protokolle wurden später über den GitHub-Zugriff geprüft; siehe AP5 am Ende.
+- **Lokaler Android-Build nicht möglich.** In der Claude-Arbeitsumgebung fehlen das Android-SDK 37 und Zugriff auf Google-Maven. Ein reiner Gradle-Lauf ohne Android-Plugin ist möglich (Gradle 9.3.1 aus den GitHub-Releases nach `/tmp`), endet aber früh: nur JRE statt JDK (kein `javac`), Maven Central, Google-Maven und der Gradle-Dienst sind nicht erreichbar. Einzelheiten siehe „AP5 – lokaler Diagnoselauf“ am Ende. CI-Builds und deren Protokolle wurden später über den GitHub-Zugriff geprüft; siehe AP5 am Ende.
 - **Gradle-Deprecations:** Die Jobprotokolle von Build #80 und #81 wurden inzwischen ausgewertet. Sichtbar ist die Sammelmeldung zur Gradle-10-Kompatibilität, aber keine Einzelwarnung, da `--warning-mode all` fehlt. Die Einzelursachen bleiben offen (siehe Abschnitt 5 und AP5 am Ende).
 - **Statische Prüfung:** Quelltext, Manifeste, Gradle-Dateien, Diff `6293fcc..89388647c` und ein Klassenabgleich aller `android.*`-Imports der Shade-Source-Sets gegen das öffentliche SDK 36 (SDK 37 lag mir nicht vor).
 - **CI-Hinweis (historischer Stand):** Der Workflow wurde inzwischen so verwendet, dass Builds für `claude/source-modernization` vorliegen. Er baut weiterhin ausschließlich `assembleShadeCustomUIDebug`; die in AP5 dokumentierten Runs #80 und #81 wurden ausgewertet.
@@ -75,6 +75,7 @@ Eine Abweichung zwischen Absicht und tatsächlichem Verhalten (A1) und ein zu er
 | B5 | **Jetifier vermutlich überflüssig.** `gradle.properties:3` (`enableJetifier=true`). In `prebuilts/libs/*.jar` und den Java-Quellen gibt es keine `android.support`-Referenzen (ein Treffer in `ContrastColorUtil.java:38` ist nur ein Kommentar). Alle Abhängigkeiten sind AndroidX. Nur `androidTest`-Abhängigkeiten (`build.gradle:201-203`) nutzen die alte Support-Bibliothek und werden nicht gebaut. | Zusätzlicher Build-Schritt, mögliche Warnungen | `enableJetifier` entfernen | Nachweis: CI-Debug-Build grün | niedrig |
 | B6 | **Irreführende Manifest-Altlasten.** `uses-sdk … targetSdkVersion=29` in `AndroidManifest.xml:23` und `shade/AndroidManifest.xml:23`; `package=` in `shade/AndroidManifest.xml:22` und `iconloaderlib/AndroidManifest.xml:19`. AGP ignoriert diese Werte, der Namespace kommt aus Gradle. Effektiv gilt `targetSdk 33` (`build.gradle:30`). | Verwirrung, mögliche Warnungen | Attribute entfernen | Nachweis: Merged-Manifest der Debug-APK vor und nach identisch (`aapt2 dump badging`) | niedrig |
 | B7 | **Ungenutzte Berechtigungen.** `READ_DEVICE_CONFIG` (`AndroidManifest-common.xml:48`, Signaturberechtigung, `DeviceConfig` wird im Code nicht verwendet). `SYSTEM_ALERT_WINDOW` (`shade/AndroidManifest.xml:40`): Im Code gibt es weder `canDrawOverlays` noch `TYPE_APPLICATION_OVERLAY`. `BarView.java:76` nutzt `TYPE_ACCESSIBILITY_OVERLAY`, das keine Overlay-Berechtigung braucht. | Unnötige Rechte in der App-Info | Beide entfernen | Nachweis: Gerätetest Gesten-Overlay; ich habe die Overlay-Funktion nicht auf dem Gerät geprüft | niedrig |
+| B8 | **`buildSrc/build.gradle:12-13`: Multi-String-Notation für Abhängigkeiten.** `implementation group: 'com.google.guava', name: 'guava', version: '24.1-jre'` und `implementation group: 'org.smali', name: 'smali', version: '2.2.5'`. Lokal mit `gradle --warning-mode all` (Gradle 9.3.1) als Deprecation erfasst: „… will fail with an error in Gradle 10 …“. *Nachgewiesen* (Log, siehe AP5 lokal); `buildSrc` ist zwischen `fed77dda` und dem Remote-HEAD `a3f1920` byte-identisch. | **Wird in Gradle 10 zum Fehler**, `buildSrc` ließe sich dann nicht mehr bauen. Heute kein Fehler. | Auf Single-String-Notation umstellen: `implementation 'com.google.guava:guava:24.1-jre'` und `implementation 'org.smali:smali:2.2.5'`. Gleiche Artefakte und Versionen. | Nur Schreibweise, keine Versionsänderung. Nachweis: CI-Debug-Build grün, optional erneuter Lauf mit `--warning-mode all`. | mittel (Vorschlag **AP10**, nicht freigegeben) |
 
 ## 3. Optionale Verbesserungen ohne unmittelbaren Handlungsbedarf
 
@@ -99,7 +100,7 @@ Alle folgenden Stellen sind abgefangen. Es drohen stiller Funktionsverlust, kein
 
 ## 5. Gradle-Deprecation-Warnungen (Auftragspunkt 2)
 
-In den vollständigen Jobprotokollen von Build #80 und #81 ist die Gradle-Sammelmeldung sichtbar: „Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.“ Der Workflow startet Gradle 9.3.1 jedoch ohne `--warning-mode all`; konkrete Fundstellen und ihre Herkunft bleiben deshalb offen. Die Protokolle und alle weiteren Warnungen sind im Abschnitt AP5 am Ende dokumentiert. Eine Workflow-Änderung zur Aktivierung von `--warning-mode all` ist weiterhin gesondert freizugeben.
+In den vollständigen Jobprotokollen von Build #80 und #81 ist die Gradle-Sammelmeldung sichtbar: „Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.“ Der Workflow startet Gradle 9.3.1 jedoch ohne `--warning-mode all`; konkrete Fundstellen und ihre Herkunft bleiben deshalb offen. Die Protokolle und alle weiteren Warnungen sind im Abschnitt AP5 am Ende dokumentiert. Eine Workflow-Änderung zur Aktivierung von `--warning-mode all` ist weiterhin gesondert freizugeben. **Update 2026-12-06:** Ein lokaler Lauf mit `--warning-mode all` (Gradle 9.3.1) hat zwei konkrete Warnungen aus `buildSrc/build.gradle:12-13` erfasst (Befund B8). Alle übrigen Skripte blieben unerreichbar, siehe „AP5 – lokaler Diagnoselauf“ am Ende.
 
 ## 6. Geprüft und in Ordnung (keine Änderung)
 
@@ -127,10 +128,11 @@ Ich hatte empfohlen, Quickstep, Go, AOSP-Varianten, Tests und `SecondaryDisplayL
 | **AP2** | Proto-Task-Abhängigkeit variantenunabhängig machen (B2) | `shade/smali.gradle:17` | mittel | Braucht Release-Build in CI (Workflow-Freigabe) |
 | **AP3** | Manifest-Hygiene ohne Verhaltensänderung: `uses-sdk`/`package`, `READ_DEVICE_CONFIG`, `SYSTEM_ALERT_WINDOW` (B6, B7) | `AndroidManifest.xml`, `shade/AndroidManifest.xml`, `AndroidManifest-common.xml`, `iconloaderlib/AndroidManifest.xml` | niedrig | Merged-Manifest-Vergleich; Gesten-Overlay auf dem Gerät |
 | **AP4** *(AP4a abgeschlossen: `f819cc2` + Korrektur `c3745f4`, CI #80 erfolgreich)* | Einfache DSL-Ersetzungen und Jetifier (B1, B5). **AP4a umgesetzt:** `lint {}` statt `lintOptions` (beide Dateien), `dexOptions` entfernt. **`compileSdk` wurde zurückgenommen** (siehe Abschnitt AP4a). Jetifier-Entfernung und alles Weitere sind **nicht** Teil von AP4a und weiter offen. | `build.gradle`, `iconloaderlib/build.gradle`, `shade/shade.gradle`, `gradle.properties` | niedrig | CI #80 erfolgreich, siehe Abschnitt AP4a am Ende |
-| **AP5** | Gradle-Warnungen auswerten und Toolchain-/Manifestwarnungen dokumentieren | CI-Joblogs #80/#81 | – | **Teilweise ausgewertet:** Gradle-Einzelwarnungen bleiben ohne `--warning-mode all` offen; D8/API-37-Warnung, Manifest- und Ressourcenwarnung dokumentiert (siehe AP5 am Ende). Keine Code-/Workflowänderung. |
-| **AP9** | D8 / Android API 37-Kompatibilität untersuchen (61 D8-Warnungen pro Build) | nur Dokumentation | mittel | **Untersucht (2026-12-05), nur Dokumentation.** D8-Version ungeklärt; kleinste Korrektur empfohlen, **keine Freigabe zur Umsetzung**. Siehe Abschnitt AP9 am Ende und den Nachtrag vom 2026-12-06 (R8 9.1.35: weitere Prüfung erforderlich). |
+| **AP5** | Gradle-Warnungen auswerten und Toolchain-/Manifestwarnungen dokumentieren | CI-Joblogs #80/#81 | – | **Teilweise ausgewertet:** Gradle-Einzelwarnungen bleiben ohne `--warning-mode all` offen; D8/API-37-Warnung, Manifest- und Ressourcenwarnung dokumentiert (siehe AP5 am Ende). Keine Code-/Workflowänderung. **Lokal (2026-12-06):** zwei Gradle-10-Warnungen aus `buildSrc/build.gradle:12-13` erfasst (Befund B8), der Rest bleibt offen. |
+| **AP9** | D8 / Android API 37-Kompatibilität untersuchen (61 D8-Warnungen pro Build) | nur Dokumentation | mittel | **Untersucht (2026-12-05/06).** D8 9.1.31 ist laut Build #81 im Einsatz; R8 9.1.35 enthält den API-37-Support laut ChatGPT-Nachweis nicht, R8 9.2.14 schon. **Override für einen CI-Test in `settings.gradle` eingebunden (`a3f1920`), CI-Ergebnis offen.** Siehe AP9-Abschnitte am Ende. |
+| **AP10** *(neu, nur Vorschlag)* | `buildSrc/build.gradle:12-13` auf Single-String-Notation umstellen (Befund B8, Gradle-10-Fehler) | `buildSrc/build.gradle` | mittel | **Keine Freigabe.** Nachweis: CI-Debug-Build; Wirkung auf die Warnung lokal nur mit JDK, Android-SDK und Netz prüfbar. |
 
-Stand: AP1, AP6, AP6b, AP7a, AP8 und AP4a sind abgeschlossen (CI grün: #72, #76, #80). AP5 ist teilweise ausgewertet; AP9 (D8/API 37, reine Untersuchung) ist dokumentiert, für eine Umsetzung liegt keine Freigabe vor. Offen sind die Gerätetests für AP1, AP6 und AP6b sowie die Pakete AP2, AP3, AP4 (Jetifier), AP7b und AP7c, jeweils nur mit Einzelfreigabe und einem CI-Lauf dazwischen. Ich kann lokal nicht bauen, daher ist jeder Schritt klein zu halten.
+Stand: AP1, AP6, AP6b, AP7a, AP8 und AP4a sind abgeschlossen (CI grün: #72, #76, #80). AP5 ist lokal teilweise ausgewertet (B8), AP9: R8-Override 9.2.14 ist für einen CI-Test eingebunden (`a3f1920`), das Ergebnis steht aus; AP10 ist nur ein Vorschlag. Offen sind die Gerätetests für AP1, AP6 und AP6b sowie die Pakete AP2, AP3, AP4 (Jetifier), AP7b und AP7c, jeweils nur mit Einzelfreigabe und einem CI-Lauf dazwischen. Ich kann lokal nicht bauen, daher ist jeder Schritt klein zu halten.
 
 Die Laufzeitfragen (Abschnitt 4) brauchen zuerst einen Gerätetest und erzeugen nur bei konkretem Fehlverhalten ein Arbeitspaket.
 
@@ -340,6 +342,8 @@ Geprüft wurden nur die bereits in Abschnitt 1 und 4 dokumentierten Stellen, kei
 
 ### AP9 – Nachtrag 2026-12-06: R8 9.1.35 verifizieren (reine Untersuchung)
 
+**Hinweis (2026-12-06, später):** Teile dieses Nachtrags sind durch den ChatGPT-Nachweis unten überholt. R8 9.1.35 enthält den API-37-Support **nicht**, R8 9.2.14 enthält ihn. Meine Aussagen „Nicht ermittelbar“ zu 9.1.35 und zur ersten stabilen Version sowie der Rat, die erste Version der 9.1-Linie zu wählen, gelten nicht mehr. Der Stand von `settings.gradle` (2 Zeilen) ist ebenfalls überholt, siehe „AP9 – Stand der Umsetzung“. Der Text bleibt als Verlauf stehen.
+
 **Rahmen:** nur Dokumentation, kein Build, keine Änderung an Code, Gradle, Manifesten, Ressourcen, Abhängigkeiten oder Workflow. `CHATGPT_ONLY_ARBEITSKONTEXT.md` wurde nicht gelesen und nicht verändert. Kennzeichnung: *Nachgewiesen*, *Wahrscheinlich*, *Nicht ermittelbar*.
 
 **Ausgangslage (aus dem Auftrag, von mir nicht am Log oder Repository nachgeprüft):** Build #81 verwendet D8 **9.1.31** mit `min-api=37`. Upstream-Commit `e2b5855c934224889762e8de0515c43102d9d695` (2026-03-31) „Add support for API level 37“. Stabiler Tag `9.1.35` (2026-04-09).
@@ -442,3 +446,42 @@ Auswertung: `ENTHALTEN` oder ein Treffer bei `--grep` belegt den Quellstand. `gi
 **Nächster Schritt:** vor Umsetzung die Artefaktauflösung für `com.android.tools:r8:9.2.14` bestätigen und dann – nach ausdrücklicher Freigabe – ausschließlich `settings.gradle` um den offiziellen Override ergänzen. Ein einzelner CI-Build soll zeigen: grün, DEX-Marker `version":"9.2.14"`, D8/API37-Warnungen von 61 auf 0. Bei Fehler keine Folgeänderungen, sondern Override zurücknehmen.
 
 **Keine Umsetzung und kein Build freigegeben.**
+
+
+### AP9 – Stand der Umsetzung (2026-12-06)
+
+- *Nachgewiesen (Repo):* Commit `a3f1920d7` „AP9: API-37-fähiges R8 9.2.14 für CI-Test einbinden“ ändert **ausschließlich `settings.gradle`** (+14 Zeilen). Der Vergleich `fed77dda..a3f1920` über `buildSrc`, `build.gradle`, `gradle.properties`, `settings.gradle`, `shade`, `iconloaderlib` und `.github` zeigt nur diese eine Datei. Inhalt: `pluginManagement { buildscript { repositories { mavenCentral(); maven { url = uri("https://storage.googleapis.com/r8-releases/raw") } }; dependencies { classpath("com.android.tools:r8:9.2.14") } } }` vor den bestehenden `include`-Zeilen.
+- **Das überholt** die Sätze „Keine Umsetzung und kein Build freigegeben“ im ChatGPT-Abschnitt und „keine Umsetzung ohne Freigabe“ in meinem Nachtrag. Wer die Umsetzung freigegeben hat, ist im Bericht nicht dokumentiert (*Nicht ermittelbar* aus dem Bericht). Der Commit existiert und ist ausdrücklich als CI-Test gekennzeichnet.
+- **Nachweis zu den R8-Versionen stammt von ChatGPT** (Commits `c34dc5764`, `2f8bc370f`, `347046519`, Quelle `r8.googlesource.com`, Tag `9.2.14` = Commit `b159b01e1cdc38c1106be42aeebfb7f44397dad1`). Ich habe diese Git-Nachweise nicht selbst nachgeprüft, mir fehlt dafür der Zugriff.
+- *Nachgewiesen (lokal, 2026-12-06):* Gradle 9.3.1 wertet das neue `settings.gradle` ohne Syntaxfehler aus. Der Block `pluginManagement { buildscript { … } }` wird akzeptiert, und Gradle versucht, `com.android.tools:r8:9.2.14` als Classpath-Konfiguration des Settings-Skripts aufzulösen („Required by: settings file 'settings.gradle'“). Die erste Anfrage geht an Maven Central (`https://repo.maven.apache.org/maven2/com/android/tools/r8/9.2.14/r8-9.2.14.pom`). Im Sandbox-Netz scheitert sie an der Namensauflösung. Ob das Artefakt dort oder im zweiten Repository (`storage.googleapis.com/r8-releases/raw`) liegt, habe ich **nicht** geprüft.
+- *Wahrscheinlich, aber nicht belegt (Risiko):* Die Repositoryliste enthält kein `google()`. Die R8-README nennt stabile Versionen auf Google-Maven. Ob `9.2.14` über Maven Central oder den r8-releases-Endpunkt auflösbar ist, zeigt erst der CI-Lauf. Das Fehlerbild wäre ein Auflösungsfehler in der Settings-Phase, wie er lokal auftritt, nur mit Netz.
+- **Offen:** CI-Ergebnis für `a3f1920` (Build-Nummer vom Nutzer nachzutragen). Erfolgskriterien laut ChatGPT: Build grün, DEX-Marker `"version":"9.2.14"`, D8-Meldung von 61 auf 0. Die Verträglichkeit von R8 9.2.14 mit AGP 9.1.1 ist nicht nachgewiesen. Bei Fehler: Override zurücknehmen, keine Folgeänderungen.
+- **Folge für lokale Diagnosen:** Solange der Override aktiv ist, endet jeder lokale Gradle-Lauf in dieser Sandbox schon in der Settings-Phase, noch vor `buildSrc`.
+
+
+### AP5 – lokaler Diagnoselauf mit `--warning-mode all` (2026-12-06)
+
+**Art:** einmalige, rein diagnostische Untersuchung. Keine Änderung an Code, Gradle, Manifesten, Ressourcen oder Workflow, keine Abhängigkeitsupdates, kein Commit eines Builds. Gebaut wurde in Wegwerf-Kopien (`git archive HEAD` nach `/tmp`), der Klon blieb unverändert.
+
+**Geprüfte Stände:**
+- **`fed77dda`** (lokaler Stand beim ersten Lauf, **veraltet**): vollständiger Befehl, Ergebnisse siehe Tabelle. ChatGPT hat zu Recht darauf hingewiesen, dass der tatsächliche Remote-HEAD zu diesem Zeitpunkt bereits `a3f1920d` mit R8 9.2.14 war.
+- **`a3f1920d`** (Remote-HEAD): vollständiger Befehl und zusätzlich `gradle help`. Der Lauf bricht in der Settings-Phase ab (Auflösung von `com.android.tools:r8:9.2.14`, siehe AP9-Stand). Es wurden **keine** Gradle-Deprecation-Warnungen ausgegeben (0 Treffer in 27 Zeilen ohne Stacktrace).
+- **Zusammenhang:** `buildSrc/build.gradle` ist zwischen beiden Ständen **byte-identisch** (`git diff` leer). Die beiden Warnungen unten gelten damit auch für den Remote-HEAD, auch wenn sie dort wegen des früheren Abbruchs nicht mehr ausgegeben werden. *Nachgewiesen* (Dateiidentität), nicht erneut emittiert.
+
+**Befehl:** `gradle --no-daemon --warning-mode all --stacktrace assembleShadeCustomUIDebug`, Gradle 9.3.1 (aus den GitHub-Releases nach `/tmp`, im Klon nicht installiert), JRE 21. Logs nur in der Sandbox (`/tmp/shade-ap5-warning-mode-all.log` mit 1127 Zeilen für `fed77dda`, `/tmp/shade-ap5c-warning-mode-all.log` mit 476 Zeilen für `a3f1920`), nicht im Repo.
+
+**Erfasste Gradle-Deprecation-Warnungen (Stand `fed77dda`, Gradle 9.3.1):**
+
+| # | Warnungstext (Kern) | Datei/Zeile | Ursache | Herkunft | Einstufung | Empfehlung |
+|---|---|---|---|---|---|---|
+| 1 | „Declaring dependencies using multi-string notation has been deprecated. This will fail with an error in Gradle 10. Please use single-string notation instead: "com.google.guava:guava:24.1-jre"“ | `buildSrc/build.gradle:12` | `implementation group: 'com.google.guava', name: 'guava', version: '24.1-jre'` | Eigenes Shade-Gradle-Skript | **Gradle-10-Inkompatibilität** (wird dort zum Fehler) | Single-String-Notation (AP10, nicht freigegeben). Eng begrenzt und sicher, Nachweis nur per CI-Lauf. |
+| 2 | Dieselbe Meldung mit `"org.smali:smali:2.2.5"` | `buildSrc/build.gradle:13` | `implementation group: 'org.smali', name: 'smali', version: '2.2.5'` | Eigenes Shade-Gradle-Skript | **Gradle-10-Inkompatibilität** | wie 1, im selben Paket |
+
+Upgrade-Anleitung zu beiden: <https://docs.gradle.org/9.3.1/userguide/upgrading_version_9.html#dependency_multi_string_notation>. Es gab **keine** AGP-, Plugin- oder Abhängigkeitswarnungen, weil der Lauf davor abbrach.
+
+**Warum die Diagnose nicht vollständig ist (*Nachgewiesen*):**
+- Abbruch bei `fed77dda`: `:buildSrc:compileJava` scheitert, weil die Umgebung nur ein JRE enthält („Toolchain installation '/usr/lib/jvm/java-21-openjdk-amd64' does not provide the required capabilities: [JAVA_COMPILER]“). Auch mit JDK ginge es nicht weiter: Maven Central, Google-Maven, `plugins.gradle.org` und `services.gradle.org` sind aus der Shell nicht erreichbar, es gibt kein Android-SDK.
+- **Nicht ausgewertet, damit weiter offen:** `build.gradle` (Hauptprojekt), `shade/shade.gradle`, `shade/smali.gradle`, `iconloaderlib/build.gradle`, AGP-Warnungen, Warnungen aus Plugins und Abhängigkeiten. Die Befunde B1 bis B3 (`applicationVariants`, `newDsl=false`, `SmaliTask`) sind damit weiterhin weder belegt noch widerlegt.
+- Die Warnungen 1 und 2 erklären die Sammelmeldung „Deprecated Gradle features were used in this build, making it incompatible with Gradle 10“ aus den CI-Logs #80 und #81 **zumindest teilweise**. Ob es weitere Quellen gibt, ist ungeklärt.
+
+**Empfehlung:** Den Lauf auf einem Rechner mit JDK 17, Android-SDK und Internet wiederholen (am besten auf dem Stand vor oder ohne den R8-Override, sonst gilt das Ergebnis erst nach dessen Auflösung) und das Log einfügen, oder `--warning-mode all` einmal in der CI freigeben. Bis dahin keine Maßnahme außer AP10 begründen und B1 bis B3 unverändert lassen.
