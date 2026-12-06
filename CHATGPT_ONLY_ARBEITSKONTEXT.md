@@ -188,3 +188,49 @@ Die vollständigen Joblogs wurden erneut über GitHub geladen und ausgewertet:
 - Keine R8-Version festlegen und keine Änderung ausführen, bevor die enthaltene API-37-Unterstützung von 9.1.35 direkt bestätigt ist.
 - Nächste gezielte Aufgabe kann Claude als **read-only Prüfung** erhalten: Tag-/Commit-Abstammung von 9.1.35 gegenüber dem API37-Commit verifizieren, Existenz des stabilen Artefakts verifizieren, und einen rein theoretischen Diff für `settings.gradle` ausarbeiten. Keine Dateien ändern außer `CLAUDE_BESTANDSAUFNAHME.md`; keine Builds, keine Commits mit Code.
 - Wenn die Verifikation positiv ist, anschließend gesonderte Freigabe für genau eine Änderung in `settings.gradle` und einen CI-Build einholen. Die übrigen Toolchain-Werte bleiben unverändert.
+
+
+## 11. AP9 – unabhängige Prüfung von R8 9.1.35 (2026-12-06)
+
+### GitHub-Stand / Claude-Bericht
+- Aktueller Branch-HEAD nach Claude-Nachtrag: Commit `c66e742f972f4d4d1055bd504e1614d38c3f04b8` (2026-12-06 09:48 UTC).
+- Commitdiff geprüft: ausschließlich `CLAUDE_BESTANDSAUFNAHME.md` geändert (+91/-2); keine Code-, Gradle-, Manifest-, Ressourcen-, Abhängigkeits- oder Workflowänderung.
+- Die zwei vorausgehenden ChatGPT-Dokumentationscommits sind `c509f8303c1a1cc9e10842d7651515bbf2bbdec0` (D8-Marker/Warnungsverteilung) und `fed77dda8ba51d893dde3ecc9a397f88305fb6a3` (R8-Override-Folgerecherche). Beide sind Vorfahren des aktuellen HEAD.
+- Aktuelle `CLAUDE_BESTANDSAUFNAHME.md` Blob-SHA: `ca2a133ab23c5fce7a3996280e16dc6578d6a6a2`.
+- `CHATGPT_ONLY_ARBEITSKONTEXT.md` blieb bei Blob-SHA `2fae3af1cbcfadef40448dce4f3574cab4191a66` bis zu diesem Nachtrag unverändert.
+
+### Entscheidender neuer Befund: R8 9.1.35 unterstützt API 37 NICHT
+- Tagseite: https://r8.googlesource.com/r8/+/refs/tags/9.1.35
+  - Annotierter Tag-Hash: `95a07bd0945d169f586ed68e4dd32c98f7bbfb59`.
+  - Ziel-Commit: `da15cd1bb4250f52adf8ce75d77d8b30a0268ac0`.
+  - Commit-Datum: 09.04.2026; **Tagger-Datum: 31.07.2026**. Der Bericht bezeichnet 09.04. fälschlich als Tagdatum; es ist das Commitdatum.
+- Quelltext direkt aus Tag 9.1.35 geöffnet: `src/main/java/com/android/tools/r8/utils/AndroidApiLevel.java`:
+  https://r8.googlesource.com/r8/+/refs/tags/9.1.35/src/main/java/com/android/tools/r8/utils/AndroidApiLevel.java
+- Nachweis im Quelltext:
+  - Es gibt `BAKALAVA` (API 36) und `BAKALAVA_1` (API 36.1), aber **kein** `CINNAMON_BUN` (API 37).
+  - `LATEST = BAKLAVA_1` (API 36.1).
+  - `getAndroidApiLevel(37)` fällt in den `default`-Fall und gibt `MAIN` zurück, nicht ein API-37-Level.
+  - Quelltext-Zeilen 54–57, 110–121 und 280–288 im Gitiles-View.
+- Der API-37-Support-Commit `e2b5855c934224889762e8de0515c43102d9d695` vom 31.03.2026 ist separat dokumentiert:
+  https://r8.googlesource.com/r8/+/e2b5855c934224889762e8de0515c43102d9d695
+- **Nachgewiesen:** R8 9.1.35 enthält den API-37-Support nicht. Damit ist 9.1.35 kein geeigneter Kandidat zur Behebung der D8/API37-Warnung. Der vorherige Satz in Abschnitt 10, 9.1.35 sei ein plausibler erster stabiler Kandidat, ist überholt und darf nicht mehr als Empfehlung verwendet werden.
+- Die erste stabile R8-Version, die API 37 tatsächlich unterstützt, ist weiterhin nicht bestimmt. Nicht automatisch auf eine höhere Versionslinie wechseln; erst konkrete stabile Tags und deren `AndroidApiLevel.java` prüfen.
+
+### R8-Override-Mechanismus
+- Die R8-README direkt im Tag 9.1.35 dokumentiert den Override in der Top-Level-`settings.gradle` oder `.kts` mit `pluginManagement { buildscript { ... classpath("com.android.tools:r8:<version>") } }`.
+- Beleg: https://r8.googlesource.com/r8/+/refs/tags/9.1.35 (README-Abschnitt „Replacing R8 in Android Gradle plugin“).
+- Damit ist der Settings-Mechanismus unabhängig von der aktuellen README bestätigt. Die konkrete Kombination mit AGP 9.1.1 muss trotzdem durch CI getestet werden.
+- Der Bericht enthält noch einen Widerspruch: Im alten AP9-Abschnitt Option A wird nach dem Nachtrag weiterhin behauptet, die Einbindung erfolge über `build.gradle` und `gradle.properties`. Der neue Nachtrag korrigiert dies zwar textlich, aber die alte Zeile wurde nicht sachlich ersetzt, sondern nur mit einem Klammerzusatz versehen. Sie muss bei nächster Berichtspflege klar als veraltet markiert oder entfernt werden.
+
+### Maven-Artefakt / offene Punkte
+- Claude hat POM und JAR von `com.android.tools:r8:9.1.35` nicht abrufen können. Das Ergebnis bleibt **nicht überprüfbar**, nicht „nicht verfügbar“.
+- Die R8-README beschreibt Google Maven als Bezugsquelle für stabile Versionen und das R8-CI-Archiv als weitere Quelle; daraus allein folgt nicht, dass genau 9.1.35 als Maven-Artefakt publiziert wurde.
+- Keine Umsetzung freigegeben. Keine R8-Version in Shade eintragen.
+
+### Nächster Prüfpfad
+1. Kandidaten-Tags der späteren stabilen R8-Linien prüfen, jeweils den Quelltext `AndroidApiLevel.java` direkt aus dem Tag lesen und API37-Support explizit nachweisen.
+2. Erst für einen nachweislich API37-fähigen stabilen Tag Maven-POM/JAR-Verfügbarkeit prüfen.
+3. AGP-9.1.1-Kompatibilität bleibt bis zu einem CI-Test offen.
+4. Erst danach konkrete, eng begrenzte Änderung in `settings.gradle` zur Freigabe vorlegen.
+
+Keine Codeänderung oder Buildfreigabe erfolgt durch diesen Nachtrag.
