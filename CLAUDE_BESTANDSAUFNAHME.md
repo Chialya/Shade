@@ -29,13 +29,13 @@
 | Build Tools | 36.0.0 |
 | minSdk / targetSdk | 37 / 37 |
 | Sprache | Java |
-| Protobuf Gradle Plugin | 0.9.4 |
+| Protobuf Gradle Plugin | 0.10.1 (AP11; vorher 0.9.4) |
 | R8/D8 | 9.2.14 über Top-Level-`settings.gradle` |
 
 - AGP-Übergangsflags `android.newDsl=false` und `android.builtInKotlin=false` bleiben vorerst bestehen.
 - `android.enableJetifier=true` bleibt ebenfalls bestehen, bis die alten Test-Abhängigkeiten separat geprüft sind.
 - Workflow: `.github/workflows/shade-ci.yml`; Task: `assembleShadeCustomUIDebug`.
-- Artifact: `Shade-android17-compat-debug`; Build #97 hat die DSK-Signatur erfolgreich geprüft.
+- Artifact: `Shade-android17-compat-debug`; Build #97 hat die DSK-Signatur erfolgreich geprüft. Das Artifact des AP11-Builds wird nach dem Lauf in Abschnitt 3 ergänzt.
 
 ## 3. Arbeitspaketstatus
 
@@ -50,12 +50,13 @@
 | **AP9 – R8/API 37** | Abgeschlossen. Build #95 (Run `47695539982`) erfolgreich; 20/20 DEX-Dateien verwenden R8/D8 9.2.14 mit `min-api=37`; die zuvor 61 API-37-Warnungen sind entfallen. |
 | **AP5 – Warnungsdiagnose** | Diagnose abgeschlossen. Build #96 (Run `47747124103`) mit `--warning-mode all` erfolgreich; Details und nach AP10 verbleibende Punkte siehe Abschnitt 4. |
 | **AP10 – gezielte Gradle-10-Bereinigung** | Umgesetzt mit Commit `9adcf95959fc0d6881f0e0efd6be9458e1c3399a`. Build #97 (Run `47761218055`) erfolgreich; Artifact-ID `16033114739`. |
+| **AP11 – verbleibende Gradle-10-Warnungen** | Umgesetzt (Commit und Build-Nummer folgen nach dem Lauf in diesem Abschnitt): `shade/shade.gradle` (`versionNameOverride`/`versionCodeOverride` mit `=`) und `gradle.properties` (`PROTOBUF_CLASS_PATH` Plugin 0.9.4 → 0.10.1). **CI-Ergebnis und Warnungsbilanz stehen aus.** |
 
 Build #97: https://github.com/Chialya/Shade/actions/runs/47761218055
 
 **Gerätetest-Grenze:** Der letzte vom Nutzer bestätigte Installationstest betrifft Build #94. Build #97 ist noch nicht als auf dem Gerät getestet gemeldet.
 
-## 4. Warnungsbilanz nach AP10 / Build #97
+## 4. Warnungsbilanz (Stand AP10 / Build #97, AP11 in Prüfung)
 
 ### Behobene Punkte
 
@@ -71,11 +72,11 @@ Diff und Build #97 sind erfolgreich. Es wurden keine Toolchain-, Dependency-Vers
 
 | Fundstelle | Restbefund | Einordnung |
 |---|---|---|
-| `shade/shade.gradle` | `versionNameOverride` und `versionCodeOverride` verwenden weiterhin die alte Groovy-Property-Syntax. | Gradle-10-Deprecations; nicht Bestandteil von AP10. |
-| `build.gradle:210` | Protobuf-`protoc`-Artefaktdeklaration erzeugt weiterhin eine Deprecation zur mehrteiligen Dependency-Notation. | Gradle-10-Deprecation; Version `3.0.0-alpha-3` nicht eigenmächtig ändern. |
+| `shade/shade.gradle` | `versionNameOverride` und `versionCodeOverride` nutzten die alte Groovy-Property-Syntax. | Gradle-10-Deprecations. **AP11:** auf `=` umgestellt; Verschwinden der beiden Warnungen im Build-Protokoll noch zu bestätigen. |
+| Protobuf-Gradle-Plugin | Deprecation zur mehrteiligen Dependency-Notation. Laut AP11-Auftrag stammt sie aus dem Stacktrace von Build #99 intern aus `ToolsLocator.resolveLocator` des Plugins 0.9.4, **nicht** aus der `protoc`-Zeile `build.gradle:210`. | Interne Plugin-Warnung. **AP11:** Plugin auf 0.10.1 angehoben (0.9.6 ersetzt die Notation, 0.10.0 bringt AGP-9-Kompatibilität); `protoc 3.0.0-alpha-3`, `javanano` und Generatoroptionen unverändert. Wirkung noch zu bestätigen. |
 | `gradle.properties` | `android.newDsl=false`, `android.builtInKotlin=false`, `android.enableJetifier=true`. | AGP-Deprecations, getrennt von den Gradle-10-Befunden. Vorerst unverändert lassen. |
 
-Build #97 bestätigt, dass die beiden Property-Warnungen und die Protobuf-Notation noch vorhanden sind. Die gezielte AP10-Bereinigung ist daher abgeschlossen, aber nicht jede Deprecation im Projekt beseitigt.
+Build #97 hatte gezeigt, dass die beiden Property-Warnungen und die Protobuf-Notation noch vorhanden waren. AP10 ist abgeschlossen, AP11 adressiert diese Reste.
 
 ### Sonstige, getrennt zu bewertende Hinweise
 
@@ -100,7 +101,6 @@ Diese Punkte sind dokumentiert, aber nicht Teil von AP10. Keine automatische Ent
 
 - AP2, AP3, AP7b und AP7c.
 - Jetifier entfernen.
-- Die nach AP10 verbliebenen Gradle-10-Warnungen beheben.
 - Weitere Java-, Manifest- und Ressourcenwarnungen bereinigen.
 
 Ein neuer technischer Auftrag ist jeweils auf den konkret freigegebenen Umfang zu begrenzen. Aus diesem Statusbericht entsteht keine zusätzliche Codefreigabe.

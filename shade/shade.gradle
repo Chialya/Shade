@@ -5,9 +5,9 @@ android {
         applicationVariants.all { variant ->
             if (variant.flavorName.startsWith("shade")) {
                 variant.outputs.each {
-                    it.versionNameOverride new Date().format("yyyy-MM-dd HH:mm")
+                    it.versionNameOverride = new Date().format("yyyy-MM-dd HH:mm")
                     if (variant.buildType.name == "release") {
-                        it.versionCodeOverride ((System.currentTimeMillis() / 60000) as int)
+                        it.versionCodeOverride = ((System.currentTimeMillis() / 60000) as int)
                     }
                 }
             }
