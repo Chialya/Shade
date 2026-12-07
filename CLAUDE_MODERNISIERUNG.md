@@ -23,7 +23,7 @@ Dieser Feature-Branch wurde vom gesicherten Build-60-Stand abgezweigt:
 
 Build 60 wurde erfolgreich erstellt. Die APK wurde mit dem vorhandenen DSK-Zertifikat signiert, die Signatur geprüft und die APK anschließend vom Nutzer auf Android 17 installiert. Play Protect hat die Installation akzeptiert.
 
-Verbindliche Zielkonfiguration für den Fork (die tatsächlichen Werte im Quelltext werden im ersten Umsetzungsschritt angepasst):
+Verbindliche und im Arbeitsbranch bereits umgesetzte Zielkonfiguration:
 
 | Bestandteil | Stand |
 |---|---|
@@ -81,7 +81,7 @@ Nach Freigabe dürfen Änderungen nur schrittweise und in kleinen, fachlich zusa
 - Vorhandenes Verhalten und bestehende APIs erhalten, sofern kein zwingender Grund dagegen spricht.
 - Keine großflächigen Umbenennungen, Formatierungsaktionen oder Architekturwechsel als Nebenarbeit.
 - Keine Umstellung von Java auf Kotlin. Kotlin ist derzeit ausdrücklich nicht Teil des Auftrags.
-- **Verbindlich freigegeben: minSdk 37 und targetSdk 37.** Android 16 und ältere Versionen sollen nicht mehr unterstützt werden. Setze diese Werte als eigenes, eng begrenztes Arbeitspaket in der Build-Konfiguration um; dafür ist keine weitere Freigabe erforderlich.
+- **minSdk 37 und targetSdk 37 sind bereits umgesetzt (AP6).** Android 16 und ältere Versionen sind kein Unterstützungsziel. Diese Werte müssen bei allen weiteren Änderungen erhalten bleiben.
 - Compile SDK 37 beibehalten. Die funktionierende AGP-/Gradle-Kombination zunächst nicht verändern.
 - Die SDK-Umstellung allein ist keine pauschale Freigabe für weitere API-, Manifest-, Berechtigungs- oder Architekturänderungen. Prüfe deren Notwendigkeit separat und hole vor jedem weiteren Arbeitspaket die konkrete Freigabe ein.
 - Keine Änderung an Application IDs, Paketnamen, Versionierung, Signierung oder DSK-Schlüsseln.
@@ -152,15 +152,23 @@ Ziel ist, unnötige Wiederholungen und große Kontext-/Tokenmengen zu vermeiden,
 - Commits sollen fachlich nachvollziehbar bleiben. Mehrere Pakete dürfen in einem Commit zusammengefasst werden, wenn sie eng zusammengehören; ansonsten getrennte Commits in derselben Session erstellen.
 - Einen vollständigen Build nach dem letzten freigegebenen Paket ausführen, sofern die Umgebung dies ermöglicht. CI- und Gerätetests weiterhin klar als erfolgt oder offen kennzeichnen.
 
-### 8.5 Dokumentation nur gezielt aktualisieren
-- `CLAUDE_BESTANDSAUFNAHME.md` ist ein fortlaufender Bericht, kein Dokument, das bei jedem Schritt neu erstellt werden soll.
-- Bei neuen Erkenntnissen nur den betroffenen Status, Absatz oder Tabelleneintrag ergänzen bzw. gezielt ändern (kleiner Patch / gezieltes Ersetzen).
-- Vorhandene Befunde, Historie, Links und bereits dokumentierte Details nicht löschen oder neu formulieren, nur um den Bericht stilistisch zu vereinheitlichen.
-- Keine vollständige Neufassung des Berichts und keine erneute Wiedergabe bereits bekannter Inhalte, wenn eine kurze Aktualisierung ausreicht.
-- Nach Abschluss einer Session eine knappe Zusammenfassung ergänzen: geänderte Pakete, Dateien, Commit(s), Build-/Teststatus und offene Punkte.
+### 8.5 Aktuellen Statusbericht schlank halten
+- `CLAUDE_BESTANDSAUFNAHME.md` ist die einzige aktuelle technische Statusquelle.
+- Halte sie kurz und auf den aktuellen Stand begrenzt: bestätigte Ergebnisse, offene Punkte, konkrete Fundstellen und Build-/Testnachweise.
+- Veraltete Statusaussagen ersetzen, nicht durch neue chronologische Verlaufsblöcke ergänzen.
+- Historische Analysen, vollständige Protokolle und frühere Berichtsfassungen gehören nicht in den aktiven Statusbericht.
+- Keine vollständige Neufassung bei kleinen Änderungen. Nur die betroffene Zeile bzw. den relevanten Abschnitt aktualisieren.
+- Nach Abschluss eines Arbeitspakets Commit, CI-/Teststatus und offene Punkte knapp ergänzen.
 
 ### 8.6 Kurze Kommunikation
 - Vor Beginn einer gebündelten Umsetzung genügt eine kurze Bestätigung des Umfangs und der freigegebenen AP-Nummern.
 - Keine langen Wiedergaben der Bestandsaufnahme oder der bekannten Projektarchitektur.
 - Am Ende eine kompakte Statusliste mit Änderungen, Commit(s), Build-/Testnachweis und offenen Punkten.
 - Nur bei echten Blockern oder erforderlicher zusätzlicher Freigabe unterbrechen.
+
+### 8.7 Kontextgrenzen und Lesereihenfolge
+- `CLAUDE.md` ist der kurze Einstiegspunkt für Claude Code.
+- Maßgebliche Projektregeln stehen in `CLAUDE_MODERNISIERUNG.md`; der aktuelle technische Stand steht in `CLAUDE_BESTANDSAUFNAHME.md`.
+- Lies nur diese beiden Dokumente und danach die konkret betroffenen Quelldateien. Keine vollständigen Dokumentations- oder Repository-Scans.
+- `CHATGPT_ONLY_ARBEITSKONTEXT.md` ist kein Bestandteil dieses Repositories und darf nicht gesucht, neu angelegt oder aus anderen Ablagen abgerufen werden.
+- Frühere lange Analyseberichte wurden aus dem aktiven Repository ausgelagert. Sie sind keine Arbeitsgrundlage und sollen nicht wieder hineinkopiert werden.
