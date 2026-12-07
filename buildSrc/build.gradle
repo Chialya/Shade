@@ -9,8 +9,8 @@ repositories {
 }
 
 dependencies {
-    implementation group: 'com.google.guava', name: 'guava', version: '24.1-jre'
-    implementation group: 'org.smali', name: 'smali', version: '2.2.5'
+    implementation 'com.google.guava:guava:24.1-jre'
+    implementation 'org.smali:smali:2.2.5'
     implementation gradleApi()
     implementation localGroovy()
 }

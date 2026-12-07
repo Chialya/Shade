@@ -1,10 +1,9 @@
 apply plugin: 'com.android.library'
 
 android {
-    namespace 'com.android.launcher3.icons'
+    namespace = 'com.android.launcher3.icons'
     compileSdkVersion COMPILE_SDK
     buildToolsVersion BUILD_TOOLS_VERSION
-    publishNonDefault true
 
     defaultConfig {
         minSdkVersion 37
@@ -22,7 +21,7 @@ android {
     }
 
     lint {
-        abortOnError false
+        abortOnError = false
     }
 
     tasks.withType(JavaCompile) {

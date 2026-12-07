@@ -15,14 +15,14 @@ apply plugin: 'com.android.application'
 apply plugin: 'com.google.protobuf'
 
 android {
-    namespace 'com.android.launcher3'
+    namespace = 'com.android.launcher3'
     compileSdkVersion COMPILE_SDK
     buildToolsVersion BUILD_TOOLS_VERSION
 
     // AGP 8 disables these generators by default; Shade still consumes both.
     buildFeatures {
-        buildConfig true
-        aidl true
+        buildConfig = true
+        aidl = true
     }
 
     defaultConfig {
@@ -52,7 +52,7 @@ android {
             applicationIdSuffix ".debug"
             minifyEnabled false
             if (System.getenv("ANDROID_KEYSTORE_PATH")) {
-                signingConfig signingConfigs.dsk
+                signingConfig = signingConfigs.dsk
             }
         }
 
@@ -63,7 +63,7 @@ android {
     }
 
     lint {
-        abortOnError false
+        abortOnError = false
     }
 
     compileOptions {
