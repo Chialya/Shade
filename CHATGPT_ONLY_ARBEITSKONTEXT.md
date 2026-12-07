@@ -261,3 +261,11 @@ Keine Codeänderung oder Buildfreigabe erfolgt durch diesen Nachtrag.
 - Vor Codeänderung noch die konkrete Artefaktauflösung/POM/JAR prüfen, soweit möglich, und den Override-Diff auf exakt eine Datei `settings.gradle` beschränken.
 - Danach kann ein einzelner Testbuild mit R8 9.2.14 erfolgen. Erfolgskriterien: Build grün, DEX-Marker zeigt 9.2.14, 61 D8/API37-Warnungen entfallen. Bei Fehler sofort zurücksetzen; keine weiteren Toolchainänderungen.
 - Noch keine R8-Änderung und kein Build freigegeben oder ausgeführt.
+
+
+## 12. Shade – Stand 2026-12-07 (nach Claude-Commit 76cc0a7)
+
+- Branch `claude/source-modernization` stand auf `76cc0a731d584ca4377d391ab64482e3ad415ec0`; Claude hat AP5 und AP9 in `CLAUDE_BESTANDSAUFNAHME.md` nachgetragen.
+- AP9: Build #95 (Run `47695539982`) auf genau diesem Commit erfolgreich. DSK-Signaturprüfung bestanden, Artifact-ID `16007595034`. APK SHA256 `0841670721e67422983e5560d39c79b780aeb5c4908c3794f54020248e49cd27`; ZIP SHA256 `0748411962765e7c3a8d0b9da9d53fed06c43a90c9e73a79c6c917cc975dead3`. Alle 20 DEX-Dateien zeigen D8 9.2.14 / min-api 37. Im Joblog null API-37-D8-Unsupported-Warnungen (zuvor 61). AP9 technisch abgeschlossen; Build95-Gerätetest noch nicht berichtet; Build94 wurde erfolgreich installiert/gestartet.
+- AP5: Build95 CI-Log zeigte explizit AGP-Warnungen für `android.builtInKotlin=false`, `android.newDsl=false`, `android.enableJetifier=true` und `publishNonDefault true` in `iconloaderlib/build.gradle`. Java-Deprecations sind davon getrennt. CI-Aufruf bisher ohne `--warning-mode all`; Sammelwarnung Gradle 10 daher noch nicht vollständig aufgeschlüsselt. B8 aus lokalem Lauf bestätigt zwei multi-string Dependencies in `buildSrc/build.gradle` (Guava 24.1-jre und smali 2.2.5); Datei blieb im Remote-Stand identisch.
+- Nächste Diagnose: CI-Gradle-Aufruf minimal um `--warning-mode all` ergänzen, den nächsten Lauf auswerten, danach AP5-Befunde vervollständigen. Keine Warnung pauschal beseitigen; keine Änderungen an Runner, Action-Versionen, SDK, Signierung oder Secrets.

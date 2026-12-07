@@ -112,7 +112,7 @@ jobs:
           export PATH="$JAVA_HOME/bin:$PATH"
           java -version
           gradle --version
-          gradle --no-daemon --stacktrace assembleShadeCustomUIDebug
+          gradle --no-daemon --warning-mode all --stacktrace assembleShadeCustomUIDebug
 
       - name: Verify DSK signature
         shell: bash

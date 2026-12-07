@@ -485,3 +485,53 @@ Upgrade-Anleitung zu beiden: <https://docs.gradle.org/9.3.1/userguide/upgrading_
 - Die Warnungen 1 und 2 erklären die Sammelmeldung „Deprecated Gradle features were used in this build, making it incompatible with Gradle 10“ aus den CI-Logs #80 und #81 **zumindest teilweise**. Ob es weitere Quellen gibt, ist ungeklärt.
 
 **Empfehlung:** Den Lauf auf einem Rechner mit JDK 17, Android-SDK und Internet wiederholen (am besten auf dem Stand vor oder ohne den R8-Override, sonst gilt das Ergebnis erst nach dessen Auflösung) und das Log einfügen, oder `--warning-mode all` einmal in der CI freigeben. Bis dahin keine Maßnahme außer AP10 begründen und B1 bis B3 unverändert lassen.
+
+
+### AP9 – CI-Ergebnis mit R8 9.2.14 (Build #95, 2026-12-06)
+
+**Remote-Stand:** Branch `claude/source-modernization`, Quellcommit `76cc0a731d584ca4377d391ab64482e3ad415ec0`. Der Commit enthält den R8-Override aus `a3f1920d72515b1ba97d9b962da692766cd77bc7`.
+
+- **CI:** Build **#95**, Run `47695539982`, Ergebnis `completed/success`.
+- **Job:** `DSK-signed Shade test APK`, Job-ID `146227540748`; alle Schritte erfolgreich.
+- **APK-Artefakt:** `Shade-android17-compat-debug`, Artifact-ID `16007595034`, SHA-256 des ZIP-Artefakts `0748411962765e7c3a8d0b9da9d53fed06c43a90c9e73a79c6c917cc975dead3`. Ablaufdatum 2026-12-13.
+- **APK-SHA-256:** `0841670721e67422983e5560d39c79b780aeb5c4908c3794f54020248e49cd27`.
+- **Signatur:** CI-Prüfschritt `Verify DSK signature` erfolgreich.
+- **DEX-Prüfung:** alle **20 von 20** DEX-Dateien enthalten `~~D8{"backend":"dex","compilation-mode":"debug","has-checksums":true,"min-api":37,"version":"9.2.14"}`.
+- **API-37-Warnungen:** Im vollständigen Joblog **0** Treffer für „An API level of 37 is not supported by this compiler“ (vorher 61 in Build #81).
+
+**Bewertung:** R8 9.2.14 wird tatsächlich verwendet, setzt weiterhin `min-api=37`, baut mit AGP 9.1.1 erfolgreich und beseitigt die 61 D8/API-37-Warnungen. AP9 ist technisch abgeschlossen. Ein Gerätetest von Build #95 ist noch nicht gemeldet; Build #94 wurde vom Nutzer bereits erfolgreich installiert und gestartet.
+
+Build: https://github.com/Chialya/Shade/actions/runs/47695539982
+
+### AP5 – CI-Protokollprüfung und vollständige Warnungsausgabe vorbereitet (2026-12-07)
+
+#### Befunde aus Build #95
+
+Der vollständige Joblog des erfolgreichen Build #95 wurde geprüft. Der Workflow rief Gradle noch **ohne** `--warning-mode all` auf. Deshalb bleibt die Gradle-Meldung „Deprecated Gradle features were used in this build, making it incompatible with Gradle 10“ aggregiert; die Einzelursachen sind im normalen Log nicht vollständig enthalten.
+
+Im vorhandenen CI-Log sichtbare AGP-/Gradle-Plugin-Warnungen:
+
+| Befund | Quelle im Repository | Ausgabe |
+|---|---|---|
+| `android.builtInKotlin=false` deprecated; Entfernung in AGP 10.0 | `gradle.properties` | explizite AGP-Warnung |
+| `android.newDsl=false` deprecated; Entfernung in AGP 10.0 | `gradle.properties` | explizite AGP-Warnung |
+| `android.enableJetifier=true` deprecated; Entfernung in AGP 10.0 | `gradle.properties` | explizite AGP-Warnung |
+| `publishNonDefault` deprecated und wirkungslos | `iconloaderlib/build.gradle`, `publishNonDefault true` | explizite AGP-Warnung |
+
+Weitere, **nicht als Gradle-10-Deprecations gleichzusetzende** Meldungen:
+- Java-Compiler meldet sechs veraltete Android-APIs in `iconloaderlib` (u. a. `Resources.getDrawableForDensity`, `Outline.setConvexPath`, `PackageInfo.versionCode`, `PackageManager.GET_UNINSTALLED_PACKAGES`).
+- `buildSrc/src/main/java/smali/SmaliTask.java` verwendet/überschreibt eine veraltete Java-API.
+- Ressource `amirz.shade.debug:string/folder_name` wird wegen fehlendem Standardwert entfernt.
+- JKS-Format-Hinweis stammt von `keytool`; Node.js-/Action-Warnungen stammen aus GitHub Actions, nicht aus Shade/Gradle.
+
+#### Bereits belegte Gradle-10-Ursachen aus dem lokalen Diagnoselauf
+
+Die beiden in B8 erfassten Meldungen aus `buildSrc/build.gradle` bleiben im aktuellen Remote-Stand relevant: die Datei ist unverändert. Betroffen sind die mehrteiligen Dependency-Deklarationen für `com.google.guava:guava:24.1-jre` (Zeile 12) und `org.smali:smali:2.2.5` (Zeile 13). Diese Notation ist veraltet und wird unter Gradle 10 zum Fehler. Die Warnungen wurden im lokalen Lauf auf `fed77dda` tatsächlich ausgegeben; Claudes Lauf auf aktuellem `a3f1920` brach zuvor beim Auflösen des R8-Overrides in der Settings-Phase ab. Die BuildSrc-Datei ist zwischen diesen Ständen byte-identisch. Im normalen CI-Log #95 werden diese Einzelwarnungen nicht angezeigt, weil `--warning-mode all` fehlte.
+
+#### Gezielte CI-Diagnose
+
+- Workflowdatei `.github/workflows/shade-ci.yml`: den Gradle-Aufruf um `--warning-mode all` ergänzt; ansonsten keine Workflow-, Runner-, Action-, SDK-, Signierungs- oder Secret-Änderung.
+- Zweck: nächster CI-Lauf gibt alle Gradle-Deprecations samt Verursacher aus. Die Option ändert nicht die Build-Konfiguration oder das APK-Verhalten.
+- Bisher nicht abschließend ausgewertet und damit offen: mögliche weitere Gradle-10-Warnungen, `applicationVariants`, `shade/smali.gradle`-Task-Verdrahtung sowie Warnungen aus Plugins/Abhängigkeiten.
+- Nach dem nächsten CI-Lauf die Warnungen anhand Quelle/Zeile einordnen. Noch keine der genannten Warnungen pauschal entfernen oder modernisieren.
+
