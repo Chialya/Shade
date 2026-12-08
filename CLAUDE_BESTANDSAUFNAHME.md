@@ -3,7 +3,7 @@
 **Stand:** 2026-12-07  
 **Repository:** `Chialya/Shade`  
 **Arbeitsbranch:** `claude/source-modernization`  
-**Zuletzt geprüfter Code-Commit:** `9adcf95959fc0d6881f0e0efd6be9458e1c3399a` (AP10)  
+**Zuletzt geprüfter Code-Commit:** `3c65b4d390cafb5e288e9f2b5cff6b731a529375` (AP11)  
 **Stabiler Ausgangspunkt:** Build 60, `android17-stable-build60`, Commit `89388647c262fa69e6489c2882caa21555d25b12`
 
 > Dies ist die einzige aktuelle technische Statusquelle für Claude. Frühere ausführliche Berichte wurden zur Aufbewahrung aus dem Shade-Repository ausgelagert. Nicht nach ihnen suchen oder sie erneut in das Arbeitsrepository kopieren.
@@ -35,7 +35,7 @@
 - AGP-Übergangsflags `android.newDsl=false` und `android.builtInKotlin=false` bleiben vorerst bestehen.
 - `android.enableJetifier=true` bleibt ebenfalls bestehen, bis die alten Test-Abhängigkeiten separat geprüft sind.
 - Workflow: `.github/workflows/shade-ci.yml`; Task: `assembleShadeCustomUIDebug`.
-- Artifact: `Shade-android17-compat-debug`; Build #97 hat die DSK-Signatur erfolgreich geprüft. Das Artifact des AP11-Builds wird nach dem Lauf in Abschnitt 3 ergänzt.
+- Artifact: `Shade-android17-compat-debug`; Build #97 hat die DSK-Signatur erfolgreich geprüft. Build #100 (AP11): Artifact `Shade-android17-compat-debug`, SHA-256 `3d58d1296d401e25f020cc6d13191621601a50e61d4e9c9e3c65ba99ffeb824c`.
 
 ## 3. Arbeitspaketstatus
 
@@ -50,13 +50,13 @@
 | **AP9 – R8/API 37** | Abgeschlossen. Build #95 (Run `47695539982`) erfolgreich; 20/20 DEX-Dateien verwenden R8/D8 9.2.14 mit `min-api=37`; die zuvor 61 API-37-Warnungen sind entfallen. |
 | **AP5 – Warnungsdiagnose** | Diagnose abgeschlossen. Build #96 (Run `47747124103`) mit `--warning-mode all` erfolgreich; Details und nach AP10 verbleibende Punkte siehe Abschnitt 4. |
 | **AP10 – gezielte Gradle-10-Bereinigung** | Umgesetzt mit Commit `9adcf95959fc0d6881f0e0efd6be9458e1c3399a`. Build #97 (Run `47761218055`) erfolgreich; Artifact-ID `16033114739`. |
-| **AP11 – verbleibende Gradle-10-Warnungen** | Umgesetzt (Commit und Build-Nummer folgen nach dem Lauf in diesem Abschnitt): `shade/shade.gradle` (`versionNameOverride`/`versionCodeOverride` mit `=`) und `gradle.properties` (`PROTOBUF_CLASS_PATH` Plugin 0.9.4 → 0.10.1). **CI-Ergebnis und Warnungsbilanz stehen aus.** |
+| **AP11 – verbleibende Gradle-10-Warnungen** | Umgesetzt mit Commit `3c65b4d390cafb5e288e9f2b5cff6b731a529375`: `shade/shade.gradle` (`versionNameOverride`/`versionCodeOverride` mit `=`) und `gradle.properties` (`PROTOBUF_CLASS_PATH` Plugin 0.9.4 → 0.10.1). **Build #100** (Run `47920440581`) erfolgreich, 3 min 16 s, ein Artifact; einzige Run-Annotation ist der Node.js-20-Hinweis. **Noch zu prüfen (Protokoll lag Claude nicht vor):** Verschwinden der beiden Property- und der `ToolsLocator`-Warnung, Protobuf-Codegenerierung und -Kompilierung, DSK-Fingerprint, D8 9.2.14 mit `min-api=37`, Artifact-ID. |
 
 Build #97: https://github.com/Chialya/Shade/actions/runs/47761218055
 
-**Gerätetest-Grenze:** Der letzte vom Nutzer bestätigte Installationstest betrifft Build #94. Build #97 ist noch nicht als auf dem Gerät getestet gemeldet.
+**Gerätetest-Grenze:** Der letzte vom Nutzer bestätigte Installationstest betrifft Build #94. Die Builds #97 und #100 sind noch nicht als auf dem Gerät getestet gemeldet.
 
-## 4. Warnungsbilanz (Stand AP10 / Build #97, AP11 in Prüfung)
+## 4. Warnungsbilanz (Stand AP11 / Build #100, Protokollprüfung ausstehend)
 
 ### Behobene Punkte
 
@@ -72,8 +72,8 @@ Diff und Build #97 sind erfolgreich. Es wurden keine Toolchain-, Dependency-Vers
 
 | Fundstelle | Restbefund | Einordnung |
 |---|---|---|
-| `shade/shade.gradle` | `versionNameOverride` und `versionCodeOverride` nutzten die alte Groovy-Property-Syntax. | Gradle-10-Deprecations. **AP11:** auf `=` umgestellt; Verschwinden der beiden Warnungen im Build-Protokoll noch zu bestätigen. |
-| Protobuf-Gradle-Plugin | Deprecation zur mehrteiligen Dependency-Notation. Laut AP11-Auftrag stammt sie aus dem Stacktrace von Build #99 intern aus `ToolsLocator.resolveLocator` des Plugins 0.9.4, **nicht** aus der `protoc`-Zeile `build.gradle:210`. | Interne Plugin-Warnung. **AP11:** Plugin auf 0.10.1 angehoben (0.9.6 ersetzt die Notation, 0.10.0 bringt AGP-9-Kompatibilität); `protoc 3.0.0-alpha-3`, `javanano` und Generatoroptionen unverändert. Wirkung noch zu bestätigen. |
+| `shade/shade.gradle` | `versionNameOverride` und `versionCodeOverride` nutzten die alte Groovy-Property-Syntax. | Gradle-10-Deprecations. **AP11:** auf `=` umgestellt, Build #100 grün; Verschwinden der beiden Warnungen im Protokoll noch zu bestätigen. |
+| Protobuf-Gradle-Plugin | Deprecation zur mehrteiligen Dependency-Notation. Laut AP11-Auftrag stammt sie aus dem Stacktrace von Build #99 intern aus `ToolsLocator.resolveLocator` des Plugins 0.9.4, **nicht** aus der `protoc`-Zeile `build.gradle:210`. | Interne Plugin-Warnung. **AP11:** Plugin auf 0.10.1 angehoben (0.9.6 ersetzt die Notation, 0.10.0 bringt AGP-9-Kompatibilität); `protoc 3.0.0-alpha-3`, `javanano` und Generatoroptionen unverändert. Build #100 grün; Wirkung im Protokoll noch zu bestätigen. |
 | `gradle.properties` | `android.newDsl=false`, `android.builtInKotlin=false`, `android.enableJetifier=true`. | AGP-Deprecations, getrennt von den Gradle-10-Befunden. Vorerst unverändert lassen. |
 
 Build #97 hatte gezeigt, dass die beiden Property-Warnungen und die Protobuf-Notation noch vorhanden waren. AP10 ist abgeschlossen, AP11 adressiert diese Reste.
@@ -95,7 +95,7 @@ Diese Punkte sind dokumentiert, aber nicht Teil von AP10. Keine automatische Ent
 1. AP1: Backup und Restore.
 2. AP6b: Accessibility-Dienst, Doppeltipp-Sperre und Recents.
 3. AP7a: Widgets und Benutzerprofile.
-4. Build #97 als aktuelle Test-APK installieren und Grundfunktionen prüfen.
+4. Build #100 als aktuelle Test-APK installieren und Grundfunktionen prüfen.
 
 ### Noch nicht begonnen bzw. nicht freigegeben
 
