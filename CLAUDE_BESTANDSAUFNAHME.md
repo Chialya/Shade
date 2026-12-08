@@ -54,7 +54,7 @@
 
 Build #97: https://github.com/Chialya/Shade/actions/runs/47761218055
 
-**Gerätetest-Grenze:** Der letzte vom Nutzer bestätigte Installationstest betrifft Build #94. Die Builds #97 und #100 sind noch nicht als auf dem Gerät getestet gemeldet.
+**Gerätetest-Grenze:** Build #100 wurde vom Nutzer erfolgreich installiert und auf dem Gerät getestet. Build #97 ist nicht separat getestet gemeldet; Build #100 ist der aktuelle bestätigte Gerätetest.
 
 ## 4. Warnungsbilanz (Stand AP11 / Build #100, Log- und APK-Prüfung abgeschlossen)
 
@@ -94,7 +94,7 @@ Diese Punkte sind dokumentiert, aber nicht Teil von AP10. Keine automatische Ent
 1. AP1: Backup und Restore.
 2. AP6b: Accessibility-Dienst, Doppeltipp-Sperre und Recents.
 3. AP7a: Widgets und Benutzerprofile.
-4. Build #100 als aktuelle Test-APK installieren und Grundfunktionen prüfen.
+4. Build #100 – Installation und Grundfunktionen wurden vom Nutzer erfolgreich bestätigt.
 
 ### Noch nicht begonnen bzw. nicht freigegeben
 
