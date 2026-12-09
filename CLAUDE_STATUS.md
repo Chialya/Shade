@@ -3,7 +3,7 @@
 **Stand:** 09.12.2026  
 **Repository:** `Chialya/Shade`  
 **Arbeitsbranch:** `claude/source-modernization`  
-**Aktueller Code-HEAD:** `6ac3efd1f3eaa7f68a41c687d18e2dc9750697c9` (Build #121; diese Datei ist eine reine Statusaktualisierung)  
+**Aktueller Code-HEAD:** `0a84eed70ca52704aa60a73eec94416301476fab` (Build #122; diese Datei ist eine reine Statusaktualisierung)  
 **Stabiler Ausgangspunkt:** `android17-stable-build60`, Commit `89388647c262fa69e6489c2882caa21555d25b12` – unverändert lassen.
 
 ## 1. Aktueller Arbeitsstand
@@ -35,8 +35,8 @@
 - **Android-Versionszweige Teil 3 – Widget-Kompatibilität (ohne AP-Nummer), 5 Dateien:** Commit `97422b7`; CI Build #118 erfolgreich (keine neuen Warnungen); Gerätetest offen (Abschnitt 4). `AppWidgetManagerCompat` (Fabrik erzeugt direkt `AppWidgetManagerCompatVO`; `VL` bleibt Basisklasse), `AppWidgetResizeFrame.onLayout` (Gesten-Ausschlussbereiche immer), `LauncherAppWidgetProviderInfo.getWidgetFeatures`, `LauncherAppWidgetHostView` (Executor, helle Hintergründe), `PackageUpdatedTask` (Widget-Modell bei `OP_ADD`). Widget-Funktion, Smartspace-Host 1027, QSB, Drawer-Suche und App-Verknüpfungen unverändert.
 - **Android-Versionszweige Teil 4 – Drawer-Suche (ohne AP-Nummer), 2 Dateien:** Commit `8efb8e5`; CI Build #119 erfolgreich (keine neuen Warnungen); Gerätetest offen (Abschnitt 4). `AllAppsQsb` (Eckenradius der Suchleiste ohne `ATLEAST_Q`-Abfrage, ungenutzter `Utilities`-Import entfernt), `AllAppsSearchBackground.createBitmap` (direkt Hardware-Bitmap, totes `return pill;` entfernt). Verhalten unverändert.
 - **Android-Versionszweige Teil 5 – App-Verknüpfungen (ohne AP-Nummer), 3 Dateien:** Commit `3857544`; CI Build #120 erfolgreich (keine neuen Warnungen); Gerätetest offen (Abschnitt 4). `Launcher.completeAddShortcut` (Pin-Anfrage direkt ausgewertet; Legacy-`CREATE_SHORTCUT`-Fallback bei `info == null` unverändert), `PopupContainerWithArrow.populateAndShow` (`setAccessibilityPaneTitle` ohne API-Abfrage; `@TargetApi` und `Build`-Import bleiben), `NotificationKeyData.fromNotification` (direkt `getShortcutId()`). Verhalten unverändert.
-- **Original-Icons (Build #121, `6ac3efd`) zurückgenommen:** per `git revert` auf Nutzerentscheidung vom 09.12.2026; runde Icons, `RoundIconProvider`, Einstellung „Icon-Form“, Icon-Maske und Cache-Verarbeitung wieder wie vor #121.
-- **Android-Versionszweige Teil 6 – Icon-Form (ohne AP-Nummer), 2 Dateien:** `IconShapeOverride.apply` ohne `ATLEAST_OREO`-Abfrage, `ShadeStyle.overrideShape` ohne `ATLEAST_Q`-Abfrage. Runde Icons, `RoundIconProvider`, „Icon-Form“, Maske und Cache unverändert.
+- **Original-Icons (Build #121, `6ac3efd`) zurückgenommen:** Revert-Commit `bd45e1f`. per `git revert` auf Nutzerentscheidung vom 09.12.2026; runde Icons, `RoundIconProvider`, Einstellung „Icon-Form“, Icon-Maske und Cache-Verarbeitung wieder wie vor #121.
+- **Android-Versionszweige Teil 6 – Icon-Form (ohne AP-Nummer), 2 Dateien:** Commit `0a84eed`; CI Build #122 erfolgreich (inkl. Revert; keine neuen Warnungen); Gerätetest offen (Abschnitt 4). `IconShapeOverride.apply` ohne `ATLEAST_OREO`-Abfrage, `ShadeStyle.overrideShape` ohne `ATLEAST_Q`-Abfrage. Runde Icons, `RoundIconProvider`, „Icon-Form“, Maske und Cache unverändert.
 - **Nächster offener AP17-Punkt:** Widget-Entfernung (vorher Entscheidung zu Legacy-Shortcuts nötig). Separat: `MetadataExtractor:51` (nur zusammen mit `PackageInfo.versionCode`), `iconloaderlib`/AP16.
 - **AP16** (`Outline.setConvexPath`) bleibt offen; derzeit keine neue Priorisierung.
 
@@ -69,6 +69,7 @@ Noch offen:
 7. Build #118 (Widget-Versionszweige) – Widget hinzufügen (Auswahl und App-Langdruck), Größe ändern mit Rand-Gesten, Widget auf hellem Hintergrund, neue App mit Widgets installieren und im Langdruck-Menü prüfen; Smartspace unverändert.
 8. Build #119 (Drawer-Suche) – Drawer öffnen, Form/Farbe/Eckenradius der Suchleiste, Suche und versteckte Apps.
 9. Build #120 (App-Verknüpfungen) – Chrome „Zum Startbildschirm“, Legacy-Shortcut („Verknüpfung zu beliebiger Aktivität“), App-Langdruck-Menü auch mit TalkBack, Benachrichtigungspunkt an einem Shortcut.
+10. Build #122 (Revert #121 + Icon-Form-Versionsabfragen) – Icons rund wie vor #121, Einstellung „Icon-Form“ vorhanden und wirksam (Umschalten löst Neustart aus), Uhr-/Kalender-Icons dynamisch.
 
 Bestätigt: AP18 – kurzer Funktionstest ohne sichtbare Fehler. AP19/HOME-/Feed-/Dock-Funktionsstand: Build #110 als Standard-Launcher sowie Builds #112 und #113 vom Nutzer getestet und bestätigt.
 
