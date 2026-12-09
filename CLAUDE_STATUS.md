@@ -3,13 +3,14 @@
 **Stand:** 09.12.2026  
 **Repository:** `Chialya/Shade`  
 **Arbeitsbranch:** `claude/source-modernization`  
-**Aktueller HEAD vor dieser Dokumentationsaktualisierung:** `80711651b34289c8927c228227c708e3694761fa` (AP19)  
+**Aktueller HEAD vor dieser Dokumentationsaktualisierung:** `9802ca414a05246948118c606ae0607ff0236ede` (HOME-Fix)  
 **Stabiler Ausgangspunkt:** `android17-stable-build60`, Commit `89388647c262fa69e6489c2882caa21555d25b12` – unverändert lassen.
 
 ## 1. Aktueller Arbeitsstand
 - **AP18 – App-Vorschläge entfernt:** Commit `798fcb0`; CI Build #108 erfolgreich. Nutzer hat die APK installiert und gestartet; kurzer Funktionstest ohne sichtbare Fehler.
 - **AP19 – Icon-Pack-Unterstützung entfernt:** Commit `8071165`; CI Build #109 erfolgreich, DSK-Signaturprüfung und Artefakt-Upload erfolgreich. Gerätetests stehen noch aus.
-- **Aktueller nächster Arbeitsschritt:** Gerätetests zu AP19 (durch den Nutzer): dynamische Uhr-/Kalender-Icons, normale/adaptive Icons und Icon-Form, App-Info-Dialog, Einstellungen, Drawer-Suche/versteckte Apps/Ordner, Übergang Drawer ↔ Homescreen. Ergebnisse noch nicht bestätigt.
+- **HOME-Fix – Standard-Launcher-Absturz:** Commit `9802ca4`; CI Build #110 erfolgreich (DSK-Signatur, Artefakt-Upload). Ursache: Das debug/release-Build-Type-Manifest (`AndroidManifest.xml`) brachte `com.android.launcher3.Launcher` als zweite HOME-Aktivität ein; das `tools:node="remove"` im Flavor-Manifest greift wegen niedrigerer Merge-Priorität nicht (seit AGP-4.2-Umstieg, `06558944b`). Als Standard-Launcher startete Android diese Basisklasse ohne `ShadeStyle.override` → Absturz in `onCreate` (unaufgelöstes `?shadeColorAccent`). Korrektur: Variantenmanifest `shade/AndroidManifest-variant.xml` für `shadeCustomUIDebug`/`shadeCustomUIRelease` (Eintrag in `shade/shade.gradle`); AOSP/l3go unverändert. Offen: Prüfung des APK-Manifests (nur `ShadeLauncher` als HOME) und Gerätetest als Standard-Launcher durch den Nutzer; Release-Variante nicht gebaut.
+- **Aktueller nächster Arbeitsschritt:** HOME-Fix prüfen (APK-Manifest, Standard-Launcher-Betrieb), danach Gerätetests zu AP19 (durch den Nutzer): dynamische Uhr-/Kalender-Icons, normale/adaptive Icons und Icon-Form, App-Info-Dialog, Einstellungen, Drawer-Suche/versteckte Apps/Ordner, Übergang Drawer ↔ Homescreen. Ergebnisse noch nicht bestätigt.
 - **AP16** (`Outline.setConvexPath`) bleibt offen, ist aber **nicht** der nächste Schritt.
 
 ## 2. Toolchain und CI – unverändert
@@ -23,7 +24,7 @@ AGP-Übergangsflags `android.newDsl=false`, `android.builtInKotlin=false` und `a
 - **AP15/AP15a:** Die allgemeine Javac-Deprecation-Meldung stammt aus zahlreichen veralteten Android-API-Verwendungen; eine vollständige Bereinigung ist nicht Ziel. AP15a: acht risikoarme API-Austausche (Build 106). Drei explizite iconloaderlib-Deprecations bleiben: `Outline.setConvexPath`, `PackageInfo.versionCode` (zwei Stellen).
 - **AP16 offen (nicht nächster Schritt):** `Outline.setConvexPath(Path)` in `iconloaderlib/.../AdaptiveIconCompat.java:188`, `src/com/android/launcher3/graphics/TriangleShape.java:55` und `src/com/android/launcher3/graphics/FastScrollThumbDrawable.java:45`. Alternativen und visuelle Risiken bewerten; Änderung nur nach separater Freigabe und mit Gerätetest.
 - **`PackageInfo.versionCode` offen:** `BaseIconCache` und `IconCacheUpdateHandler` (iconloaderlib-Befund aus AP13/AP15). Cache-Schema-/Kompatibilitätsrisiko beachten; keine Änderung ohne separate Freigabe.
-- **Manifest/HOME-Prüfung offen:** APK Build 100 zeigte zwei HOME-Aktivitäten (`com.android.launcher3.Launcher` und `amirz.shade.ShadeLauncher`). Ursache und tatsächliche Auswirkung gezielt untersuchen; keine Aktivität vorsorglich entfernen.
+- **Manifest/HOME:** Doppelte HOME-Aktivität durch HOME-Fix (Build #110) adressiert; Bestätigung am APK/Gerät steht aus (siehe Abschnitt 1).
 - **AGP-Flags offen:** Übergangsflags separat bewerten; nicht im Rahmen anderer Arbeitspakete ändern.
 - **Bekannte Reste nach AP18/AP19 (unbenutzt, bewusst nicht entfernt):**
   - Übersetzungsstrings: `needs_usage_access`, `msg_missing_usage_access` (`res_translations_manual`), `all_apps_prediction_tip`, `all_apps_label` (`res_translations`), `app_info_icon_pack`, `app_info_icon_pack_none` (`shade/res_translations`).
@@ -36,7 +37,8 @@ Noch offen:
 2. AP6b – Accessibility-Dienst, Doppeltipp-Sperre und Recents.
 3. AP7a – Widgets und Benutzerprofile.
 4. AP15a – gezielte Funktionsprüfung runder Icons, dynamischer Uhr-/Kalender-Icons, Widget-Vorschauen und Rasteränderung.
-5. AP19 – siehe Abschnitt 1 (nächster Arbeitsschritt).
+5. AP19 – siehe Abschnitt 1.
+6. HOME-Fix – Shade als Standard-Launcher, APK-Manifest (siehe Abschnitt 1, nächster Arbeitsschritt).
 
 Bestätigt: AP18 – kurzer Funktionstest ohne sichtbare Fehler (kein vollständiger Testumfang).
 
@@ -50,6 +52,7 @@ Bestätigt: AP18 – kurzer Funktionstest ohne sichtbare Fehler (kein vollständ
 - AP15a: acht API-Austausche; Build 106 erfolgreich und vom Nutzer installiert/gestartet.
 - AP18: App-Vorschläge entfernt; Build 108 erfolgreich, vom Nutzer installiert, gestartet und kurz getestet.
 - AP19: Icon-Pack-Unterstützung entfernt; Build 109 erfolgreich (nur CI, DSK-Signatur, Artefakt-Upload); Gerätetests offen.
+- HOME-Fix: Build 110 erfolgreich (nur CI, DSK-Signatur, Artefakt-Upload); Manifest-/Geräteprüfung offen.
 
 ## 6. Bekannte CI-Warnungen
 - Drei AGP-Übergangsflags in `gradle.properties` sind deprecated und bleiben bis zur separaten Bewertung aktiv.
