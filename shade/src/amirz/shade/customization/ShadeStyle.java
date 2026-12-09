@@ -29,7 +29,9 @@ public class ShadeStyle {
     }
 
     public static void overrideShape(Activity activity) {
-        int curveTheme = IconShapeOverride.curveTheme(activity);
-        activity.getTheme().applyStyle(curveTheme, true);
+        if (Utilities.ATLEAST_Q) {
+            int curveTheme = IconShapeOverride.curveTheme(activity);
+            activity.getTheme().applyStyle(curveTheme, true);
+        }
     }
 }
