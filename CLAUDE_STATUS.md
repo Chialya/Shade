@@ -3,17 +3,18 @@
 **Stand:** 09.12.2026  
 **Repository:** `Chialya/Shade`  
 **Arbeitsbranch:** `claude/source-modernization`  
-**Aktueller HEAD vor dieser Dokumentationsaktualisierung:** `377a3f2c2235d667fc7cd6fc2a66ae302ca098b8` (Dock-Websuche entfernt)  
+**Aktueller Code-HEAD:** `377a3f2c2235d667fc7cd6fc2a66ae302ca098b8` (Build #113; diese Datei ist eine reine Statusaktualisierung)  
 **Stabiler Ausgangspunkt:** `android17-stable-build60`, Commit `89388647c262fa69e6489c2882caa21555d25b12` – unverändert lassen.
 
 ## 1. Aktueller Arbeitsstand
 - **AP18 – App-Vorschläge entfernt:** Commit `798fcb0`; CI Build #108 erfolgreich. Nutzer hat die APK installiert und gestartet; kurzer Funktionstest ohne sichtbare Fehler.
-- **AP19 – Icon-Pack-Unterstützung entfernt:** Commit `8071165`; CI Build #109 erfolgreich, DSK-Signaturprüfung und Artefakt-Upload erfolgreich. Gerätetests stehen noch aus.
-- **HOME-Fix – Standard-Launcher-Absturz:** Commit `9802ca4`; CI Build #110 erfolgreich (DSK-Signatur, Artefakt-Upload). Ursache: Das debug/release-Build-Type-Manifest (`AndroidManifest.xml`) brachte `com.android.launcher3.Launcher` als zweite HOME-Aktivität ein; das `tools:node="remove"` im Flavor-Manifest greift wegen niedrigerer Merge-Priorität nicht (seit AGP-4.2-Umstieg, `06558944b`). Als Standard-Launcher startete Android diese Basisklasse ohne `ShadeStyle.override` → Absturz in `onCreate` (unaufgelöstes `?shadeColorAccent`). Korrektur: Variantenmanifest `shade/AndroidManifest-variant.xml` für `shadeCustomUIDebug`/`shadeCustomUIRelease` (Eintrag in `shade/shade.gradle`); AOSP/l3go unverändert. Offen: Prüfung des APK-Manifests (nur `ShadeLauncher` als HOME) und Gerätetest als Standard-Launcher durch den Nutzer; Release-Variante nicht gebaut.
-- **Feed-Funktion entfernt:** Commit `452f7a2`; CI Build #112 erfolgreich (DSK-Signatur, Artefakt-Upload). Entfernt: LauncherClient/Overlay (`shade/smali`, `ShadeLauncherOverlay`, `amirz/aidlbridge`, `shade/aidl`), Feed-Einstellung, `FeedProviderPrefSetter`, Feed-/Minus-One-Preferences samt Neustart-Auslöser, Overlay-Farb- und Device-Profile-Listener in `ShadeLauncherCallbacks`, `WINDOW_OVERLAY`-Query. Ersetzt den Feed-Vergleich-Fix (Build #111). Gerätetest offen. Reste: übersetzte Strings `feed_provider`; Smali-Build-Pipeline (`shade/smali.gradle`, `buildSrc`) läuft jetzt ohne Eingaben; auf Geräten bleiben `pref_feed_provider`/`pref_enable_minus_one` gespeichert.
+- **AP19 – Icon-Pack-Unterstützung entfernt:** Commit `8071165`; CI Build #109 erfolgreich. Die anschließenden Builds #110–#113 beheben den separaten HOME-Startfehler und entfernen Feed-/Dock-Suchfunktionen. Der Nutzer hat Build #110 als Standard-Launcher sowie Builds #112 und #113 auf dem Gerät getestet und den Betrieb bestätigt. Build #113 ist der aktuelle bestätigte Gerätestand.
+- **HOME-Fix – Standard-Launcher-Absturz:** Commit `9802ca4`; CI Build #110 erfolgreich (DSK-Signatur, Artefakt-Upload). Ursache: Das debug/release-Build-Type-Manifest (`AndroidManifest.xml`) brachte `com.android.launcher3.Launcher` als zweite HOME-Aktivität ein; das `tools:node="remove"` im Flavor-Manifest greift wegen niedrigerer Merge-Priorität nicht (seit AGP-4.2-Umstieg, `06558944b`). Als Standard-Launcher startete Android diese Basisklasse ohne `ShadeStyle.override` → Absturz in `onCreate` (unaufgelöstes `?shadeColorAccent`). Korrektur: Variantenmanifest `shade/AndroidManifest-variant.xml` für `shadeCustomUIDebug`/`shadeCustomUIRelease` (Eintrag in `shade/shade.gradle`); AOSP/l3go unverändert. Nutzerprüfung: Shade wurde mit Build #110 erfolgreich als Standard-Launcher gestartet. Die Release-Variante wurde nicht separat gebaut.
+- **Feed-Funktion entfernt:** Commit `452f7a2`; CI Build #112 erfolgreich (DSK-Signatur, Artefakt-Upload). Entfernt: LauncherClient/Overlay (`shade/smali`, `ShadeLauncherOverlay`, `amirz/aidlbridge`, `shade/aidl`), Feed-Einstellung, `FeedProviderPrefSetter`, Feed-/Minus-One-Preferences samt Neustart-Auslöser, Overlay-Farb- und Device-Profile-Listener in `ShadeLauncherCallbacks`, `WINDOW_OVERLAY`-Query. Ersetzt den Feed-Vergleich-Fix (Build #111). Nutzer hat Build #112 installiert/getestet und den Betrieb bestätigt. Reste: übersetzte Strings `feed_provider`; Smali-Build-Pipeline (`shade/smali.gradle`, `buildSrc`) läuft jetzt ohne Eingaben; auf Geräten bleiben `pref_feed_provider`/`pref_enable_minus_one` gespeichert.
 - **Dock-Websuche/Home-Tasten-Suche entfernt:** Commit `377a3f2`; CI Build #113 erfolgreich (DSK-Signatur, Artefakt-Upload). Entfernt: `DockSearch`, `DockSearchPrefSetter`, `AllAppsQsb.HotseatQsbFragment`, `search_wrapper_view` samt Mess-/Sichtbarkeitslogik, Einstellung `pref_dock_search`, Neustart-Auslöser, `ReloadingListPreference`/`OnResumePreferenceCallback`; `HOTSEAT_WIDGET` fest `false` (Shade-`FeatureFlags`); Home-Taste öffnet nicht mehr Drawer + Suche. Vorschläge Option a: `DismissPrediction`, `ENABLE_PREDICTION_DISMISS`, `dismiss_prediction_label`, Shade-`ALL_APPS_PREDICTION_TIPS` entfernt; `CONTAINER_PREDICTION` bleibt. Erhalten: Drawer-Suche, versteckte Apps, Smartspace/QSB-Infrastruktur, Übergänge. Gerätetest offen. Reste: übersetzte Strings `dock_search`, gespeicherter Wert `pref_dock_search`, `quickstep/`-Kopien.
-- **Aktueller nächster Arbeitsschritt:** HOME-Fix prüfen (APK-Manifest, Standard-Launcher-Betrieb), danach Gerätetests zu AP19 (durch den Nutzer): dynamische Uhr-/Kalender-Icons, normale/adaptive Icons und Icon-Form, App-Info-Dialog, Einstellungen, Drawer-Suche/versteckte Apps/Ordner, Übergang Drawer ↔ Homescreen. Ergebnisse noch nicht bestätigt.
-- **AP16** (`Outline.setConvexPath`) bleibt offen, ist aber **nicht** der nächste Schritt.
+- **AP20:** Wurde bereits mit Claude bearbeitet. Die vorliegende Gesprächsnotiz hält fest, dass Claude keine Implementierung, Codeänderung oder Build ausgeführt und darauf hingewiesen hatte, dass die damaligen Projektdokumente keine AP20-Definition enthielten. Die konkreten Claude-Ergebnisse und die daraus getroffene Entscheidung müssen aus dem damaligen Bericht übernommen werden; AP20 wird hier ausdrücklich nicht erneut als unbearbeitet angesetzt.
+- **Nächster Arbeitsschritt:** Aus dem bereits erarbeiteten AP20-Ergebnis ableiten. Kein neues Arbeitspaket festlegen, bevor dessen Claude-Ergebnis abgeglichen wurde.
+- **AP16** (`Outline.setConvexPath`) bleibt offen; derzeit keine neue Priorisierung.
 
 ## 2. Toolchain und CI – unverändert
 AGP 9.1.1; Gradle 9.3.1; JDK 17; Compile SDK API 37; Build Tools 36.0.0; minSdk/targetSdk 37; Java; Protobuf Gradle Plugin 0.10.1; R8/D8 9.2.14.
@@ -26,7 +27,7 @@ AGP-Übergangsflags `android.newDsl=false`, `android.builtInKotlin=false` und `a
 - **AP15/AP15a:** Die allgemeine Javac-Deprecation-Meldung stammt aus zahlreichen veralteten Android-API-Verwendungen; eine vollständige Bereinigung ist nicht Ziel. AP15a: acht risikoarme API-Austausche (Build 106). Drei explizite iconloaderlib-Deprecations bleiben: `Outline.setConvexPath`, `PackageInfo.versionCode` (zwei Stellen).
 - **AP16 offen (nicht nächster Schritt):** `Outline.setConvexPath(Path)` in `iconloaderlib/.../AdaptiveIconCompat.java:188`, `src/com/android/launcher3/graphics/TriangleShape.java:55` und `src/com/android/launcher3/graphics/FastScrollThumbDrawable.java:45`. Alternativen und visuelle Risiken bewerten; Änderung nur nach separater Freigabe und mit Gerätetest.
 - **`PackageInfo.versionCode` offen:** `BaseIconCache` und `IconCacheUpdateHandler` (iconloaderlib-Befund aus AP13/AP15). Cache-Schema-/Kompatibilitätsrisiko beachten; keine Änderung ohne separate Freigabe.
-- **Manifest/HOME:** Doppelte HOME-Aktivität durch HOME-Fix (Build #110) adressiert; Bestätigung am APK/Gerät steht aus (siehe Abschnitt 1).
+- **Manifest/HOME:** Doppelte HOME-Aktivität durch Build #110 adressiert; Nutzer hat Shade anschließend als Standard-Launcher erfolgreich gestartet.
 - **AGP-Flags offen:** Übergangsflags separat bewerten; nicht im Rahmen anderer Arbeitspakete ändern.
 - **Bekannte Reste nach AP18/AP19 (unbenutzt, bewusst nicht entfernt):**
   - Übersetzungsstrings: `needs_usage_access`, `msg_missing_usage_access` (`res_translations_manual`), `all_apps_prediction_tip`, `all_apps_label` (`res_translations`), `app_info_icon_pack`, `app_info_icon_pack_none` (`shade/res_translations`).
@@ -39,10 +40,9 @@ Noch offen:
 2. AP6b – Accessibility-Dienst, Doppeltipp-Sperre und Recents.
 3. AP7a – Widgets und Benutzerprofile.
 4. AP15a – gezielte Funktionsprüfung runder Icons, dynamischer Uhr-/Kalender-Icons, Widget-Vorschauen und Rasteränderung.
-5. AP19 – siehe Abschnitt 1.
-6. HOME-Fix – Shade als Standard-Launcher, APK-Manifest (siehe Abschnitt 1, nächster Arbeitsschritt).
+5. AP19-/HOME-Funktionen sind mit Build #110–#113 im aktuellen Gerätestand vom Nutzer grundsätzlich bestätigt; kein offener Pflicht-Gerätetest für diese Schritte.
 
-Bestätigt: AP18 – kurzer Funktionstest ohne sichtbare Fehler (kein vollständiger Testumfang).
+Bestätigt: AP18 – kurzer Funktionstest ohne sichtbare Fehler. AP19/HOME-/Feed-/Dock-Funktionsstand: Build #110 als Standard-Launcher sowie Builds #112 und #113 vom Nutzer getestet und bestätigt.
 
 ## 5. Bereits bestätigte Meilensteine
 - Build 60: stabiler Ausgangspunkt, nicht verändern.
