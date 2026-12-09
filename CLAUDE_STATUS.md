@@ -40,7 +40,6 @@ Noch offen:
 2. AP6b – Accessibility-Dienst, Doppeltipp-Sperre und Recents.
 3. AP7a – Widgets und Benutzerprofile.
 4. AP15a – gezielte Funktionsprüfung runder Icons, dynamischer Uhr-/Kalender-Icons, Widget-Vorschauen und Rasteränderung.
-5. AP19-/HOME-Funktionen sind mit Build #110–#113 im aktuellen Gerätestand vom Nutzer grundsätzlich bestätigt; kein offener Pflicht-Gerätetest für diese Schritte.
 
 Bestätigt: AP18 – kurzer Funktionstest ohne sichtbare Fehler. AP19/HOME-/Feed-/Dock-Funktionsstand: Build #110 als Standard-Launcher sowie Builds #112 und #113 vom Nutzer getestet und bestätigt.
 
