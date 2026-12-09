@@ -160,10 +160,7 @@ public class AllAppsSearchBackground extends FrameLayout implements View.OnClick
             canvas.drawRoundRect(builder.bounds, height / 2f, height / 2f, paint);
             canvas.setBitmap(null);
         }
-        if (Utilities.ATLEAST_OREO) {
-            return pill.copy(Bitmap.Config.HARDWARE, false);
-        }
-        return pill;
+        return pill.copy(Bitmap.Config.HARDWARE, false);
     }
 
     public void setColor(int color) {

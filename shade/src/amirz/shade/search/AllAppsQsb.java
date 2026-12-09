@@ -21,7 +21,6 @@ import com.android.launcher3.DeviceProfile;
 import com.android.launcher3.Insettable;
 import com.android.launcher3.Launcher;
 import com.android.launcher3.R;
-import com.android.launcher3.Utilities;
 import com.android.launcher3.allapps.AllAppsContainerView;
 import com.android.launcher3.allapps.AllAppsStore;
 import com.android.launcher3.allapps.AlphabeticalAppsList;
@@ -124,17 +123,15 @@ public class AllAppsQsb extends QsbContainerView
 
         mFallbackSearchView.setColor(bgColor);
 
-        if (Utilities.ATLEAST_Q) {
-            // The corners should be 2x as curved as the dialog curve.
-            float radius = Themes.getDialogCornerRadius(context) * 2f;
-            mFallbackSearchView.setRadius(radius);
+        // The corners should be 2x as curved as the dialog curve.
+        float radius = Themes.getDialogCornerRadius(context) * 2f;
+        mFallbackSearchView.setRadius(radius);
 
-            InsetDrawable inset = (InsetDrawable) mFallbackSearchView.getBackground();
-            RippleDrawable ripple = (RippleDrawable) inset.getDrawable();
-            GradientDrawable shape =
-                    (GradientDrawable) ripple.findDrawableByLayerId(android.R.id.mask);
-            shape.setCornerRadius(radius);
-        }
+        InsetDrawable inset = (InsetDrawable) mFallbackSearchView.getBackground();
+        RippleDrawable ripple = (RippleDrawable) inset.getDrawable();
+        GradientDrawable shape =
+                (GradientDrawable) ripple.findDrawableByLayerId(android.R.id.mask);
+        shape.setCornerRadius(radius);
 
         mFallbackSearchViewText.setSpannedHint(
                 prefixTextWithIcon(context,
