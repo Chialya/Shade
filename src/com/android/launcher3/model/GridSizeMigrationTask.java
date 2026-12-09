@@ -969,7 +969,7 @@ public class GridSizeMigrationTask {
         // any extra data loss and gives us more free space on the grid for better migration.
         HashSet<String> validPackages = new HashSet<>();
         for (PackageInfo info : context.getPackageManager()
-                .getInstalledPackages(PackageManager.GET_UNINSTALLED_PACKAGES)) {
+                .getInstalledPackages(PackageManager.MATCH_UNINSTALLED_PACKAGES)) {
             validPackages.add(info.packageName);
         }
         PackageInstallerCompat.getInstance(context)

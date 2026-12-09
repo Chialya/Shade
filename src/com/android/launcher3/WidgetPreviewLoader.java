@@ -510,7 +510,7 @@ public class WidgetPreviewLoader {
                 versions = new long[2];
                 try {
                     PackageInfo info = mContext.getPackageManager().getPackageInfo(packageName,
-                            PackageManager.GET_UNINSTALLED_PACKAGES);
+                            PackageManager.MATCH_UNINSTALLED_PACKAGES);
                     versions[0] = info.versionCode;
                     versions[1] = info.lastUpdateTime;
                 } catch (NameNotFoundException e) {

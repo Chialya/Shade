@@ -17,12 +17,12 @@ public class DynamicCalendar {
         try {
             PackageManager pm = context.getPackageManager();
             Bundle metaData = pm.getActivityInfo(component,
-                    PackageManager.GET_META_DATA | PackageManager.GET_UNINSTALLED_PACKAGES).metaData;
+                    PackageManager.GET_META_DATA | PackageManager.MATCH_UNINSTALLED_PACKAGES).metaData;
 
             Resources resourcesForApplication = pm.getResourcesForApplication(DynamicCalendar.CALENDAR);
             int dayResId = DynamicCalendar.getDayResId(metaData, resourcesForApplication);
             if (dayResId != 0) {
-                return resourcesForApplication.getDrawableForDensity(dayResId, iconDpi);
+                return resourcesForApplication.getDrawableForDensity(dayResId, iconDpi, null);
             }
         } catch (PackageManager.NameNotFoundException ignored) {
         }
