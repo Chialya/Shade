@@ -21,7 +21,6 @@ import android.content.Context;
 
 import androidx.annotation.Nullable;
 
-import com.android.launcher3.config.FeatureFlags;
 import com.android.launcher3.util.PackageUserKey;
 
 import java.util.Collections;
@@ -35,13 +34,7 @@ class AppWidgetManagerCompatVO extends AppWidgetManagerCompatVL {
 
     @Override
     public List<AppWidgetProviderInfo> getAllProviders(@Nullable PackageUserKey packageUser) {
-        if (FeatureFlags.GO_DISABLE_WIDGETS) {
-            return Collections.emptyList();
-        }
-        if (packageUser == null) {
-            return super.getAllProviders(null);
-        }
-        return mAppWidgetManager.getInstalledProvidersForPackage(packageUser.mPackageName,
-                packageUser.mUser);
+        // Home screen widgets are not supported; the picker only lists shortcuts.
+        return Collections.emptyList();
     }
 }

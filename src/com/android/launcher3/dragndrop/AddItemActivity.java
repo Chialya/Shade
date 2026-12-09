@@ -112,10 +112,8 @@ public class AddItemActivity extends BaseActivity implements OnLongClickListener
         if (mRequest.getRequestType() == PinItemRequest.REQUEST_TYPE_SHORTCUT) {
             setupShortcut();
         } else {
-            if (!setupWidget()) {
-                // TODO: show error toast?
-                finish();
-            }
+            // Home screen widgets are not supported.
+            finish();
         }
 
         mWidgetCell.setOnTouchListener(this);
