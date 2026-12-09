@@ -20,7 +20,6 @@ import android.appwidget.AppWidgetProviderInfo;
 import android.content.ComponentName;
 import android.content.Context;
 import android.os.Bundle;
-import android.os.Process;
 import android.os.UserHandle;
 import android.os.UserManager;
 
@@ -31,8 +30,6 @@ import com.android.launcher3.LauncherAppWidgetProviderInfo;
 import com.android.launcher3.config.FeatureFlags;
 import com.android.launcher3.util.ComponentKey;
 import com.android.launcher3.util.PackageUserKey;
-import com.android.launcher3.widget.custom.CustomAppWidgetProviderInfo;
-import com.android.launcher3.widget.custom.CustomWidgetManager;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -59,7 +56,6 @@ class AppWidgetManagerCompatVL extends AppWidgetManagerCompat {
             for (UserHandle user : mUserManager.getUserProfiles()) {
                 providers.addAll(mAppWidgetManager.getInstalledProvidersForProfile(user));
             }
-            providers.addAll(getCustomWidgets());
             return providers;
         }
         // Only get providers for the given package/user.
@@ -70,11 +66,6 @@ class AppWidgetManagerCompatVL extends AppWidgetManagerCompat {
             if (!iterator.next().provider.getPackageName().equals(packageUser.mPackageName)) {
                 iterator.remove();
             }
-        }
-
-        if (Process.myUserHandle().equals(packageUser.mUser)
-                && mContext.getPackageName().equals(packageUser.mPackageName)) {
-            providers.addAll(getCustomWidgets());
         }
         return providers;
     }
@@ -103,14 +94,6 @@ class AppWidgetManagerCompatVL extends AppWidgetManagerCompat {
                 return LauncherAppWidgetProviderInfo.fromProviderInfo(mContext, info);
             }
         }
-
-        if (Process.myUserHandle().equals(user)) {
-            for (LauncherAppWidgetProviderInfo info : getCustomWidgets()) {
-                if (info.provider.equals(provider)) {
-                    return info;
-                }
-            }
-        }
         return null;
     }
 
@@ -126,13 +109,6 @@ class AppWidgetManagerCompatVL extends AppWidgetManagerCompat {
                 result.put(new ComponentKey(info.provider, user), info);
             }
         }
-        for (LauncherAppWidgetProviderInfo info : getCustomWidgets()) {
-            result.put(new ComponentKey(info.provider, info.getProfile()), info);
-        }
         return result;
-    }
-
-    List<CustomAppWidgetProviderInfo> getCustomWidgets() {
-        return CustomWidgetManager.INSTANCE.get(mContext).getCustomWidgets();
     }
 }

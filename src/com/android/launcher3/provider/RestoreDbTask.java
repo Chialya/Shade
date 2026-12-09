@@ -30,7 +30,6 @@ import android.util.SparseLongArray;
 
 import androidx.annotation.NonNull;
 
-import com.android.launcher3.AppWidgetsRestoredReceiver;
 import com.android.launcher3.LauncherAppWidgetInfo;
 import com.android.launcher3.LauncherProvider.DatabaseHelper;
 import com.android.launcher3.LauncherSettings.Favorites;
@@ -233,15 +232,8 @@ public class RestoreDbTask {
     }
 
     private void restoreAppWidgetIdsIfExists(Context context) {
+        // Home screen widgets are not supported; drop any stored widget id mapping.
         SharedPreferences prefs = Utilities.getPrefs(context);
-        if (prefs.contains(APPWIDGET_OLD_IDS) && prefs.contains(APPWIDGET_IDS)) {
-            AppWidgetsRestoredReceiver.restoreAppWidgetIds(context,
-                    IntArray.fromConcatString(prefs.getString(APPWIDGET_OLD_IDS, "")).toArray(),
-                    IntArray.fromConcatString(prefs.getString(APPWIDGET_IDS, "")).toArray());
-        } else {
-            FileLog.d(TAG, "No app widget ids to restore.");
-        }
-
         prefs.edit().remove(APPWIDGET_OLD_IDS)
                 .remove(APPWIDGET_IDS).apply();
     }

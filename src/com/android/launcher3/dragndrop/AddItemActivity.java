@@ -24,7 +24,6 @@ import static com.android.launcher3.util.Executors.MODEL_EXECUTOR;
 
 import android.annotation.TargetApi;
 import android.app.ActivityOptions;
-import android.appwidget.AppWidgetManager;
 import android.content.ClipData;
 import android.content.ClipDescription;
 import android.content.Intent;
@@ -46,10 +45,7 @@ import com.android.launcher3.BaseActivity;
 import com.android.launcher3.InstallShortcutReceiver;
 import com.android.launcher3.InvariantDeviceProfile;
 import com.android.launcher3.LauncherAppState;
-import com.android.launcher3.LauncherAppWidgetHost;
-import com.android.launcher3.LauncherAppWidgetProviderInfo;
 import com.android.launcher3.R;
-import com.android.launcher3.compat.AppWidgetManagerCompat;
 import com.android.launcher3.compat.LauncherAppsCompatVO;
 import com.android.launcher3.model.WidgetItem;
 import com.android.launcher3.userevent.nano.LauncherLogProto.Action;
@@ -57,8 +53,6 @@ import com.android.launcher3.userevent.nano.LauncherLogProto.ContainerType;
 import com.android.launcher3.util.InstantAppResolver;
 import com.android.launcher3.views.BaseDragLayer;
 import com.android.launcher3.widget.PendingAddShortcutInfo;
-import com.android.launcher3.widget.PendingAddWidgetInfo;
-import com.android.launcher3.widget.WidgetHostViewLoader;
 import com.android.launcher3.widget.WidgetImageView;
 
 import java.util.function.Supplier;
@@ -68,9 +62,6 @@ public class AddItemActivity extends BaseActivity implements OnLongClickListener
 
     private static final int SHADOW_SIZE = 10;
 
-    private static final int REQUEST_BIND_APPWIDGET = 1;
-    private static final String STATE_EXTRA_WIDGET_ID = "state.widget.id";
-
     private final PointF mLastTouchPos = new PointF();
 
     private PinItemRequest mRequest;
@@ -78,12 +69,6 @@ public class AddItemActivity extends BaseActivity implements OnLongClickListener
     private InvariantDeviceProfile mIdp;
 
     private LivePreviewWidgetCell mWidgetCell;
-
-    // Widget request specific options.
-    private LauncherAppWidgetHost mAppWidgetHost;
-    private AppWidgetManagerCompat mAppWidgetManager;
-    private int mPendingBindWidgetId;
-    private Bundle mWidgetOptions;
 
     private boolean mFinishOnPause = false;
     private InstantAppResolver mInstantAppResolver;
@@ -197,28 +182,6 @@ public class AddItemActivity extends BaseActivity implements OnLongClickListener
                 () -> new WidgetItem(shortcutInfo, mApp.getIconCache(), getPackageManager()));
     }
 
-    private boolean setupWidget() {
-        LauncherAppWidgetProviderInfo widgetInfo = LauncherAppWidgetProviderInfo
-                .fromProviderInfo(this, mRequest.getAppWidgetProviderInfo(this));
-        if (widgetInfo.minSpanX > mIdp.numColumns || widgetInfo.minSpanY > mIdp.numRows) {
-            // Cannot add widget
-            return false;
-        }
-        mWidgetCell.setPreview(PinItemDragListener.getPreview(mRequest));
-
-        mAppWidgetManager = AppWidgetManagerCompat.getInstance(this);
-        mAppWidgetHost = new LauncherAppWidgetHost(this);
-
-        PendingAddWidgetInfo pendingInfo = new PendingAddWidgetInfo(widgetInfo);
-        pendingInfo.spanX = Math.min(mIdp.numColumns, widgetInfo.spanX);
-        pendingInfo.spanY = Math.min(mIdp.numRows, widgetInfo.spanY);
-        mWidgetOptions = WidgetHostViewLoader.getDefaultOptionsForWidget(this, pendingInfo);
-        mWidgetCell.getWidgetView().setTag(pendingInfo);
-
-        applyWidgetItemAsync(() -> new WidgetItem(widgetInfo, mIdp, mApp.getIconCache()));
-        return true;
-    }
-
     private void applyWidgetItemAsync(final Supplier<WidgetItem> itemProvider) {
         new AsyncTask<Void, Void, WidgetItem>() {
             @Override
@@ -247,32 +210,9 @@ public class AddItemActivity extends BaseActivity implements OnLongClickListener
      * Called when place-automatically button is clicked.
      */
     public void onPlaceAutomaticallyClick(View v) {
-        if (mRequest.getRequestType() == PinItemRequest.REQUEST_TYPE_SHORTCUT) {
-            InstallShortcutReceiver.queueShortcut(mRequest.getShortcutInfo(), this);
-            logCommand(Action.Command.CONFIRM);
-            mRequest.accept();
-            finish();
-            return;
-        }
-
-        mPendingBindWidgetId = mAppWidgetHost.allocateAppWidgetId();
-        boolean success = mAppWidgetManager.bindAppWidgetIdIfAllowed(
-                mPendingBindWidgetId, mRequest.getAppWidgetProviderInfo(this), mWidgetOptions);
-        if (success) {
-            acceptWidget(mPendingBindWidgetId);
-            return;
-        }
-
-        // request bind widget
-        mAppWidgetHost.startBindFlow(this, mPendingBindWidgetId,
-                mRequest.getAppWidgetProviderInfo(this), REQUEST_BIND_APPWIDGET);
-    }
-
-    private void acceptWidget(int widgetId) {
-        InstallShortcutReceiver.queueWidget(mRequest.getAppWidgetProviderInfo(this), widgetId, this);
-        mWidgetOptions.putInt(AppWidgetManager.EXTRA_APPWIDGET_ID, widgetId);
-        mRequest.accept(mWidgetOptions);
+        InstallShortcutReceiver.queueShortcut(mRequest.getShortcutInfo(), this);
         logCommand(Action.Command.CONFIRM);
+        mRequest.accept();
         finish();
     }
 
@@ -280,37 +220,6 @@ public class AddItemActivity extends BaseActivity implements OnLongClickListener
     public void onBackPressed() {
         logCommand(Action.Command.BACK);
         super.onBackPressed();
-    }
-
-    @Override
-    public void onActivityResult(int requestCode, int resultCode, Intent data) {
-        if (requestCode == REQUEST_BIND_APPWIDGET) {
-            int widgetId = data != null
-                    ? data.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, mPendingBindWidgetId)
-                    : mPendingBindWidgetId;
-            if (resultCode == RESULT_OK) {
-                acceptWidget(widgetId);
-            } else {
-                // Simply wait it out.
-                mAppWidgetHost.deleteAppWidgetId(widgetId);
-                mPendingBindWidgetId = -1;
-            }
-            return;
-        }
-        super.onActivityResult(requestCode, resultCode, data);
-    }
-
-    @Override
-    protected void onSaveInstanceState(Bundle outState) {
-        super.onSaveInstanceState(outState);
-        outState.putInt(STATE_EXTRA_WIDGET_ID, mPendingBindWidgetId);
-    }
-
-    @Override
-    protected void onRestoreInstanceState(Bundle savedInstanceState) {
-        super.onRestoreInstanceState(savedInstanceState);
-        mPendingBindWidgetId = savedInstanceState
-                .getInt(STATE_EXTRA_WIDGET_ID, mPendingBindWidgetId);
     }
 
     @Override
