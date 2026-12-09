@@ -3,7 +3,7 @@
 **Stand:** 09.12.2026  
 **Repository:** `Chialya/Shade`  
 **Arbeitsbranch:** `claude/source-modernization`  
-**Aktueller Code-HEAD:** `377a3f2c2235d667fc7cd6fc2a66ae302ca098b8` (Build #113; diese Datei ist eine reine Statusaktualisierung)  
+**Aktueller Code-HEAD:** `e8a2df0d5876d8840ae447fabef76716d412cb54` (Build #116; diese Datei ist eine reine Statusaktualisierung)  
 **Stabiler Ausgangspunkt:** `android17-stable-build60`, Commit `89388647c262fa69e6489c2882caa21555d25b12` – unverändert lassen.
 
 ## 1. Aktueller Arbeitsstand
@@ -21,7 +21,7 @@
   - **Android-Versionen:** 134 Fundstellen wurden bewertet. Versionszweige unter API 37 sind Kandidaten für Bereinigung. Sicherer kleiner Start laut Analyse: Fabriken von `LauncherAppsCompat` und `UserManagerCompat` auf die jeweils höchste Implementierung umstellen, toten `ShortcutConfigActivityVL`-Pfad entfernen und eindeutig tote Bedingungen (K2) bereinigen. Gemeinsame Basisklassen nicht allein wegen ihrer Versionssuffixe löschen.
   - Fremd-App-`targetSdk`-Vergleiche, numerische `SDK_INT`-Werte, `@TargetApi`/`@RequiresApi`-Annotationen und versionsspezifische Ressourcen sind keine vorrangigen Bereinigungskandidaten.
   - **Noch keine Codeänderung, kein Commit und kein Build.** Die Analyse liefert Optionen, aber keine Umsetzungsfreigabe.
-- **Android-Versionszweige – Umsetzung freigegeben (ohne AP-Nummer), genau 15 Dateien:**
+- **Android-Versionszweige bereinigt (ohne AP-Nummer):** Commit `e8a2df0`; CI Build #116 erfolgreich (DSK-Signatur, Artefakt-Upload, keine neuen Warnungen). Builds #114/#115 waren reine Status-Commits ohne `[skip ci]`. Gerätetest offen (Abschnitt 4). Genau 15 Dateien:
   - `LauncherAppsCompat`/`UserManagerCompat`: Fabrik erzeugt direkt `LauncherAppsCompatVQ` bzw. `UserManagerCompatVP` (unter API 37 schon bisher immer der Fall).
   - `LauncherAppsCompatVL`: toter `getCustomShortcutActivityList()` entfernt (von `VO` überschrieben), Klasse `abstract`; bleibt Basisklasse von `VO`/`VQ`. `ShortcutConfigActivityInfoVL` entfernt; `ShortcutConfigActivityInfoVO` bleibt (Legacy-Shortcuts).
   - `UserManagerCompatVNMr1` (Basisklasse bleibt): `isDemoUser()` ohne Versionsabfrage.
@@ -53,6 +53,7 @@ Noch offen:
 2. AP6b – Accessibility-Dienst, Doppeltipp-Sperre und Recents.
 3. AP7a – Widgets und Benutzerprofile.
 4. AP15a – gezielte Funktionsprüfung runder Icons, dynamischer Uhr-/Kalender-Icons, Widget-Vorschauen und Rasteränderung.
+5. Build #116 (Versionszweige) – App installieren/aktualisieren/deinstallieren inkl. „Symbol zum Startbildschirm hinzufügen“; Langdruck-Menü mit Deep Shortcuts und App-Info-Sheet; Benachrichtigungspunkte-Einstellung samt Hinweisdialog; Drag & Drop; Shade-Einstellungen mit Icon-Form; Arbeitsprofil pausieren/fortsetzen (falls vorhanden); App-Start-/Schließ-Übergang; Zurück-Geste auf dem Homescreen.
 
 Bestätigt: AP18 – kurzer Funktionstest ohne sichtbare Fehler. AP19/HOME-/Feed-/Dock-Funktionsstand: Build #110 als Standard-Launcher sowie Builds #112 und #113 vom Nutzer getestet und bestätigt.
 
