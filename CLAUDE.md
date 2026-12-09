@@ -1,9 +1,17 @@
-# Claude – Einstieg für das Shade-Repository
+# Shade – Claude-Einstieg
 
-1. Lies `CLAUDE_MODERNISIERUNG.md` für Regeln und Arbeitsweise.
-2. Lies `CLAUDE_BESTANDSAUFNAHME.md` für den aktuellen Projektstand.
-3. Prüfe nur die für den konkreten Auftrag betroffenen Quelldateien.
-4. Starte keine vollständigen Repository- oder Dokumentationsscans.
-5. `CHATGPT_ONLY_ARBEITSKONTEXT.md` und historische Langberichte gehören nicht in dieses Repository. Suche nicht danach und lege sie nicht erneut an.
+Arbeite ausschließlich nach dem konkreten Nutzerauftrag und den Regeln in `CLAUDE_MODERNISIERUNG.md`.
 
-Es gelten ausschließlich der aktive Branch und die Freigabegrenzen aus `CLAUDE_MODERNISIERUNG.md`.
+## Start jeder Session
+1. Prüfe `git status --short`, Branch und `git log -1 --oneline`.
+2. Stelle sicher, dass du auf `claude/source-modernization` bist. Bei anderem Branch nicht weiterarbeiten.
+3. Lies in `CLAUDE_STATUS.md` nur die Abschnitte, die für den aktuellen Auftrag nötig sind. Nicht den gesamten Statusverlauf einlesen.
+4. Öffne nur die betroffenen Quelldateien und unmittelbar benötigte Abhängigkeiten.
+
+Keine vollständigen Repository-, Quelltext- oder Dokumentationsscans. Keine historischen Berichte suchen oder neu erstellen.
+
+## Dokumente
+- `CLAUDE_MODERNISIERUNG.md`: verbindliche Arbeits- und Sicherheitsregeln; einmal zu Beginn lesen.
+- `CLAUDE_STATUS.md`: kompakter, aktueller Projektstand; nur relevante Abschnitte lesen.
+
+Alle Änderungen nur nach konkreter Freigabe. Details und Grenzen stehen in `CLAUDE_MODERNISIERUNG.md`.
