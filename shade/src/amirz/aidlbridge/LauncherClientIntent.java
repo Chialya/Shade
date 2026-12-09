@@ -32,6 +32,11 @@ public class LauncherClientIntent {
         sPkg = pkg;
     }
 
+    /** Returns the package that {@link #getPackage()} would report after setPackage(pkg). */
+    public static String resolvePackage(String pkg) {
+        return pkg == null ? DEFAULT : pkg;
+    }
+
     public static String getRecommendedPackage(Context context) {
         List<ApplicationInfo> providerInfos = LauncherClientIntent.query(context);
         List<String> providers = new ArrayList<>();

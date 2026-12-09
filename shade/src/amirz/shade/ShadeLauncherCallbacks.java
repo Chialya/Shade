@@ -107,7 +107,8 @@ public class ShadeLauncherCallbacks implements LauncherCallbacks,
             mLauncherClient.setClientOptions(getClientOptions(prefs));
         } else if (KEY_FEED_PROVIDER.equals(key)) {
             // If the launcher should reconnect to a different package, restart it.
-            if (!LauncherClientIntent.getPackage().equals(getRecommendedFeedPackage())) {
+            if (!LauncherClientIntent.getPackage().equals(
+                    LauncherClientIntent.resolvePackage(getRecommendedFeedPackage()))) {
                 mLauncher.kill();
             }
         } else if (KEY_FADING_TRANSITION.equals(key)) {
