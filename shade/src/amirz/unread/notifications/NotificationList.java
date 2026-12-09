@@ -6,7 +6,6 @@ import android.service.notification.NotificationListenerService;
 import android.service.notification.StatusBarNotification;
 import android.text.TextUtils;
 
-import com.android.launcher3.Utilities;
 import com.android.launcher3.notification.NotificationKeyData;
 import com.android.launcher3.notification.NotificationListener;
 import com.android.launcher3.util.PackageUserKey;
@@ -130,8 +129,6 @@ public class NotificationList
     }
 
     private int getRankedImportance() {
-        return Utilities.ATLEAST_OREO
-                ? mTempRanking.getChannel().getImportance()
-                : mTempRanking.getImportance();
+        return mTempRanking.getChannel().getImportance();
     }
 }

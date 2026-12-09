@@ -341,11 +341,7 @@ public class AllAppsContainerView extends SpringRelativeLayout implements DragSo
 
     @Override
     public WindowInsets dispatchApplyWindowInsets(WindowInsets insets) {
-        if (Utilities.ATLEAST_Q) {
-            mNavBarScrimHeight = insets.getTappableElementInsets().bottom;
-        } else {
-            mNavBarScrimHeight = insets.getSystemWindowInsetBottom();
-        }
+        mNavBarScrimHeight = insets.getTappableElementInsets().bottom;
         return super.dispatchApplyWindowInsets(insets);
     }
 

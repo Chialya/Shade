@@ -32,7 +32,6 @@ import android.text.TextUtils;
 import android.util.Log;
 import android.util.Pair;
 
-import com.android.launcher3.Utilities;
 import androidx.annotation.Nullable;
 
 import com.android.launcher3.util.IntSet;
@@ -373,18 +372,11 @@ public class NotificationListener extends NotificationListenerService {
         updateGroupKeyIfNecessary(sbn);
 
         getCurrentRanking().getRanking(sbn.getKey(), mTempRanking);
-        if (Utilities.ATLEAST_OREO) {
-            if (!mTempRanking.canShowBadge()) {
-                return true;
-            }
-            if (mTempRanking.getChannel().getId().equals(NotificationChannel.DEFAULT_CHANNEL_ID)) {
-                // Special filtering for the default, legacy "Miscellaneous" channel.
-                if ((notification.flags & Notification.FLAG_ONGOING_EVENT) != 0) {
-                    return true;
-                }
-            }
-        } else {
-            // Remove all ongoing notifications on Nougat.
+        if (!mTempRanking.canShowBadge()) {
+            return true;
+        }
+        if (mTempRanking.getChannel().getId().equals(NotificationChannel.DEFAULT_CHANNEL_ID)) {
+            // Special filtering for the default, legacy "Miscellaneous" channel.
             if ((notification.flags & Notification.FLAG_ONGOING_EVENT) != 0) {
                 return true;
             }

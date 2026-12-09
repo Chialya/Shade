@@ -15,7 +15,6 @@ import androidx.preference.PreferenceCategory;
 
 import com.android.launcher3.BuildConfig;
 import com.android.launcher3.R;
-import com.android.launcher3.Utilities;
 import com.android.launcher3.settings.SettingsActivity;
 
 import amirz.shade.customization.ShadeStyle;
@@ -64,9 +63,7 @@ public class ShadeSettings extends SettingsActivity {
                 IconShapeOverride.handlePreferenceUi((ListPreference) iconShapeOverride);
             }
 
-            if (Utilities.ATLEAST_Q) {
-                style.removePreference(style.findPreference(KEY_DEVICE_THEME));
-            }
+            style.removePreference(style.findPreference(KEY_DEVICE_THEME));
 
             Preference.OnPreferenceChangeListener restart = (pref, val) -> {
                 startActivity(getActivity().getIntent()

@@ -108,12 +108,8 @@ public class LauncherRootView extends InsettableFrameLayout {
         mTempRect.set(insets.getSystemWindowInsetLeft(), insets.getSystemWindowInsetTop(),
                 insets.getSystemWindowInsetRight(), insets.getSystemWindowInsetBottom());
         handleSystemWindowInsets(mTempRect);
-        if (Utilities.ATLEAST_Q) {
-            return insets.inset(mConsumedInsets.left, mConsumedInsets.top,
-                    mConsumedInsets.right, mConsumedInsets.bottom);
-        } else {
-            return insets.replaceSystemWindowInsets(mTempRect);
-        }
+        return insets.inset(mConsumedInsets.left, mConsumedInsets.top,
+                mConsumedInsets.right, mConsumedInsets.bottom);
     }
 
     @Override

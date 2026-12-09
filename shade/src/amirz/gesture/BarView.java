@@ -11,7 +11,6 @@ import android.view.WindowManager;
 import android.widget.LinearLayout;
 
 import com.android.launcher3.R;
-import com.android.launcher3.Utilities;
 
 import static android.graphics.PixelFormat.TRANSLUCENT;
 import static android.view.WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN;
@@ -33,9 +32,7 @@ public class BarView extends LinearLayout implements View.OnApplyWindowInsetsLis
         Resources res = getContext().getResources();
         mGestureBarSize = res.getDimensionPixelSize(R.dimen.gesture_button_height);
 
-        if (Utilities.ATLEAST_Q) {
-            setOnApplyWindowInsetsListener(this);
-        }
+        setOnApplyWindowInsetsListener(this);
     }
 
     public void addToWm() {

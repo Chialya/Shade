@@ -4,7 +4,6 @@ import android.content.Context;
 
 import com.android.launcher3.FastBitmapDrawable;
 import com.android.launcher3.ItemInfoWithIcon;
-import com.android.launcher3.Utilities;
 import com.android.launcher3.graphics.DrawableFactory;
 import com.android.launcher3.util.ComponentKey;
 
@@ -21,11 +20,7 @@ public class ThirdPartyDrawableFactory extends DrawableFactory {
     private final DateChangeReceiver mCalendars;
 
     public ThirdPartyDrawableFactory(Context context) {
-        if (Utilities.ATLEAST_OREO) {
-            mDynamicClockDrawer = new DynamicClock(context);
-        } else {
-            mDynamicClockDrawer = null;
-        }
+        mDynamicClockDrawer = new DynamicClock(context);
         mCalendars = new DateChangeReceiver(context);
     }
 
@@ -38,8 +33,7 @@ public class ThirdPartyDrawableFactory extends DrawableFactory {
             mCalendars.setIsDynamic(key,
                     info.getTargetComponent().getPackageName().equals(DynamicCalendar.CALENDAR));
 
-            if (Utilities.ATLEAST_OREO
-                    && !HiddenAppsDatabase.isHidden(context, key.componentName, key.user)) {
+            if (!HiddenAppsDatabase.isHidden(context, key.componentName, key.user)) {
                 if (info.getTargetComponent().equals(DynamicClock.DESK_CLOCK)) {
                     return mDynamicClockDrawer.drawIcon(info);
                 }

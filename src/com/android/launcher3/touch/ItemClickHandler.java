@@ -49,7 +49,6 @@ import com.android.launcher3.LauncherAppWidgetInfo;
 import com.android.launcher3.LauncherAppWidgetProviderInfo;
 import com.android.launcher3.PromiseAppInfo;
 import com.android.launcher3.R;
-import com.android.launcher3.Utilities;
 import com.android.launcher3.WorkspaceItemInfo;
 import com.android.launcher3.compat.AppWidgetManagerCompat;
 import com.android.launcher3.compat.PackageInstallerCompat;
@@ -170,18 +169,16 @@ public class ItemClickHandler {
 
     private static void startMarketIntentForPackage(View v, Launcher launcher, String packageName) {
         ItemInfo item = (ItemInfo) v.getTag();
-        if (Utilities.ATLEAST_Q) {
-            PackageInstallerCompat pkgInstaller = PackageInstallerCompat.getInstance(launcher);
-            SessionInfo sessionInfo = pkgInstaller.getActiveSessionInfo(item.user, packageName);
-            if (sessionInfo != null) {
-                LauncherApps launcherApps = launcher.getSystemService(LauncherApps.class);
-                try {
-                    launcherApps.startPackageInstallerSessionDetailsActivity(sessionInfo, null,
-                            launcher.getActivityLaunchOptionsAsBundle(v));
-                    return;
-                } catch (Exception e) {
-                    Log.e(TAG, "Unable to launch market intent for package=" + packageName, e);
-                }
+        PackageInstallerCompat pkgInstaller = PackageInstallerCompat.getInstance(launcher);
+        SessionInfo sessionInfo = pkgInstaller.getActiveSessionInfo(item.user, packageName);
+        if (sessionInfo != null) {
+            LauncherApps launcherApps = launcher.getSystemService(LauncherApps.class);
+            try {
+                launcherApps.startPackageInstallerSessionDetailsActivity(sessionInfo, null,
+                        launcher.getActivityLaunchOptionsAsBundle(v));
+                return;
+            } catch (Exception e) {
+                Log.e(TAG, "Unable to launch market intent for package=" + packageName, e);
             }
         }
 

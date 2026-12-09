@@ -506,11 +506,9 @@ public abstract class BaseDragLayer<T extends Context & ActivityContext>
     @Override
     @TargetApi(Build.VERSION_CODES.Q)
     public WindowInsets dispatchApplyWindowInsets(WindowInsets insets) {
-        if (Utilities.ATLEAST_Q) {
-            Insets gestureInsets = insets.getMandatorySystemGestureInsets();
-            mSystemGestureRegion.set(gestureInsets.left, gestureInsets.top,
-                    gestureInsets.right, gestureInsets.bottom);
-        }
+        Insets gestureInsets = insets.getMandatorySystemGestureInsets();
+        mSystemGestureRegion.set(gestureInsets.left, gestureInsets.top,
+                gestureInsets.right, gestureInsets.bottom);
         return super.dispatchApplyWindowInsets(insets);
     }
 }

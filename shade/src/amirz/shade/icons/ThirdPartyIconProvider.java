@@ -6,7 +6,6 @@ import android.content.pm.LauncherActivityInfo;
 import android.graphics.drawable.AdaptiveIconDrawable;
 import android.graphics.drawable.Drawable;
 
-import com.android.launcher3.Utilities;
 import com.android.launcher3.icons.AdaptiveIconCompat;
 import com.android.launcher3.util.ComponentKey;
 
@@ -36,7 +35,7 @@ public class ThirdPartyIconProvider extends RoundIconProvider {
             icon.setChangingConfigurations(
                     icon.getChangingConfigurations() | CONFIG_HINT_NO_WRAP);
         }
-        return Utilities.ATLEAST_OREO && icon instanceof AdaptiveIconDrawable
+        return icon instanceof AdaptiveIconDrawable
                     ? AdaptiveIconCompat.wrap((AdaptiveIconDrawable) icon)
                     : icon;
     }

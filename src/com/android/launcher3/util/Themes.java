@@ -27,7 +27,6 @@ import android.util.SparseArray;
 import android.util.TypedValue;
 
 import com.android.launcher3.R;
-import com.android.launcher3.Utilities;
 import com.android.launcher3.uioverrides.WallpaperColorInfo;
 
 /**
@@ -36,24 +35,12 @@ import com.android.launcher3.uioverrides.WallpaperColorInfo;
 public class Themes {
 
     public static final String KEY_DEVICE_THEME = "pref_device_theme";
-    private static final String DEVICE_THEME_LIGHT = "light";
-    private static final String DEVICE_THEME_DARK = "dark";
 
     public static int getActivityThemeRes(Context context) {
         WallpaperColorInfo wallpaperColorInfo = WallpaperColorInfo.getInstance(context);
-        boolean darkTheme;
-        String theme = Utilities.getPrefs(context).getString(KEY_DEVICE_THEME, "");
-        if (Utilities.ATLEAST_Q) {
-            Configuration configuration = context.getResources().getConfiguration();
-            int nightMode = configuration.uiMode & Configuration.UI_MODE_NIGHT_MASK;
-            darkTheme = nightMode == Configuration.UI_MODE_NIGHT_YES;
-        } else if (theme.equals(DEVICE_THEME_LIGHT)) {
-            darkTheme = false;
-        } else if (theme.equals(DEVICE_THEME_DARK)) {
-            darkTheme = true;
-        } else {
-            darkTheme = wallpaperColorInfo.isDark();
-        }
+        Configuration configuration = context.getResources().getConfiguration();
+        int nightMode = configuration.uiMode & Configuration.UI_MODE_NIGHT_MASK;
+        boolean darkTheme = nightMode == Configuration.UI_MODE_NIGHT_YES;
 
         if (darkTheme) {
             return wallpaperColorInfo.supportsDarkText() ?
@@ -76,9 +63,7 @@ public class Themes {
 
     public static float getDialogCornerRadius(Context context) {
         float fallback = context.getResources().getDimension(R.dimen.default_dialog_corner_radius);
-        return Utilities.ATLEAST_Q
-                ? getDimension(context, android.R.attr.dialogCornerRadius, fallback)
-                : fallback;
+        return getDimension(context, android.R.attr.dialogCornerRadius, fallback);
     }
 
     public static float getDimension(Context context, int attr, float defaultValue) {

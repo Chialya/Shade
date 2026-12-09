@@ -181,9 +181,7 @@ public abstract class PagedView<T extends View & PageIndicator> extends ViewGrou
         mMinFlingVelocity = (int) (MIN_FLING_VELOCITY * density);
         mMinSnapVelocity = (int) (MIN_SNAP_VELOCITY * density);
 
-        if (Utilities.ATLEAST_OREO) {
-            setDefaultFocusHighlightEnabled(false);
-        }
+        setDefaultFocusHighlightEnabled(false);
     }
 
     protected void setDefaultInterpolator(Interpolator interpolator) {
@@ -1592,21 +1590,17 @@ public abstract class PagedView<T extends View & PageIndicator> extends ViewGrou
             info.addAction(pagesFlipped ?
                 AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_BACKWARD
                 : AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_FORWARD);
-            if (Utilities.ATLEAST_Q) {
-                info.addAction(mIsRtl ?
-                        AccessibilityNodeInfo.AccessibilityAction.ACTION_PAGE_LEFT
-                        : AccessibilityNodeInfo.AccessibilityAction.ACTION_PAGE_RIGHT);
-            }
+            info.addAction(mIsRtl ?
+                    AccessibilityNodeInfo.AccessibilityAction.ACTION_PAGE_LEFT
+                    : AccessibilityNodeInfo.AccessibilityAction.ACTION_PAGE_RIGHT);
         }
         if (getCurrentPage() >= offset) {
             info.addAction(pagesFlipped ?
                 AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_FORWARD
                 : AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_BACKWARD);
-            if (Utilities.ATLEAST_Q) {
-                info.addAction(mIsRtl ?
-                        AccessibilityNodeInfo.AccessibilityAction.ACTION_PAGE_RIGHT
-                        : AccessibilityNodeInfo.AccessibilityAction.ACTION_PAGE_LEFT);
-            }
+            info.addAction(mIsRtl ?
+                    AccessibilityNodeInfo.AccessibilityAction.ACTION_PAGE_RIGHT
+                    : AccessibilityNodeInfo.AccessibilityAction.ACTION_PAGE_LEFT);
         }
         // Accessibility-wise, PagedView doesn't support long click, so disabling it.
         // Besides disabling the accessibility long-click, this also prevents this view from getting

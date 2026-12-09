@@ -19,7 +19,6 @@ package com.android.launcher3.dragndrop;
 import static com.android.launcher3.AbstractFloatingView.TYPE_DISCOVERY_BOUNCE;
 import static com.android.launcher3.LauncherAnimUtils.SPRING_LOADED_EXIT_DELAY;
 import static com.android.launcher3.LauncherState.NORMAL;
-import static com.android.launcher3.Utilities.ATLEAST_Q;
 
 import android.animation.ValueAnimator;
 import android.content.ComponentName;
@@ -438,9 +437,7 @@ public class DragController implements DragDriver.EventListener, TouchController
         final int dragLayerY = dragLayerPos[1];
         mLastTouch[0] = dragLayerX;
         mLastTouch[1] = dragLayerY;
-        if (ATLEAST_Q) {
-            mLastTouchClassification = ev.getClassification();
-        }
+        mLastTouchClassification = ev.getClassification();
 
         switch (action) {
             case MotionEvent.ACTION_DOWN:
@@ -500,7 +497,7 @@ public class DragController implements DragDriver.EventListener, TouchController
         mLastTouch[1] = y;
 
         int distanceDragged = mDistanceSinceScroll;
-        if (ATLEAST_Q && mLastTouchClassification == MotionEvent.CLASSIFICATION_DEEP_PRESS) {
+        if (mLastTouchClassification == MotionEvent.CLASSIFICATION_DEEP_PRESS) {
             distanceDragged /= DEEP_PRESS_DISTANCE_FACTOR;
         }
         if (mIsInPreDrag && mOptions.preDragCondition != null
