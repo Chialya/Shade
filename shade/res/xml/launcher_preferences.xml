@@ -113,13 +113,6 @@
             android:defaultValue=""
             android:persistent="true" />
 
-        <amirz.shade.settings.ReloadingListPreference
-            android:key="pref_feed_provider"
-            android:title="@string/feed_provider"
-            android:summary="@string/loading"
-            android:defaultValue=""
-            android:persistent="true" />
-
         <ListPreference
             android:key="idp_grid_name"
             android:title="@string/grid_division"

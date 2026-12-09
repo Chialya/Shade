@@ -7,7 +7,6 @@ import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Bundle;
-import android.text.TextUtils;
 import android.view.MenuItem;
 
 import androidx.preference.ListPreference;
@@ -24,12 +23,9 @@ import com.android.launcher3.util.SystemUiController;
 import amirz.shade.customization.ShadeStyle;
 import amirz.shade.customization.IconShapeOverride;
 import amirz.shade.settings.DockSearchPrefSetter;
-import amirz.shade.settings.FeedProviderPrefSetter;
 import amirz.shade.settings.ReloadingListPreference;
 
 import static amirz.shade.ShadeFont.KEY_FONT;
-import static amirz.shade.ShadeLauncherCallbacks.KEY_ENABLE_MINUS_ONE;
-import static amirz.shade.ShadeLauncherCallbacks.KEY_FEED_PROVIDER;
 import static amirz.shade.customization.ShadeStyle.KEY_THEME;
 import static amirz.shade.customization.DockSearch.KEY_DOCK_SEARCH;
 import static amirz.shade.customization.IconShapeOverride.KEY_ICON_SHAPE;
@@ -104,16 +100,6 @@ public class ShadeSettings extends SettingsActivity {
             ReloadingListPreference search =
                     (ReloadingListPreference) findPreference(KEY_DOCK_SEARCH);
             search.setOnReloadListener(DockSearchPrefSetter::new);
-
-            ReloadingListPreference feed =
-                    (ReloadingListPreference) findPreference(KEY_FEED_PROVIDER);
-            feed.setOnReloadListener(FeedProviderPrefSetter::new);
-            feed.setOnPreferenceChangeListener((pref, val) -> {
-                Utilities.getPrefs(context).edit()
-                        .putBoolean(KEY_ENABLE_MINUS_ONE, !TextUtils.isEmpty((String) val))
-                        .apply();
-                return true;
-            });
 
             // About
             String versionName = BuildConfig.VERSION_NAME;

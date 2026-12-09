@@ -49,9 +49,6 @@
         <intent>
             <action android:name="android.intent.action.MAIN" />
         </intent>
-        <intent>
-            <action android:name="com.android.launcher3.WINDOW_OVERLAY" />
-        </intent>
     </queries>
 
     <application
