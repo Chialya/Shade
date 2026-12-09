@@ -9,7 +9,6 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.view.MenuItem;
 
-import androidx.preference.ListPreference;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceCategory;
 
@@ -18,11 +17,9 @@ import com.android.launcher3.R;
 import com.android.launcher3.settings.SettingsActivity;
 
 import amirz.shade.customization.ShadeStyle;
-import amirz.shade.customization.IconShapeOverride;
 
 import static amirz.shade.ShadeFont.KEY_FONT;
 import static amirz.shade.customization.ShadeStyle.KEY_THEME;
-import static amirz.shade.customization.IconShapeOverride.KEY_ICON_SHAPE;
 import static com.android.launcher3.util.Themes.KEY_DEVICE_THEME;
 
 public class ShadeSettings extends SettingsActivity {
@@ -58,11 +55,6 @@ public class ShadeSettings extends SettingsActivity {
             final Context context = getActivity();
 
             PreferenceCategory style = (PreferenceCategory) findPreference(CATEGORY_STYLE);
-            Preference iconShapeOverride = findPreference(KEY_ICON_SHAPE);
-            if (iconShapeOverride != null) {
-                IconShapeOverride.handlePreferenceUi((ListPreference) iconShapeOverride);
-            }
-
             style.removePreference(style.findPreference(KEY_DEVICE_THEME));
 
             Preference.OnPreferenceChangeListener restart = (pref, val) -> {

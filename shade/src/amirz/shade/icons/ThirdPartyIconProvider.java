@@ -6,6 +6,7 @@ import android.content.pm.LauncherActivityInfo;
 import android.graphics.drawable.AdaptiveIconDrawable;
 import android.graphics.drawable.Drawable;
 
+import com.android.launcher3.IconProvider;
 import com.android.launcher3.icons.AdaptiveIconCompat;
 import com.android.launcher3.util.ComponentKey;
 
@@ -14,12 +15,19 @@ import amirz.shade.hidden.HiddenAppsDatabase;
 import static com.android.launcher3.icons.BaseIconFactory.CONFIG_HINT_NO_WRAP;
 
 @SuppressWarnings("unused")
-public class ThirdPartyIconProvider extends RoundIconProvider {
+public class ThirdPartyIconProvider extends IconProvider {
     private final Context mContext;
 
+    // Changing this marker invalidates cached icons once (switch to original app icons).
+    private static final String ICON_STATE_MARKER = ",original-icons";
+
     public ThirdPartyIconProvider(Context context) {
-        super(context);
         mContext = context;
+    }
+
+    @Override
+    public String getSystemStateForPackage(String systemState, String packageName) {
+        return super.getSystemStateForPackage(systemState, packageName) + ICON_STATE_MARKER;
     }
 
     @SuppressLint("WrongConstant")
