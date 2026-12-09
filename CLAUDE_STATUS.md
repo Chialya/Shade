@@ -3,7 +3,7 @@
 **Stand:** 09.12.2026  
 **Repository:** `Chialya/Shade`  
 **Arbeitsbranch:** `claude/source-modernization`  
-**Aktueller Code-HEAD:** `0a84eed70ca52704aa60a73eec94416301476fab` (Build #122; diese Datei ist eine reine Statusaktualisierung)  
+**Aktueller Code-HEAD:** `66abed6b039dc8b4da560cba78f3a0251370df9f` (Build #123; diese Datei ist eine reine Statusaktualisierung)  
 **Stabiler Ausgangspunkt:** `android17-stable-build60`, Commit `89388647c262fa69e6489c2882caa21555d25b12` – unverändert lassen.
 
 ## 1. Aktueller Arbeitsstand
@@ -30,7 +30,7 @@
 - **Android-Versionszweige Teil 2 – positive `ATLEAST_*`-Abfragen (ohne AP-Nummer), 28 Dateien:** Commit `092b3ef`; CI Build #117 erfolgreich (DSK-Signatur, Artefakt-Upload, keine neuen Warnungen). Gerätetest offen (Abschnitt 4). Abfragen, die unter API 37 immer wahr sind, aufgelöst; tote `else`-Zweige entfernt; dadurch ungenutzte Importe entfernt.
   - Kern: `PagedView`, `LauncherRootView` (Insets), `AppInfo` (nur Geräteabfrage; `targetSdk`-Vergleich bleibt), `Utilities` (`areAnimationsEnabled`; ungenutzte Konstanten `ATLEAST_OREO_MR1`/`ATLEAST_NOUGAT_MR1` entfernt), `SystemUiController`, `Themes` (Nachtmodus statt toter Vor-Q-Theme-Einstellung; `KEY_DEVICE_THEME` bleibt), `ItemClickHandler`, `RecyclerViewFastScroller`, `AbstractStateChangeTouchController`, `FloatingIconView:402`, `NotificationListener`, `NotificationInfo`, `BaseDragLayer`, `SettingsActivity`, `AccessibilityManagerCompat`, `PackageInstallerCompat`, `PackageInstallerCompatVL`, `DragController`, `AllAppsContainerView` (Navigationsleisten-Insets), `AlphabeticalAppsList` (Arbeitsprofil-Fußzeile).
   - Shade: `BarView`, `HapticFeedback` (nur noch `VibratorWrapper`), `NotificationList`, `ShadeSettings`, dynamische Icons `ThirdPartyIconProvider`, `ThirdPartyIconUtils`, `ThirdPartyDrawableFactory`, `AutoUpdateClock` (Verhalten unverändert).
-  - **Bewusst offen (nicht geändert):** `iconloaderlib`. `MetadataExtractor:51` umgesetzt: direkt `pi.getLongVersionCode()` (Zweig `pi.versionCode` war unter API 37 tot), `Utilities`-Import entfernt; Anzeige im App-Info-Sheet unverändert, `iconloaderlib` unberührt. Konstanten `ATLEAST_Q/P/OREO` bleiben, solange diese Stellen sie nutzen.
+  - **Bewusst offen (nicht geändert):** `iconloaderlib`. `MetadataExtractor:51` umgesetzt (Commit `66abed6`, CI Build #123 erfolgreich, keine neuen Warnungen): direkt `pi.getLongVersionCode()` (Zweig `pi.versionCode` war unter API 37 tot), `Utilities`-Import entfernt; Anzeige im App-Info-Sheet unverändert, `iconloaderlib` unberührt. Konstanten `ATLEAST_Q/P/OREO` bleiben, solange diese Stellen sie nutzen.
   - Nicht als Bereinigung vorgesehen: Fremd-App-`targetSdk`-Vergleiche, numerische `SDK_INT`-Werte, `@TargetApi`, `-vNN`-Ressourcen, `@bool/atleast_p`. Kompatibilitäts-Basisklassen (`LauncherAppsCompatVL`/`VO`, `UserManagerCompatVNMr1`) zusammenzulegen wäre ein Architektur-Refactoring und ist nicht vorgesehen.
 - **Android-Versionszweige Teil 3 – Widget-Kompatibilität (ohne AP-Nummer), 5 Dateien:** Commit `97422b7`; CI Build #118 erfolgreich (keine neuen Warnungen); Gerätetest offen (Abschnitt 4). `AppWidgetManagerCompat` (Fabrik erzeugt direkt `AppWidgetManagerCompatVO`; `VL` bleibt Basisklasse), `AppWidgetResizeFrame.onLayout` (Gesten-Ausschlussbereiche immer), `LauncherAppWidgetProviderInfo.getWidgetFeatures`, `LauncherAppWidgetHostView` (Executor, helle Hintergründe), `PackageUpdatedTask` (Widget-Modell bei `OP_ADD`). Widget-Funktion, Smartspace-Host 1027, QSB, Drawer-Suche und App-Verknüpfungen unverändert.
 - **Android-Versionszweige Teil 4 – Drawer-Suche (ohne AP-Nummer), 2 Dateien:** Commit `8efb8e5`; CI Build #119 erfolgreich (keine neuen Warnungen); Gerätetest offen (Abschnitt 4). `AllAppsQsb` (Eckenradius der Suchleiste ohne `ATLEAST_Q`-Abfrage, ungenutzter `Utilities`-Import entfernt), `AllAppsSearchBackground.createBitmap` (direkt Hardware-Bitmap, totes `return pill;` entfernt). Verhalten unverändert.
@@ -70,6 +70,7 @@ Noch offen:
 8. Build #119 (Drawer-Suche) – Drawer öffnen, Form/Farbe/Eckenradius der Suchleiste, Suche und versteckte Apps.
 9. Build #120 (App-Verknüpfungen) – Chrome „Zum Startbildschirm“, Legacy-Shortcut („Verknüpfung zu beliebiger Aktivität“), App-Langdruck-Menü auch mit TalkBack, Benachrichtigungspunkt an einem Shortcut.
 10. Build #122 (Revert #121 + Icon-Form-Versionsabfragen) – Icons rund wie vor #121, Einstellung „Icon-Form“ vorhanden und wirksam (Umschalten löst Neustart aus), Uhr-/Kalender-Icons dynamisch.
+11. Build #123 (MetadataExtractor) – App-Info-Sheet öffnen, Versionsnummer prüfen.
 
 Bestätigt: AP18 – kurzer Funktionstest ohne sichtbare Fehler. AP19/HOME-/Feed-/Dock-Funktionsstand: Build #110 als Standard-Launcher sowie Builds #112 und #113 vom Nutzer getestet und bestätigt.
 
