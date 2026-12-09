@@ -3,14 +3,14 @@
 **Stand:** 09.12.2026  
 **Repository:** `Chialya/Shade`  
 **Arbeitsbranch:** `claude/source-modernization`  
-**Aktueller HEAD vor dieser Dokumentationsaktualisierung:** `f427993c7d8fdeed41b1e830dcfe0ddd2d42e4cd` (Feed-Vergleich-Fix)  
+**Aktueller HEAD vor dieser Dokumentationsaktualisierung:** `452f7a2e8bddfde7f42f485af547962ad6433bd4` (Feed entfernt)  
 **Stabiler Ausgangspunkt:** `android17-stable-build60`, Commit `89388647c262fa69e6489c2882caa21555d25b12` – unverändert lassen.
 
 ## 1. Aktueller Arbeitsstand
 - **AP18 – App-Vorschläge entfernt:** Commit `798fcb0`; CI Build #108 erfolgreich. Nutzer hat die APK installiert und gestartet; kurzer Funktionstest ohne sichtbare Fehler.
 - **AP19 – Icon-Pack-Unterstützung entfernt:** Commit `8071165`; CI Build #109 erfolgreich, DSK-Signaturprüfung und Artefakt-Upload erfolgreich. Gerätetests stehen noch aus.
 - **HOME-Fix – Standard-Launcher-Absturz:** Commit `9802ca4`; CI Build #110 erfolgreich (DSK-Signatur, Artefakt-Upload). Ursache: Das debug/release-Build-Type-Manifest (`AndroidManifest.xml`) brachte `com.android.launcher3.Launcher` als zweite HOME-Aktivität ein; das `tools:node="remove"` im Flavor-Manifest greift wegen niedrigerer Merge-Priorität nicht (seit AGP-4.2-Umstieg, `06558944b`). Als Standard-Launcher startete Android diese Basisklasse ohne `ShadeStyle.override` → Absturz in `onCreate` (unaufgelöstes `?shadeColorAccent`). Korrektur: Variantenmanifest `shade/AndroidManifest-variant.xml` für `shadeCustomUIDebug`/`shadeCustomUIRelease` (Eintrag in `shade/shade.gradle`); AOSP/l3go unverändert. Offen: Prüfung des APK-Manifests (nur `ShadeLauncher` als HOME) und Gerätetest als Standard-Launcher durch den Nutzer; Release-Variante nicht gebaut.
-- **Feed-Vergleich-Fix:** Commit `f427993`; CI Build #111 erfolgreich (DSK-Signatur, Artefakt-Upload). `ShadeLauncherCallbacks` verglich bei Änderung von `pref_feed_provider` `getPackage()` (Fallback `DEFAULT`) mit `null`, wenn kein Feed-Anbieter existiert → unnötiger Launcher-Neustart über `ShadeRestarter`. Jetzt Vergleich mit `LauncherClientIntent.resolvePackage()` (neue 3-Zeilen-Hilfsmethode). Gerätetest offen.
+- **Feed-Funktion entfernt:** Commit `452f7a2`; CI Build #112 erfolgreich (DSK-Signatur, Artefakt-Upload). Entfernt: LauncherClient/Overlay (`shade/smali`, `ShadeLauncherOverlay`, `amirz/aidlbridge`, `shade/aidl`), Feed-Einstellung, `FeedProviderPrefSetter`, Feed-/Minus-One-Preferences samt Neustart-Auslöser, Overlay-Farb- und Device-Profile-Listener in `ShadeLauncherCallbacks`, `WINDOW_OVERLAY`-Query. Ersetzt den Feed-Vergleich-Fix (Build #111). Gerätetest offen. Reste: übersetzte Strings `feed_provider`; Smali-Build-Pipeline (`shade/smali.gradle`, `buildSrc`) läuft jetzt ohne Eingaben; auf Geräten bleiben `pref_feed_provider`/`pref_enable_minus_one` gespeichert.
 - **Aktueller nächster Arbeitsschritt:** HOME-Fix prüfen (APK-Manifest, Standard-Launcher-Betrieb), danach Gerätetests zu AP19 (durch den Nutzer): dynamische Uhr-/Kalender-Icons, normale/adaptive Icons und Icon-Form, App-Info-Dialog, Einstellungen, Drawer-Suche/versteckte Apps/Ordner, Übergang Drawer ↔ Homescreen. Ergebnisse noch nicht bestätigt.
 - **AP16** (`Outline.setConvexPath`) bleibt offen, ist aber **nicht** der nächste Schritt.
 
