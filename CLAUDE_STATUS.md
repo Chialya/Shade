@@ -58,8 +58,8 @@ Noch offen:
 2. AP6b – Accessibility-Dienst, Doppeltipp-Sperre und Recents.
 3. AP7a – Widgets und Benutzerprofile.
 4. AP15a – gezielte Funktionsprüfung runder Icons, dynamischer Uhr-/Kalender-Icons, Widget-Vorschauen und Rasteränderung.
-6. Build #117 (Versionszweige Teil 2) – Homescreen-Seitenwechsel und Bedienungshilfen-Seitenaktionen; Hell/Dunkel-Umschaltung des Systems (Launcher-Theme folgt Nachtmodus); Statusleisten-/Navigationsleisten-Farben; Drawer-Fast-Scroller und Zurück-Geste am Rand; Navigationsleisten-Abstand im Drawer; Arbeitsprofil-Fußzeile; Benachrichtigungspunkte; Platzhalter-Icon antippen während Installation; Drag & Drop inkl. Deep Press; Gestenleiste/Haptik (AP6b); dynamische Uhr-/Kalender-Icons; Einstellungen ohne Theme-Eintrag.
 5. Build #116 (Versionszweige) – App installieren/aktualisieren/deinstallieren inkl. „Symbol zum Startbildschirm hinzufügen“; Langdruck-Menü mit Deep Shortcuts und App-Info-Sheet; Benachrichtigungspunkte-Einstellung samt Hinweisdialog; Drag & Drop; Shade-Einstellungen mit Icon-Form; Arbeitsprofil pausieren/fortsetzen (falls vorhanden); App-Start-/Schließ-Übergang; Zurück-Geste auf dem Homescreen.
+6. Build #117 (Versionszweige Teil 2) – Homescreen-Seitenwechsel und Bedienungshilfen-Seitenaktionen; Hell/Dunkel-Umschaltung des Systems (Launcher-Theme folgt Nachtmodus); Statusleisten-/Navigationsleisten-Farben; Drawer-Fast-Scroller und Zurück-Geste am Rand; Navigationsleisten-Abstand im Drawer; Arbeitsprofil-Fußzeile; Benachrichtigungspunkte; Platzhalter-Icon antippen während Installation; Drag & Drop inkl. Deep Press; Gestenleiste/Haptik (AP6b); dynamische Uhr-/Kalender-Icons; Einstellungen ohne Theme-Eintrag.
 
 Bestätigt: AP18 – kurzer Funktionstest ohne sichtbare Fehler. AP19/HOME-/Feed-/Dock-Funktionsstand: Build #110 als Standard-Launcher sowie Builds #112 und #113 vom Nutzer getestet und bestätigt.
 
