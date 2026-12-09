@@ -106,13 +106,6 @@
     <PreferenceCategory android:key="category_customization"
         android:title="@string/category_customization">
 
-        <amirz.shade.settings.ReloadingListPreference
-            android:key="pref_dock_search"
-            android:title="@string/dock_search"
-            android:summary="@string/loading"
-            android:defaultValue=""
-            android:persistent="true" />
-
         <ListPreference
             android:key="idp_grid_name"
             android:title="@string/grid_division"

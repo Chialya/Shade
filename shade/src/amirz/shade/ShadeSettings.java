@@ -12,7 +12,6 @@ import android.view.MenuItem;
 import androidx.preference.ListPreference;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceCategory;
-import androidx.preference.PreferenceScreen;
 
 import com.android.launcher3.BuildConfig;
 import com.android.launcher3.R;
@@ -22,20 +21,13 @@ import com.android.launcher3.util.SystemUiController;
 
 import amirz.shade.customization.ShadeStyle;
 import amirz.shade.customization.IconShapeOverride;
-import amirz.shade.settings.DockSearchPrefSetter;
-import amirz.shade.settings.ReloadingListPreference;
 
 import static amirz.shade.ShadeFont.KEY_FONT;
 import static amirz.shade.customization.ShadeStyle.KEY_THEME;
-import static amirz.shade.customization.DockSearch.KEY_DOCK_SEARCH;
 import static amirz.shade.customization.IconShapeOverride.KEY_ICON_SHAPE;
 import static com.android.launcher3.util.Themes.KEY_DEVICE_THEME;
 
 public class ShadeSettings extends SettingsActivity {
-    public interface OnResumePreferenceCallback {
-        void onResume();
-    }
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         ShadeFont.override(this);
@@ -97,10 +89,6 @@ public class ShadeSettings extends SettingsActivity {
             findPreference(KEY_THEME).setOnPreferenceChangeListener(restart);
             findPreference(KEY_FONT).setOnPreferenceChangeListener(restart);
 
-            ReloadingListPreference search =
-                    (ReloadingListPreference) findPreference(KEY_DOCK_SEARCH);
-            search.setOnReloadListener(DockSearchPrefSetter::new);
-
             // About
             String versionName = BuildConfig.VERSION_NAME;
             PackageManager pm = context.getPackageManager();
@@ -121,25 +109,6 @@ public class ShadeSettings extends SettingsActivity {
             if (pm.queryIntentActivities(donate.getIntent(), 0).isEmpty()) {
                 PreferenceCategory about = (PreferenceCategory) findPreference(CATEGORY_ABOUT);
                 about.removePreference(donate);
-            }
-        }
-
-        @Override
-        public void onResume() {
-            super.onResume();
-
-            PreferenceScreen screen = getPreferenceScreen();
-            for (int i = 0; i < screen.getPreferenceCount(); i++) {
-                Preference preference = screen.getPreference(i);
-                if (preference instanceof PreferenceCategory) {
-                    PreferenceCategory cat = (PreferenceCategory) preference;
-                    for (int j = 0; j < cat.getPreferenceCount(); j++) {
-                        Preference preference2 = cat.getPreference(j);
-                        if (preference2 instanceof OnResumePreferenceCallback) {
-                            ((OnResumePreferenceCallback) preference2).onResume();
-                        }
-                    }
-                }
             }
         }
     }

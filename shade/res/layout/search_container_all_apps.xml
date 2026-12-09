@@ -22,14 +22,6 @@
     android:paddingTop="3dp"
     android:translationY="29dp">
 
-    <fragment
-        android:id="@+id/search_wrapper_view"
-        android:name="amirz.shade.search.AllAppsQsb$HotseatQsbFragment"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_gravity="center"
-        android:tag="qsb_view" />
-
     <amirz.shade.search.AllAppsSearchBackground
         android:id="@+id/fallback_search_view"
         android:layout_width="match_parent"

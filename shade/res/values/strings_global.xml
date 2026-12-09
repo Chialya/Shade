@@ -4,7 +4,6 @@
     <string name="shade_app_name_short" translatable="false">Shade</string>
     <string name="app_info_version_value" translatable="false">%1$s (%2$d)</string>
     <string name="placeholder_string" translatable="false">@string/loading</string> <!-- Used for preference height loading. -->
-    <string name="dock_search_value" translatable="false">%1$s %2$s</string>
     <string name="font_google_sans" translatable="false">Google Sans</string>
     <string name="about_app_version" translatable="false">@string/app_info_version</string>
     <string name="about_app_version_value" translatable="false">%1$s %2$s</string>

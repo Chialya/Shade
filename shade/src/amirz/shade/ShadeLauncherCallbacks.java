@@ -26,11 +26,9 @@ import amirz.unread.UnreadSession;
 
 import static amirz.shade.ShadeFont.DEFAULT_FONT;
 import static amirz.shade.ShadeFont.KEY_FONT;
-import static amirz.shade.customization.DockSearch.KEY_DOCK_SEARCH;
 import static amirz.shade.customization.ShadeStyle.KEY_THEME;
 import static amirz.shade.animations.TransitionManager.KEY_FADING_TRANSITION;
 import static com.android.launcher3.LauncherState.ALL_APPS;
-import static com.android.launcher3.LauncherState.NORMAL;
 import static com.android.launcher3.allapps.PersonalWorkSlidingTabStrip.KEY_SHOWED_PEEK_WORK_TAB;
 import static com.android.launcher3.settings.SettingsActivity.GRID_OPTIONS_PREFERENCE_KEY;
 import static com.android.launcher3.util.Themes.KEY_DEVICE_THEME;
@@ -42,8 +40,6 @@ public class ShadeLauncherCallbacks implements LauncherCallbacks,
 
     private final ShadeLauncher mLauncher;
     private final Handler mHandler = new Handler();
-
-    private boolean mNoFloatingView;
 
     ShadeLauncherCallbacks(ShadeLauncher launcher) {
         mLauncher = launcher;
@@ -65,8 +61,7 @@ public class ShadeLauncherCallbacks implements LauncherCallbacks,
             transitions.applyWindowPreference(mLauncher);
         } else if (KEY_DEVICE_THEME.equals(key) || KEY_THEME.equals(key) || KEY_FONT.equals(key)) {
             mLauncher.recreate();
-        } else if (KEY_SMARTSPACE.equals(key) || KEY_IDP_GRID_NAME.equals(key)
-                || KEY_DOCK_SEARCH.equals(key)) {
+        } else if (KEY_SMARTSPACE.equals(key) || KEY_IDP_GRID_NAME.equals(key)) {
             mLauncher.kill();
         }
     }
@@ -74,7 +69,6 @@ public class ShadeLauncherCallbacks implements LauncherCallbacks,
     private void setDefaultValues(SharedPreferences prefs) {
         prefs.edit().putBoolean(KEY_SMARTSPACE, prefs.getBoolean(KEY_SMARTSPACE, true))
                 .putString(KEY_FONT, prefs.getString(KEY_FONT, DEFAULT_FONT))
-                .putString(KEY_DOCK_SEARCH, prefs.getString(KEY_DOCK_SEARCH, ""))
                 .putString(KEY_IDP_GRID_NAME, prefs.getString(KEY_IDP_GRID_NAME, null))
                 .putBoolean(GRID_OPTIONS_PREFERENCE_KEY, true)
                 .apply();
@@ -117,7 +111,6 @@ public class ShadeLauncherCallbacks implements LauncherCallbacks,
     @Override
     public void onPause() {
         UnreadSession.getInstance(mLauncher).onPause(mLauncher);
-        mNoFloatingView = AbstractFloatingView.getTopOpenView(mLauncher) == null;
     }
 
     @Override
@@ -155,15 +148,6 @@ public class ShadeLauncherCallbacks implements LauncherCallbacks,
 
     @Override
     public void onHomeIntent(boolean internalStateHandled) {
-        if (mLauncher.hasWindowFocus()
-                && mLauncher.isInState(NORMAL)
-                && mLauncher.getWorkspace().getNextPage() == 0
-                && mNoFloatingView) {
-            AllAppsQsb search =
-                    (AllAppsQsb) mLauncher.getAppsView().getSearchView();
-            search.requestSearch();
-            mLauncher.getStateManager().goToState(ALL_APPS, true);
-        }
     }
 
     @Override

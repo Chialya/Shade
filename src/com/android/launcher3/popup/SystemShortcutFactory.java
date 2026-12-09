@@ -40,8 +40,7 @@ public class SystemShortcutFactory implements ResourceBasedOverride {
     public SystemShortcutFactory() {
         this(new SystemShortcut.AppInfo(),
                 new SystemShortcut.Widgets(),
-                new SystemShortcut.Install(),
-                new SystemShortcut.DismissPrediction());
+                new SystemShortcut.Install());
     }
 
     protected SystemShortcutFactory(SystemShortcut... shortcuts) {

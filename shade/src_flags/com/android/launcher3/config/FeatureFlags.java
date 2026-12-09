@@ -29,7 +29,7 @@ public final class FeatureFlags extends BaseFlags {
     public static boolean QSB_ON_FIRST_SCREEN = true;
 
     // When enabled add space for a search widget in the dock.
-    public static boolean HOTSEAT_WIDGET = true;
+    public static boolean HOTSEAT_WIDGET = false;
 
     // When enabled load partner overrides from package.
     public static final boolean PARTNER_CUSTOMIZATION = false;
