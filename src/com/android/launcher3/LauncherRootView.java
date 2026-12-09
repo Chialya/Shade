@@ -177,9 +177,6 @@ public class LauncherRootView extends InsettableFrameLayout {
 
     @TargetApi(Build.VERSION_CODES.Q)
     public void setDisallowBackGesture(boolean disallowBackGesture) {
-        if (!Utilities.ATLEAST_Q) {
-            return;
-        }
         mDisallowBackGesture = disallowBackGesture;
         setSystemGestureExclusionRects(mDisallowBackGesture
                 ? SYSTEM_GESTURE_EXCLUSION_RECT

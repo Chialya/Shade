@@ -31,7 +31,6 @@ import android.util.AttributeSet;
 import android.view.View;
 
 import com.android.launcher3.R;
-import com.android.launcher3.Utilities;
 import com.android.launcher3.notification.NotificationListener;
 import com.android.launcher3.util.SecureSettingsObserver;
 
@@ -106,10 +105,7 @@ public class NotificationDotsPreference extends Preference
         }
         setWidgetFrameVisible(!serviceEnabled);
         setFragment(serviceEnabled ? null : NotificationAccessConfirmation.class.getName());
-        setOnPreferenceClickListener(
-                !Utilities.ATLEAST_OREO && serviceEnabled
-                        ? NotificationDotsPreference::openSetting
-                        : null);
+        setOnPreferenceClickListener(null);
         setSummary(summary);
     }
 
@@ -125,11 +121,6 @@ public class NotificationDotsPreference extends Preference
         context.startActivity(intent);
     }
 
-    private static boolean openSetting(Preference preference) {
-        openSetting(preference.getContext());
-        return true;
-    }
-
     public static class NotificationAccessConfirmation
             extends DialogFragment implements DialogInterface.OnClickListener {
 
@@ -139,9 +130,7 @@ public class NotificationDotsPreference extends Preference
             String msg = context.getString(R.string.msg_missing_notification_access,
                     context.getString(R.string.derived_app_name));
             return new AlertDialog.Builder(context)
-                    .setTitle(Utilities.ATLEAST_OREO
-                            ? R.string.title_missing_notification_access
-                            : R.string.notification_dots_title)
+                    .setTitle(R.string.title_missing_notification_access)
                     .setMessage(msg)
                     .setNegativeButton(android.R.string.cancel, null)
                     .setPositiveButton(R.string.title_change_settings, this)

@@ -21,7 +21,12 @@
   - **Android-Versionen:** 134 Fundstellen wurden bewertet. Versionszweige unter API 37 sind Kandidaten für Bereinigung. Sicherer kleiner Start laut Analyse: Fabriken von `LauncherAppsCompat` und `UserManagerCompat` auf die jeweils höchste Implementierung umstellen, toten `ShortcutConfigActivityVL`-Pfad entfernen und eindeutig tote Bedingungen (K2) bereinigen. Gemeinsame Basisklassen nicht allein wegen ihrer Versionssuffixe löschen.
   - Fremd-App-`targetSdk`-Vergleiche, numerische `SDK_INT`-Werte, `@TargetApi`/`@RequiresApi`-Annotationen und versionsspezifische Ressourcen sind keine vorrangigen Bereinigungskandidaten.
   - **Noch keine Codeänderung, kein Commit und kein Build.** Die Analyse liefert Optionen, aber keine Umsetzungsfreigabe.
-- **Nächster sinnvoller Umsetzungskandidat:** eng begrenztes Paket „Android-Version-Zweige“ (Widgets ausdrücklich ausklammern), beginnend mit den zwei Kompatibilitätsfabriken und den eindeutig toten Bedingungen. Vor Umsetzung Umfang bestätigen; AP-Nummer nicht erfinden.
+- **Android-Versionszweige – Umsetzung freigegeben (ohne AP-Nummer), genau 15 Dateien:**
+  - `LauncherAppsCompat`/`UserManagerCompat`: Fabrik erzeugt direkt `LauncherAppsCompatVQ` bzw. `UserManagerCompatVP` (unter API 37 schon bisher immer der Fall).
+  - `LauncherAppsCompatVL`: toter `getCustomShortcutActivityList()` entfernt (von `VO` überschrieben), Klasse `abstract`; bleibt Basisklasse von `VO`/`VQ`. `ShortcutConfigActivityInfoVL` entfernt; `ShortcutConfigActivityInfoVO` bleibt (Legacy-Shortcuts).
+  - `UserManagerCompatVNMr1` (Basisklasse bleibt): `isDemoUser()` ohne Versionsabfrage.
+  - Tote Negativbedingungen entfernt: `DeepShortcutManager` (`query`, `hasHostPermission`), `SessionCommitReceiver` (`onReceive`, `applyDefaultUserPrefs`), `PackageUpdatedTask` (Vor-O-Arbeitsprofil-Icon), `NotificationDotsPreference` (Klick-Listener, Dialogtitel), `RestoreDbTask`, `DragView.setItemInfo`, `IconShape.init`, `LauncherRootView.setDisallowBackGesture`, `FloatingIconView.getOffsetForIconBounds`, `ShadeSettings` (Vor-P-Block, toter `else`-Zweig der Icon-Form-Einstellung).
+  - Unverändert: Widgets, Smartspace/QSB, Drawer-Suche, `iconloaderlib`, `AppWidgetManagerCompat*`, `ATLEAST_*`-Konstanten und positive Abfragen, Fremd-App-`targetSdk`-Vergleiche, numerische `SDK_INT`-Werte, `@TargetApi`, `-vNN`-Ressourcen, alle Basisklassen.
 - **AP16** (`Outline.setConvexPath`) bleibt offen; derzeit keine neue Priorisierung.
 
 ## 2. Toolchain und CI – unverändert

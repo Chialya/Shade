@@ -64,7 +64,7 @@ public class SessionCommitReceiver extends BroadcastReceiver {
 
     @Override
     public void onReceive(Context context, Intent intent) {
-        if (!isEnabled(context) || !Utilities.ATLEAST_OREO) {
+        if (!isEnabled(context)) {
             // User has decided to not add icons on homescreen.
             return;
         }
@@ -125,9 +125,6 @@ public class SessionCommitReceiver extends BroadcastReceiver {
     }
 
     public static void applyDefaultUserPrefs(final Context context) {
-        if (!Utilities.ATLEAST_OREO) {
-            return;
-        }
         SharedPreferences prefs = Utilities.getPrefs(context);
         if (prefs.getAll().isEmpty()) {
             // This logic assumes that the code is the first thing that is executed (before any
