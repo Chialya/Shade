@@ -9,7 +9,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 import org.gradle.api.DefaultTask;
-import org.gradle.api.UncheckedIOException;
+import java.io.UncheckedIOException;
 import org.gradle.api.file.FileTree;
 import org.gradle.api.tasks.InputFiles;
 import org.gradle.api.tasks.Internal;
