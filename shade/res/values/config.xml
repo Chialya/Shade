@@ -104,8 +104,6 @@
     <string name="about_donate_url" translatable="false">market://details?id=amirz.donation</string>
     <string name="about_contact_url" translatable="false">https://t.me/mirai</string>
 
-    <string name="icon_pack_default" translatable="false">amirz.googleicons</string>
-
     <integer name="shade_all_apps_light_alpha">14</integer>
     <integer name="shade_all_apps_dark_alpha">8</integer>
     <integer name="shade_qsb_color_alpha">6</integer>

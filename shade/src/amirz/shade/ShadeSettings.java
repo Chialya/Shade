@@ -21,15 +21,11 @@ import com.android.launcher3.Utilities;
 import com.android.launcher3.settings.SettingsActivity;
 import com.android.launcher3.util.SystemUiController;
 
-import amirz.shade.customization.IconDatabase;
 import amirz.shade.customization.ShadeStyle;
 import amirz.shade.customization.IconShapeOverride;
-import amirz.shade.icons.pack.IconPackManager;
 import amirz.shade.settings.DockSearchPrefSetter;
 import amirz.shade.settings.FeedProviderPrefSetter;
-import amirz.shade.settings.IconPackPrefSetter;
 import amirz.shade.settings.ReloadingListPreference;
-import amirz.shade.util.AppReloader;
 
 import static amirz.shade.ShadeFont.KEY_FONT;
 import static amirz.shade.ShadeLauncherCallbacks.KEY_ENABLE_MINUS_ONE;
@@ -71,7 +67,6 @@ public class ShadeSettings extends SettingsActivity {
         private static final String CATEGORY_STYLE = "category_style";
         private static final String CATEGORY_ABOUT = "category_about";
 
-        private static final String KEY_ICON_PACK = "pref_icon_pack";
         private static final String KEY_APP_VERSION = "pref_app_version";
         private static final String KEY_DONATE = "pref_donate";
 
@@ -80,20 +75,6 @@ public class ShadeSettings extends SettingsActivity {
             super.onCreatePreferences(savedInstanceState, rootKey);
 
             final Context context = getActivity();
-
-            // Load the icon pack once to set the correct default icon pack.
-            IconPackManager.get(context);
-
-            // Customization
-            ReloadingListPreference icons = (ReloadingListPreference) findPreference(KEY_ICON_PACK);
-            icons.setValue(IconDatabase.getGlobal(context));
-            icons.setOnReloadListener(IconPackPrefSetter::new);
-            icons.setOnPreferenceChangeListener((pref, val) -> {
-                IconDatabase.clearAll(context);
-                IconDatabase.setGlobal(context, (String) val);
-                AppReloader.get(context).reload();
-                return true;
-            });
 
             PreferenceCategory style = (PreferenceCategory) findPreference(CATEGORY_STYLE);
             Preference iconShapeOverride = findPreference(KEY_ICON_SHAPE);
