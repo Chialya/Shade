@@ -3,7 +3,7 @@
 **Stand:** 09.12.2026  
 **Repository:** `Chialya/Shade`  
 **Arbeitsbranch:** `claude/source-modernization`  
-**Aktueller Code-HEAD:** `092b3efc0b1a8066849bfaa4475e7451c546a3a0` (Build #117; diese Datei ist eine reine Statusaktualisierung)  
+**Aktueller Code-HEAD:** `97422b7f34437faed7d17bd9749a847180f67a08` (Build #118; diese Datei ist eine reine Statusaktualisierung)  
 **Stabiler Ausgangspunkt:** `android17-stable-build60`, Commit `89388647c262fa69e6489c2882caa21555d25b12` – unverändert lassen.
 
 ## 1. Aktueller Arbeitsstand
@@ -32,7 +32,7 @@
   - Shade: `BarView`, `HapticFeedback` (nur noch `VibratorWrapper`), `NotificationList`, `ShadeSettings`, dynamische Icons `ThirdPartyIconProvider`, `ThirdPartyIconUtils`, `ThirdPartyDrawableFactory`, `AutoUpdateClock` (Verhalten unverändert).
   - **Bewusst offen (nicht geändert):** Drawer-Suche (`AllAppsQsb`, `AllAppsSearchBackground`); App-Verknüpfungen (`Launcher:1186` Pin-Anfrage, `PopupContainerWithArrow:306`, `NotificationKeyData:57`); Icon-Form (`IconShapeOverride:66`, `ShadeStyle:32`, offene Icon-Entscheidung); `MetadataExtractor:51` (`PackageInfo.versionCode`); `iconloaderlib`. Konstanten `ATLEAST_Q/P/OREO` bleiben, solange diese Stellen sie nutzen.
   - Nicht als Bereinigung vorgesehen: Fremd-App-`targetSdk`-Vergleiche, numerische `SDK_INT`-Werte, `@TargetApi`, `-vNN`-Ressourcen, `@bool/atleast_p`. Kompatibilitäts-Basisklassen (`LauncherAppsCompatVL`/`VO`, `UserManagerCompatVNMr1`) zusammenzulegen wäre ein Architektur-Refactoring und ist nicht vorgesehen.
-- **Android-Versionszweige Teil 3 – Widget-Kompatibilität (ohne AP-Nummer), 5 Dateien:** `AppWidgetManagerCompat` (Fabrik erzeugt direkt `AppWidgetManagerCompatVO`; `VL` bleibt Basisklasse), `AppWidgetResizeFrame.onLayout` (Gesten-Ausschlussbereiche immer), `LauncherAppWidgetProviderInfo.getWidgetFeatures`, `LauncherAppWidgetHostView` (Executor, helle Hintergründe), `PackageUpdatedTask` (Widget-Modell bei `OP_ADD`). Widget-Funktion, Smartspace-Host 1027, QSB, Drawer-Suche und App-Verknüpfungen unverändert.
+- **Android-Versionszweige Teil 3 – Widget-Kompatibilität (ohne AP-Nummer), 5 Dateien:** Commit `97422b7`; CI Build #118 erfolgreich (keine neuen Warnungen); Gerätetest offen (Abschnitt 4). `AppWidgetManagerCompat` (Fabrik erzeugt direkt `AppWidgetManagerCompatVO`; `VL` bleibt Basisklasse), `AppWidgetResizeFrame.onLayout` (Gesten-Ausschlussbereiche immer), `LauncherAppWidgetProviderInfo.getWidgetFeatures`, `LauncherAppWidgetHostView` (Executor, helle Hintergründe), `PackageUpdatedTask` (Widget-Modell bei `OP_ADD`). Widget-Funktion, Smartspace-Host 1027, QSB, Drawer-Suche und App-Verknüpfungen unverändert.
 - **AP16** (`Outline.setConvexPath`) bleibt offen; derzeit keine neue Priorisierung.
 
 ## 2. Toolchain und CI – unverändert
@@ -61,6 +61,7 @@ Noch offen:
 4. AP15a – gezielte Funktionsprüfung runder Icons, dynamischer Uhr-/Kalender-Icons, Widget-Vorschauen und Rasteränderung.
 5. Build #116 (Versionszweige) – App installieren/aktualisieren/deinstallieren inkl. „Symbol zum Startbildschirm hinzufügen“; Langdruck-Menü mit Deep Shortcuts und App-Info-Sheet; Benachrichtigungspunkte-Einstellung samt Hinweisdialog; Drag & Drop; Shade-Einstellungen mit Icon-Form; Arbeitsprofil pausieren/fortsetzen (falls vorhanden); App-Start-/Schließ-Übergang; Zurück-Geste auf dem Homescreen.
 6. Build #117 (Versionszweige Teil 2) – Homescreen-Seitenwechsel und Bedienungshilfen-Seitenaktionen; Hell/Dunkel-Umschaltung des Systems (Launcher-Theme folgt Nachtmodus); Statusleisten-/Navigationsleisten-Farben; Drawer-Fast-Scroller und Zurück-Geste am Rand; Navigationsleisten-Abstand im Drawer; Arbeitsprofil-Fußzeile; Benachrichtigungspunkte; Platzhalter-Icon antippen während Installation; Drag & Drop inkl. Deep Press; Gestenleiste/Haptik (AP6b); dynamische Uhr-/Kalender-Icons; Einstellungen ohne Theme-Eintrag.
+7. Build #118 (Widget-Versionszweige) – Widget hinzufügen (Auswahl und App-Langdruck), Größe ändern mit Rand-Gesten, Widget auf hellem Hintergrund, neue App mit Widgets installieren und im Langdruck-Menü prüfen; Smartspace unverändert.
 
 Bestätigt: AP18 – kurzer Funktionstest ohne sichtbare Fehler. AP19/HOME-/Feed-/Dock-Funktionsstand: Build #110 als Standard-Launcher sowie Builds #112 und #113 vom Nutzer getestet und bestätigt.
 
