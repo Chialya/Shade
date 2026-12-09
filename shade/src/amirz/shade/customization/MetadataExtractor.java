@@ -11,7 +11,6 @@ import android.text.TextUtils;
 import android.text.format.DateUtils;
 
 import com.android.launcher3.R;
-import com.android.launcher3.Utilities;
 
 import java.io.File;
 
@@ -48,7 +47,7 @@ class MetadataExtractor {
             PackageInfo pi = mPm.getPackageInfo(pkg, GET_META_DATA);
             mLastUpdate = new File(pi.applicationInfo.sourceDir).lastModified();
             mVersionName = pi.versionName;
-            mVersionCode = Utilities.ATLEAST_P ? pi.getLongVersionCode() : pi.versionCode;
+            mVersionCode = pi.getLongVersionCode();
         } catch (PackageManager.NameNotFoundException e) {
             e.printStackTrace();
         }
