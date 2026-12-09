@@ -1182,11 +1182,8 @@ public class Launcher extends BaseDraggingActivity implements LauncherExterns,
         int[] cellXY = mTmpAddItemCellCoordinates;
         CellLayout layout = getCellLayout(container, screenId);
 
-        WorkspaceItemInfo info = null;
-        if (Utilities.ATLEAST_OREO) {
-            info = LauncherAppsCompatVO.createWorkspaceItemFromPinItemRequest(
-                    this, LauncherAppsCompatVO.getPinItemRequest(data), 0);
-        }
+        WorkspaceItemInfo info = LauncherAppsCompatVO.createWorkspaceItemFromPinItemRequest(
+                this, LauncherAppsCompatVO.getPinItemRequest(data), 0);
 
         if (info == null) {
             // Legacy shortcuts are only supported for primary profile.

@@ -54,7 +54,7 @@ public class NotificationKeyData {
     public static NotificationKeyData fromNotification(StatusBarNotification sbn) {
         Notification notif = sbn.getNotification();
         return new NotificationKeyData(sbn.getKey(),
-                Utilities.ATLEAST_OREO ? notif.getShortcutId() : null, notif.number,
+                notif.getShortcutId(), notif.number,
                 extractPersonKeyOnly(notif.extras.getParcelableArrayList(
                         EXTRA_PEOPLE_LIST)));
     }
