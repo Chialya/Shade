@@ -3,7 +3,7 @@
 **Stand:** 09.12.2026  
 **Repository:** `Chialya/Shade`  
 **Arbeitsbranch:** `claude/source-modernization`  
-**Aktueller Code-HEAD:** `8efb8e50924a8d9ba934f6a59d252d442e86e855` (Build #119; diese Datei ist eine reine Statusaktualisierung)  
+**Aktueller Code-HEAD:** `3857544bf175bb32758e39b29e4825e9a54f3d9c` (Build #120; diese Datei ist eine reine Statusaktualisierung)  
 **Stabiler Ausgangspunkt:** `android17-stable-build60`, Commit `89388647c262fa69e6489c2882caa21555d25b12` – unverändert lassen.
 
 ## 1. Aktueller Arbeitsstand
@@ -34,7 +34,7 @@
   - Nicht als Bereinigung vorgesehen: Fremd-App-`targetSdk`-Vergleiche, numerische `SDK_INT`-Werte, `@TargetApi`, `-vNN`-Ressourcen, `@bool/atleast_p`. Kompatibilitäts-Basisklassen (`LauncherAppsCompatVL`/`VO`, `UserManagerCompatVNMr1`) zusammenzulegen wäre ein Architektur-Refactoring und ist nicht vorgesehen.
 - **Android-Versionszweige Teil 3 – Widget-Kompatibilität (ohne AP-Nummer), 5 Dateien:** Commit `97422b7`; CI Build #118 erfolgreich (keine neuen Warnungen); Gerätetest offen (Abschnitt 4). `AppWidgetManagerCompat` (Fabrik erzeugt direkt `AppWidgetManagerCompatVO`; `VL` bleibt Basisklasse), `AppWidgetResizeFrame.onLayout` (Gesten-Ausschlussbereiche immer), `LauncherAppWidgetProviderInfo.getWidgetFeatures`, `LauncherAppWidgetHostView` (Executor, helle Hintergründe), `PackageUpdatedTask` (Widget-Modell bei `OP_ADD`). Widget-Funktion, Smartspace-Host 1027, QSB, Drawer-Suche und App-Verknüpfungen unverändert.
 - **Android-Versionszweige Teil 4 – Drawer-Suche (ohne AP-Nummer), 2 Dateien:** Commit `8efb8e5`; CI Build #119 erfolgreich (keine neuen Warnungen); Gerätetest offen (Abschnitt 4). `AllAppsQsb` (Eckenradius der Suchleiste ohne `ATLEAST_Q`-Abfrage, ungenutzter `Utilities`-Import entfernt), `AllAppsSearchBackground.createBitmap` (direkt Hardware-Bitmap, totes `return pill;` entfernt). Verhalten unverändert.
-- **Android-Versionszweige Teil 5 – App-Verknüpfungen (ohne AP-Nummer), 3 Dateien:** `Launcher.completeAddShortcut` (Pin-Anfrage direkt ausgewertet; Legacy-`CREATE_SHORTCUT`-Fallback bei `info == null` unverändert), `PopupContainerWithArrow.populateAndShow` (`setAccessibilityPaneTitle` ohne API-Abfrage; `@TargetApi` und `Build`-Import bleiben), `NotificationKeyData.fromNotification` (direkt `getShortcutId()`). Verhalten unverändert.
+- **Android-Versionszweige Teil 5 – App-Verknüpfungen (ohne AP-Nummer), 3 Dateien:** Commit `3857544`; CI Build #120 erfolgreich (keine neuen Warnungen); Gerätetest offen (Abschnitt 4). `Launcher.completeAddShortcut` (Pin-Anfrage direkt ausgewertet; Legacy-`CREATE_SHORTCUT`-Fallback bei `info == null` unverändert), `PopupContainerWithArrow.populateAndShow` (`setAccessibilityPaneTitle` ohne API-Abfrage; `@TargetApi` und `Build`-Import bleiben), `NotificationKeyData.fromNotification` (direkt `getShortcutId()`). Verhalten unverändert.
 - **Nächster offener AP17-Punkt:** Versionsabfragen der Icon-Form (`IconShapeOverride:66`, `ShadeStyle:32`) – erst nach Entscheidung Original-Icon vs. `RoundIconProvider`/`IconShapeOverride`. Danach offen: `MetadataExtractor:51` (nur zusammen mit `PackageInfo.versionCode`), Widget-Entfernung (Entscheidung Legacy-Shortcuts nötig), `iconloaderlib`/AP16 separat.
 - **AP16** (`Outline.setConvexPath`) bleibt offen; derzeit keine neue Priorisierung.
 
@@ -66,6 +66,7 @@ Noch offen:
 6. Build #117 (Versionszweige Teil 2) – Homescreen-Seitenwechsel und Bedienungshilfen-Seitenaktionen; Hell/Dunkel-Umschaltung des Systems (Launcher-Theme folgt Nachtmodus); Statusleisten-/Navigationsleisten-Farben; Drawer-Fast-Scroller und Zurück-Geste am Rand; Navigationsleisten-Abstand im Drawer; Arbeitsprofil-Fußzeile; Benachrichtigungspunkte; Platzhalter-Icon antippen während Installation; Drag & Drop inkl. Deep Press; Gestenleiste/Haptik (AP6b); dynamische Uhr-/Kalender-Icons; Einstellungen ohne Theme-Eintrag.
 7. Build #118 (Widget-Versionszweige) – Widget hinzufügen (Auswahl und App-Langdruck), Größe ändern mit Rand-Gesten, Widget auf hellem Hintergrund, neue App mit Widgets installieren und im Langdruck-Menü prüfen; Smartspace unverändert.
 8. Build #119 (Drawer-Suche) – Drawer öffnen, Form/Farbe/Eckenradius der Suchleiste, Suche und versteckte Apps.
+9. Build #120 (App-Verknüpfungen) – Chrome „Zum Startbildschirm“, Legacy-Shortcut („Verknüpfung zu beliebiger Aktivität“), App-Langdruck-Menü auch mit TalkBack, Benachrichtigungspunkt an einem Shortcut.
 
 Bestätigt: AP18 – kurzer Funktionstest ohne sichtbare Fehler. AP19/HOME-/Feed-/Dock-Funktionsstand: Build #110 als Standard-Launcher sowie Builds #112 und #113 vom Nutzer getestet und bestätigt.
 
