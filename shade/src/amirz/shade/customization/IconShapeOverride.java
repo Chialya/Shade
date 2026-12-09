@@ -63,19 +63,17 @@ public class IconShapeOverride {
 
     @SuppressLint("RestrictedApi")
     public static void apply(Context context) {
-        if (Utilities.ATLEAST_OREO) {
-            ShadeRestarter.cancelRestart(context);
-            if (sPrefs == null) {
-                sPrefs = Utilities.getPrefs(context);
-            }
-            String maskString = sPrefs.getString(KEY_ICON_SHAPE,
-                    context.getString(R.string.icon_shape_override_path_circle));
-            if (!Objects.equals(sMaskString, maskString)) {
-                sMaskString = maskString;
-                AdaptiveIconCompat.setMask(TextUtils.isEmpty(maskString)
-                        ? null
-                        : PathParser.createPathFromPathData(maskString));
-            }
+        ShadeRestarter.cancelRestart(context);
+        if (sPrefs == null) {
+            sPrefs = Utilities.getPrefs(context);
+        }
+        String maskString = sPrefs.getString(KEY_ICON_SHAPE,
+                context.getString(R.string.icon_shape_override_path_circle));
+        if (!Objects.equals(sMaskString, maskString)) {
+            sMaskString = maskString;
+            AdaptiveIconCompat.setMask(TextUtils.isEmpty(maskString)
+                    ? null
+                    : PathParser.createPathFromPathData(maskString));
         }
     }
 
