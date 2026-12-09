@@ -40,6 +40,16 @@ android {
             java.srcDirs = ['shade/src_ui_overrides']
             res.srcDirs = ['shade/res_ui_overrides']
         }
+
+        // Variant manifests outrank the debug/release build-type manifest and remove its
+        // Launcher3 HOME activity, so only ShadeLauncher remains as HOME activity.
+        shadeCustomUIDebug {
+            manifest.srcFile "shade/AndroidManifest-variant.xml"
+        }
+
+        shadeCustomUIRelease {
+            manifest.srcFile "shade/AndroidManifest-variant.xml"
+        }
     }
 
     dependencies {

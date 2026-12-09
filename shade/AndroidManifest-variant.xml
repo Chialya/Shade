@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Variant-level manifest for the Shade build variants (shadeCustomUIDebug, shadeCustomUIRelease).
+Variant manifests have the highest merge priority, so this removes the Launcher3 base activity
+that the debug/release build-type manifest (AndroidManifest.xml) declares as HOME activity.
+Only amirz.shade.ShadeLauncher must remain as HOME activity in Shade builds.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <application>
+        <activity
+            android:name="com.android.launcher3.Launcher"
+            tools:node="remove" />
+    </application>
+</manifest>
