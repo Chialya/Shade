@@ -3,7 +3,7 @@
 **Stand:** 09.12.2026  
 **Repository:** `Chialya/Shade`  
 **Arbeitsbranch:** `claude/source-modernization`  
-**Aktueller Code-HEAD:** `e8a2df0d5876d8840ae447fabef76716d412cb54` (Build #116; diese Datei ist eine reine Statusaktualisierung)  
+**Aktueller Code-HEAD:** `092b3efc0b1a8066849bfaa4475e7451c546a3a0` (Build #117; diese Datei ist eine reine Statusaktualisierung)  
 **Stabiler Ausgangspunkt:** `android17-stable-build60`, Commit `89388647c262fa69e6489c2882caa21555d25b12` – unverändert lassen.
 
 ## 1. Aktueller Arbeitsstand
@@ -27,7 +27,7 @@
   - `UserManagerCompatVNMr1` (Basisklasse bleibt): `isDemoUser()` ohne Versionsabfrage.
   - Tote Negativbedingungen entfernt: `DeepShortcutManager` (`query`, `hasHostPermission`), `SessionCommitReceiver` (`onReceive`, `applyDefaultUserPrefs`), `PackageUpdatedTask` (Vor-O-Arbeitsprofil-Icon), `NotificationDotsPreference` (Klick-Listener, Dialogtitel), `RestoreDbTask`, `DragView.setItemInfo`, `IconShape.init`, `LauncherRootView.setDisallowBackGesture`, `FloatingIconView.getOffsetForIconBounds`, `ShadeSettings` (Vor-P-Block, toter `else`-Zweig der Icon-Form-Einstellung).
   - Unverändert: Widgets, Smartspace/QSB, Drawer-Suche, `iconloaderlib`, `AppWidgetManagerCompat*`, `ATLEAST_*`-Konstanten und positive Abfragen, Fremd-App-`targetSdk`-Vergleiche, numerische `SDK_INT`-Werte, `@TargetApi`, `-vNN`-Ressourcen, alle Basisklassen.
-- **Android-Versionszweige Teil 2 – positive `ATLEAST_*`-Abfragen (ohne AP-Nummer), 28 Dateien:** Abfragen, die unter API 37 immer wahr sind, aufgelöst; tote `else`-Zweige entfernt; dadurch ungenutzte Importe entfernt.
+- **Android-Versionszweige Teil 2 – positive `ATLEAST_*`-Abfragen (ohne AP-Nummer), 28 Dateien:** Commit `092b3ef`; CI Build #117 erfolgreich (DSK-Signatur, Artefakt-Upload, keine neuen Warnungen). Gerätetest offen (Abschnitt 4). Abfragen, die unter API 37 immer wahr sind, aufgelöst; tote `else`-Zweige entfernt; dadurch ungenutzte Importe entfernt.
   - Kern: `PagedView`, `LauncherRootView` (Insets), `AppInfo` (nur Geräteabfrage; `targetSdk`-Vergleich bleibt), `Utilities` (`areAnimationsEnabled`; ungenutzte Konstanten `ATLEAST_OREO_MR1`/`ATLEAST_NOUGAT_MR1` entfernt), `SystemUiController`, `Themes` (Nachtmodus statt toter Vor-Q-Theme-Einstellung; `KEY_DEVICE_THEME` bleibt), `ItemClickHandler`, `RecyclerViewFastScroller`, `AbstractStateChangeTouchController`, `FloatingIconView:402`, `NotificationListener`, `NotificationInfo`, `BaseDragLayer`, `SettingsActivity`, `AccessibilityManagerCompat`, `PackageInstallerCompat`, `PackageInstallerCompatVL`, `DragController`, `AllAppsContainerView` (Navigationsleisten-Insets), `AlphabeticalAppsList` (Arbeitsprofil-Fußzeile).
   - Shade: `BarView`, `HapticFeedback` (nur noch `VibratorWrapper`), `NotificationList`, `ShadeSettings`, dynamische Icons `ThirdPartyIconProvider`, `ThirdPartyIconUtils`, `ThirdPartyDrawableFactory`, `AutoUpdateClock` (Verhalten unverändert).
   - **Bewusst offen (nicht geändert):** Widgets (`AppWidgetResizeFrame`, `LauncherAppWidgetProviderInfo`, `LauncherAppWidgetHostView`, `AppWidgetManagerCompat`, `PackageUpdatedTask:320` Widget-Modell); Drawer-Suche (`AllAppsQsb`, `AllAppsSearchBackground`); App-Verknüpfungen (`Launcher:1186` Pin-Anfrage, `PopupContainerWithArrow:306`, `NotificationKeyData:57`); Icon-Form (`IconShapeOverride:66`, `ShadeStyle:32`, offene Icon-Entscheidung); `MetadataExtractor:51` (`PackageInfo.versionCode`); `iconloaderlib`. Konstanten `ATLEAST_Q/P/OREO` bleiben, solange diese Stellen sie nutzen.
@@ -58,6 +58,7 @@ Noch offen:
 2. AP6b – Accessibility-Dienst, Doppeltipp-Sperre und Recents.
 3. AP7a – Widgets und Benutzerprofile.
 4. AP15a – gezielte Funktionsprüfung runder Icons, dynamischer Uhr-/Kalender-Icons, Widget-Vorschauen und Rasteränderung.
+6. Build #117 (Versionszweige Teil 2) – Homescreen-Seitenwechsel und Bedienungshilfen-Seitenaktionen; Hell/Dunkel-Umschaltung des Systems (Launcher-Theme folgt Nachtmodus); Statusleisten-/Navigationsleisten-Farben; Drawer-Fast-Scroller und Zurück-Geste am Rand; Navigationsleisten-Abstand im Drawer; Arbeitsprofil-Fußzeile; Benachrichtigungspunkte; Platzhalter-Icon antippen während Installation; Drag & Drop inkl. Deep Press; Gestenleiste/Haptik (AP6b); dynamische Uhr-/Kalender-Icons; Einstellungen ohne Theme-Eintrag.
 5. Build #116 (Versionszweige) – App installieren/aktualisieren/deinstallieren inkl. „Symbol zum Startbildschirm hinzufügen“; Langdruck-Menü mit Deep Shortcuts und App-Info-Sheet; Benachrichtigungspunkte-Einstellung samt Hinweisdialog; Drag & Drop; Shade-Einstellungen mit Icon-Form; Arbeitsprofil pausieren/fortsetzen (falls vorhanden); App-Start-/Schließ-Übergang; Zurück-Geste auf dem Homescreen.
 
 Bestätigt: AP18 – kurzer Funktionstest ohne sichtbare Fehler. AP19/HOME-/Feed-/Dock-Funktionsstand: Build #110 als Standard-Launcher sowie Builds #112 und #113 vom Nutzer getestet und bestätigt.
