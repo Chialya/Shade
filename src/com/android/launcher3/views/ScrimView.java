@@ -94,7 +94,7 @@ public class ScrimView extends View implements Insettable, OnChangeListener,
                 }
             };
     private static final int WALLPAPERS = R.string.wallpaper_button_text;
-    private static final int WIDGETS = R.string.widget_button_text;
+    private static final int WIDGETS = R.string.shortcuts_button_text;
     private static final int SETTINGS = R.string.settings_button_text;
     private static final int ALPHA_CHANNEL_COUNT = 1;
 
