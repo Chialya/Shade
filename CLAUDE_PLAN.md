@@ -18,7 +18,7 @@ Vollständige Modernisierung von Shade auf Android 17 (API 37) und Abschneiden a
 - Token sparen: MD-Dateien kurz und aktuell halten, Veraltetes ersetzen statt anhängen, keine Verlaufsgeschichte (die steht im Git-Log). Erledigtes nur als Zeile in `CLAUDE_WISSEN.md`. Arbeitsplatz ohne Restdateien.
 
 ## Aktueller Zustand (10.12.2026)
-- Code-HEAD `7914ff5`, Build #147 erfolgreich. Gerätetest #147 bestanden (Schrift wirkt sichtbar).
+- Code-HEAD `1782832`, Build #149 erfolgreich. Gerätetest bis #147 bestanden, #149 offen.
 - Toolchain: AGP 9.1.1, Gradle 9.3.1, JDK 17, compile/min/targetSdk 37, Java.
 - Erledigt (Details in `CLAUDE_WISSEN.md`): Feed, Dock-/Home-Suche, App-Vorschläge, Icon-Packs, HOME-Fix, Android-Versionszweige im Shade-Code, Widgets Stufe 1 + 2a, AP16, Kalender-Icon-Fix, PackageManager-Bereinigung, AP20 K1 + W1.
 
@@ -30,7 +30,7 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 - ☑ A2 Ungenutzte Flavors/variantFilter, androidTest-Konfiguration, `quickstep/`, `go/`, `SecondaryDisplayLauncher/`, `tests/`, `robolectric_tests/`, `src_ui_overrides/`, `src_flags/`, `prebuilts/quickstep`, AOSP-Builddateien entfernt (`efa9e36`, #139).
 - ☐ A3 AGP-Übergangsflags: zuerst `enableJetifier`, dann `builtInKotlin`, zuletzt `newDsl` (braucht Umbau von `applicationVariants`/`variantFilter`).
 - ☐ A4 Java-Sprachstufe 1.8 → 17.
-- ◐ A5 Bibliotheken aktualisieren: ☑ androidx.core 1.13.1 (`7914ff5`, behebt Startabsturz). Offen: recyclerview/preference/dynamicanimation (1.1.0/1.0.0 von 2019, ziehen alte appcompat), Protobuf „nano“ + protoc alpha ablösen. Vorziehen: alte Libs nutzen versteckte APIs.
+- ◐ A5 Bibliotheken aktualisieren: ☑ androidx.core 1.13.1 (`7914ff5`), RecyclerView 1.4.0, Preference 1.2.1, AppCompat 1.7.0, kotlin-bom 1.8.22 (`ee648d8`, `1782832`, #149). Offen: Protobuf „nano“ + protoc alpha ablösen; DynamicAnimation 1.0.0 (unkritisch).
 - ☑ A6 Stub `android.app.Person` entfernt (`efa9e36`, #139).
 
 ### B. Code-Altlasten
@@ -74,3 +74,4 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 | 10.12.2026 | Fix Schrift-Absturz (#144 Buildfehler) | `d1bc2bb`, `0179db1` | #145 ✓ | ✗ Absturz |
 | 10.12.2026 | CrashLogger (Absturzprotokoll) | `846bdb1` | #146 ✓ | Protokoll geliefert |
 | 10.12.2026 | Fix Startabsturz: androidx.core 1.13.1 | `7914ff5` | #147 ✓ | ✓ |
+| 10.12.2026 | A5 androidx-Libs (#148 Kotlin-Konflikt) | `ee648d8`, `1782832` | #149 ✓ | offen |
