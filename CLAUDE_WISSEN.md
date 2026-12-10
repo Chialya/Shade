@@ -1,0 +1,52 @@
+# Shade – Projektwissen und Erledigtes
+
+Ergänzung zu `CLAUDE_PLAN.md`: technisches Wissen, das für künftige Entscheidungen nötig ist, und Kurzliste der erledigten Arbeiten. Ältere ausführliche Berichte (ChatGPT-Zeit) sind nur noch in der Git-Historie (bis Commit `ad2fb4c`: `CLAUDE_STATUS.md`, `CLAUDE_BESTANDSAUFNAHME.md`, `CLAUDE_MODERNISIERUNG.md`).
+
+## Build und CI
+- Kompiliert für `shadeCustomUIDebug`: `src`, `src_plugins`, `shade/src`, `shade/src_flags`, `src_shortcuts_overrides`, `shade/src_backport`, `shade/src_ui_overrides`, `iconloaderlib` (`src`, `src_full_lib`). `quickstep/`, `go/` usw. werden nicht gebaut.
+- CI installiert `platforms;android-37.0` und verlinkt es als `platforms/android-37` – funktioniert, nicht beiläufig ändern.
+- R8/D8 9.2.14 über Top-Level-`settings.gradle`; Protobuf Gradle Plugin 0.10.1.
+- Signatur: DSK-Schlüssel über Secrets (`DSK_SIGNING`, Alias `synocourier`), Zertifikats-SHA-256 `76bc7f61a977a22de4a1d93231832674ea04a53fb705420305596655ce10808a`. Secrets nie auslesen oder ausgeben. App-ID (`amirz.shade`, Debug `.debug`), Signing und CI-Workflow nur mit ausdrücklicher Freigabe ändern.
+- Stabiler Rückfallpunkt: Tag/Branch `android17-stable-build60` (`8938864`).
+- Erfolg erst melden, wenn der CI-Lauf genau dieses Commits grün ist. Buildnummer per `gh api .../actions/runs` ermitteln.
+- Javac-Deprecation-Details im App-Modul sind aktuell ausgeblendet (nur Sammelhinweis); `iconloaderlib` hat `-Xlint:deprecation`.
+
+## Architektur-Wissen
+- **HOME-Fix (#110):** Das Build-Type-Manifest brachte `com.android.launcher3.Launcher` als zweite HOME-Aktivität ein → Absturz als Standard-Launcher. Lösung: `shade/AndroidManifest-variant.xml` für `shadeCustomUIDebug/Release` (in `shade/shade.gradle`). Nicht entfernen.
+- **Widget-Hosts:** 1024 = Homescreen-Widgets (Widget-Modell noch vorhanden, Widgets werden beim Laden verworfen, IDs über `removeGhostWidgets` freigegeben); 1026 = AOSP-Suchwidget (in Shade nicht genutzt); 1027 = Smartspace (eigener `QsbWidgetHost`, Bindung über `BIND_APPWIDGET`). Änderungen an 1024 dürfen 1027 nie berühren.
+- **Muss bleiben:** `QsbContainerView`, `QsbWidgetHostView`, `NavigableAppWidgetHostView`, `AppWidgetResizeFrame.getWidgetSizeRanges` (Smartspace), `WidgetsBottomSheet`/`BaseWidgetSheet` (App-Info-Sheet), Pin-Shortcut-Pfad (`AddItemActivity`, `WidgetCell`, `WidgetPreviewLoader`, `PendingAddShortcutInfo`), `OptionsPopupView`, `WidgetsFullSheet` (Verknüpfungsliste, hängt an Host 1024).
+- `GO_DISABLE_WIDGETS` ist kein geeigneter Schalter (blendet auch Deep Shortcuts aus).
+- Legacy-Shortcuts (`CREATE_SHORTCUT`) sind nur über die Verknüpfungsliste erreichbar.
+- Kompatibilitäts-Basisklassen (`LauncherAppsCompatVL/VO`, `UserManagerCompatVNMr1`, `AppWidgetManagerCompatVL`) sind abstrakte Zwischenklassen; Zusammenlegen wäre Refactoring.
+- **Kalender-Icon:** `ThirdPartyIconProvider.getSystemStateForPackage` hängt für den Kalender den aktuellen Tag an, sonst bleibt nach verpasstem `DATE_CHANGED` das Icon vom Vortag im Cache.
+- Theme folgt dem System-Nachtmodus (seit #117/#137, keine eigene Einstellung mehr).
+- Predictive Back ist per `android:enableOnBackInvokedCallback="false"` in `shade/AndroidManifest.xml` abgeschaltet (AP8); Zurück-Navigation vom Nutzer bestätigt.
+
+## Bekannte harmlose Reste
+- Ungenutzte Übersetzungsstrings: `feed_provider`, `dock_search`, `needs_usage_access`, `msg_missing_usage_access`, `all_apps_prediction_tip`, `all_apps_label`, `app_info_icon_pack(_none)`, `device_theme_*`.
+- Auf Geräten gespeicherte Altwerte: `pref_feed_provider`, `pref_enable_minus_one`, `pref_dock_search`, `pref_predictions`, `pref_device_theme`.
+- `CONTAINER_PREDICTION` bewusst erhalten.
+- Kleinere Warnungen: `iconloaderlib` (`getDrawableForDensity`, `GET_UNINSTALLED_PACKAGES`), `SmaliTask.java`, fehlender Standardwert einer `folder_name`-Ressource.
+
+## Erledigt (Kurzliste)
+| Thema | Commit | Build |
+|---|---|---|
+| Toolchain AGP 9.1.1 / Gradle 9.3.1 / SDK 37, R8 9.2.14, Gradle-Warnungen (AP4a–AP11) | div. | #72–#100 |
+| AP13a/AP14a/AP15a API-Anpassungen | div. | #104–#106 |
+| AP18 App-Vorschläge entfernt | `798fcb0` | #108 |
+| AP19 Icon-Packs entfernt | `8071165` | #109 |
+| HOME-Fix | `9802ca4` | #110 |
+| Feed entfernt | `452f7a2` | #112 |
+| Dock-/Home-Suche entfernt | `377a3f2` | #113 |
+| Android-Versionszweige Teil 1–6 | `e8a2df0` … `0a84eed` | #116–#122 |
+| Icon-Form: Original-Icons zurückgenommen | `bd45e1f` | #122 |
+| MetadataExtractor | `66abed6` | #123 |
+| Widgets Stufe 1 + UI-Reste | `4014a1d`, `884db38` | #124–#125 |
+| Widgets Stufe 2a | `2f62942`, `479483f` | #126–#127 |
+| AP16 iconloaderlib-Deprecations | `a4e3255` | #128 |
+| Kalender-Icon-Fix | `9a68e79` | #129 |
+| PackageManager-Bereinigung | `c1f2f10`, `26cffe8` | #132 |
+| AP20 K1 Device-Theme entfernt | `8ef5535` | #137 |
+| AP20 W1 AppWidgetManagerCompatVL | `772b95e` | #138 |
+
+Gerätetests bestätigt bis #132; #137/#138 offen.

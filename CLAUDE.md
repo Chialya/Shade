@@ -1,18 +1,12 @@
 # Shade – Claude-Einstieg
 
-Arbeite ausschließlich nach dem konkreten Nutzerauftrag und den Regeln in `CLAUDE_MODERNISIERUNG.md`.
+Projektleitung: Claude (seit 10.12.2026). Maßgeblich sind die Aufträge des Nutzers und diese Dateien:
+- `CLAUDE_PLAN.md`: Ziel, Regeln, offene Punkte und Fortschritt – zu Beginn lesen.
+- `CLAUDE_WISSEN.md`: technisches Projektwissen und erledigte Arbeiten – bei Bedarf lesen.
 
 ## Start jeder Session
-1. Prüfe `git status --short`, Branch und `git log -1 --oneline`.
-2. Stelle sicher, dass du auf `claude/source-modernization` bist. Bei anderem Branch nicht weiterarbeiten.
-3. Lies in `CLAUDE_STATUS.md` nur die Abschnitte, die für den aktuellen Auftrag nötig sind. Nicht den gesamten Statusverlauf einlesen.
-4. Öffne nur die betroffenen Quelldateien und unmittelbar benötigte Abhängigkeiten.
+1. `git fetch` und auf `origin/claude/source-modernization` fast-forwarden; Branch und `git status` prüfen.
+2. `CLAUDE_PLAN.md` lesen.
+3. Nur die für den Auftrag nötigen Quelldateien öffnen.
 
-Keine vollständigen Repository-, Quelltext- oder Dokumentationsscans. Keine historischen Berichte suchen oder neu erstellen.
-
-## Dokumente
-- `CLAUDE_PLAN.md`: Gesamtplan, offene Punkte und Fortschritt (seit 10.12.2026 maßgeblich, Claude leitet das Projekt); zu Beginn lesen.
-- `CLAUDE_MODERNISIERUNG.md`: verbindliche Arbeits- und Sicherheitsregeln; einmal zu Beginn lesen.
-- `CLAUDE_STATUS.md`: kompakter, aktueller Projektstand; nur relevante Abschnitte lesen.
-
-Alle Änderungen nur nach konkreter Freigabe. Details und Grenzen stehen in `CLAUDE_MODERNISIERUNG.md`.
+Änderungen nur nach Freigabe des Nutzers. Jede Änderung committen und pushen; danach `CLAUDE_PLAN.md` aktualisieren.

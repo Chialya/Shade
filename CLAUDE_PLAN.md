@@ -1,7 +1,7 @@
 # Shade – Modernisierungsplan (Projektleitung: Claude)
 
 **Zweck:** Gedächtnis für neue Chats. Plan, Fortschritt und aktueller Zustand an einem Ort.
-**Seit 10.12.2026** leitet Claude das Projekt (vorher ChatGPT). Regeln von ChatGPT in anderen MD-Dateien sind nicht mehr bindend; maßgeblich sind der Nutzer und diese Datei.
+**Seit 10.12.2026** leitet Claude das Projekt (vorher ChatGPT). Maßgeblich sind der Nutzer, diese Datei und `CLAUDE_WISSEN.md` (Technikwissen, Erledigtes). Die alten ChatGPT-Dateien wurden am 10.12.2026 entfernt.
 
 ## Ziel
 Vollständige Modernisierung von Shade auf Android 17 (API 37) und Abschneiden alter Altlasten. Das Repo bleibt jederzeit baubar, Launcher-Funktionen bleiben erhalten.
@@ -19,7 +19,7 @@ Vollständige Modernisierung von Shade auf Android 17 (API 37) und Abschneiden a
 ## Aktueller Zustand (10.12.2026)
 - Code-HEAD `772b95e`, Build #138 erfolgreich. Gerätetest #137/#138 offen.
 - Toolchain: AGP 9.1.1, Gradle 9.3.1, JDK 17, compile/min/targetSdk 37, Java.
-- Erledigt (Details in `CLAUDE_STATUS.md`): Feed, Dock-/Home-Suche, App-Vorschläge, Icon-Packs, HOME-Fix, Android-Versionszweige im Shade-Code, Widgets Stufe 1 + 2a, AP16, Kalender-Icon-Fix, PackageManager-Bereinigung, AP20 K1 + W1.
+- Erledigt (Details in `CLAUDE_WISSEN.md`): Feed, Dock-/Home-Suche, App-Vorschläge, Icon-Packs, HOME-Fix, Android-Versionszweige im Shade-Code, Widgets Stufe 1 + 2a, AP16, Kalender-Icon-Fix, PackageManager-Bereinigung, AP20 K1 + W1.
 
 ## Offene Punkte
 Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
@@ -43,12 +43,13 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 - ☐ C3 Sporadischer Absturz beim schnellen Navigieren – Diagnose: `adb shell dumpsys activity exit-info amirz.shade`, `adb logcat -b crash`, `adb shell dumpsys dropbox`.
 
 ### D. Doku
-- ☐ D1 `CLAUDE_BESTANDSAUFNAHME.md` (veraltet, 08.12.) entfernen; `CLAUDE.md`/`CLAUDE_MODERNISIERUNG.md` kurz neu fassen.
+- ☑ D1 ChatGPT-Dateien bereinigt: `CLAUDE_BESTANDSAUFNAHME.md`, `CLAUDE_MODERNISIERUNG.md`, `CLAUDE_STATUS.md` entfernt, Brauchbares in `CLAUDE_WISSEN.md`/`CLAUDE_PLAN.md` übernommen, `CLAUDE.md` neu.
 
 ## Reihenfolge (Vorschlag)
-1. A1 + A2 + A6 (ein Build) → 2. B2 sichtbar machen → 3. C1, C2 → 4. A3, A4, A5 → 5. B1, B3 → 6. D1. C3 sobald Absturzprotokolle vorliegen.
+1. A1 + A2 + A6 (ein Build) → 2. B2 sichtbar machen → 3. C1, C2 → 4. A3, A4, A5 → 5. B1, B3. C3 sobald Absturzprotokolle vorliegen.
 
 ## Fortschritt
 | Datum | Punkt | Commit | Build | Gerätetest |
 |---|---|---|---|---|
-| 10.12.2026 | Plan angelegt | – | – | – |
+| 10.12.2026 | Plan angelegt | `ad2fb4c` | – | – |
+| 10.12.2026 | D1 Doku bereinigt | siehe Git-Log | – | – |
