@@ -18,7 +18,7 @@ Vollständige Modernisierung von Shade auf Android 17 (API 37) und Abschneiden a
 - Token sparen: MD-Dateien kurz und aktuell halten, Veraltetes ersetzen statt anhängen, keine Verlaufsgeschichte (die steht im Git-Log). Erledigtes nur als Zeile in `CLAUDE_WISSEN.md`. Arbeitsplatz ohne Restdateien.
 
 ## Aktueller Zustand (10.12.2026)
-- Code-HEAD `772b95e`, Build #138 erfolgreich. Gerätetest #137/#138 offen.
+- Code-HEAD `efa9e36`, Build #139 erfolgreich. Gerätetest bis #138 bestanden, #139 offen.
 - Toolchain: AGP 9.1.1, Gradle 9.3.1, JDK 17, compile/min/targetSdk 37, Java.
 - Erledigt (Details in `CLAUDE_WISSEN.md`): Feed, Dock-/Home-Suche, App-Vorschläge, Icon-Packs, HOME-Fix, Android-Versionszweige im Shade-Code, Widgets Stufe 1 + 2a, AP16, Kalender-Icon-Fix, PackageManager-Bereinigung, AP20 K1 + W1.
 
@@ -26,12 +26,12 @@ Vollständige Modernisierung von Shade auf Android 17 (API 37) und Abschneiden a
 Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 
 ### A. Build-Altlasten (wenig Risiko)
-- ☐ A1 Leere Smali-/dex2jar-Strecke entfernen (`shade/smali.gradle`, `buildSrc/`, AIDL-Konfiguration) – alt K3.
-- ☐ A2 Nie gebaute Varianten/Ordner entfernen: Flavors aosp/l3go/withQuickstep*, `quickstep/`, `go/`, `SecondaryDisplayLauncher/`, `tests/`, `robolectric_tests/`, `src_ui_overrides/`, `src_flags/`, Android.mk/.bp, zugehörige Prebuilts (`sysui_shared.jar`).
+- ☑ A1 Smali-/dex2jar-Strecke, `buildSrc/`, AIDL-Konfiguration entfernt (`efa9e36`, #139).
+- ☑ A2 Ungenutzte Flavors/variantFilter, androidTest-Konfiguration, `quickstep/`, `go/`, `SecondaryDisplayLauncher/`, `tests/`, `robolectric_tests/`, `src_ui_overrides/`, `src_flags/`, `prebuilts/quickstep`, AOSP-Builddateien entfernt (`efa9e36`, #139).
 - ☐ A3 AGP-Übergangsflags: zuerst `enableJetifier`, dann `builtInKotlin`, zuletzt `newDsl` (braucht Umbau von `applicationVariants`/`variantFilter`).
 - ☐ A4 Java-Sprachstufe 1.8 → 17.
 - ☐ A5 Bibliotheken aktualisieren (androidx 1.1.0 von 2019); Protobuf „nano“ + protoc alpha ablösen.
-- ☐ A6 Stub-Klasse `shade/src_backport/android/app/Person.java` entfernen.
+- ☑ A6 Stub `android.app.Person` entfernt (`efa9e36`, #139).
 
 ### B. Code-Altlasten
 - ☐ B1 Tote Versionsabfragen in `iconloaderlib` (BaseIconFactory, IconNormalizer, NoLocaleSQLiteHelper, BitmapRenderer, BaseIconCache) – alt K2, Icon-Gerätetest.
@@ -47,10 +47,11 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 - ☑ D1 ChatGPT-Dateien bereinigt: `CLAUDE_BESTANDSAUFNAHME.md`, `CLAUDE_MODERNISIERUNG.md`, `CLAUDE_STATUS.md` entfernt, Brauchbares in `CLAUDE_WISSEN.md`/`CLAUDE_PLAN.md` übernommen, `CLAUDE.md` neu.
 
 ## Reihenfolge (Vorschlag)
-1. A1 + A2 + A6 (ein Build) → 2. B2 sichtbar machen → 3. C1, C2 → 4. A3, A4, A5 → 5. B1, B3. C3 sobald Absturzprotokolle vorliegen.
+1. B2 sichtbar machen → 2. C1, C2 → 3. A3, A4, A5 → 4. B1, B3. C3 sobald Absturzprotokolle vorliegen.
 
 ## Fortschritt
 | Datum | Punkt | Commit | Build | Gerätetest |
 |---|---|---|---|---|
 | 10.12.2026 | Plan angelegt | `ad2fb4c` | – | – |
-| 10.12.2026 | D1 Doku bereinigt | siehe Git-Log | – | – |
+| 10.12.2026 | D1 Doku bereinigt | `1ed567b` | – | – |
+| 10.12.2026 | A1, A2, A6 Aufräumen (559 Dateien) | `efa9e36` | #139 ✓ | offen |

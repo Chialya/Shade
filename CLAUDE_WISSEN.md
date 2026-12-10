@@ -3,7 +3,7 @@
 Ergänzung zu `CLAUDE_PLAN.md`: technisches Wissen, das für künftige Entscheidungen nötig ist, und Kurzliste der erledigten Arbeiten. Ältere ausführliche Berichte (ChatGPT-Zeit) sind nur noch in der Git-Historie (bis Commit `ad2fb4c`: `CLAUDE_STATUS.md`, `CLAUDE_BESTANDSAUFNAHME.md`, `CLAUDE_MODERNISIERUNG.md`).
 
 ## Build und CI
-- Kompiliert für `shadeCustomUIDebug`: `src`, `src_plugins`, `shade/src`, `shade/src_flags`, `src_shortcuts_overrides`, `shade/src_backport`, `shade/src_ui_overrides`, `iconloaderlib` (`src`, `src_full_lib`). `quickstep/`, `go/` usw. werden nicht gebaut.
+- Einzige Variante: Flavors `shade` + `customUI`. Quellen: `src`, `src_plugins`, `shade/src`, `shade/src_flags`, `src_shortcuts_overrides`, `shade/src_ui_overrides`, `iconloaderlib` (`src`, `src_full_lib`).
 - CI installiert `platforms;android-37.0` und verlinkt es als `platforms/android-37` – funktioniert, nicht beiläufig ändern.
 - R8/D8 9.2.14 über Top-Level-`settings.gradle`; Protobuf Gradle Plugin 0.10.1.
 - Signatur: DSK-Schlüssel über Secrets (`DSK_SIGNING`, Alias `synocourier`), Zertifikats-SHA-256 `76bc7f61a977a22de4a1d93231832674ea04a53fb705420305596655ce10808a`. Secrets nie auslesen oder ausgeben. App-ID (`amirz.shade`, Debug `.debug`), Signing und CI-Workflow nur mit ausdrücklicher Freigabe ändern.
@@ -26,7 +26,7 @@ Ergänzung zu `CLAUDE_PLAN.md`: technisches Wissen, das für künftige Entscheid
 - Ungenutzte Übersetzungsstrings: `feed_provider`, `dock_search`, `needs_usage_access`, `msg_missing_usage_access`, `all_apps_prediction_tip`, `all_apps_label`, `app_info_icon_pack(_none)`, `device_theme_*`.
 - Auf Geräten gespeicherte Altwerte: `pref_feed_provider`, `pref_enable_minus_one`, `pref_dock_search`, `pref_predictions`, `pref_device_theme`.
 - `CONTAINER_PREDICTION` bewusst erhalten.
-- Kleinere Warnungen: `iconloaderlib` (`getDrawableForDensity`, `GET_UNINSTALLED_PACKAGES`), `SmaliTask.java`, fehlender Standardwert einer `folder_name`-Ressource.
+- Kleinere Warnungen: `iconloaderlib` (`getDrawableForDensity`, `GET_UNINSTALLED_PACKAGES`), fehlender Standardwert einer `folder_name`-Ressource.
 
 ## Erledigt (Kurzliste)
 | Thema | Commit | Build |
@@ -48,5 +48,6 @@ Ergänzung zu `CLAUDE_PLAN.md`: technisches Wissen, das für künftige Entscheid
 | PackageManager-Bereinigung | `c1f2f10`, `26cffe8` | #132 |
 | AP20 K1 Device-Theme entfernt | `8ef5535` | #137 |
 | AP20 W1 AppWidgetManagerCompatVL | `772b95e` | #138 |
+| Aufräumen A1/A2/A6 (Smali, Varianten, Person-Stub) | `efa9e36` | #139 |
 
-Gerätetests bestätigt bis #132; #137/#138 offen.
+Gerätetests bestätigt bis #138.
