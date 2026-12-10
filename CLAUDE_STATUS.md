@@ -117,3 +117,20 @@ Bestätigt (10.12.2026, Build #129): Kalender-Icon – Datumswechsel funktionier
 
 ## 7. Regeln zur Statuspflege
 Nur bestätigte Änderungen eintragen. Veraltete Aussagen ersetzen, keine chronologische Historie anhängen. Status kurz halten; technische Details nur aufnehmen, wenn sie für kommende Entscheidungen oder Tests benötigt werden.
+
+
+## 8. AP20 – Bestandsanalyse abgeschlossen (10.12.2026)
+
+Claude hat die rein lesende AP20-Analyse (Widgets und API-37-Kompatibilität) abgeschlossen. Es wurden keine Codeänderungen, Commits oder Builds vorgenommen.
+
+**Kandidaten:**
+- **K1:** Veraltete Einstellung `pref_device_theme` samt unerreichbarer Logik in `ShadeSettings`, `ShadeLauncherCallbacks` und `Themes`; seit #117 folgt das Theme dem System-Nachtmodus.
+- **W1:** Tote Methode `AppWidgetManagerCompatVL.getAllProviders`; `AppWidgetManagerCompatVO` überschreibt sie vollständig. Vorgeschlagene Minimaländerung: VL abstract machen und tote Methode entfernen.
+- **K2:** Unter minSdk 37 unerreichbare Versionszweige in `iconloaderlib` (`BaseIconFactory`, `IconNormalizer`, `NoLocaleSQLiteHelper`, `BitmapRenderer`, `BaseIconCache`). Fremde App-`targetSdk`-Vergleiche und numerische `SDK_INT`-Werte erhalten; separate Umsetzung mit Icon-Gerätetest.
+- **K3:** Leere Smali-/AIDL-Build-Pipeline nach Feed-Entfernung #112. Betroffen sind Smali-Gradle-Skript, buildSrc-Hilfscode/-Abhängigkeiten, AIDL-Konfiguration und Protobuf-Extraktions-Hilfsabhängigkeit. Separater Build-Konfigurationsschritt mit CI-Build.
+
+**Erhalten:** Widget-Kern und gekoppelte Launcher-Klassen (Stufe 2b), `GO_DISABLE_WIDGETS`, weiter genutzte `Utilities.ATLEAST_*`-Konstanten, Kompatibilitäts-Basisklassen, Smartspace (Host 1027), QSB, Drawer-Suche und Shortcut-Funktionen.
+
+**Nächste Reihenfolge laut Analyse:** offenen lokalen `LauncherAppsCompatVL`-Diff separat prüfen; danach K1/W1, K2 und K3 jeweils getrennt. Der lokale Diff ist laut Claude noch nicht committet/gebaut und muss vom bereits in Build #132 verifizierten PackageManager-Stand abgegrenzt werden.
+
+**Freigabe:** Keine Umsetzung von K1, W1, K2 oder K3 freigegeben. AP20-Analyse abgeschlossen; keine weiteren Codeänderungen, Commits oder Builds ohne ausdrückliche Freigabe.
