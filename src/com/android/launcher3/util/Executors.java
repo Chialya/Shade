@@ -29,7 +29,7 @@ import java.util.concurrent.TimeUnit;
  */
 public class Executors {
 
-    // These values are same as that in {@link AsyncTask}.
+    // Thread pool sizing.
     private static final int CPU_COUNT = Runtime.getRuntime().availableProcessors();
     private static final int CORE_POOL_SIZE = CPU_COUNT + 1;
     private static final int MAXIMUM_POOL_SIZE = CPU_COUNT * 2 + 1;

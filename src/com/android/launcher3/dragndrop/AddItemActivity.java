@@ -16,6 +16,7 @@
 
 package com.android.launcher3.dragndrop;
 
+import static com.android.launcher3.util.Executors.MAIN_EXECUTOR;
 import static com.android.launcher3.util.Executors.MODEL_EXECUTOR;
 
 import android.annotation.TargetApi;
@@ -28,7 +29,7 @@ import android.graphics.Canvas;
 import android.graphics.Point;
 import android.graphics.PointF;
 import android.graphics.Rect;
-import android.os.AsyncTask;
+
 import android.os.Build;
 import android.os.Bundle;
 import android.view.MotionEvent;
@@ -168,19 +169,13 @@ public class AddItemActivity extends BaseActivity implements OnLongClickListener
     }
 
     private void applyWidgetItemAsync(final Supplier<WidgetItem> itemProvider) {
-        new AsyncTask<Void, Void, WidgetItem>() {
-            @Override
-            protected WidgetItem doInBackground(Void... voids) {
-                return itemProvider.get();
-            }
-
-            @Override
-            protected void onPostExecute(WidgetItem item) {
+        MODEL_EXECUTOR.execute(() -> {
+            WidgetItem item = itemProvider.get();
+            MAIN_EXECUTOR.execute(() -> {
                 mWidgetCell.applyFromCellItem(item, mApp.getWidgetCache());
                 mWidgetCell.ensurePreview();
-            }
-        }.executeOnExecutor(MODEL_EXECUTOR);
-        // TODO: Create a worker looper executor and reuse that everywhere.
+            });
+        });
     }
 
     /**

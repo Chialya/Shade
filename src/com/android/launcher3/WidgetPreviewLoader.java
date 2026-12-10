@@ -24,7 +24,6 @@ import android.graphics.PorterDuffXfermode;
 import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
-import android.os.AsyncTask;
 import android.os.CancellationSignal;
 import android.os.Process;
 import android.os.UserHandle;
@@ -32,6 +31,7 @@ import android.util.Log;
 import android.util.LongSparseArray;
 
 import androidx.annotation.Nullable;
+import androidx.annotation.WorkerThread;
 
 import com.android.launcher3.compat.AppWidgetManagerCompat;
 import com.android.launcher3.compat.ShortcutConfigActivityInfo;
@@ -85,7 +85,7 @@ public class WidgetPreviewLoader {
     }
 
     /**
-     * Generates the widget preview on {@link AsyncTask#THREAD_POOL_EXECUTOR}. Must be
+     * Generates the widget preview on {@link Executors#THREAD_POOL_EXECUTOR}. Must be
      * called on UI thread
      *
      * @return a request id which can be used to cancel the request.
@@ -96,7 +96,7 @@ public class WidgetPreviewLoader {
         WidgetCacheKey key = new WidgetCacheKey(item.componentName, item.user, size);
 
         PreviewLoadTask task = new PreviewLoadTask(key, item, previewWidth, previewHeight, caller);
-        task.executeOnExecutor(Executors.THREAD_POOL_EXECUTOR);
+        Executors.THREAD_POOL_EXECUTOR.execute(task);
 
         CancellationSignal signal = new CancellationSignal();
         signal.setOnCancelListener(task);
@@ -522,8 +522,7 @@ public class WidgetPreviewLoader {
         }
     }
 
-    public class PreviewLoadTask extends AsyncTask<Void, Void, Bitmap>
-            implements CancellationSignal.OnCancelListener {
+    public class PreviewLoadTask implements Runnable, CancellationSignal.OnCancelListener {
         @Thunk final WidgetCacheKey mKey;
         private final WidgetItem mInfo;
         private final int mPreviewHeight;
@@ -532,6 +531,7 @@ public class WidgetPreviewLoader {
         private final BaseActivity mActivity;
         @Thunk long[] mVersions;
         @Thunk Bitmap mBitmapToRecycle;
+        private volatile boolean mCancelled;
 
         PreviewLoadTask(WidgetCacheKey key, WidgetItem info, int previewWidth,
                 int previewHeight, WidgetCell caller) {
@@ -547,8 +547,24 @@ public class WidgetPreviewLoader {
             }
         }
 
+        public boolean isCancelled() {
+            return mCancelled;
+        }
+
         @Override
-        protected Bitmap doInBackground(Void... params) {
+        public void run() {
+            Bitmap result = loadPreview();
+            MAIN_EXECUTOR.execute(() -> {
+                if (isCancelled()) {
+                    onCancelled(result);
+                } else {
+                    onPostExecute(result);
+                }
+            });
+        }
+
+        @WorkerThread
+        private Bitmap loadPreview() {
             Bitmap unusedBitmap = null;
 
             // If already cancelled before this gets to run in the background, then return early
@@ -593,8 +609,7 @@ public class WidgetPreviewLoader {
             return preview;
         }
 
-        @Override
-        protected void onPostExecute(final Bitmap preview) {
+        private void onPostExecute(final Bitmap preview) {
             mCaller.applyPreview(preview);
 
             // Write the generated preview to the DB in the worker thread
@@ -623,8 +638,7 @@ public class WidgetPreviewLoader {
             }
         }
 
-        @Override
-        protected void onCancelled(final Bitmap preview) {
+        private void onCancelled(final Bitmap preview) {
             // If we've cancelled while the task is running, then can return the bitmap to the
             // recycled set immediately. Otherwise, it will be recycled after the preview is written
             // to disk.
@@ -642,7 +656,7 @@ public class WidgetPreviewLoader {
 
         @Override
         public void onCancel() {
-            cancel(true);
+            mCancelled = true;
 
             // This only handles the case where the PreviewLoadTask is cancelled after the task has
             // successfully completed (including having written to disk when necessary).  In the

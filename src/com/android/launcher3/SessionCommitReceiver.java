@@ -30,12 +30,13 @@ import android.content.pm.ResolveInfo;
 import android.database.Cursor;
 import android.graphics.Bitmap;
 import android.net.Uri;
-import android.os.AsyncTask;
 import android.os.Build;
 import android.os.UserHandle;
 import android.provider.Settings;
 import android.text.TextUtils;
 import android.util.Log;
+
+import androidx.annotation.WorkerThread;
 
 import com.android.launcher3.compat.LauncherAppsCompat;
 import com.android.launcher3.util.Executors;
@@ -135,53 +136,45 @@ public class SessionCommitReceiver extends BroadcastReceiver {
             // grid.
             prefs.edit().putBoolean(ADD_ICON_PREFERENCE_KEY, true).apply();
         } else if (!prefs.contains(ADD_ICON_PREFERENCE_INITIALIZED_KEY)) {
-            new PrefInitTask(context).executeOnExecutor(Executors.THREAD_POOL_EXECUTOR);
+            Context appContext = context.getApplicationContext();
+            Executors.THREAD_POOL_EXECUTOR.execute(() -> initPrefFromMarketApp(appContext));
         }
     }
 
-    private static class PrefInitTask extends AsyncTask<Void, Void, Void> {
-        private final Context mContext;
+    @WorkerThread
+    private static void initPrefFromMarketApp(Context context) {
+        boolean addIconToHomeScreenEnabled = readValueFromMarketApp(context);
+        Utilities.getPrefs(context).edit()
+                .putBoolean(ADD_ICON_PREFERENCE_KEY, addIconToHomeScreenEnabled)
+                .putBoolean(ADD_ICON_PREFERENCE_INITIALIZED_KEY, true)
+                .apply();
+    }
 
-        PrefInitTask(Context context) {
-            mContext = context;
-        }
-
-        @Override
-        protected Void doInBackground(Void... voids) {
-            boolean addIconToHomeScreenEnabled = readValueFromMarketApp();
-            Utilities.getPrefs(mContext).edit()
-                    .putBoolean(ADD_ICON_PREFERENCE_KEY, addIconToHomeScreenEnabled)
-                    .putBoolean(ADD_ICON_PREFERENCE_INITIALIZED_KEY, true)
-                    .apply();
-            return null;
-        }
-
-        public boolean readValueFromMarketApp() {
-            // Get the marget package
-            ResolveInfo ri = mContext.getPackageManager().resolveActivity(
-                    new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_APP_MARKET),
-                    PackageManager.MATCH_DEFAULT_ONLY | PackageManager.MATCH_SYSTEM_ONLY);
-            if (ri == null) {
-                return true;
-            }
-
-            Cursor c = null;
-            try {
-                c = mContext.getContentResolver().query(
-                        Uri.parse("content://" + ri.activityInfo.packageName
-                                + MARKER_PROVIDER_PREFIX),
-                        null, null, null, null);
-                if (c.moveToNext()) {
-                    return c.getInt(c.getColumnIndexOrThrow(Settings.NameValueTable.VALUE)) != 0;
-                }
-            } catch (Exception e) {
-                Log.d(TAG, "Error reading add to homescreen preference", e);
-            } finally {
-                if (c != null) {
-                    c.close();
-                }
-            }
+    private static boolean readValueFromMarketApp(Context context) {
+        // Get the marget package
+        ResolveInfo ri = context.getPackageManager().resolveActivity(
+                new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_APP_MARKET),
+                PackageManager.MATCH_DEFAULT_ONLY | PackageManager.MATCH_SYSTEM_ONLY);
+        if (ri == null) {
             return true;
         }
+
+        Cursor c = null;
+        try {
+            c = context.getContentResolver().query(
+                    Uri.parse("content://" + ri.activityInfo.packageName
+                            + MARKER_PROVIDER_PREFIX),
+                    null, null, null, null);
+            if (c.moveToNext()) {
+                return c.getInt(c.getColumnIndexOrThrow(Settings.NameValueTable.VALUE)) != 0;
+            }
+        } catch (Exception e) {
+            Log.d(TAG, "Error reading add to homescreen preference", e);
+        } finally {
+            if (c != null) {
+                c.close();
+            }
+        }
+        return true;
     }
 }

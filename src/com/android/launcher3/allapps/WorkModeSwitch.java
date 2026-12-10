@@ -15,8 +15,10 @@
  */
 package com.android.launcher3.allapps;
 
+import static com.android.launcher3.util.Executors.MAIN_EXECUTOR;
+import static com.android.launcher3.util.Executors.THREAD_POOL_EXECUTOR;
+
 import android.content.Context;
-import android.os.AsyncTask;
 import android.os.Process;
 import android.os.UserHandle;
 import android.util.AttributeSet;
@@ -68,57 +70,26 @@ public class WorkModeSwitch extends Switch {
     }
 
     private void trySetQuietModeEnabledToAllProfilesAsync(boolean enabled) {
-        new SetQuietModeEnabledAsyncTask(enabled, new WeakReference<>(this)).execute();
-    }
-
-    private static final class SetQuietModeEnabledAsyncTask
-            extends AsyncTask<Void, Void, Boolean> {
-
-        private final boolean enabled;
-        private final WeakReference<WorkModeSwitch> switchWeakReference;
-
-        SetQuietModeEnabledAsyncTask(boolean enabled,
-                                     WeakReference<WorkModeSwitch> switchWeakReference) {
-            this.enabled = enabled;
-            this.switchWeakReference = switchWeakReference;
-        }
-
-        @Override
-        protected void onPreExecute() {
-            super.onPreExecute();
-            WorkModeSwitch workModeSwitch = switchWeakReference.get();
-            if (workModeSwitch != null) {
-                workModeSwitch.setEnabled(false);
-            }
-        }
-
-        @Override
-        protected Boolean doInBackground(Void... voids) {
-            WorkModeSwitch workModeSwitch = switchWeakReference.get();
-            if (workModeSwitch == null) {
-                return false;
-            }
-            UserManagerCompat userManager =
-                    UserManagerCompat.getInstance(workModeSwitch.getContext());
-            List<UserHandle> userProfiles = userManager.getUserProfiles();
+        setEnabled(false);
+        Context context = getContext().getApplicationContext();
+        WeakReference<WorkModeSwitch> switchRef = new WeakReference<>(this);
+        THREAD_POOL_EXECUTOR.execute(() -> {
+            UserManagerCompat userManager = UserManagerCompat.getInstance(context);
             boolean showConfirm = false;
-            for (UserHandle userProfile : userProfiles) {
+            for (UserHandle userProfile : userManager.getUserProfiles()) {
                 if (Process.myUserHandle().equals(userProfile)) {
                     continue;
                 }
                 showConfirm |= !userManager.requestQuietModeEnabled(enabled, userProfile);
             }
-            return showConfirm;
-        }
-
-        @Override
-        protected void onPostExecute(Boolean showConfirm) {
             if (showConfirm) {
-                WorkModeSwitch workModeSwitch = switchWeakReference.get();
-                if (workModeSwitch != null) {
-                    workModeSwitch.setEnabled(true);
-                }
+                MAIN_EXECUTOR.execute(() -> {
+                    WorkModeSwitch workModeSwitch = switchRef.get();
+                    if (workModeSwitch != null) {
+                        workModeSwitch.setEnabled(true);
+                    }
+                });
             }
-        }
+        });
     }
 }
