@@ -511,7 +511,7 @@ public class WidgetPreviewLoader {
                 try {
                     PackageInfo info = mContext.getPackageManager().getPackageInfo(packageName,
                             PackageManager.MATCH_UNINSTALLED_PACKAGES);
-                    versions[0] = info.versionCode;
+                    versions[0] = info.getLongVersionCode();
                     versions[1] = info.lastUpdateTime;
                 } catch (NameNotFoundException e) {
                     Log.e(TAG, "PackageInfo not found", e);

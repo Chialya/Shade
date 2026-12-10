@@ -289,7 +289,7 @@ public abstract class BaseIconCache {
         values.put(IconDB.COLUMN_COMPONENT, key.flattenToString());
         values.put(IconDB.COLUMN_USER, userSerial);
         values.put(IconDB.COLUMN_LAST_UPDATED, info.lastUpdateTime);
-        values.put(IconDB.COLUMN_VERSION, info.versionCode);
+        values.put(IconDB.COLUMN_VERSION, info.getLongVersionCode());
         mIconDb.insertOrReplace(values);
     }
 

@@ -169,9 +169,9 @@ public class IconCacheUpdateHandler {
                 }
 
                 long updateTime = c.getLong(indexLastUpdate);
-                int version = c.getInt(indexVersion);
+                long version = c.getLong(indexVersion);
                 T app = componentMap.remove(component);
-                if (version == info.versionCode && updateTime == info.lastUpdateTime
+                if (version == info.getLongVersionCode() && updateTime == info.lastUpdateTime
                         && TextUtils.equals(c.getString(systemStateIndex),
                                 mIconCache.getIconSystemState(info.packageName))) {
 

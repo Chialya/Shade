@@ -185,7 +185,7 @@ public class AdaptiveIconCompat extends AdaptiveIconDrawable {
 
     @Override
     public void getOutline(@NonNull Outline outline) {
-        outline.setConvexPath(mMask);
+        outline.setPath(mMask);
     }
 
     /**

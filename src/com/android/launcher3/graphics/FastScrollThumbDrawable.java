@@ -42,7 +42,7 @@ public class FastScrollThumbDrawable extends Drawable {
     @Override
     public void getOutline(Outline outline) {
         if (mPath.isConvex()) {
-            outline.setConvexPath(mPath);
+            outline.setPath(mPath);
         }
     }
 
