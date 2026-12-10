@@ -56,6 +56,7 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 ## Feature-Ideen (nach der Modernisierung)
 - F1 Schriftauswahl über Google Fonts (Downloadable Fonts via Play-Dienste): Auswahl/Suche in den Einstellungen, Nutzer können neue Schriften wählen ohne Neukompilieren. Gewünscht 10.12.2026.
 - F2 Neues Raster 5×6 (5 Spalten × 6 Zeilen) als zusätzliche `grid-option` in `shade/res/xml/device_profiles.xml` (vorhanden: 6×6, 5×5, 4×5, 4×4, 3×3) inkl. Eintrag in der Raster-Einstellung; 3×3 entfernen. Ziel-Auswahl: 4×4, 4×5, 5×5, 5×6, 6×6. Gewünscht 10.12.2026.
+- F3 Smartspace-Untermenü in den Einstellungen: Ziel-App beim Antippen wählbar (Kalender, Uhr, Wetter), weg von Google-Apps. Heute öffnet Tippen aufs Datum einen Kalender-Chooser (Google Kalender + fremde App). Gewünscht 10.12.2026.
 
 ## Reihenfolge (Vorschlag)
 1. A5 → 2. C2-Rest → 3. B2b–B2f → 4. A3, A4 → 5. B1, B3 → 6. B2a + C1. C3 sobald Absturzprotokolle vorliegen.
