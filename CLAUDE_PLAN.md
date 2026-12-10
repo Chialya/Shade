@@ -14,11 +14,11 @@ Vollständige Modernisierung von Shade auf Android 17 (API 37) und Abschneiden a
 - Änderungen nur nach Freigabe durch den Nutzer; nach jedem Schritt diese Datei aktualisieren.
 - Geschützt: Smartspace (Widget-Host 1027, QsbContainerView, BIND_APPWIDGET), Drawer-Suche inkl. versteckter Apps, angeheftete Shortcuts, Verknüpfungsliste, dynamische Uhr-/Kalender-Icons, Gesten/Animationen, Variantenmanifest-Fix.
 - Nicht geplant: Kotlin-Umstellung, Widget-Stufe 2b (Host 1024/Widget-Modell entfernen).
-- Kommunikation: Deutsch, knapp, Alltagssprache.
+- Kommunikation: Deutsch, knapp, Alltagssprache, beim Thema bleiben. Kleine Änderungen sammeln statt jedes Mal bauen.
 - Token sparen: MD-Dateien kurz und aktuell halten, Veraltetes ersetzen statt anhängen, keine Verlaufsgeschichte (die steht im Git-Log). Erledigtes nur als Zeile in `CLAUDE_WISSEN.md`. Arbeitsplatz ohne Restdateien.
 
 ## Aktueller Zustand (10.12.2026)
-- Code-HEAD `afcdf3a`, Build #154 erfolgreich. Gerätetest bis #153 bestanden, #154 offen.
+- Code-HEAD `3676552`, Build #155 erfolgreich. Gerätetest bis #154 bestanden, #155 offen.
 - Toolchain: AGP 9.1.1, Gradle 9.3.1, JDK 17, compile/min/targetSdk 37, Java.
 - Erledigt (Details in `CLAUDE_WISSEN.md`): Feed, Dock-/Home-Suche, App-Vorschläge, Icon-Packs, HOME-Fix, Android-Versionszweige im Shade-Code, Widgets Stufe 1 + 2a, AP16, Kalender-Icon-Fix, PackageManager-Bereinigung, AP20 K1 + W1.
 
@@ -41,7 +41,7 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
   - ☑ B2c `new Handler()` → `Handler(Looper.getMainLooper())`; ☑ B2d Parcelables mit Klassenangabe; ☑ B2e MutableInt → Integer-Map, MutableLong → AtomicLong (`c1d6bd3`, #151).
   - B2f Einzelfälle: `getColor/getDrawable(int)`, `setSystemUiVisibility`, `getSystemWindowInset*`, `announceForAccessibility`, `Drawable.getOpacity`, `AccessibilityEvent.obtain`, `updateAppWidgetSize`, `setLayoutFrozen` u. a.
   - Bleibt bewusst: `EXTRA_SHORTCUT_*` in `InstallShortcutReceiver`/`CreateShortcut` (Legacy-Verknüpfungen, geschützt); prüfen, ob der Broadcast-Teil von `InstallShortcutReceiver` seit Android 8 tot ist.
-- ☐ B3 Berechtigungen prüfen/entfernen: READ_EXTERNAL_STORAGE, READ_DEVICE_CONFIG, SYSTEM_ALERT_WINDOW.
+- ◐ B3 Berechtigungen prüfen/entfernen: ☑ SYSTEM_ALERT_WINDOW (`3676552`); offen READ_EXTERNAL_STORAGE, READ_DEVICE_CONFIG.
 
 ### C. Risiken unter Android 17
 - ☐ C1 Zurück-Navigation: Opt-out `enableOnBackInvokedCallback="false"` ist laut Android-Doku (Stand 12/2026) weiter unterstützt, keine Abschaffung angekündigt → nicht dringend. Später: nur `Launcher` per Activity-Attribut einschalten + `OnBackInvokedCallback` (ruft bisherige `onBackPressed`-Logik; Achtung `ExtendedEditText.onKeyPreIme` KEYCODE_BACK); Einstellungen zusammen mit B2a (androidx).
@@ -77,4 +77,5 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 | 10.12.2026 | A5 Protobuf + Nutzungsstatistik entfernt | `58abbf9` | #150 ✓ | ✓ |
 | 10.12.2026 | B2c–e Handler, Parcelables, MutableInt/Long | `c1d6bd3` | #151 ✓ | ✓ |
 | 10.12.2026 | Fix Doppeltippen-Sperren: direkter Dienstaufruf statt Broadcast (#152 Buildfehler) | `32fb236`, `9c9f1a5` | #153 ✓ | ✓ |
-| 10.12.2026 | Eigene Namen für die zwei Bedienungshilfe-Dienste | `afcdf3a` | #154 ✓ | offen |
+| 10.12.2026 | Eigene Namen für die zwei Bedienungshilfe-Dienste | `afcdf3a` | #154 ✓ | ✓ |
+| 10.12.2026 | Unsichtbare Home-Taste (GestureService) + SYSTEM_ALERT_WINDOW entfernt | `3676552` | #155 ✓ | offen |
