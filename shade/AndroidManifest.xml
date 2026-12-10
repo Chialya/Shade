@@ -30,9 +30,6 @@
     <!-- Swipe down for notifications -->
     <uses-permission android:name="android.permission.EXPAND_STATUS_BAR" />
 
-    <!-- Home button overlay -->
-    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
-
     <uses-permission android:name="android.permission.VIBRATE" />
 
     <!-- Hopefully this gets approved for the store. -->
@@ -130,21 +127,6 @@
                 <action android:name="android.content.pm.action.CONFIRM_PIN_SHORTCUT" />
             </intent-filter>
         </activity>
-
-        <!-- The service for the home button overlay -->
-        <service
-            android:name="amirz.gesture.GestureService"
-            android:exported="true"
-            android:label="@string/gesture_service_name"
-            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
-            <intent-filter>
-                <action android:name="android.accessibilityservice.AccessibilityService" />
-            </intent-filter>
-
-            <meta-data
-                android:name="android.accessibilityservice"
-                android:resource="@xml/gesture_service_config" />
-        </service>
 
         <!-- The service for double tap to sleep and opening recents. -->
         <service

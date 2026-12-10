@@ -98,5 +98,5 @@
 	<string name="about_donate">"Donate"</string>
 	<string name="any_activity_shortcut">"Choose activity"</string>
 	<string name="dt2s_service_name">"Shade: Double tap to sleep"</string>
-	<string name="gesture_service_name">"Shade: Floating home button"</string>
+	<string name="dt2s_service_label">"Double tap an empty spot on the home screen to turn off the screen. Swipe up and hold on the home screen to open recent apps."</string>
 </resources>
