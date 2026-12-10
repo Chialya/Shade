@@ -22,6 +22,7 @@ Ergänzung zu `CLAUDE_PLAN.md`: technisches Wissen, das für künftige Entscheid
 - Schriftart: `ShadeFont` legt bei Google Sans das Overlay `ShadeFontGoogleSans` (nur `android:fontFamily`) auf, auch in `ShadeLauncher.setTheme`. Keine `?attr/...`-Referenzen für Schriften in Layouts: in Kontexten ohne Overlay (Smartspace/QSB, Rastervorschau) unaufgelöst → Absturz (#143).
 - androidx.core ≥1.2 nötig für Font-Familien (1.1.0 nutzt blockierte Reflection, Absturz #143–#146 in `DoubleShadowTextView`/AppCompat). Versionen in `gradle.properties` (`ANDROIDX_*`); `kotlin-bom` in `build.gradle` gegen doppelte kotlin-stdlib-Klassen.
 - Absturzprotokolle: `CrashLogger` (in `ShadeLauncher`) → Downloads/`shade-crash-*.txt`.
+- Doppeltippen-Sperren/Recents: `GlobalActionService` (Bedienungshilfe, läuft im Launcher-Prozess) wird direkt über statische Methoden aufgerufen (`lockScreen`, `openRecents`); Broadcast-Weg kam unter Android 17 nicht an. Nutzer muss „Eingeschränkte Einstellungen zulassen“ und den Dienst einschalten. Zweiter Dienst `amirz.gesture.GestureService` = unsichtbare Home-Taste (Altlast).
 - Theme folgt dem System-Nachtmodus (seit #117/#137, keine eigene Einstellung mehr).
 - Predictive Back ist per `android:enableOnBackInvokedCallback="false"` in `shade/AndroidManifest.xml` abgeschaltet (AP8); Zurück-Navigation vom Nutzer bestätigt.
 
@@ -57,4 +58,4 @@ Ergänzung zu `CLAUDE_PLAN.md`: technisches Wissen, das für künftige Entscheid
 | A5 Protobuf-nano + tote Nutzungsstatistik (UserEventDispatcher, StatsLogManager, dumpsys --proto) entfernt | `58abbf9` | #150 |
 | B2c–e Handler mit Looper, typsichere Parcelables, MutableInt/Long ersetzt | `c1d6bd3` | #151 |
 
-Gerätetests bestätigt bis #150 (#142–#146, #148 verworfen).
+Gerätetests bestätigt bis #151 (#142–#146, #148 verworfen).
