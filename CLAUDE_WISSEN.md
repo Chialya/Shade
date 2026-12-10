@@ -5,7 +5,7 @@ Ergänzung zu `CLAUDE_PLAN.md`: technisches Wissen, das für künftige Entscheid
 ## Build und CI
 - Einzige Variante: Flavors `shade` + `customUI`. Quellen: `src`, `src_plugins`, `shade/src`, `shade/src_flags`, `src_shortcuts_overrides`, `shade/src_ui_overrides`, `iconloaderlib` (`src`, `src_full_lib`).
 - CI installiert `platforms;android-37.0` und verlinkt es als `platforms/android-37` – funktioniert, nicht beiläufig ändern.
-- R8/D8 9.2.14 über Top-Level-`settings.gradle`; Protobuf Gradle Plugin 0.10.1.
+- R8/D8 9.2.14 über Top-Level-`settings.gradle`. Kein Protobuf mehr (seit `58abbf9`).
 - Signatur: DSK-Schlüssel über Secrets (`DSK_SIGNING`, Alias `synocourier`), Zertifikats-SHA-256 `76bc7f61a977a22de4a1d93231832674ea04a53fb705420305596655ce10808a`. Secrets nie auslesen oder ausgeben. App-ID (`amirz.shade`, Debug `.debug`), Signing und CI-Workflow nur mit ausdrücklicher Freigabe ändern.
 - Stabiler Rückfallpunkt: Tag/Branch `android17-stable-build60` (`8938864`).
 - Erfolg erst melden, wenn der CI-Lauf genau dieses Commits grün ist. Buildnummer per `gh api .../actions/runs` ermitteln.
@@ -54,5 +54,6 @@ Ergänzung zu `CLAUDE_PLAN.md`: technisches Wissen, das für künftige Entscheid
 | Aufräumen A1/A2/A6 (Smali, Varianten, Person-Stub) | `efa9e36` | #139 |
 | B2 Deprecations sichtbar; C2 getColorHints, Schriftart | `6e53bb9`, `434ff73`, `e8ab8ca`, `0179db1`, `846bdb1`, `7914ff5` | #140–#147 |
 | A5 androidx-Bibliotheken | `ee648d8`, `1782832` | #149 |
+| A5 Protobuf-nano + tote Nutzungsstatistik (UserEventDispatcher, StatsLogManager, dumpsys --proto) entfernt | `58abbf9` | #150 |
 
 Gerätetests bestätigt bis #149 (#142–#146, #148 verworfen).

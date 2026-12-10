@@ -18,7 +18,7 @@ Vollständige Modernisierung von Shade auf Android 17 (API 37) und Abschneiden a
 - Token sparen: MD-Dateien kurz und aktuell halten, Veraltetes ersetzen statt anhängen, keine Verlaufsgeschichte (die steht im Git-Log). Erledigtes nur als Zeile in `CLAUDE_WISSEN.md`. Arbeitsplatz ohne Restdateien.
 
 ## Aktueller Zustand (10.12.2026)
-- Code-HEAD `1782832`, Build #149 erfolgreich. Gerätetest bis #149 bestanden.
+- Code-HEAD `58abbf9`, Build #150 erfolgreich. Gerätetest bis #149 bestanden, #150 offen.
 - Toolchain: AGP 9.1.1, Gradle 9.3.1, JDK 17, compile/min/targetSdk 37, Java.
 - Erledigt (Details in `CLAUDE_WISSEN.md`): Feed, Dock-/Home-Suche, App-Vorschläge, Icon-Packs, HOME-Fix, Android-Versionszweige im Shade-Code, Widgets Stufe 1 + 2a, AP16, Kalender-Icon-Fix, PackageManager-Bereinigung, AP20 K1 + W1.
 
@@ -30,7 +30,7 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 - ☑ A2 Ungenutzte Flavors/variantFilter, androidTest-Konfiguration, `quickstep/`, `go/`, `SecondaryDisplayLauncher/`, `tests/`, `robolectric_tests/`, `src_ui_overrides/`, `src_flags/`, `prebuilts/quickstep`, AOSP-Builddateien entfernt (`efa9e36`, #139).
 - ☐ A3 AGP-Übergangsflags: zuerst `enableJetifier`, dann `builtInKotlin`, zuletzt `newDsl` (braucht Umbau von `applicationVariants`/`variantFilter`).
 - ☐ A4 Java-Sprachstufe 1.8 → 17.
-- ◐ A5 Bibliotheken aktualisieren: ☑ androidx.core 1.13.1 (`7914ff5`), RecyclerView 1.4.0, Preference 1.2.1, AppCompat 1.7.0, kotlin-bom 1.8.22 (`ee648d8`, `1782832`, #149). Offen: Protobuf „nano“ + protoc alpha ablösen; DynamicAnimation 1.0.0 (unkritisch).
+- ☑ A5 Bibliotheken: androidx.core 1.13.1, RecyclerView 1.4.0, Preference 1.2.1, AppCompat 1.7.0, kotlin-bom 1.8.22 (#149); Protobuf samt toter Nutzungsstatistik entfernt (`58abbf9`, #150). Rest: DynamicAnimation 1.0.0 (unkritisch).
 - ☑ A6 Stub `android.app.Person` entfernt (`efa9e36`, #139).
 
 ### B. Code-Altlasten
@@ -60,7 +60,7 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 - F4 Wetter im Smartspace aus Quick Weather (`com.ominous.quickweather`, v2.8.7) statt nur Google. Machbarkeit prüfen: Quick Weather hat vermutlich keine Daten-API; möglicher Weg: dessen App-Widget im Smartspace-Bereich hosten (Smartspace-Host 1027 bindet heute fest das Google-Widget). Gewünscht 10.12.2026.
 
 ## Reihenfolge (Vorschlag)
-1. A5 → 2. C2-Rest → 3. B2b–B2f → 4. A3, A4 → 5. B1, B3 → 6. B2a + C1. C3 sobald Absturzprotokolle vorliegen.
+1. ☑ A5 → 2. C2-Rest → 3. B2b–B2f → 4. A3, A4 → 5. B1, B3 → 6. B2a + C1. C3 sobald Absturzprotokolle vorliegen.
 
 ## Fortschritt
 | Datum | Punkt | Commit | Build | Gerätetest |
@@ -75,3 +75,4 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 | 10.12.2026 | CrashLogger (Absturzprotokoll) | `846bdb1` | #146 ✓ | Protokoll geliefert |
 | 10.12.2026 | Fix Startabsturz: androidx.core 1.13.1 | `7914ff5` | #147 ✓ | ✓ |
 | 10.12.2026 | A5 androidx-Libs (#148 Kotlin-Konflikt) | `ee648d8`, `1782832` | #149 ✓ | ✓ |
+| 10.12.2026 | A5 Protobuf + Nutzungsstatistik entfernt | `58abbf9` | #150 ✓ | offen |
