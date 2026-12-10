@@ -17,7 +17,7 @@ public class ShadeFont {
 
     public static void override(Context context) {
         if (!TextUtils.isEmpty(getFont(context))) {
-            context.getTheme().applyStyle(R.style.ShadeFont_GoogleSans, true);
+            context.getTheme().applyStyle(R.style.ShadeFontGoogleSans, true);
         }
     }
 

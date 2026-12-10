@@ -104,7 +104,7 @@
 
     <!-- Font overlay applied by ShadeFont when Google Sans is selected. Text without its own
          fontFamily uses the theme font; medium text sets android:textFontWeight="500". -->
-    <style name="ShadeFont.GoogleSans">
+    <style name="ShadeFontGoogleSans">
         <item name="android:fontFamily">@font/google_sans</item>
     </style>
 
