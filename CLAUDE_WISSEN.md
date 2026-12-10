@@ -20,6 +20,8 @@ Ergänzung zu `CLAUDE_PLAN.md`: technisches Wissen, das für künftige Entscheid
 - Kompatibilitäts-Basisklassen (`LauncherAppsCompatVL/VO`, `UserManagerCompatVNMr1`, `AppWidgetManagerCompatVL`) sind abstrakte Zwischenklassen; Zusammenlegen wäre Refactoring.
 - **Kalender-Icon:** `ThirdPartyIconProvider.getSystemStateForPackage` hängt für den Kalender den aktuellen Tag an, sonst bleibt nach verpasstem `DATE_CHANGED` das Icon vom Vortag im Cache.
 - Schriftart: `ShadeFont` legt bei Google Sans das Overlay `ShadeFontGoogleSans` (nur `android:fontFamily`) auf, auch in `ShadeLauncher.setTheme`. Keine `?attr/...`-Referenzen für Schriften in Layouts: in Kontexten ohne Overlay (Smartspace/QSB, Rastervorschau) unaufgelöst → Absturz (#143).
+- androidx.core ≥1.2 nötig für Font-Familien (1.1.0 nutzt blockierte Reflection, Absturz #143–#146 in `DoubleShadowTextView`/AppCompat). Version in `gradle.properties` `ANDROIDX_CORE_VERSION`.
+- Absturzprotokolle: `CrashLogger` (in `ShadeLauncher`) → Downloads/`shade-crash-*.txt`.
 - Theme folgt dem System-Nachtmodus (seit #117/#137, keine eigene Einstellung mehr).
 - Predictive Back ist per `android:enableOnBackInvokedCallback="false"` in `shade/AndroidManifest.xml` abgeschaltet (AP8); Zurück-Navigation vom Nutzer bestätigt.
 
@@ -50,6 +52,6 @@ Ergänzung zu `CLAUDE_PLAN.md`: technisches Wissen, das für künftige Entscheid
 | AP20 K1 Device-Theme entfernt | `8ef5535` | #137 |
 | AP20 W1 AppWidgetManagerCompatVL | `772b95e` | #138 |
 | Aufräumen A1/A2/A6 (Smali, Varianten, Person-Stub) | `efa9e36` | #139 |
-| B2 Deprecations sichtbar; C2 getColorHints, Schriftart | `6e53bb9`, `434ff73`, `e8ab8ca`, `0179db1` | #140–#145 |
+| B2 Deprecations sichtbar; C2 getColorHints, Schriftart | `6e53bb9`, `434ff73`, `e8ab8ca`, `0179db1`, `846bdb1`, `7914ff5` | #140–#147 |
 
 Gerätetests bestätigt bis #141.

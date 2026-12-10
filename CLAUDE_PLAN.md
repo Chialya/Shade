@@ -18,7 +18,7 @@ Vollständige Modernisierung von Shade auf Android 17 (API 37) und Abschneiden a
 - Token sparen: MD-Dateien kurz und aktuell halten, Veraltetes ersetzen statt anhängen, keine Verlaufsgeschichte (die steht im Git-Log). Erledigtes nur als Zeile in `CLAUDE_WISSEN.md`. Arbeitsplatz ohne Restdateien.
 
 ## Aktueller Zustand (10.12.2026)
-- Code-HEAD `0179db1`, Build #145 erfolgreich. Gerätetest bis #141 bestanden; #143 stürzte ab (Fix in #145), #145 offen.
+- Code-HEAD `7914ff5`, Build #147 erfolgreich. Gerätetest bis #141 bestanden; #143–#146 Startabsturz (Ursache: androidx.core 1.1.0), #147 offen.
 - Toolchain: AGP 9.1.1, Gradle 9.3.1, JDK 17, compile/min/targetSdk 37, Java.
 - Erledigt (Details in `CLAUDE_WISSEN.md`): Feed, Dock-/Home-Suche, App-Vorschläge, Icon-Packs, HOME-Fix, Android-Versionszweige im Shade-Code, Widgets Stufe 1 + 2a, AP16, Kalender-Icon-Fix, PackageManager-Bereinigung, AP20 K1 + W1.
 
@@ -30,7 +30,7 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 - ☑ A2 Ungenutzte Flavors/variantFilter, androidTest-Konfiguration, `quickstep/`, `go/`, `SecondaryDisplayLauncher/`, `tests/`, `robolectric_tests/`, `src_ui_overrides/`, `src_flags/`, `prebuilts/quickstep`, AOSP-Builddateien entfernt (`efa9e36`, #139).
 - ☐ A3 AGP-Übergangsflags: zuerst `enableJetifier`, dann `builtInKotlin`, zuletzt `newDsl` (braucht Umbau von `applicationVariants`/`variantFilter`).
 - ☐ A4 Java-Sprachstufe 1.8 → 17.
-- ☐ A5 Bibliotheken aktualisieren (androidx 1.1.0 von 2019); Protobuf „nano“ + protoc alpha ablösen.
+- ◐ A5 Bibliotheken aktualisieren: ☑ androidx.core 1.13.1 (`7914ff5`, behebt Startabsturz). Offen: recyclerview/preference/dynamicanimation (1.1.0/1.0.0 von 2019, ziehen alte appcompat), Protobuf „nano“ + protoc alpha ablösen. Vorziehen: alte Libs nutzen versteckte APIs.
 - ☑ A6 Stub `android.app.Person` entfernt (`efa9e36`, #139).
 
 ### B. Code-Altlasten
@@ -48,7 +48,7 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 ### C. Risiken unter Android 17
 - ☐ C1 Zurück-Navigation: Opt-out `enableOnBackInvokedCallback="false"` ist laut Android-Doku (Stand 12/2026) weiter unterstützt, keine Abschaffung angekündigt → nicht dringend. Später: nur `Launcher` per Activity-Attribut einschalten + `OnBackInvokedCallback` (ruft bisherige `onBackPressed`-Logik; Achtung `ExtendedEditText.onKeyPreIme` KEYCODE_BACK); Einstellungen zusammen mit B2a (androidx).
 - ◐ C2 Reflection auf versteckte APIs: ☑ `WallpaperManagerCompatVOMR1` nutzt öffentliches `getColorHints()` (API 31). ◐ `ShadeFont` nutzt Font-Ressourcen (`shade/res/font`) + Theme-Overlay `ShadeFontGoogleSans` (nur `android:fontFamily`) statt sSystemFontMap; Layouts ohne eigene sans-serif-Schrift, Medium über `textFontWeight=500`. Keine `?attr`-Schriften in Layouts (Absturz #143). Offen: `StatusBarTouchController` (expandNotificationsPanel, funktioniert laut Gesten-Tests; Alternative GlobalActionService), `Utilities.getSystemProperty` (unkritisch).
-- ☐ C3 Sporadischer Absturz beim schnellen Navigieren – Diagnose: `adb shell dumpsys activity exit-info amirz.shade`, `adb logcat -b crash`, `adb shell dumpsys dropbox`.
+- ☐ C3 Sporadischer Absturz beim schnellen Navigieren – Diagnose: `adb shell dumpsys activity exit-info amirz.shade`, `adb logcat -b crash`, `adb shell dumpsys dropbox`. Seit `846bdb1` schreibt `CrashLogger` jede Ausnahme als `shade-crash-*.txt` in Downloads (Nutzer lädt sie hoch).
 
 ### D. Doku
 - ☑ D1 ChatGPT-Dateien bereinigt: `CLAUDE_BESTANDSAUFNAHME.md`, `CLAUDE_MODERNISIERUNG.md`, `CLAUDE_STATUS.md` entfernt, Brauchbares in `CLAUDE_WISSEN.md`/`CLAUDE_PLAN.md` übernommen, `CLAUDE.md` neu.
@@ -58,7 +58,7 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 - F2 Neues Raster 5×6 (5 Spalten × 6 Zeilen) als zusätzliche `grid-option` in `shade/res/xml/device_profiles.xml` (vorhanden: 6×6, 5×5, 4×5, 4×4, 3×3) inkl. Eintrag in der Raster-Einstellung; 3×3 entfernen. Ziel-Auswahl: 4×4, 4×5, 5×5, 5×6, 6×6. Gewünscht 10.12.2026.
 
 ## Reihenfolge (Vorschlag)
-1. C2 → 2. B2b–B2f → 3. A3, A4, A5 → 4. B1, B3 → 5. B2a + C1. C3 sobald Absturzprotokolle vorliegen.
+1. A5 → 2. C2-Rest → 3. B2b–B2f → 4. A3, A4 → 5. B1, B3 → 6. B2a + C1. C3 sobald Absturzprotokolle vorliegen.
 
 ## Fortschritt
 | Datum | Punkt | Commit | Build | Gerätetest |
@@ -69,4 +69,6 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 | 10.12.2026 | B2 Deprecations sichtbar | `6e53bb9` | #140 ✓ | ✓ |
 | 10.12.2026 | C2 getColorHints ohne Reflection | `434ff73` | #141 ✓ | ✓ |
 | 10.12.2026 | C2 Schriftart über Font-Ressourcen (#142 war Test, verworfen) | `e8ab8ca` | #143 ✓ | ✗ Absturz |
-| 10.12.2026 | Fix Schrift-Absturz (#144 Buildfehler) | `d1bc2bb`, `0179db1` | #145 ✓ | offen |
+| 10.12.2026 | Fix Schrift-Absturz (#144 Buildfehler) | `d1bc2bb`, `0179db1` | #145 ✓ | ✗ Absturz |
+| 10.12.2026 | CrashLogger (Absturzprotokoll) | `846bdb1` | #146 ✓ | Protokoll geliefert |
+| 10.12.2026 | Fix Startabsturz: androidx.core 1.13.1 | `7914ff5` | #147 ✓ | offen |
