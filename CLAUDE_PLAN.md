@@ -18,7 +18,7 @@ Vollständige Modernisierung von Shade auf Android 17 (API 37) und Abschneiden a
 - Token sparen: MD-Dateien kurz und aktuell halten, Veraltetes ersetzen statt anhängen, keine Verlaufsgeschichte (die steht im Git-Log). Erledigtes nur als Zeile in `CLAUDE_WISSEN.md`. Arbeitsplatz ohne Restdateien.
 
 ## Aktueller Zustand (10.12.2026)
-- Code-HEAD `7914ff5`, Build #147 erfolgreich. Gerätetest bis #141 bestanden; #143–#146 Startabsturz (Ursache: androidx.core 1.1.0), #147 offen.
+- Code-HEAD `7914ff5`, Build #147 erfolgreich. Gerätetest #147 bestanden (Schrift wirkt sichtbar).
 - Toolchain: AGP 9.1.1, Gradle 9.3.1, JDK 17, compile/min/targetSdk 37, Java.
 - Erledigt (Details in `CLAUDE_WISSEN.md`): Feed, Dock-/Home-Suche, App-Vorschläge, Icon-Packs, HOME-Fix, Android-Versionszweige im Shade-Code, Widgets Stufe 1 + 2a, AP16, Kalender-Icon-Fix, PackageManager-Bereinigung, AP20 K1 + W1.
 
@@ -47,7 +47,7 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 
 ### C. Risiken unter Android 17
 - ☐ C1 Zurück-Navigation: Opt-out `enableOnBackInvokedCallback="false"` ist laut Android-Doku (Stand 12/2026) weiter unterstützt, keine Abschaffung angekündigt → nicht dringend. Später: nur `Launcher` per Activity-Attribut einschalten + `OnBackInvokedCallback` (ruft bisherige `onBackPressed`-Logik; Achtung `ExtendedEditText.onKeyPreIme` KEYCODE_BACK); Einstellungen zusammen mit B2a (androidx).
-- ◐ C2 Reflection auf versteckte APIs: ☑ `WallpaperManagerCompatVOMR1` nutzt öffentliches `getColorHints()` (API 31). ◐ `ShadeFont` nutzt Font-Ressourcen (`shade/res/font`) + Theme-Overlay `ShadeFontGoogleSans` (nur `android:fontFamily`) statt sSystemFontMap; Layouts ohne eigene sans-serif-Schrift, Medium über `textFontWeight=500`. Keine `?attr`-Schriften in Layouts (Absturz #143). Offen: `StatusBarTouchController` (expandNotificationsPanel, funktioniert laut Gesten-Tests; Alternative GlobalActionService), `Utilities.getSystemProperty` (unkritisch).
+- ◐ C2 Reflection auf versteckte APIs: ☑ `WallpaperManagerCompatVOMR1` nutzt öffentliches `getColorHints()` (API 31). ☑ `ShadeFont` nutzt Font-Ressourcen (`shade/res/font`) + Theme-Overlay `ShadeFontGoogleSans` (nur `android:fontFamily`) statt sSystemFontMap; Layouts ohne eigene sans-serif-Schrift, Medium über `textFontWeight=500`. Keine `?attr`-Schriften in Layouts (Absturz #143). Offen: `StatusBarTouchController` (expandNotificationsPanel, funktioniert laut Gesten-Tests; Alternative GlobalActionService), `Utilities.getSystemProperty` (unkritisch).
 - ☐ C3 Sporadischer Absturz beim schnellen Navigieren – Diagnose: `adb shell dumpsys activity exit-info amirz.shade`, `adb logcat -b crash`, `adb shell dumpsys dropbox`. Seit `846bdb1` schreibt `CrashLogger` jede Ausnahme als `shade-crash-*.txt` in Downloads (Nutzer lädt sie hoch).
 
 ### D. Doku
@@ -71,4 +71,4 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 | 10.12.2026 | C2 Schriftart über Font-Ressourcen (#142 war Test, verworfen) | `e8ab8ca` | #143 ✓ | ✗ Absturz |
 | 10.12.2026 | Fix Schrift-Absturz (#144 Buildfehler) | `d1bc2bb`, `0179db1` | #145 ✓ | ✗ Absturz |
 | 10.12.2026 | CrashLogger (Absturzprotokoll) | `846bdb1` | #146 ✓ | Protokoll geliefert |
-| 10.12.2026 | Fix Startabsturz: androidx.core 1.13.1 | `7914ff5` | #147 ✓ | offen |
+| 10.12.2026 | Fix Startabsturz: androidx.core 1.13.1 | `7914ff5` | #147 ✓ | ✓ |
