@@ -19,7 +19,7 @@ Ergänzung zu `CLAUDE_PLAN.md`: technisches Wissen, das für künftige Entscheid
 - Legacy-Shortcuts (`CREATE_SHORTCUT`) sind nur über die Verknüpfungsliste erreichbar.
 - Kompatibilitäts-Basisklassen (`LauncherAppsCompatVL/VO`, `UserManagerCompatVNMr1`, `AppWidgetManagerCompatVL`) sind abstrakte Zwischenklassen; Zusammenlegen wäre Refactoring.
 - **Kalender-Icon:** `ThirdPartyIconProvider.getSystemStateForPackage` hängt für den Kalender den aktuellen Tag an, sonst bleibt nach verpasstem `DATE_CHANGED` das Icon vom Vortag im Cache.
-- Schriftart: `ShadeFont` legt Theme-Overlay `ShadeFont`/`ShadeFont.GoogleSans` auf (auch in `ShadeLauncher.setTheme`); feste Schriften in Layouts nur über `?attr/shadeFontRegular|Medium`.
+- Schriftart: `ShadeFont` legt bei Google Sans das Overlay `ShadeFontGoogleSans` (nur `android:fontFamily`) auf, auch in `ShadeLauncher.setTheme`. Keine `?attr/...`-Referenzen für Schriften in Layouts: in Kontexten ohne Overlay (Smartspace/QSB, Rastervorschau) unaufgelöst → Absturz (#143).
 - Theme folgt dem System-Nachtmodus (seit #117/#137, keine eigene Einstellung mehr).
 - Predictive Back ist per `android:enableOnBackInvokedCallback="false"` in `shade/AndroidManifest.xml` abgeschaltet (AP8); Zurück-Navigation vom Nutzer bestätigt.
 
@@ -50,6 +50,6 @@ Ergänzung zu `CLAUDE_PLAN.md`: technisches Wissen, das für künftige Entscheid
 | AP20 K1 Device-Theme entfernt | `8ef5535` | #137 |
 | AP20 W1 AppWidgetManagerCompatVL | `772b95e` | #138 |
 | Aufräumen A1/A2/A6 (Smali, Varianten, Person-Stub) | `efa9e36` | #139 |
-| B2 Deprecations sichtbar; C2 getColorHints, Schriftart | `6e53bb9`, `434ff73`, `e8ab8ca` | #140–#143 |
+| B2 Deprecations sichtbar; C2 getColorHints, Schriftart | `6e53bb9`, `434ff73`, `e8ab8ca`, `0179db1` | #140–#145 |
 
 Gerätetests bestätigt bis #141.
