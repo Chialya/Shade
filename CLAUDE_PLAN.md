@@ -18,7 +18,7 @@ Vollständige Modernisierung von Shade auf Android 17 (API 37) und Abschneiden a
 - Token sparen: MD-Dateien kurz und aktuell halten, Veraltetes ersetzen statt anhängen, keine Verlaufsgeschichte (die steht im Git-Log). Erledigtes nur als Zeile in `CLAUDE_WISSEN.md`. Arbeitsplatz ohne Restdateien.
 
 ## Aktueller Zustand (10.12.2026)
-- Code-HEAD `434ff73`, Build #141 erfolgreich. Gerätetest bis #140 bestanden, #141 offen.
+- Code-HEAD `e8ab8ca`, Build #143 erfolgreich. Gerätetest bis #141 bestanden, #143 offen.
 - Toolchain: AGP 9.1.1, Gradle 9.3.1, JDK 17, compile/min/targetSdk 37, Java.
 - Erledigt (Details in `CLAUDE_WISSEN.md`): Feed, Dock-/Home-Suche, App-Vorschläge, Icon-Packs, HOME-Fix, Android-Versionszweige im Shade-Code, Widgets Stufe 1 + 2a, AP16, Kalender-Icon-Fix, PackageManager-Bereinigung, AP20 K1 + W1.
 
@@ -63,4 +63,5 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 | 10.12.2026 | D1 Doku bereinigt | `1ed567b` | – | – |
 | 10.12.2026 | A1, A2, A6 Aufräumen (559 Dateien) | `efa9e36` | #139 ✓ | ✓ |
 | 10.12.2026 | B2 Deprecations sichtbar | `6e53bb9` | #140 ✓ | ✓ |
-| 10.12.2026 | C2 getColorHints ohne Reflection | `434ff73` | #141 ✓ | offen |
+| 10.12.2026 | C2 getColorHints ohne Reflection | `434ff73` | #141 ✓ | ✓ |
+| 10.12.2026 | C2 Schriftart über Font-Ressourcen (#142 war Test, verworfen) | `e8ab8ca` | #143 ✓ | offen |
