@@ -409,7 +409,7 @@ public class InstallShortcutReceiver extends BroadcastReceiver {
 
             launchIntent = new Intent().setComponent(info.provider)
                     .putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, widgetId);
-            label = info.label;
+            label = info.loadLabel(context.getPackageManager());
         }
 
         public String encodeToString() {

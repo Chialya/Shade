@@ -1096,8 +1096,7 @@ public class Launcher extends BaseDraggingActivity implements LauncherExterns,
         mOverviewPanel = findViewById(R.id.overview_panel);
         mHotseat = findViewById(R.id.hotseat);
 
-        // Draw behind the status and navigation bars (edge-to-edge).
-        getWindow().setDecorFitsSystemWindows(false);
+        // Edge-to-edge (drawing behind the system bars) is enforced since targetSdk 35.
 
         // Setup the drag layer
         mDragLayer.setup(mDragController, mWorkspace);
