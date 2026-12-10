@@ -209,7 +209,7 @@ public class AllAppsFastScrollHelper implements AllAppsGridAdapter.BindViewCallb
      */
     private void updateTrackedViewsFastScrollFocusState() {
         for (RecyclerView.ViewHolder viewHolder : mTrackedFastScrollViews) {
-            int pos = viewHolder.getAdapterPosition();
+            int pos = viewHolder.getAbsoluteAdapterPosition();
             boolean isActive = false;
             if (mCurrentFastScrollSection != null
                     && pos > RecyclerView.NO_POSITION

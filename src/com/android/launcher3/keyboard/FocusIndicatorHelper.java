@@ -98,7 +98,7 @@ public abstract class FocusIndicatorHelper implements
         mContainer = container;
 
         mPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-        int color = container.getResources().getColor(R.color.focused_background);
+        int color = container.getResources().getColor(R.color.focused_background, null);
         mMaxAlpha = Color.alpha(color);
         mPaint.setColor(0xFF000000 | color);
 
@@ -117,14 +117,10 @@ public abstract class FocusIndicatorHelper implements
     }
 
     protected void invalidateDirty() {
-        if (mIsDirty) {
-            mContainer.invalidate(mDirtyRect);
-            mIsDirty = false;
-        }
-
-        Rect newRect = getDrawRect();
-        if (newRect != null) {
-            mContainer.invalidate(newRect);
+        boolean wasDirty = mIsDirty;
+        mIsDirty = false;
+        if (wasDirty || getDrawRect() != null) {
+            mContainer.invalidate();
         }
     }
 

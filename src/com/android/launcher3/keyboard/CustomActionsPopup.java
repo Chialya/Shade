@@ -59,11 +59,9 @@ public class CustomActionsPopup implements OnMenuItemClickListener {
             return Collections.EMPTY_LIST;
         }
 
-        AccessibilityNodeInfo info = AccessibilityNodeInfo.obtain();
+        AccessibilityNodeInfo info = new AccessibilityNodeInfo();
         mDelegate.addSupportedActions(mIcon, info, true);
-        List<AccessibilityAction> result = new ArrayList<>(info.getActionList());
-        info.recycle();
-        return result;
+        return new ArrayList<>(info.getActionList());
     }
 
     public boolean canShow() {

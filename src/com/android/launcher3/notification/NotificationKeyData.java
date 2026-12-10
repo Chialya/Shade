@@ -56,7 +56,7 @@ public class NotificationKeyData {
         return new NotificationKeyData(sbn.getKey(),
                 notif.getShortcutId(), notif.number,
                 extractPersonKeyOnly(notif.extras.getParcelableArrayList(
-                        EXTRA_PEOPLE_LIST)));
+                        EXTRA_PEOPLE_LIST, Person.class)));
     }
 
     public static List<String> extractKeysOnly(

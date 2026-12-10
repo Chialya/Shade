@@ -443,7 +443,7 @@ public class AutoInstallsLayout {
                 return -1;
             }
 
-            Drawable icon = mIconRes.getDrawable(iconId);
+            Drawable icon = mIconRes.getDrawable(iconId, null);
             if (icon == null) {
                 if (LOGD) Log.d(TAG, "Ignoring shortcut, can't load icon");
                 return -1;

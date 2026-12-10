@@ -22,6 +22,7 @@ import android.graphics.Point;
 import android.hardware.display.DisplayManager;
 import android.hardware.display.DisplayManager.DisplayListener;
 import android.os.Handler;
+import android.os.Looper;
 import android.os.Message;
 import android.util.DisplayMetrics;
 import android.util.Log;
@@ -54,7 +55,7 @@ public class DefaultDisplay implements DisplayListener {
         mContext = context;
         mInfo = new Info(context);
         mId = mInfo.id;
-        mChangeHandler = new Handler(this::onChange);
+        mChangeHandler = new Handler(Looper.getMainLooper(), this::onChange);
 
         context.getSystemService(DisplayManager.class)
                 .registerDisplayListener(this, UI_HELPER_EXECUTOR.getHandler());

@@ -42,7 +42,7 @@ public class DeleteDropTarget extends ButtonDropTarget {
     protected void onFinishInflate() {
         super.onFinishInflate();
         // Get the hover color
-        mHoverColor = getResources().getColor(R.color.delete_target_hover_tint);
+        mHoverColor = getResources().getColor(R.color.delete_target_hover_tint, null);
 
         setDrawable(R.drawable.ic_remove_shadow);
     }

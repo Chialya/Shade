@@ -33,13 +33,13 @@ class MetadataExtractor {
         String pkg = cn.getPackageName();
 
         try {
-            mSourcePkg = mPm.getInstallerPackageName(pkg);
+            mSourcePkg = mPm.getInstallSourceInfo(pkg).getInstallingPackageName();
             if (!TextUtils.isEmpty(mSourcePkg)) {
                 mMarketIntent = new Intent(Intent.ACTION_VIEW)
                         .setData(Uri.parse("market://details?id=" + pkg))
                         .setPackage(mSourcePkg);
             }
-        } catch (IllegalArgumentException e) {
+        } catch (PackageManager.NameNotFoundException | IllegalArgumentException e) {
             e.printStackTrace();
         }
 

@@ -264,8 +264,6 @@ public class ScrimView extends View implements Insettable, OnChangeListener,
             Rect topBounds = new Rect(bounds);
             topBounds.offset(0, -bounds.height() / 2);
 
-            Rect invalidateRegion = new Rect(bounds);
-            invalidateRegion.top = topBounds.top;
 
             Keyframe frameTop = Keyframe.ofObject(0.6f, topBounds);
             frameTop.setInterpolator(DEACCEL);
@@ -283,7 +281,7 @@ public class ScrimView extends View implements Insettable, OnChangeListener,
                     updateDragHandleVisibility(drawable);
                 }
             });
-            anim.addUpdateListener((v) -> invalidate(invalidateRegion));
+            anim.addUpdateListener((v) -> invalidate());
             getOverlay().add(drawable);
             anim.start();
             return true;

@@ -147,7 +147,7 @@ public class WorkspaceAndHotseatScrim extends Scrim {
                 // Cut a hole in the darkening scrim on the page that should be highlighted, if any.
                 mLauncher.getDragLayer()
                         .getDescendantRectRelativeToSelf(currCellLayout, mHighlightRect);
-                canvas.clipRect(mHighlightRect, Region.Op.DIFFERENCE);
+                canvas.clipOutRect(mHighlightRect);
             }
 
             super.draw(canvas);

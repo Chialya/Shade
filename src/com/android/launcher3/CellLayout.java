@@ -222,10 +222,9 @@ public class CellLayout extends ViewGroup implements Transposable {
         mFolderLeaveBehind.delegateCellX = -1;
         mFolderLeaveBehind.delegateCellY = -1;
 
-        setAlwaysDrawnWithCacheEnabled(false);
         final Resources res = getResources();
 
-        mBackground = res.getDrawable(R.drawable.bg_celllayout);
+        mBackground = res.getDrawable(R.drawable.bg_celllayout, null);
         mBackground.setCallback(this);
         mBackground.setAlpha(0);
 
@@ -270,7 +269,7 @@ public class CellLayout extends ViewGroup implements Transposable {
                         animation.cancel();
                     } else {
                         mDragOutlineAlphas[thisIndex] = (Float) animation.getAnimatedValue();
-                        CellLayout.this.invalidate(mDragOutlines[thisIndex]);
+                        CellLayout.this.invalidate();
                     }
                 }
             });

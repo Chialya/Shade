@@ -41,7 +41,7 @@ public class AccessibilityManagerCompat {
 
     public static void sendCustomAccessibilityEvent(View target, int type, String text) {
         if (isObservedEventType(target.getContext(), type)) {
-            AccessibilityEvent event = AccessibilityEvent.obtain(type);
+            AccessibilityEvent event = new AccessibilityEvent(type);
             target.onInitializeAccessibilityEvent(event);
             event.getText().add(text);
             getManager(target.getContext()).sendAccessibilityEvent(event);
@@ -78,7 +78,7 @@ public class AccessibilityManagerCompat {
 
     private static void sendEventToTest(
             AccessibilityManager accessibilityManager, String eventTag, Bundle data) {
-        final AccessibilityEvent e = AccessibilityEvent.obtain(
+        final AccessibilityEvent e = new AccessibilityEvent(
                 AccessibilityEvent.TYPE_ANNOUNCEMENT);
         e.setClassName(eventTag);
         e.setParcelableData(data);

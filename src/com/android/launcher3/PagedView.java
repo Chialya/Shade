@@ -423,7 +423,7 @@ public abstract class PagedView<T extends View & PageIndicator> extends ViewGrou
         if (isObservedEventType(getContext(), AccessibilityEvent.TYPE_VIEW_SCROLLED)) {
             if (mCurrentPage != getNextPage()) {
                 AccessibilityEvent ev =
-                        AccessibilityEvent.obtain(AccessibilityEvent.TYPE_VIEW_SCROLLED);
+                        new AccessibilityEvent(AccessibilityEvent.TYPE_VIEW_SCROLLED);
                 ev.setScrollable(true);
                 ev.setScrollX(getScrollX());
                 ev.setScrollY(getScrollY());

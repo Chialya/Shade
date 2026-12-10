@@ -149,7 +149,7 @@ public abstract class BaseItemDragListener extends InternalStateHandler implemen
         mLauncher.getDragLayer().setAlpha(1);
 
         dragObject.dragView.setColor(
-                mLauncher.getResources().getColor(R.color.delete_target_hover_tint));
+                mLauncher.getResources().getColor(R.color.delete_target_hover_tint, null));
     }
 
     @Override

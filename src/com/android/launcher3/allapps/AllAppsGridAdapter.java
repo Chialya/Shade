@@ -128,7 +128,7 @@ public class AllAppsGridAdapter extends RecyclerView.Adapter<AllAppsGridAdapter.
             }
             LayoutParams glp = (LayoutParams) lp;
             info.setCollectionItemInfo(AccessibilityNodeInfoCompat.CollectionItemInfoCompat.obtain(
-                    cic.getRowIndex() - getRowsNotForAccessibility(glp.getViewAdapterPosition()),
+                    cic.getRowIndex() - getRowsNotForAccessibility(glp.getAbsoluteAdapterPosition()),
                     cic.getRowSpan(),
                     cic.getColumnIndex(),
                     cic.getColumnSpan(),

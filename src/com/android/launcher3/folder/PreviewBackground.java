@@ -236,7 +236,7 @@ public class PreviewBackground {
 
         } else {
             saveCount = canvas.save();
-            canvas.clipPath(getClipPath(), Region.Op.DIFFERENCE);
+            canvas.clipOutPath(getClipPath());
         }
 
         mShaderMatrix.setScale(shadowRadius, shadowRadius);

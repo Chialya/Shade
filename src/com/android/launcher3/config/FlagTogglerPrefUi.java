@@ -103,8 +103,10 @@ public final class FlagTogglerPrefUi {
     private void updateSummary(SwitchPreference switchPreference, BaseTogglableFlag flag) {
         String onWarning = flag.getDefaultValue() ? "" : "<b>OVERRIDDEN</b><br>";
         String offWarning = flag.getDefaultValue() ? "<b>OVERRIDDEN</b><br>" : "";
-        switchPreference.setSummaryOn(Html.fromHtml(onWarning + flag.getDescription()));
-        switchPreference.setSummaryOff(Html.fromHtml(offWarning + flag.getDescription()));
+        switchPreference.setSummaryOn(Html.fromHtml(onWarning + flag.getDescription(),
+                Html.FROM_HTML_MODE_LEGACY));
+        switchPreference.setSummaryOff(Html.fromHtml(offWarning + flag.getDescription(),
+                Html.FROM_HTML_MODE_LEGACY));
     }
 
     private void updateMenu() {

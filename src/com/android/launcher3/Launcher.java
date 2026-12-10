@@ -1072,7 +1072,8 @@ public class Launcher extends BaseDraggingActivity implements LauncherExterns,
                 ActivityResultInfo.class);
 
         SparseArray<Parcelable> widgetsState =
-                savedState.getSparseParcelableArray(RUNTIME_STATE_WIDGET_PANEL);
+                savedState.getSparseParcelableArray(RUNTIME_STATE_WIDGET_PANEL,
+                        Parcelable.class);
         if (widgetsState != null) {
             WidgetsFullSheet.show(this, false).restoreHierarchyState(widgetsState);
         }

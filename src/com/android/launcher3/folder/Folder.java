@@ -186,7 +186,6 @@ public class Folder extends AbstractFloatingView implements ClipPathView, DragSo
      */
     public Folder(Context context, AttributeSet attrs) {
         super(context, attrs);
-        setAlwaysDrawnWithCacheEnabled(false);
 
         mLauncher = Launcher.getLauncher(context);
         // We need this view to be focusable in touch mode so that when text editing of the folder
