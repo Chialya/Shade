@@ -49,5 +49,6 @@ Ergänzung zu `CLAUDE_PLAN.md`: technisches Wissen, das für künftige Entscheid
 | AP20 K1 Device-Theme entfernt | `8ef5535` | #137 |
 | AP20 W1 AppWidgetManagerCompatVL | `772b95e` | #138 |
 | Aufräumen A1/A2/A6 (Smali, Varianten, Person-Stub) | `efa9e36` | #139 |
+| B2 Deprecations sichtbar; C2 getColorHints | `6e53bb9`, `434ff73` | #140–#141 |
 
-Gerätetests bestätigt bis #138.
+Gerätetests bestätigt bis #140.
