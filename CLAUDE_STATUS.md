@@ -79,10 +79,10 @@ Noch offen:
 1. AP1 – Backup-/Restore-Regeln.
 2. AP6b – Accessibility-Dienst, Doppeltipp-Sperre und Recents.
 3. AP7a – Benutzerprofile; Widget-Testanteil durch die Widget-Entfernung (#124–#127) überholt.
-4. AP15a – gezielte Funktionsprüfung runder Icons, dynamischer Uhr-/Kalender-Icons, Widget-Vorschauen und Rasteränderung.
+4. AP15a – gezielte Funktionsprüfung runder Icons, dynamischer Uhr-/Kalender-Icons und Rasteränderung (Widget-Vorschauen durch die Widget-Entfernung #124–#127 überholt).
 5. Build #116 (Versionszweige) – App installieren/aktualisieren/deinstallieren inkl. „Symbol zum Startbildschirm hinzufügen“; Langdruck-Menü mit Deep Shortcuts und App-Info-Sheet; Benachrichtigungspunkte-Einstellung samt Hinweisdialog; Drag & Drop; Shade-Einstellungen mit Icon-Form; Arbeitsprofil pausieren/fortsetzen (falls vorhanden); App-Start-/Schließ-Übergang; Zurück-Geste auf dem Homescreen.
 6. Build #117 (Versionszweige Teil 2) – Homescreen-Seitenwechsel und Bedienungshilfen-Seitenaktionen; Hell/Dunkel-Umschaltung des Systems (Launcher-Theme folgt Nachtmodus); Statusleisten-/Navigationsleisten-Farben; Drawer-Fast-Scroller und Zurück-Geste am Rand; Navigationsleisten-Abstand im Drawer; Arbeitsprofil-Fußzeile; Benachrichtigungspunkte; Platzhalter-Icon antippen während Installation; Drag & Drop inkl. Deep Press; Gestenleiste/Haptik (AP6b); dynamische Uhr-/Kalender-Icons; Einstellungen ohne Theme-Eintrag.
-7. Build #118 (Widget-Versionszweige) – Widget hinzufügen (Auswahl und App-Langdruck), Größe ändern mit Rand-Gesten, Widget auf hellem Hintergrund, neue App mit Widgets installieren und im Langdruck-Menü prüfen; Smartspace unverändert.
+7. Build #118 (Widget-Versionszweige) – vollständig überholt durch die Widget-Entfernung (#124–#127); kein offener Test mehr (Smartspace wird bei #124/#126 geprüft).
 8. Build #119 (Drawer-Suche) – Drawer öffnen, Form/Farbe/Eckenradius der Suchleiste, Suche und versteckte Apps.
 9. Build #120 (App-Verknüpfungen) – Chrome „Zum Startbildschirm“, Legacy-Shortcut („Verknüpfung zu beliebiger Aktivität“), App-Langdruck-Menü auch mit TalkBack, Benachrichtigungspunkt an einem Shortcut.
 10. Build #122 (Revert #121 + Icon-Form-Versionsabfragen) – Icons rund wie vor #121, Einstellung „Icon-Form“ vorhanden und wirksam (Umschalten löst Neustart aus), Uhr-/Kalender-Icons dynamisch.
