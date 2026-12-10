@@ -3,7 +3,7 @@
 **Stand:** 09.12.2026  
 **Repository:** `Chialya/Shade`  
 **Arbeitsbranch:** `claude/source-modernization`  
-**Aktueller Code-HEAD:** `479483fd7e7e13de1a4f1ec3ed0dfb5717ca0351` (Build #127; diese Datei ist eine reine Statusaktualisierung)  
+**Aktueller Code-HEAD:** `a4e325502f4d10c973cc1cc9423ed607dd171065` (Build #128; diese Datei ist eine reine Statusaktualisierung)  
 **Stabiler Ausgangspunkt:** `android17-stable-build60`, Commit `89388647c262fa69e6489c2882caa21555d25b12` – unverändert lassen.
 
 ## 1. Aktueller Arbeitsstand
@@ -55,7 +55,7 @@
   - Risiken 2a: Pin-Shortcut-Bestätigung (gleiche Activity), Restore aus altem Backup mit Widgets (Einträge werden verworfen), Compile-Abhängigkeiten der Custom-Widget-Aufrufe. Gerätetest: Chrome „Zum Startbildschirm“, Verknüpfungsliste inkl. Anlegen, Smartspace, Backup/Restore (AP1).
 - **Widget-Stufe 2a umgesetzt (ohne AP-Nummer):** Commit `2f62942`; CI Build #126 erfolgreich (keine neuen Warnungen); Gerätetest offen (Abschnitt 4). Widget-Anheft-Code entfernt (`AddItemActivity`: `setupWidget`, Widget-Felder, Bind-Flow, `onActivityResult`/Zustandssicherung; `PinItemDragListener`: Widget-Zweig und `getPreview`; `PinWidgetFlowHandler.java` gelöscht). Custom-Widget-System entfernt (`CustomWidgetManager`, `CustomAppWidgetProviderInfo`, `CustomWidgetPlugin` gelöscht; Aufrufe in `LauncherAppWidgetHost`, `Launcher`, `LauncherAppState`, `AppWidgetManagerCompat`, `AppWidgetManagerCompatVL` entfernt; Custom-IDs liefern keinen Anbieter). `AppWidgetsRestoredReceiver` samt Manifest-Eintrag entfernt; `RestoreDbTask` verwirft gespeicherte Widget-ID-Zuordnungen. Ungenutzte Widget-Variablen und `mAppWidgetManager` in `LoaderTask` entfernt. Unverändert: Smartspace (Host 1027), `QsbContainerView`, Drawer-Suche, Pin-Shortcuts, Verknüpfungsliste, `Workspace`, `CellLayout`, `LauncherProvider`, Widget-Modellklassen, `ITEM_TYPE_CUSTOM_APPWIDGET`-Konstante. Rest bereinigt (Commit `479483f`, CI Build #127 erfolgreich, keine neuen Warnungen): `RestoreDbTask.setRestoredAppWidgetIds` (ohne Aufrufer) samt ungenutzter Importe `NonNull`/`IntArray` entfernt; Aufräumen alter Widget-ID-Einträge in `restoreAppWidgetIdsIfExists` bleibt.
 - **Nächster offener AP17-Punkt:** Widget-Stufe 2b nicht empfohlen (Architektur-Umbau). AP16 erledigt.
-- **AP16 umgesetzt:** `Outline.setConvexPath` → `setPath` in `AdaptiveIconCompat`, `TriangleShape`, `FastScrollThumbDrawable` (seit API 30 verhaltensgleich). `PackageInfo.versionCode` → `getLongVersionCode()` in `BaseIconCache` (Schreiben), `IconCacheUpdateHandler` (Lesen mit `c.getLong`, Vergleich als `long`) und `WidgetPreviewLoader` (Vorschau-Cache, bereits `long`). Datenbankspalten unverändert (SQLite-`INTEGER`, 64 Bit). Apps mit `versionCodeMajor` ≠ 0 erhalten einmalig neu erzeugte Icons/Vorschauen. Gerätetest: Icons und Adaptive-Icon-Umrisse/Schatten, Popup-Pfeil, Drawer-Schnellscroll-Daumen, Icon-Aktualisierung nach App-Update, dynamische Uhr-/Kalender-Icons.
+- **AP16 umgesetzt:** Commit `a4e3255`; CI Build #128 erfolgreich, die drei iconloaderlib-Deprecation-Warnungen sind entfallen; Gerätetest offen (Abschnitt 4). `Outline.setConvexPath` → `setPath` in `AdaptiveIconCompat`, `TriangleShape`, `FastScrollThumbDrawable` (seit API 30 verhaltensgleich). `PackageInfo.versionCode` → `getLongVersionCode()` in `BaseIconCache` (Schreiben), `IconCacheUpdateHandler` (Lesen mit `c.getLong`, Vergleich als `long`) und `WidgetPreviewLoader` (Vorschau-Cache, bereits `long`). Datenbankspalten unverändert (SQLite-`INTEGER`, 64 Bit). Apps mit `versionCodeMajor` ≠ 0 erhalten einmalig neu erzeugte Icons/Vorschauen. Gerätetest: Icons und Adaptive-Icon-Umrisse/Schatten, Popup-Pfeil, Drawer-Schnellscroll-Daumen, Icon-Aktualisierung nach App-Update, dynamische Uhr-/Kalender-Icons.
 
 ## 2. Toolchain und CI – unverändert
 AGP 9.1.1; Gradle 9.3.1; JDK 17; Compile SDK API 37; Build Tools 36.0.0; minSdk/targetSdk 37; Java; Protobuf Gradle Plugin 0.10.1; R8/D8 9.2.14.
@@ -89,6 +89,7 @@ Noch offen:
 12. Build #124 (Widgets Stufe 1) – vorhandene Widgets einmalig weg, Homescreen ohne Lücken-/Ladefehler; Langdruck Homescreen: „Verknüpfungen“ öffnet Liste nur mit Verknüpfungen (z. B. „Verknüpfung zu beliebiger Aktivität“), Anlegen funktioniert; App-Langdruck „Verknüpfungen“ nur bei Apps mit solchen; Widget-Anheft-Anfrage einer App wird abgelehnt; Chrome „Zum Startbildschirm“ weiter möglich; Smartspace zeigt Datum/Inhalte, Drawer-Suche, App-Info-Sheet.
 13. Build #125 (Widget-UI-Reste) – App-Langdruck → „Verknüpfungen“ öffnet Blatt „<App>-Verknüpfungen“; Homescreen-Menü „Verknüpfungen“; Systemsprache testweise wechseln (z. B. Englisch: „Shortcuts“).
 14. Build #126 (Widget-Stufe 2a) – Chrome „Zum Startbildschirm“ (Dialog, „Automatisch hinzufügen“ und Ziehen), Verknüpfungsliste inkl. Anlegen, Smartspace, Homescreen nach Neustart, Backup/Restore (AP1).
+15. Build #128 (AP16) – Icons und Adaptive-Icon-Umrisse/Schatten, Pfeil im Langdruck-Menü, Drawer-Schnellscroll-Daumen, Icon-Aktualisierung nach App-Update, dynamische Uhr-/Kalender-Icons.
 
 Bestätigt: AP18 – kurzer Funktionstest ohne sichtbare Fehler. AP19/HOME-/Feed-/Dock-Funktionsstand: Build #110 als Standard-Launcher sowie Builds #112 und #113 vom Nutzer getestet und bestätigt.
 
@@ -107,7 +108,7 @@ Bestätigt: AP18 – kurzer Funktionstest ohne sichtbare Fehler. AP19/HOME-/Feed
 ## 6. Bekannte CI-Warnungen
 - Drei AGP-Übergangsflags in `gradle.properties` sind deprecated und bleiben bis zur separaten Bewertung aktiv.
 - Allgemeine Javac-Meldung zu deprecated APIs bleibt bestehen; nicht versuchen, alle Legacy-APIs pauschal zu entfernen.
-- Explizite iconloaderlib-Deprecations: `Outline.setConvexPath` und `PackageInfo.versionCode` (zweimal).
+- Explizite iconloaderlib-Deprecations seit Build #128 (AP16) entfallen.
 - GitHub-Actions-Node.js-Warnungen stammen aus der Actions-Umgebung, nicht aus Shade-Quellcode.
 
 ## 7. Regeln zur Statuspflege
