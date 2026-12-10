@@ -39,7 +39,6 @@
         android:layout_height="wrap_content"
         android:gravity="center_horizontal"
         android:paddingTop="4dp"
-        android:fontFamily="?attr/shadeFontRegular"
         android:textColor="?android:attr/textColorTertiary"
         android:textSize="14sp"
         android:text="@string/long_press_widget_to_add"/>

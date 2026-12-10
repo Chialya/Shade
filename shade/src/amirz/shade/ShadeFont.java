@@ -8,18 +8,17 @@ import com.android.launcher3.Utilities;
 
 /**
  * Applies the font selected in the Shade settings through a theme overlay. The font files are
- * regular font resources (res/font); layouts reference ?attr/shadeFontRegular and
- * ?attr/shadeFontMedium, TextViews without own font use the theme's android:fontFamily.
+ * regular font resources (res/font); TextViews without their own fontFamily use the theme's
+ * android:fontFamily, medium text uses android:textFontWeight="500".
  */
 public class ShadeFont {
     public static final String KEY_FONT = "pref_font";
     public static final String DEFAULT_FONT = "google_sans";
 
     public static void override(Context context) {
-        int style = TextUtils.isEmpty(getFont(context))
-                ? R.style.ShadeFont
-                : R.style.ShadeFont_GoogleSans;
-        context.getTheme().applyStyle(style, true);
+        if (!TextUtils.isEmpty(getFont(context))) {
+            context.getTheme().applyStyle(R.style.ShadeFont_GoogleSans, true);
+        }
     }
 
     public static String getFont(Context context) {

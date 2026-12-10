@@ -27,5 +27,4 @@
     android:paddingStart="16dp"
     android:paddingTop="6.5dp"
     android:textSize="14sp"
-    android:fontFamily="?attr/shadeFontRegular"
     android:textColor="?android:attr/colorForeground" />

@@ -34,7 +34,6 @@
             android:id="@+id/fallback_search_view_text"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:fontFamily="?attr/shadeFontRegular"
             android:gravity="center"
             android:background="@null"
             android:hint="@string/all_apps_search_bar_hint"
