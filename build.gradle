@@ -109,6 +109,8 @@ dependencies {
     implementation "androidx.recyclerview:recyclerview:${ANDROIDX_RECYCLERVIEW_VERSION}"
     implementation "androidx.preference:preference:${ANDROIDX_PREFERENCE_VERSION}"
     implementation "androidx.appcompat:appcompat:${ANDROIDX_APPCOMPAT_VERSION}"
+    // Aligns kotlin-stdlib-jdk7/-jdk8 (pulled by older androidx libs) with kotlin-stdlib.
+    implementation platform("org.jetbrains.kotlin:kotlin-bom:1.8.22")
     implementation "androidx.core:core:${ANDROIDX_CORE_VERSION}"
     implementation project(':IconLoader')
     implementation fileTree(dir: "${FRAMEWORK_PREBUILTS_DIR}/libs", include: 'launcher_protos.jar')
