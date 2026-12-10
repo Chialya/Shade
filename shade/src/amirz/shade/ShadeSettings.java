@@ -23,7 +23,6 @@ import amirz.shade.customization.IconShapeOverride;
 import static amirz.shade.ShadeFont.KEY_FONT;
 import static amirz.shade.customization.ShadeStyle.KEY_THEME;
 import static amirz.shade.customization.IconShapeOverride.KEY_ICON_SHAPE;
-import static com.android.launcher3.util.Themes.KEY_DEVICE_THEME;
 
 public class ShadeSettings extends SettingsActivity {
     @Override
@@ -45,7 +44,6 @@ public class ShadeSettings extends SettingsActivity {
 
     @SuppressWarnings("unused")
     public static class ShadeSettingsFragment extends SettingsActivity.LauncherSettingsFragment {
-        private static final String CATEGORY_STYLE = "category_style";
         private static final String CATEGORY_ABOUT = "category_about";
 
         private static final String KEY_APP_VERSION = "pref_app_version";
@@ -57,13 +55,10 @@ public class ShadeSettings extends SettingsActivity {
 
             final Context context = getActivity();
 
-            PreferenceCategory style = (PreferenceCategory) findPreference(CATEGORY_STYLE);
             Preference iconShapeOverride = findPreference(KEY_ICON_SHAPE);
             if (iconShapeOverride != null) {
                 IconShapeOverride.handlePreferenceUi((ListPreference) iconShapeOverride);
             }
-
-            style.removePreference(style.findPreference(KEY_DEVICE_THEME));
 
             Preference.OnPreferenceChangeListener restart = (pref, val) -> {
                 startActivity(getActivity().getIntent()

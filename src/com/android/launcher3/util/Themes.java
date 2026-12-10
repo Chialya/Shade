@@ -34,8 +34,6 @@ import com.android.launcher3.uioverrides.WallpaperColorInfo;
  */
 public class Themes {
 
-    public static final String KEY_DEVICE_THEME = "pref_device_theme";
-
     public static int getActivityThemeRes(Context context) {
         WallpaperColorInfo wallpaperColorInfo = WallpaperColorInfo.getInstance(context);
         Configuration configuration = context.getResources().getConfiguration();

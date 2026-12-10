@@ -31,7 +31,6 @@ import static amirz.shade.animations.TransitionManager.KEY_FADING_TRANSITION;
 import static com.android.launcher3.LauncherState.ALL_APPS;
 import static com.android.launcher3.allapps.PersonalWorkSlidingTabStrip.KEY_SHOWED_PEEK_WORK_TAB;
 import static com.android.launcher3.settings.SettingsActivity.GRID_OPTIONS_PREFERENCE_KEY;
-import static com.android.launcher3.util.Themes.KEY_DEVICE_THEME;
 import static com.android.searchlauncher.SmartspaceQsbWidget.KEY_SMARTSPACE;
 
 public class ShadeLauncherCallbacks implements LauncherCallbacks,
@@ -59,7 +58,7 @@ public class ShadeLauncherCallbacks implements LauncherCallbacks,
         if (KEY_FADING_TRANSITION.equals(key)) {
             TransitionManager transitions = (TransitionManager) mLauncher.getAppTransitionManager();
             transitions.applyWindowPreference(mLauncher);
-        } else if (KEY_DEVICE_THEME.equals(key) || KEY_THEME.equals(key) || KEY_FONT.equals(key)) {
+        } else if (KEY_THEME.equals(key) || KEY_FONT.equals(key)) {
             mLauncher.recreate();
         } else if (KEY_SMARTSPACE.equals(key) || KEY_IDP_GRID_NAME.equals(key)) {
             mLauncher.kill();

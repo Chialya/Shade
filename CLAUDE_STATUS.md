@@ -124,7 +124,7 @@ Nur bestätigte Änderungen eintragen. Veraltete Aussagen ersetzen, keine chrono
 Claude hat die rein lesende AP20-Analyse (Widgets und API-37-Kompatibilität) abgeschlossen. Keine Codeänderungen, Commits oder Builds im Rahmen der Analyse.
 
 **Kandidaten:**
-- **K1:** Veraltete Einstellung `pref_device_theme` samt unerreichbarer Logik in `ShadeSettings`, `ShadeLauncherCallbacks` und `Themes`; seit #117 folgt das Theme dem System-Nachtmodus. Übersetzungsstrings/Arrays zunächst unberührt lassen.
+- **K1:** Veraltete Einstellung `pref_device_theme` samt unerreichbarer Logik in `ShadeSettings`, `ShadeLauncherCallbacks` und `Themes`; seit #117 folgt das Theme dem System-Nachtmodus. Übersetzungsstrings/Arrays zunächst unberührt lassen. **Umgesetzt (Freigabe 10.12.2026):** `pref_device_theme` aus `launcher_preferences.xml` entfernt; `ShadeSettings` ohne `removePreference`/`CATEGORY_STYLE`, `ShadeLauncherCallbacks` ohne `KEY_DEVICE_THEME`-Bedingung, `Themes.KEY_DEVICE_THEME` entfernt; Strings/Arrays `device_theme_*` unverändert; Nachtmodus-Verhalten unverändert.
 - **W1:** Tote Methode `AppWidgetManagerCompatVL.getAllProviders`; `AppWidgetManagerCompatVO` überschreibt sie vollständig. Minimaländerung: VL abstract machen und tote Methode entfernen.
 - **K2:** Unter minSdk 37 unerreichbare Versionszweige in `iconloaderlib` (`BaseIconFactory`, `IconNormalizer`, `NoLocaleSQLiteHelper`, `BitmapRenderer`, `BaseIconCache`). Fremde App-`targetSdk`-Vergleiche und numerische `SDK_INT`-Werte erhalten; separat mit Icon-Gerätetest.
 - **K3:** Leere Smali-/AIDL-Build-Pipeline nach Feed-Entfernung #112: Smali-Gradle-Skript, buildSrc-Hilfscode/-Abhängigkeiten, AIDL-Konfiguration und Protobuf-Extraktions-Hilfsabhängigkeit. Separater Build-Konfigurationsschritt mit CI-Build.
@@ -135,4 +135,4 @@ Claude hat die rein lesende AP20-Analyse (Widgets und API-37-Kompatibilität) ab
 
 **Nächste Reihenfolge:** K1 und W1 als getrennte, kleine Änderungen; danach K2 separat mit Icon-Gerätetest; K3 zuletzt separat mit CI-Build. Keine weitere AP20-Bestandsanalyse und keine Wiederholung abgeschlossener Arbeiten.
 
-**Freigabe:** K1, W1, K2 und K3 sind noch nicht zur Umsetzung freigegeben. Keine Codeänderungen, Commits oder Builds ohne ausdrückliche Nutzerfreigabe.
+**Freigabe:** K1 und W1 freigegeben (10.12.2026); K2 und K3 noch nicht zur Umsetzung freigegeben. Keine Codeänderungen, Commits oder Builds ohne ausdrückliche Nutzerfreigabe.

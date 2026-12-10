@@ -66,15 +66,6 @@
         android:title="@string/category_style">
 
         <ListPreference
-            android:key="pref_device_theme"
-            android:title="@string/device_theme_tone"
-            android:summary="%s"
-            android:entries="@array/device_theme_entries"
-            android:entryValues="@array/device_theme_entry_values"
-            android:defaultValue=""
-            android:persistent="true" />
-
-        <ListPreference
             android:key="pref_theme"
             android:title="@string/theme_title"
             android:summary="%s"
