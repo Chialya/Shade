@@ -5,14 +5,10 @@ buildscript {
     }
     dependencies {
         classpath GRADLE_CLASS_PATH
-        classpath PROTOBUF_CLASS_PATH
     }
 }
 
-final String FRAMEWORK_PREBUILTS_DIR = "prebuilts"
-
 apply plugin: 'com.android.application'
-apply plugin: 'com.google.protobuf'
 
 android {
     namespace = 'com.android.launcher3'
@@ -80,10 +76,6 @@ android {
             res.srcDirs = ['res']
             java.srcDirs = ['src', 'src_plugins']
             manifest.srcFile 'AndroidManifest-common.xml'
-            proto {
-                srcDir 'protos/'
-                srcDir 'proto_overrides/'
-            }
         }
 
         debug {
@@ -113,28 +105,6 @@ dependencies {
     implementation platform("org.jetbrains.kotlin:kotlin-bom:1.8.22")
     implementation "androidx.core:core:${ANDROIDX_CORE_VERSION}"
     implementation project(':IconLoader')
-    implementation fileTree(dir: "${FRAMEWORK_PREBUILTS_DIR}/libs", include: 'launcher_protos.jar')
-}
-
-protobuf {
-    // Configure the protoc executable
-    protoc {
-        artifact = 'com.google.protobuf:protoc:3.0.0-alpha-3'
-
-        generateProtoTasks {
-            all().each { task ->
-                task.builtins {
-                    remove java
-                    javanano {
-                        option "java_package=launcher_log_extension.proto|com.android.launcher3.userevent.nano"
-                        option "java_package=launcher_log.proto|com.android.launcher3.userevent.nano"
-                        option "java_package=launcher_dump.proto|com.android.launcher3.model.nano"
-                        option "enum_style=java"
-                    }
-                }
-            }
-        }
-    }
 }
 
 apply from: 'shade/shade.gradle'

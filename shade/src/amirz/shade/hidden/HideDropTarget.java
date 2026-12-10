@@ -27,9 +27,6 @@ import com.android.launcher3.DropTarget;
 import com.android.launcher3.ItemInfo;
 import com.android.launcher3.R;
 import com.android.launcher3.dragndrop.DragOptions;
-import com.android.launcher3.logging.LoggerUtils;
-import com.android.launcher3.userevent.nano.LauncherLogProto.ControlType;
-import com.android.launcher3.userevent.nano.LauncherLogProto.Target;
 import com.android.launcher3.views.Snackbar;
 
 import amirz.shade.util.AppReloader;
@@ -123,10 +120,4 @@ public class HideDropTarget extends ButtonDropTarget {
     public void onAccessibilityDrop(View view, ItemInfo item) {
     }
 
-    @Override
-    public Target getDropTargetForLogging() {
-        Target t = LoggerUtils.newTarget(Target.Type.CONTROL);
-        t.controlType = ControlType.DEFAULT_CONTROLTYPE;
-        return t;
-    }
 }

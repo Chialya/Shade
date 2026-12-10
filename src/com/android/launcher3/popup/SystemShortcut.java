@@ -20,8 +20,6 @@ import com.android.launcher3.Launcher;
 import com.android.launcher3.R;
 import com.android.launcher3.WorkspaceItemInfo;
 import com.android.launcher3.model.WidgetItem;
-import com.android.launcher3.userevent.nano.LauncherLogProto.Action;
-import com.android.launcher3.userevent.nano.LauncherLogProto.ControlType;
 import com.android.launcher3.util.InstantAppResolver;
 import com.android.launcher3.util.PackageManagerHelper;
 import com.android.launcher3.util.PackageUserKey;
@@ -144,8 +142,6 @@ public abstract class SystemShortcut<T extends BaseDraggingActivity>
                         (WidgetsBottomSheet) launcher.getLayoutInflater().inflate(
                                 R.layout.widgets_bottom_sheet, launcher.getDragLayer(), false);
                 widgetsBottomSheet.populateAndShow(itemInfo);
-                launcher.getUserEventDispatcher().logActionOnControl(Action.Touch.TAP,
-                        ControlType.WIDGETS_BUTTON, view);
             };
         }
     }
@@ -163,8 +159,6 @@ public abstract class SystemShortcut<T extends BaseDraggingActivity>
                 Rect sourceBounds = activity.getViewBounds(view);
                 new PackageManagerHelper(activity).startDetailsActivityForInfo(
                         itemInfo, sourceBounds, ActivityOptions.makeBasic().toBundle());
-                activity.getUserEventDispatcher().logActionOnControl(Action.Touch.TAP,
-                        ControlType.APPINFO_TARGET, view);
             };
         }
     }

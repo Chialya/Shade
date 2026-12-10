@@ -30,7 +30,6 @@ public class SmartspaceHostView extends QsbWidgetHostView implements View.OnLong
         BaseDragLayer.TouchCompleteListener {
     private static final String SETTINGS_INTENT_ACTION
             = "com.google.android.apps.gsa.smartspace.SETTINGS";
-    private static final int SETTINGS_SMARTSPACE = -1;
 
     private final Launcher mLauncher;
     private final CheckLongPressHelper mLongPressHelper = new CheckLongPressHelper(this, this);
@@ -66,7 +65,6 @@ public class SmartspaceHostView extends QsbWidgetHostView implements View.OnLong
         OptionsPopupView.OptionItem item = new OptionsPopupView.OptionItem(
                 R.string.smartspace_preferences,
                 R.drawable.ic_smartspace_preferences,
-                SETTINGS_SMARTSPACE,
                 this::openSettings
         );
 

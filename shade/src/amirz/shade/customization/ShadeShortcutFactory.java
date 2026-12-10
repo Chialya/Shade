@@ -10,7 +10,6 @@ import com.android.launcher3.Launcher;
 import com.android.launcher3.R;
 import com.android.launcher3.popup.SystemShortcut;
 import com.android.launcher3.popup.SystemShortcutFactory;
-import com.android.launcher3.userevent.nano.LauncherLogProto;
 import com.android.launcher3.util.PackageManagerHelper;
 
 @SuppressWarnings("unused")
@@ -54,8 +53,6 @@ public class ShadeShortcutFactory extends SystemShortcutFactory {
                     .getActivityLaunchOptions(launcher, view).toBundle();
             new PackageManagerHelper(launcher).startDetailsActivityForInfo(
                     itemInfo, sourceBounds, opts);
-            launcher.getUserEventDispatcher().logActionOnControl(LauncherLogProto.Action.Touch.TAP,
-                    LauncherLogProto.ControlType.APPINFO_TARGET, view);
         }
     }
 }

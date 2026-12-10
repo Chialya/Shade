@@ -13,7 +13,6 @@ import com.android.launcher3.AbstractFloatingView;
 import com.android.launcher3.DeviceProfile;
 import com.android.launcher3.Launcher;
 import com.android.launcher3.LauncherState;
-import com.android.launcher3.userevent.nano.LauncherLogProto;
 import com.android.launcher3.util.TouchController;
 
 import java.io.PrintWriter;
@@ -125,12 +124,6 @@ public class StatusBarTouchController implements TouchController {
     public final boolean onControllerTouchEvent(MotionEvent ev) {
         int action = ev.getAction();
         if (action == ACTION_UP || action == ACTION_CANCEL) {
-            mLauncher.getUserEventDispatcher().logActionOnContainer(action == ACTION_UP
-                            ? LauncherLogProto.Action.Touch.FLING
-                            : LauncherLogProto.Action.Touch.SWIPE,
-                    LauncherLogProto.Action.Direction.DOWN,
-                    LauncherLogProto.ContainerType.WORKSPACE,
-                    mLauncher.getWorkspace().getCurrentPage());
             mHandler.removeCallbacks(mSetSlippery);
             setWindowSlippery(false);
         }

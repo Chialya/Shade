@@ -100,7 +100,6 @@ public class NotificationInfo implements View.OnClickListener {
                 .getActivityLaunchOptions(launcher, view).toBundle();
         try {
             intent.send(null, 0, null, null, null, null, activityOptions);
-            launcher.getUserEventDispatcher().logNotificationLaunch(view, intent);
         } catch (PendingIntent.CanceledException e) {
             e.printStackTrace();
         }
