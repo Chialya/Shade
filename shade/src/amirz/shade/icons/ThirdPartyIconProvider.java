@@ -10,6 +10,7 @@ import com.android.launcher3.icons.AdaptiveIconCompat;
 import com.android.launcher3.util.ComponentKey;
 
 import amirz.shade.hidden.HiddenAppsDatabase;
+import amirz.shade.icons.calendar.DynamicCalendar;
 
 import static com.android.launcher3.icons.BaseIconFactory.CONFIG_HINT_NO_WRAP;
 
@@ -20,6 +21,16 @@ public class ThirdPartyIconProvider extends RoundIconProvider {
     public ThirdPartyIconProvider(Context context) {
         super(context);
         mContext = context;
+    }
+
+    @Override
+    public String getSystemStateForPackage(String systemState, String packageName) {
+        String state = super.getSystemStateForPackage(systemState, packageName);
+        if (DynamicCalendar.CALENDAR.equals(packageName)) {
+            // Invalidate the cached calendar icon when the day changes.
+            return state + "," + DynamicCalendar.getDayOfMonth();
+        }
+        return state;
     }
 
     @SuppressLint("WrongConstant")
