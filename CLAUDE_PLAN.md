@@ -57,6 +57,7 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 - F3 Smartspace überarbeiten (offen gehalten): Tippen aufs Datum soll nicht mehr Google Kalender/fremde Apps im Chooser anbieten (`SmartspaceQsbWidget.openCalendar`). Lösung später festlegen, z. B. Tippen abschalten oder feste App. Eigenes Untermenü nur, wenn sinnvoll.
 - F4 Wetter im Smartspace aus Quick Weather (`com.ominous.quickweather`, v2.8.7) statt nur Google. Machbarkeit prüfen: Quick Weather hat vermutlich keine Daten-API; möglicher Weg: dessen App-Widget im Smartspace-Bereich hosten (Smartspace-Host 1027 bindet heute fest das Google-Widget). Gewünscht 10.12.2026.
 - F5 Musikanzeige im Smartspace (`amirz/unread/media/MediaListener`) zeigt nur Apps, deren Benachrichtigung eine Media-Session trägt (`hasNotification`). NewPipe geht (#151), MX Player nicht. Prüfen: Bedingung lockern (aktive Session reicht). Gemeldet 10.12.2026.
+- F6 Farbe der App-Benachrichtigungspunkte wählbar (einfache Farbpalette in den Einstellungen). Heute automatisch aus Symbolfarbe (`BubbleTextView`: `IconPalette.getMutedColor(info.iconColor, 0.54f)`), bei grauen Symbolen kaum sichtbar. Gewünscht 10.12.2026.
 
 ## Reihenfolge (Vorschlag)
 1. ☑ A5 → 2. C2-Rest → 3. B2b–B2f → 4. A3, A4 → 5. B1, B3 → 6. B2a + C1. C3 sobald Absturzprotokolle vorliegen.
