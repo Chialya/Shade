@@ -35,8 +35,6 @@ import com.android.quickstep.util.MotionPauseDetector;
 import amirz.shade.services.GlobalActionService;
 import amirz.shade.util.HapticFeedback;
 
-import static amirz.shade.services.Services.PERM;
-import static amirz.shade.services.GlobalActionService.RECENTS;
 import static android.os.SystemClock.uptimeMillis;
 import static com.android.launcher3.LauncherState.*;
 import static com.android.launcher3.LauncherStateManager.ANIM_ALL;
@@ -153,7 +151,7 @@ public class FlingAndHoldTouchController extends PortraitStatesTouchController {
             });
             overviewAnim.start();
             HapticFeedback.vibrate(mLauncher);
-            new Handler(Looper.getMainLooper()).postDelayed(() -> mLauncher.sendBroadcast(new Intent(RECENTS), PERM),
+            new Handler(Looper.getMainLooper()).postDelayed(() -> GlobalActionService::openRecents,
                     ATOMIC_DURATION_FROM_PAUSED_TO_RECENTS);
         } else {
             super.onDragEnd(velocity);

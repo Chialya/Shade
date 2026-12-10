@@ -1,65 +1,43 @@
 package amirz.shade.services;
 
 import android.accessibilityservice.AccessibilityService;
-import android.annotation.TargetApi;
-import android.content.BroadcastReceiver;
-import android.content.Context;
-import android.content.Intent;
-import android.content.IntentFilter;
-import android.os.Handler;
-import android.os.Looper;
 import android.view.accessibility.AccessibilityEvent;
 
-import com.android.launcher3.BuildConfig;
-
-import java.util.Objects;
-
-import static amirz.shade.services.Services.PERM;
-
-@TargetApi(28)
+/**
+ * Accessibility service for double tap to sleep and opening recents.
+ * Runs in the launcher process, so the launcher calls it directly.
+ */
 public class GlobalActionService extends AccessibilityService {
-    public static final String SLEEP = BuildConfig.APPLICATION_ID + ".DT2S";
-    public static final String RECENTS = BuildConfig.APPLICATION_ID + ".RECENTS";
-
-    private static boolean sRunning;
+    private static GlobalActionService sInstance;
 
     public static boolean isRunning() {
-        return sRunning;
+        return sInstance != null;
     }
 
-    private final IntentFilter mSleepFilter = new IntentFilter();
-    private final BroadcastReceiver mSleepReceiver = new BroadcastReceiver() {
-        @Override
-        public void onReceive(Context context, Intent intent) {
-            switch (Objects.requireNonNull(intent.getAction())) {
-                case SLEEP:
-                    performGlobalAction(GLOBAL_ACTION_LOCK_SCREEN);
-                    break;
-                case RECENTS:
-                    performGlobalAction(GLOBAL_ACTION_RECENTS);
-                    break;
-            }
-        }
-    };
+    /** Turns the screen off. Returns false if the service is not enabled. */
+    public static boolean lockScreen() {
+        return sInstance != null
+                && sInstance.performGlobalAction(GLOBAL_ACTION_LOCK_SCREEN);
+    }
 
-    public GlobalActionService() {
-        super();
-        mSleepFilter.addAction(SLEEP);
-        mSleepFilter.addAction(RECENTS);
+    /** Opens recent apps. Returns false if the service is not enabled. */
+    public static boolean openRecents() {
+        return sInstance != null
+                && sInstance.performGlobalAction(GLOBAL_ACTION_RECENTS);
     }
 
     @Override
-    public void onCreate() {
-        super.onCreate();
-        registerReceiver(mSleepReceiver, mSleepFilter, PERM, new Handler(Looper.getMainLooper()), Context.RECEIVER_NOT_EXPORTED);
-        sRunning = true;
+    protected void onServiceConnected() {
+        super.onServiceConnected();
+        sInstance = this;
     }
 
     @Override
     public void onDestroy() {
+        if (sInstance == this) {
+            sInstance = null;
+        }
         super.onDestroy();
-        unregisterReceiver(mSleepReceiver);
-        sRunning = false;
     }
 
     @Override

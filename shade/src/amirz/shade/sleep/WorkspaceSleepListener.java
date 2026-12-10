@@ -14,9 +14,6 @@ import com.android.launcher3.touch.WorkspaceTouchListener;
 import amirz.shade.services.GlobalActionService;
 import amirz.shade.util.HapticFeedback;
 
-import static amirz.shade.services.GlobalActionService.SLEEP;
-import static amirz.shade.services.Services.PERM;
-
 @SuppressLint("ClickableViewAccessibility")
 public class WorkspaceSleepListener extends WorkspaceTouchListener {
     private static final String TAG = "WorkspaceSleepListener";
@@ -40,7 +37,7 @@ public class WorkspaceSleepListener extends WorkspaceTouchListener {
         if (GlobalActionService.isRunning()) {
             Log.d(TAG, "Activating double tap to sleep");
             HapticFeedback.vibrate(mLauncher);
-            mLauncher.sendBroadcast(new Intent(SLEEP), PERM);
+            GlobalActionService.lockScreen();
 
             MotionEvent ev = MotionEvent.obtain(e);
             mHandler.post(() -> {
