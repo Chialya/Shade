@@ -46,15 +46,15 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 - ☐ B3 Berechtigungen prüfen/entfernen: READ_EXTERNAL_STORAGE, READ_DEVICE_CONFIG, SYSTEM_ALERT_WINDOW.
 
 ### C. Risiken unter Android 17
-- ☐ C1 Zurück-Navigation: Opt-out `enableOnBackInvokedCallback="false"` ablösen, auf OnBackInvokedCallback umstellen.
-- ☐ C2 Reflection auf versteckte APIs: `ShadeFont` (Typeface.sSystemFontMap), `WallpaperManagerCompatVOMR1` (getColorHints, inzwischen öffentlich), `StatusBarTouchController` (expandNotificationsPanel), `Utilities` (SystemProperties). Funktion prüfen, offizielle APIs nutzen.
+- ☐ C1 Zurück-Navigation: Opt-out `enableOnBackInvokedCallback="false"` ist laut Android-Doku (Stand 12/2026) weiter unterstützt, keine Abschaffung angekündigt → nicht dringend. Später: nur `Launcher` per Activity-Attribut einschalten + `OnBackInvokedCallback` (ruft bisherige `onBackPressed`-Logik; Achtung `ExtendedEditText.onKeyPreIme` KEYCODE_BACK); Einstellungen zusammen mit B2a (androidx).
+- ◐ C2 Reflection auf versteckte APIs: ☑ `WallpaperManagerCompatVOMR1` nutzt öffentliches `getColorHints()` (API 31). Offen: `ShadeFont` (Typeface.sSystemFontMap – Gerätetest, ob Schriftart-Einstellung wirkt), `StatusBarTouchController` (expandNotificationsPanel, funktioniert laut Gesten-Tests; Alternative GlobalActionService), `Utilities.getSystemProperty` (unkritisch).
 - ☐ C3 Sporadischer Absturz beim schnellen Navigieren – Diagnose: `adb shell dumpsys activity exit-info amirz.shade`, `adb logcat -b crash`, `adb shell dumpsys dropbox`.
 
 ### D. Doku
 - ☑ D1 ChatGPT-Dateien bereinigt: `CLAUDE_BESTANDSAUFNAHME.md`, `CLAUDE_MODERNISIERUNG.md`, `CLAUDE_STATUS.md` entfernt, Brauchbares in `CLAUDE_WISSEN.md`/`CLAUDE_PLAN.md` übernommen, `CLAUDE.md` neu.
 
 ## Reihenfolge (Vorschlag)
-1. C1, C2 → 2. B2b–B2f → 3. A3, A4, A5 → 4. B1, B3 → 5. B2a. C3 sobald Absturzprotokolle vorliegen.
+1. C2 → 2. B2b–B2f → 3. A3, A4, A5 → 4. B1, B3 → 5. B2a + C1. C3 sobald Absturzprotokolle vorliegen.
 
 ## Fortschritt
 | Datum | Punkt | Commit | Build | Gerätetest |
@@ -62,4 +62,4 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 | 10.12.2026 | Plan angelegt | `ad2fb4c` | – | – |
 | 10.12.2026 | D1 Doku bereinigt | `1ed567b` | – | – |
 | 10.12.2026 | A1, A2, A6 Aufräumen (559 Dateien) | `efa9e36` | #139 ✓ | ✓ |
-| 10.12.2026 | B2 Deprecations sichtbar | `6e53bb9` | #140 ✓ | nicht nötig |
+| 10.12.2026 | B2 Deprecations sichtbar | `6e53bb9` | #140 ✓ | ✓ |

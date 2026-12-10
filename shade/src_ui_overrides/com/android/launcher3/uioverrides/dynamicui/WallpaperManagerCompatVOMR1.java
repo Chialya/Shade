@@ -15,34 +15,20 @@
  */
 package com.android.launcher3.uioverrides.dynamicui;
 
-import android.annotation.TargetApi;
 import android.app.WallpaperColors;
 import android.app.WallpaperManager;
 import android.app.WallpaperManager.OnColorsChangedListener;
 import android.content.Context;
 import android.graphics.Color;
-import android.util.Log;
-
-import java.lang.reflect.Method;
 
 import androidx.annotation.Nullable;
 
-@TargetApi(27)
 public class WallpaperManagerCompatVOMR1 extends WallpaperManagerCompat {
 
-    private static final String TAG = "WMCompatVOMR1";
-
     private final WallpaperManager mWm;
-    private Method mWCColorHintsMethod;
 
     WallpaperManagerCompatVOMR1(Context context) throws Throwable {
         mWm = context.getSystemService(WallpaperManager.class);
-        String className = WallpaperColors.class.getName();
-        try {
-            mWCColorHintsMethod = WallpaperColors.class.getDeclaredMethod("getColorHints");
-        } catch (Exception exc) {
-            Log.e(TAG, "getColorHints not available", exc);
-        }
     }
 
     @Nullable
@@ -72,14 +58,8 @@ public class WallpaperManagerCompatVOMR1 extends WallpaperManagerCompat {
         int primaryVal = primary != null ? primary.toArgb() : 0;
         int secondaryVal = secondary != null ? secondary.toArgb() : 0;
         int tertiaryVal = tertiary != null ? tertiary.toArgb() : 0;
-        int colorHints = 0;
-        try {
-            if (mWCColorHintsMethod != null) {
-                colorHints = (Integer) mWCColorHintsMethod.invoke(colors);
-            }
-        } catch (Exception exc) {
-            Log.e(TAG, "error calling color hints", exc);
-        }
-        return new WallpaperColorsCompat(primaryVal, secondaryVal, tertiaryVal, colorHints);
+        // Public API since Android 12 (API 31); previously only reachable via reflection.
+        return new WallpaperColorsCompat(primaryVal, secondaryVal, tertiaryVal,
+                colors.getColorHints());
     }
 }
