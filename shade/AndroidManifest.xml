@@ -33,7 +33,6 @@
     <!-- Home button overlay -->
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
 
-
     <uses-permission android:name="android.permission.VIBRATE" />
 
     <!-- Hopefully this gets approved for the store. -->
@@ -136,6 +135,7 @@
         <service
             android:name="amirz.gesture.GestureService"
             android:exported="true"
+            android:label="@string/gesture_service_name"
             android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
             <intent-filter>
                 <action android:name="android.accessibilityservice.AccessibilityService" />
@@ -150,6 +150,7 @@
         <service
             android:name="amirz.shade.services.GlobalActionService"
             android:exported="true"
+            android:label="@string/dt2s_service_name"
             android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"
             android:enabled="@bool/atleast_p">
             <intent-filter>

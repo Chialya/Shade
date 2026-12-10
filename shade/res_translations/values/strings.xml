@@ -97,4 +97,6 @@
 	<string name="loading">"Loading..."</string>
 	<string name="about_donate">"Donate"</string>
 	<string name="any_activity_shortcut">"Choose activity"</string>
+	<string name="dt2s_service_name">"Shade: Double tap to sleep"</string>
+	<string name="gesture_service_name">"Shade: Floating home button"</string>
 </resources>
