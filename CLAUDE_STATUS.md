@@ -3,7 +3,7 @@
 **Stand:** 10.12.2026  
 **Repository:** `Chialya/Shade`  
 **Arbeitsbranch:** `claude/source-modernization`  
-**Aktueller Code-HEAD:** `26cffe88f664bc62f73f3dfffc41ee7252360637` (Build #132 erfolgreich; Gerätetest vom Nutzer bestätigt)  
+**Aktueller Code-HEAD:** `772b95e2471739e6b889cc827455549b1024dda4` (Build #138 erfolgreich; AP20 K1 #137 und W1 #138, Gerätetest offen; Build #132 vom Nutzer bestätigt)  
 **Stabiler Ausgangspunkt:** `android17-stable-build60`, Commit `89388647c262fa69e6489c2882caa21555d25b12` – unverändert lassen.
 
 ## 1. Aktueller Arbeitsstand
