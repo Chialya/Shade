@@ -53,6 +53,9 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 ### D. Doku
 - ☑ D1 ChatGPT-Dateien bereinigt: `CLAUDE_BESTANDSAUFNAHME.md`, `CLAUDE_MODERNISIERUNG.md`, `CLAUDE_STATUS.md` entfernt, Brauchbares in `CLAUDE_WISSEN.md`/`CLAUDE_PLAN.md` übernommen, `CLAUDE.md` neu.
 
+## Feature-Ideen (nach der Modernisierung)
+- F1 Schriftauswahl über Google Fonts (Downloadable Fonts via Play-Dienste): Auswahl/Suche in den Einstellungen, Nutzer können neue Schriften wählen ohne Neukompilieren. Gewünscht 10.12.2026.
+
 ## Reihenfolge (Vorschlag)
 1. C2 → 2. B2b–B2f → 3. A3, A4, A5 → 4. B1, B3 → 5. B2a + C1. C3 sobald Absturzprotokolle vorliegen.
 
