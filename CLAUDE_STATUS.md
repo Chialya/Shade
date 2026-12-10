@@ -121,16 +121,18 @@ Nur bestätigte Änderungen eintragen. Veraltete Aussagen ersetzen, keine chrono
 
 ## 8. AP20 – Bestandsanalyse abgeschlossen (10.12.2026)
 
-Claude hat die rein lesende AP20-Analyse (Widgets und API-37-Kompatibilität) abgeschlossen. Es wurden keine Codeänderungen, Commits oder Builds vorgenommen.
+Claude hat die rein lesende AP20-Analyse (Widgets und API-37-Kompatibilität) abgeschlossen. Keine Codeänderungen, Commits oder Builds im Rahmen der Analyse.
 
 **Kandidaten:**
-- **K1:** Veraltete Einstellung `pref_device_theme` samt unerreichbarer Logik in `ShadeSettings`, `ShadeLauncherCallbacks` und `Themes`; seit #117 folgt das Theme dem System-Nachtmodus.
-- **W1:** Tote Methode `AppWidgetManagerCompatVL.getAllProviders`; `AppWidgetManagerCompatVO` überschreibt sie vollständig. Vorgeschlagene Minimaländerung: VL abstract machen und tote Methode entfernen.
-- **K2:** Unter minSdk 37 unerreichbare Versionszweige in `iconloaderlib` (`BaseIconFactory`, `IconNormalizer`, `NoLocaleSQLiteHelper`, `BitmapRenderer`, `BaseIconCache`). Fremde App-`targetSdk`-Vergleiche und numerische `SDK_INT`-Werte erhalten; separate Umsetzung mit Icon-Gerätetest.
-- **K3:** Leere Smali-/AIDL-Build-Pipeline nach Feed-Entfernung #112. Betroffen sind Smali-Gradle-Skript, buildSrc-Hilfscode/-Abhängigkeiten, AIDL-Konfiguration und Protobuf-Extraktions-Hilfsabhängigkeit. Separater Build-Konfigurationsschritt mit CI-Build.
+- **K1:** Veraltete Einstellung `pref_device_theme` samt unerreichbarer Logik in `ShadeSettings`, `ShadeLauncherCallbacks` und `Themes`; seit #117 folgt das Theme dem System-Nachtmodus. Übersetzungsstrings/Arrays zunächst unberührt lassen.
+- **W1:** Tote Methode `AppWidgetManagerCompatVL.getAllProviders`; `AppWidgetManagerCompatVO` überschreibt sie vollständig. Minimaländerung: VL abstract machen und tote Methode entfernen.
+- **K2:** Unter minSdk 37 unerreichbare Versionszweige in `iconloaderlib` (`BaseIconFactory`, `IconNormalizer`, `NoLocaleSQLiteHelper`, `BitmapRenderer`, `BaseIconCache`). Fremde App-`targetSdk`-Vergleiche und numerische `SDK_INT`-Werte erhalten; separat mit Icon-Gerätetest.
+- **K3:** Leere Smali-/AIDL-Build-Pipeline nach Feed-Entfernung #112: Smali-Gradle-Skript, buildSrc-Hilfscode/-Abhängigkeiten, AIDL-Konfiguration und Protobuf-Extraktions-Hilfsabhängigkeit. Separater Build-Konfigurationsschritt mit CI-Build.
 
 **Erhalten:** Widget-Kern und gekoppelte Launcher-Klassen (Stufe 2b), `GO_DISABLE_WIDGETS`, weiter genutzte `Utilities.ATLEAST_*`-Konstanten, Kompatibilitäts-Basisklassen, Smartspace (Host 1027), QSB, Drawer-Suche und Shortcut-Funktionen.
 
-**Nächste Reihenfolge laut Analyse:** offenen lokalen `LauncherAppsCompatVL`-Diff separat prüfen; danach K1/W1, K2 und K3 jeweils getrennt. Der lokale Diff ist laut Claude noch nicht committet/gebaut und muss vom bereits in Build #132 verifizierten PackageManager-Stand abgegrenzt werden.
+**Abgleich des lokalen Diffs:** Der zuvor als offen geführte lokale `LauncherAppsCompatVL`-Diff ist laut Claudes Nachprüfung veraltet und redundant. Die entsprechenden Änderungen sind bereits in den neueren Remote-Commits enthalten; Build #132 bestätigt den korrekten Stand einschließlich `LauncherAppsCompatVO` als abstract. Der lokale Diff ist kein offener Arbeitspunkt und darf nicht erneut als Blocker behandelt werden.
 
-**Freigabe:** Keine Umsetzung von K1, W1, K2 oder K3 freigegeben. AP20-Analyse abgeschlossen; keine weiteren Codeänderungen, Commits oder Builds ohne ausdrückliche Freigabe.
+**Nächste Reihenfolge:** K1 und W1 als getrennte, kleine Änderungen; danach K2 separat mit Icon-Gerätetest; K3 zuletzt separat mit CI-Build. Keine weitere AP20-Bestandsanalyse und keine Wiederholung abgeschlossener Arbeiten.
+
+**Freigabe:** K1, W1, K2 und K3 sind noch nicht zur Umsetzung freigegeben. Keine Codeänderungen, Commits oder Builds ohne ausdrückliche Nutzerfreigabe.
