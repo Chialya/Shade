@@ -151,7 +151,7 @@ public class FlingAndHoldTouchController extends PortraitStatesTouchController {
             });
             overviewAnim.start();
             HapticFeedback.vibrate(mLauncher);
-            new Handler(Looper.getMainLooper()).postDelayed(() -> GlobalActionService::openRecents,
+            new Handler(Looper.getMainLooper()).postDelayed(GlobalActionService::openRecents,
                     ATOMIC_DURATION_FROM_PAUSED_TO_RECENTS);
         } else {
             super.onDragEnd(velocity);
