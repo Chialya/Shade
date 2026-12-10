@@ -15,6 +15,7 @@ Vollständige Modernisierung von Shade auf Android 17 (API 37) und Abschneiden a
 - Geschützt: Smartspace (Widget-Host 1027, QsbContainerView, BIND_APPWIDGET), Drawer-Suche inkl. versteckter Apps, angeheftete Shortcuts, Verknüpfungsliste, dynamische Uhr-/Kalender-Icons, Gesten/Animationen, Variantenmanifest-Fix.
 - Nicht geplant: Kotlin-Umstellung, Widget-Stufe 2b (Host 1024/Widget-Modell entfernen).
 - Kommunikation: Deutsch, knapp, Alltagssprache.
+- Token sparen: MD-Dateien kurz und aktuell halten, Veraltetes ersetzen statt anhängen, keine Verlaufsgeschichte (die steht im Git-Log). Erledigtes nur als Zeile in `CLAUDE_WISSEN.md`. Arbeitsplatz ohne Restdateien.
 
 ## Aktueller Zustand (10.12.2026)
 - Code-HEAD `772b95e`, Build #138 erfolgreich. Gerätetest #137/#138 offen.
