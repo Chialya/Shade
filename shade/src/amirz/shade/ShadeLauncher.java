@@ -26,6 +26,7 @@ public class ShadeLauncher extends Launcher {
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
+        CrashLogger.install(this);
         ShadeRestarter.cancelRestart(this);
         ShadeFont.override(this);
         ShadeStyle.override(this);
@@ -34,6 +35,7 @@ public class ShadeLauncher extends Launcher {
 
     @Override
     public void setTheme(int resid) {
+        CrashLogger.install(this);
         super.setTheme(resid);
         ShadeStyle.overrideShape(this);
         ShadeFont.override(this);
