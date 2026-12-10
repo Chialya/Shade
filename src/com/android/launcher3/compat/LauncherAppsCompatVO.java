@@ -44,7 +44,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @TargetApi(26)
-public class LauncherAppsCompatVO extends LauncherAppsCompatVL {
+public abstract class LauncherAppsCompatVO extends LauncherAppsCompatVL {
 
     LauncherAppsCompatVO(Context context) {
         super(context);
