@@ -9,4 +9,8 @@
     <!-- Corner radius of dialogs. -->
     <!-- Propagated to widget sheet. -->
     <attr name="shadeDialogCornerRadius" format="dimension" />
+
+    <!-- Font families selected by the font preference (see ShadeFont). -->
+    <attr name="shadeFontRegular" format="reference|string" />
+    <attr name="shadeFontMedium" format="reference|string" />
 </resources>

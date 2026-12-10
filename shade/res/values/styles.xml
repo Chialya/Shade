@@ -101,7 +101,19 @@
     <style name="Shade.SettingsTheme.DialogAlert.Auto" parent="Shade.SettingsTheme.DialogAlert.Light" />
 
     <style name="Shade.SettingsTheme.TextView" parent="android:Widget.TextView">
-        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:fontFamily">?attr/shadeFontRegular</item>
+    </style>
+
+    <!-- Font overlays applied by ShadeFont. -->
+    <style name="ShadeFont">
+        <item name="shadeFontRegular">sans-serif</item>
+        <item name="shadeFontMedium">sans-serif-medium</item>
+    </style>
+
+    <style name="ShadeFont.GoogleSans">
+        <item name="android:fontFamily">@font/google_sans</item>
+        <item name="shadeFontRegular">@font/google_sans</item>
+        <item name="shadeFontMedium">@font/google_sans_medium</item>
     </style>
 
     <!-- Theme for the individual preferences in settings fragments. -->

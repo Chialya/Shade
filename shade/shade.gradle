@@ -29,7 +29,6 @@ android {
 
     sourceSets {
         shade {
-            assets.srcDirs = ['shade/assets']
             res.srcDirs = ['shade/res', 'shade/res_translations', 'shade/res_translations_manual']
             java.srcDirs = ['shade/src', 'shade/src_flags', 'src_shortcuts_overrides']
             manifest.srcFile "shade/AndroidManifest.xml"

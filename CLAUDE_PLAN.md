@@ -47,7 +47,7 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 
 ### C. Risiken unter Android 17
 - ☐ C1 Zurück-Navigation: Opt-out `enableOnBackInvokedCallback="false"` ist laut Android-Doku (Stand 12/2026) weiter unterstützt, keine Abschaffung angekündigt → nicht dringend. Später: nur `Launcher` per Activity-Attribut einschalten + `OnBackInvokedCallback` (ruft bisherige `onBackPressed`-Logik; Achtung `ExtendedEditText.onKeyPreIme` KEYCODE_BACK); Einstellungen zusammen mit B2a (androidx).
-- ◐ C2 Reflection auf versteckte APIs: ☑ `WallpaperManagerCompatVOMR1` nutzt öffentliches `getColorHints()` (API 31). Offen: `ShadeFont` (Typeface.sSystemFontMap – Gerätetest, ob Schriftart-Einstellung wirkt), `StatusBarTouchController` (expandNotificationsPanel, funktioniert laut Gesten-Tests; Alternative GlobalActionService), `Utilities.getSystemProperty` (unkritisch).
+- ◐ C2 Reflection auf versteckte APIs: ☑ `WallpaperManagerCompatVOMR1` nutzt öffentliches `getColorHints()` (API 31). ☑ `ShadeFont` nutzt Font-Ressourcen (`shade/res/font`) + Theme-Overlay `ShadeFont`/`ShadeFont.GoogleSans` statt sSystemFontMap; Layouts verwenden `?attr/shadeFontRegular|Medium`. Offen: `StatusBarTouchController` (expandNotificationsPanel, funktioniert laut Gesten-Tests; Alternative GlobalActionService), `Utilities.getSystemProperty` (unkritisch).
 - ☐ C3 Sporadischer Absturz beim schnellen Navigieren – Diagnose: `adb shell dumpsys activity exit-info amirz.shade`, `adb logcat -b crash`, `adb shell dumpsys dropbox`.
 
 ### D. Doku

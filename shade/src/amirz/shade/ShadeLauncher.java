@@ -36,6 +36,7 @@ public class ShadeLauncher extends Launcher {
     public void setTheme(int resid) {
         super.setTheme(resid);
         ShadeStyle.overrideShape(this);
+        ShadeFont.override(this);
     }
 
     @Override

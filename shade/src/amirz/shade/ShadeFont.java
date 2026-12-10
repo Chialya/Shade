@@ -1,65 +1,25 @@
 package amirz.shade;
 
-import android.annotation.SuppressLint;
 import android.content.Context;
-import android.content.res.AssetManager;
-import android.graphics.Typeface;
 import android.text.TextUtils;
 
+import com.android.launcher3.R;
 import com.android.launcher3.Utilities;
 
-import java.lang.reflect.Field;
-import java.util.HashMap;
-import java.util.Map;
-
+/**
+ * Applies the font selected in the Shade settings through a theme overlay. The font files are
+ * regular font resources (res/font); layouts reference ?attr/shadeFontRegular and
+ * ?attr/shadeFontMedium, TextViews without own font use the theme's android:fontFamily.
+ */
 public class ShadeFont {
     public static final String KEY_FONT = "pref_font";
     public static final String DEFAULT_FONT = "google_sans";
 
-    private static Map<String, Typeface> sDeviceMap;
-
-    @SuppressWarnings("JavaReflectionMemberAccess")
-    @SuppressLint("InflateParams")
     public static void override(Context context) {
-        String font = getFont(context);
-
-        try {
-            final Field staticField = Typeface.class.getDeclaredField("sSystemFontMap");
-            staticField.setAccessible(true);
-            if (sDeviceMap == null) {
-                //noinspection unchecked
-                sDeviceMap = (Map<String, Typeface>) staticField.get(null);
-            }
-
-            if (TextUtils.isEmpty(font)) {
-                // Disabled in Home settings.
-                staticField.set(null, sDeviceMap);
-                return;
-            }
-
-            Map<String, Typeface> newMap = new HashMap<>(sDeviceMap);
-
-            AssetManager assets = context.getAssets();
-            // TEST (wird zurückgenommen): sichtbar andere Schrift, um zu prüfen,
-            // ob der sSystemFontMap-Austausch unter Android 17 noch wirkt.
-            Typeface regular = Typeface.SERIF;
-            Typeface medium = Typeface.create(Typeface.SERIF, Typeface.BOLD);
-            Typeface bold = Typeface.create(Typeface.SERIF, Typeface.BOLD);
-
-            newMap.put("sans-serif", regular);
-            newMap.put("sans-serif-medium", medium);
-            newMap.put("sans-serif-bold", bold);
-            staticField.set(null, newMap);
-        } catch (NoSuchFieldException | IllegalAccessException e) {
-            e.printStackTrace();
-        }
-    }
-
-    public static Typeface getTypeface(Context context) {
-        String font = getFont(context);
-        return TextUtils.isEmpty(font)
-                ? null
-                : Typeface.createFromAsset(context.getAssets(), font + "_regular.ttf");
+        int style = TextUtils.isEmpty(getFont(context))
+                ? R.style.ShadeFont
+                : R.style.ShadeFont_GoogleSans;
+        context.getTheme().applyStyle(style, true);
     }
 
     public static String getFont(Context context) {
