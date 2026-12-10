@@ -18,7 +18,7 @@ Vollständige Modernisierung von Shade auf Android 17 (API 37) und Abschneiden a
 - Token sparen: MD-Dateien kurz und aktuell halten, Veraltetes ersetzen statt anhängen, keine Verlaufsgeschichte (die steht im Git-Log). Erledigtes nur als Zeile in `CLAUDE_WISSEN.md`. Arbeitsplatz ohne Restdateien.
 
 ## Aktueller Zustand (10.12.2026)
-- Code-HEAD `b8f2781`, Build #156 erfolgreich. Gerätetest bis #154 bestanden, #155/#156 offen.
+- Code-HEAD `b8f2781`, Build #156 erfolgreich. Gerätetest bis #156 bestanden.
 - Toolchain: AGP 9.1.1, Gradle 9.3.1, JDK 17, compile/min/targetSdk 37, Java.
 - Erledigt (Details in `CLAUDE_WISSEN.md`): Feed, Dock-/Home-Suche, App-Vorschläge, Icon-Packs, HOME-Fix, Android-Versionszweige im Shade-Code, Widgets Stufe 1 + 2a, AP16, Kalender-Icon-Fix, PackageManager-Bereinigung, AP20 K1 + W1.
 
@@ -79,5 +79,5 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 | 10.12.2026 | B2c–e Handler, Parcelables, MutableInt/Long | `c1d6bd3` | #151 ✓ | ✓ |
 | 10.12.2026 | Fix Doppeltippen-Sperren: direkter Dienstaufruf statt Broadcast (#152 Buildfehler) | `32fb236`, `9c9f1a5` | #153 ✓ | ✓ |
 | 10.12.2026 | Eigene Namen für die zwei Bedienungshilfe-Dienste | `afcdf3a` | #154 ✓ | ✓ |
-| 10.12.2026 | Unsichtbare Home-Taste (GestureService) + SYSTEM_ALERT_WINDOW entfernt | `3676552` | #155 ✓ | offen |
-| 10.12.2026 | B2b AsyncTask ersetzt | `b8f2781` | #156 ✓ | offen |
+| 10.12.2026 | Unsichtbare Home-Taste (GestureService) + SYSTEM_ALERT_WINDOW entfernt | `3676552` | #155 ✓ | ✓ |
+| 10.12.2026 | B2b AsyncTask ersetzt | `b8f2781` | #156 ✓ | ✓ |

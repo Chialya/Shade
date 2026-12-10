@@ -59,4 +59,4 @@ Ergänzung zu `CLAUDE_PLAN.md`: technisches Wissen, das für künftige Entscheid
 | B2b AsyncTask → Executors (THREAD_POOL/MODEL/MAIN) | `b8f2781` | #156 |
 | B2c–e Handler mit Looper, typsichere Parcelables, MutableInt/Long ersetzt | `c1d6bd3` | #151 |
 
-Gerätetests bestätigt bis #151 (#142–#146, #148 verworfen).
+Gerätetests bestätigt bis #156 (#142–#146, #148 verworfen).
