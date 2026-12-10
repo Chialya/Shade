@@ -53,5 +53,6 @@ Ergänzung zu `CLAUDE_PLAN.md`: technisches Wissen, das für künftige Entscheid
 | AP20 W1 AppWidgetManagerCompatVL | `772b95e` | #138 |
 | Aufräumen A1/A2/A6 (Smali, Varianten, Person-Stub) | `efa9e36` | #139 |
 | B2 Deprecations sichtbar; C2 getColorHints, Schriftart | `6e53bb9`, `434ff73`, `e8ab8ca`, `0179db1`, `846bdb1`, `7914ff5` | #140–#147 |
+| A5 androidx-Bibliotheken | `ee648d8`, `1782832` | #149 |
 
-Gerätetests bestätigt bis #147 (#142–#146 verworfen).
+Gerätetests bestätigt bis #149 (#142–#146, #148 verworfen).

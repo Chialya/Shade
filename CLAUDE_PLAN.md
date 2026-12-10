@@ -18,7 +18,7 @@ Vollständige Modernisierung von Shade auf Android 17 (API 37) und Abschneiden a
 - Token sparen: MD-Dateien kurz und aktuell halten, Veraltetes ersetzen statt anhängen, keine Verlaufsgeschichte (die steht im Git-Log). Erledigtes nur als Zeile in `CLAUDE_WISSEN.md`. Arbeitsplatz ohne Restdateien.
 
 ## Aktueller Zustand (10.12.2026)
-- Code-HEAD `1782832`, Build #149 erfolgreich. Gerätetest bis #147 bestanden, #149 offen.
+- Code-HEAD `1782832`, Build #149 erfolgreich. Gerätetest bis #149 bestanden.
 - Toolchain: AGP 9.1.1, Gradle 9.3.1, JDK 17, compile/min/targetSdk 37, Java.
 - Erledigt (Details in `CLAUDE_WISSEN.md`): Feed, Dock-/Home-Suche, App-Vorschläge, Icon-Packs, HOME-Fix, Android-Versionszweige im Shade-Code, Widgets Stufe 1 + 2a, AP16, Kalender-Icon-Fix, PackageManager-Bereinigung, AP20 K1 + W1.
 
@@ -74,4 +74,4 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 | 10.12.2026 | Fix Schrift-Absturz (#144 Buildfehler) | `d1bc2bb`, `0179db1` | #145 ✓ | ✗ Absturz |
 | 10.12.2026 | CrashLogger (Absturzprotokoll) | `846bdb1` | #146 ✓ | Protokoll geliefert |
 | 10.12.2026 | Fix Startabsturz: androidx.core 1.13.1 | `7914ff5` | #147 ✓ | ✓ |
-| 10.12.2026 | A5 androidx-Libs (#148 Kotlin-Konflikt) | `ee648d8`, `1782832` | #149 ✓ | offen |
+| 10.12.2026 | A5 androidx-Libs (#148 Kotlin-Konflikt) | `ee648d8`, `1782832` | #149 ✓ | ✓ |
