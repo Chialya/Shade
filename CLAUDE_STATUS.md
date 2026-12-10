@@ -1,9 +1,9 @@
 # Shade – aktueller Projektstatus
 
-**Stand:** 09.12.2026  
+**Stand:** 10.12.2026  
 **Repository:** `Chialya/Shade`  
 **Arbeitsbranch:** `claude/source-modernization`  
-**Aktueller Code-HEAD:** `9a68e799af665c1f0342a02ef246a4673dee3881` (Build #129; diese Datei ist eine reine Statusaktualisierung)  
+**Aktueller Code-HEAD:** `26cffe88f664bc62f73f3dfffc41ee7252360637` (Build #132 erfolgreich; Gerätetest vom Nutzer bestätigt)  
 **Stabiler Ausgangspunkt:** `android17-stable-build60`, Commit `89388647c262fa69e6489c2882caa21555d25b12` – unverändert lassen.
 
 ## 1. Aktueller Arbeitsstand
@@ -13,6 +13,7 @@
 - **Feed-Funktion entfernt:** Commit `452f7a2`; CI Build #112 erfolgreich (DSK-Signatur, Artefakt-Upload). Entfernt: LauncherClient/Overlay (`shade/smali`, `ShadeLauncherOverlay`, `amirz/aidlbridge`, `shade/aidl`), Feed-Einstellung, `FeedProviderPrefSetter`, Feed-/Minus-One-Preferences samt Neustart-Auslöser, Overlay-Farb- und Device-Profile-Listener in `ShadeLauncherCallbacks`, `WINDOW_OVERLAY`-Query. Ersetzt den Feed-Vergleich-Fix (Build #111). Nutzer hat Build #112 installiert/getestet und den Betrieb bestätigt. Reste: übersetzte Strings `feed_provider`; Smali-Build-Pipeline (`shade/smali.gradle`, `buildSrc`) läuft jetzt ohne Eingaben; auf Geräten bleiben `pref_feed_provider`/`pref_enable_minus_one` gespeichert.
 - **Dock-Websuche/Home-Tasten-Suche entfernt:** Commit `377a3f2`; CI Build #113 erfolgreich (DSK-Signatur, Artefakt-Upload). Entfernt: `DockSearch`, `DockSearchPrefSetter`, `AllAppsQsb.HotseatQsbFragment`, `search_wrapper_view` samt Mess-/Sichtbarkeitslogik, Einstellung `pref_dock_search`, Neustart-Auslöser, `ReloadingListPreference`/`OnResumePreferenceCallback`; `HOTSEAT_WIDGET` fest `false` (Shade-`FeatureFlags`); Home-Taste öffnet nicht mehr Drawer + Suche. Vorschläge Option a: `DismissPrediction`, `ENABLE_PREDICTION_DISMISS`, `dismiss_prediction_label`, Shade-`ALL_APPS_PREDICTION_TIPS` entfernt; `CONTAINER_PREDICTION` bleibt. Erhalten: Drawer-Suche, versteckte Apps, Smartspace/QSB-Infrastruktur, Übergänge. Gerätetest bestanden (10.12.2026). Reste: übersetzte Strings `dock_search`, gespeicherter Wert `pref_dock_search`, `quickstep/`-Kopien.
 - **AP20:** Suche nach der ursprünglichen Aufgabenbeschreibung abgeschlossen, ohne Fund. AP20 ist nicht umgesetzt; keine AP20-Definition erfinden.
+- **PackageManager-Bereinigung / Build #131–#132:** Commit `c1f2f10` entfernte tote Vor-Android-8-Fallbacks und PackageInstaller-Sitzungsmethoden aus `LauncherAppsCompatVL`. Build #131 scheiterte, weil `LauncherAppsCompatVO` nach Entfernung der abstrakten Session-Methoden selbst nicht mehr alle Methoden implementierte. Korrektur: `LauncherAppsCompatVO` als `abstract` deklariert (Commit `26cffe8`). Build #132 / Run `48595825240` erfolgreich; Nutzer hat die APK auf dem Gerät getestet und keine Auffälligkeiten festgestellt. PackageManager-Bereinigung damit verifiziert.
 - **AP17-Restanalyse – abgeschlossen (rein lesend, Build #113 als Basis):**
   - Claude hat die tatsächlich für `shadeCustomUIDebug` kompilierten Quellpfade geprüft: `src`, `src_plugins`, `shade/src`, `shade/src_flags`, `src_shortcuts_overrides`, `shade/src_backport`, `shade/src_ui_overrides`, `iconloaderlib`. `quickstep/` und `go/` sind für diese Variante nicht relevant.
   - **Widgets:** App-Widgets, Smartspace und Dock-Suche sind getrennte Systeme. Smartspace nutzt einen eigenen Host (ID 1027), darf nicht durch Änderungen am allgemeinen Widget-Host beschädigt werden. Dock-Suche ist bereits in Build #113 entfernt.
@@ -66,7 +67,7 @@ Workflow: `.github/workflows/shade-ci.yml`; Task `assembleShadeCustomUIDebug`; A
 AGP-Übergangsflags `android.newDsl=false`, `android.builtInKotlin=false` und `android.enableJetifier=true` bleiben vorerst unverändert.
 
 ## 3. Technische Befunde / offene Untersuchungen
-- **PackageManager-Prüfung (ohne AP-Nummer):** Keine mit Android 17 (API 37) inkompatiblen PackageManager-Aufrufe gefunden; gültige int-Flags-APIs bleiben unverändert. `RoundIconProvider` bleibt unverändert. Toter Ausweichcode in `LauncherAppsCompatVL.java` entfernt (Commit `c1f2f10`): Vor-Android-8-Profil-Fallback sowie drei PackageInstaller-Sitzungsmethoden und ausschließlich dadurch überflüssige Imports; aktive Implementierungen in VO/VQ und abstrakte Deklarationen bleiben erhalten. Laufzeitverhalten unverändert. Build-Prüfung ausstehend.
+- **PackageManager-Prüfung (ohne AP-Nummer):** Keine mit Android 17 (API 37) inkompatiblen PackageManager-Aufrufe gefunden; gültige int-Flags-APIs bleiben unverändert. `RoundIconProvider` bleibt unverändert. Toter Ausweichcode in `LauncherAppsCompatVL.java` entfernt (Commit `c1f2f10`): Vor-Android-8-Profil-Fallback sowie drei PackageInstaller-Sitzungsmethoden und ausschließlich dadurch überflüssige Imports. `LauncherAppsCompatVO` ist als abstrakte Zwischenklasse deklariert (Commit `26cffe8`), `LauncherAppsCompatVQ` implementiert die aktiven Session-Methoden. CI Build #132 und Gerätetest erfolgreich; Laufzeitverhalten unverändert.
 - **AP15/AP15a:** Die allgemeine Javac-Deprecation-Meldung stammt aus zahlreichen veralteten Android-API-Verwendungen; eine vollständige Bereinigung ist nicht Ziel. AP15a: acht risikoarme API-Austausche (Build 106). Die drei expliziten iconloaderlib-Deprecations (`Outline.setConvexPath`, `PackageInfo.versionCode` zweimal) sind seit Build #128 (AP16) beseitigt.
 - **Manifest/HOME:** Doppelte HOME-Aktivität durch Build #110 adressiert; Nutzer hat Shade anschließend als Standard-Launcher erfolgreich gestartet.
 - **Stabilität offen (nicht als behoben markieren):** sporadischer Absturz/Hänger beim schnellen Navigieren – Ursache nicht belegt, Protokolle (`dumpsys dropbox`, `logcat -b events`) fehlen. Nicht ausdrücklich getestet; bleibt ungeklärt bis zu gezielter Reproduktion. Scrollen in der App-Box: mit Build #129 keine Ruckler beobachtet (10.12.2026).
@@ -77,7 +78,7 @@ AGP-Übergangsflags `android.newDsl=false`, `android.builtInKotlin=false` und `a
   - Auf Geräten verbleiben gespeicherte Werte (`pref_predictions`, SharedPreferences der alten Icon-Datenbank).
 
 ## 4. Weitere Gerätetests
-Keine offenen Gerätetests. Bestanden mit Build #129 (10.12.2026, Nutzerrückmeldung „Funktioniert alles tadellos“), Umfang wie folgt:
+Keine offenen Gerätetests. Die Gerätetests bis Build #129 wurden am 10.12.2026 bestanden; Build #132 wurde anschließend ebenfalls erfolgreich auf dem Gerät geprüft. Umfang der vorherigen Testserie wie folgt:
 1. AP1 – Backup-/Restore-Regeln.
 2. AP6b – Accessibility-Dienst, Doppeltipp-Sperre und Recents.
 3. AP7a – Benutzerprofile; Widget-Testanteil durch die Widget-Entfernung (#124–#127) überholt.
@@ -94,7 +95,7 @@ Keine offenen Gerätetests. Bestanden mit Build #129 (10.12.2026, Nutzerrückmel
 14. Build #126 (Widget-Stufe 2a) – Chrome „Zum Startbildschirm“ (Dialog, „Automatisch hinzufügen“ und Ziehen), Verknüpfungsliste inkl. Anlegen, Smartspace, Homescreen nach Neustart, Backup/Restore (AP1).
 15. Build #128 (AP16) – Icons und Adaptive-Icon-Umrisse/Schatten, Pfeil im Langdruck-Menü, Drawer-Schnellscroll-Daumen, Icon-Aktualisierung nach App-Update, dynamische Uhr-/Kalender-Icons.
 
-Bestätigt (10.12.2026, Build #129): Kalender-Icon – Datumswechsel funktioniert, Uhr-Icon aktualisiert sich sofort (Gerätetest Build #129 bestanden). Bestätigt: AP18 – kurzer Funktionstest ohne sichtbare Fehler. AP19/HOME-/Feed-/Dock-Funktionsstand: Build #110 als Standard-Launcher sowie Builds #112 und #113 vom Nutzer getestet und bestätigt.
+Bestätigt (10.12.2026, Build #129): Kalender-Icon – Datumswechsel funktioniert, Uhr-Icon aktualisiert sich sofort (Gerätetest Build #129 bestanden). Build #132: PackageManager-Bereinigung / LauncherAppsCompat-Zwischenklasse – CI erfolgreich und Gerätetest ohne Auffälligkeiten. Bestätigt: AP18 – kurzer Funktionstest ohne sichtbare Fehler. AP19/HOME-/Feed-/Dock-Funktionsstand: Build #110 als Standard-Launcher sowie Builds #112 und #113 vom Nutzer getestet und bestätigt.
 
 ## 5. Bereits bestätigte Meilensteine
 - Build 60: stabiler Ausgangspunkt, nicht verändern.
