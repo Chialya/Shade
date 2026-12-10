@@ -52,6 +52,7 @@ import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.content.res.Configuration;
 import android.database.sqlite.SQLiteDatabase;
+import android.graphics.Insets;
 import android.graphics.Point;
 import android.graphics.Rect;
 import android.os.Build;
@@ -65,7 +66,8 @@ import android.text.TextUtils;
 import android.text.method.TextKeyListener;
 import android.util.Log;
 import android.util.SparseArray;
-import android.view.Display;
+import android.view.WindowInsets;
+import android.view.WindowMetrics;
 import android.view.KeyEvent;
 import android.view.KeyboardShortcutGroup;
 import android.view.KeyboardShortcutInfo;
@@ -497,11 +499,15 @@ public class Launcher extends BaseDraggingActivity implements LauncherExterns,
         // Load configuration-specific DeviceProfile
         mDeviceProfile = idp.getDeviceProfile(this);
         if (isInMultiWindowMode()) {
-            // Note: Calls to getSize() can't rely on our cached DefaultDisplay since it can return
-            // the app window size
-            Display display = getWindowManager().getDefaultDisplay();
-            Point mwSize = new Point();
-            display.getSize(mwSize);
+            // Note: The multi-window size can't rely on our cached DefaultDisplay since it is
+            // the app window size, excluding the navigation bar and display cutout.
+            WindowMetrics windowMetrics = getWindowManager().getCurrentWindowMetrics();
+            Insets windowInsets = windowMetrics.getWindowInsets().getInsetsIgnoringVisibility(
+                    WindowInsets.Type.navigationBars() | WindowInsets.Type.displayCutout());
+            Rect windowBounds = windowMetrics.getBounds();
+            Point mwSize = new Point(
+                    windowBounds.width() - windowInsets.left - windowInsets.right,
+                    windowBounds.height() - windowInsets.top - windowInsets.bottom);
             mDeviceProfile = mDeviceProfile.getMultiWindowProfile(this, mwSize);
         }
 
@@ -1090,9 +1096,8 @@ public class Launcher extends BaseDraggingActivity implements LauncherExterns,
         mOverviewPanel = findViewById(R.id.overview_panel);
         mHotseat = findViewById(R.id.hotseat);
 
-        mLauncherView.setSystemUiVisibility(View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
-                | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
-                | View.SYSTEM_UI_FLAG_LAYOUT_STABLE);
+        // Draw behind the status and navigation bars (edge-to-edge).
+        getWindow().setDecorFitsSystemWindows(false);
 
         // Setup the drag layer
         mDragLayer.setup(mDragController, mWorkspace);

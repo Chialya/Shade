@@ -16,9 +16,11 @@
 
 package com.android.launcher3.util;
 
-import android.text.TextUtils;
-import android.view.View;
+import static android.view.WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
+import static android.view.WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS;
+
 import android.view.Window;
+import android.view.WindowInsetsController;
 
 
 import java.util.Arrays;
@@ -40,6 +42,9 @@ public class SystemUiController {
     public static final int FLAG_LIGHT_STATUS = 1 << 2;
     public static final int FLAG_DARK_STATUS = 1 << 3;
 
+    private static final int APPEARANCE_MASK =
+            APPEARANCE_LIGHT_NAVIGATION_BARS | APPEARANCE_LIGHT_STATUS_BARS;
+
     private final Window mWindow;
     private final int[] mStates = new int[5];
 
@@ -58,24 +63,28 @@ public class SystemUiController {
         }
         mStates[uiState] = flags;
 
-        int oldFlags = mWindow.getDecorView().getSystemUiVisibility();
+        WindowInsetsController controller = mWindow.getInsetsController();
+        if (controller == null) {
+            return;
+        }
+        int oldAppearance = controller.getSystemBarsAppearance() & APPEARANCE_MASK;
         // Apply the state flags in priority order
-        int newFlags = oldFlags;
+        int newAppearance = oldAppearance;
         for (int stateFlag : mStates) {
             if ((stateFlag & FLAG_LIGHT_NAV) != 0) {
-                newFlags |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+                newAppearance |= APPEARANCE_LIGHT_NAVIGATION_BARS;
             } else if ((stateFlag & FLAG_DARK_NAV) != 0) {
-                newFlags &= ~(View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
+                newAppearance &= ~APPEARANCE_LIGHT_NAVIGATION_BARS;
             }
 
             if ((stateFlag & FLAG_LIGHT_STATUS) != 0) {
-                newFlags |= View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
+                newAppearance |= APPEARANCE_LIGHT_STATUS_BARS;
             } else if ((stateFlag & FLAG_DARK_STATUS) != 0) {
-                newFlags &= ~(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
+                newAppearance &= ~APPEARANCE_LIGHT_STATUS_BARS;
             }
         }
-        if (newFlags != oldFlags) {
-            mWindow.getDecorView().setSystemUiVisibility(newFlags);
+        if (newAppearance != oldAppearance) {
+            controller.setSystemBarsAppearance(newAppearance, APPEARANCE_MASK);
         }
     }
 

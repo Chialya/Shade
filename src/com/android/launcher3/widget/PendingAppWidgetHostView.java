@@ -19,13 +19,15 @@ package com.android.launcher3.widget;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Color;
-import android.graphics.PorterDuff;
+import android.graphics.BlendMode;
+import android.graphics.BlendModeColorFilter;
 import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.text.Layout;
 import android.text.StaticLayout;
 import android.text.TextPaint;
+import android.util.SizeF;
 import android.util.TypedValue;
 import android.view.ContextThemeWrapper;
 import android.view.View;
@@ -42,6 +44,8 @@ import com.android.launcher3.graphics.DrawableFactory;
 import com.android.launcher3.model.PackageItemInfo;
 import com.android.launcher3.touch.ItemClickHandler;
 import com.android.launcher3.util.Themes;
+
+import java.util.List;
 
 public class PendingAppWidgetHostView extends LauncherAppWidgetHostView
         implements OnClickListener, ItemInfoUpdateReceiver {
@@ -92,8 +96,7 @@ public class PendingAppWidgetHostView extends LauncherAppWidgetHostView
     }
 
     @Override
-    public void updateAppWidgetSize(Bundle newOptions, int minWidth, int minHeight, int maxWidth,
-            int maxHeight) {
+    public void updateAppWidgetSize(Bundle newOptions, List<SizeF> sizes) {
         // No-op
     }
 
@@ -141,7 +144,7 @@ public class PendingAppWidgetHostView extends LauncherAppWidgetHostView
                 mSettingIconDrawable = null;
             } else if (isReadyForClickSetup()) {
                 mCenterDrawable = drawableFactory.newIcon(getContext(), info);
-                mSettingIconDrawable = getResources().getDrawable(R.drawable.ic_setting).mutate();
+                mSettingIconDrawable = getContext().getDrawable(R.drawable.ic_setting).mutate();
                 updateSettingColor(info.iconColor);
             } else {
                 mCenterDrawable = DrawableFactory.INSTANCE.get(getContext())
@@ -161,7 +164,8 @@ public class PendingAppWidgetHostView extends LauncherAppWidgetHostView
         Color.colorToHSV(dominantColor, hsv);
         hsv[1] = Math.min(hsv[1], MIN_SATUNATION);
         hsv[2] = 1;
-        mSettingIconDrawable.setColorFilter(Color.HSVToColor(hsv),  PorterDuff.Mode.SRC_IN);
+        mSettingIconDrawable.setColorFilter(
+                new BlendModeColorFilter(Color.HSVToColor(hsv), BlendMode.SRC_IN));
     }
 
     @Override
@@ -239,9 +243,11 @@ public class PendingAppWidgetHostView extends LauncherAppWidgetHostView
 
             if (availableWidth > 0) {
                 // Recreate the setup text.
-                mSetupTextLayout = new StaticLayout(
-                        getResources().getText(R.string.gadget_setup_text), mPaint, availableWidth,
-                        Layout.Alignment.ALIGN_CENTER, 1, 0, true);
+                CharSequence setupText = getResources().getText(R.string.gadget_setup_text);
+                mSetupTextLayout = StaticLayout.Builder
+                        .obtain(setupText, 0, setupText.length(), mPaint, availableWidth)
+                        .setAlignment(Layout.Alignment.ALIGN_CENTER)
+                        .build();
                 int textHeight = mSetupTextLayout.getHeight();
 
                 // Extra icon size due to the setting icon

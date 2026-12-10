@@ -19,6 +19,7 @@ import static com.android.launcher3.util.Executors.UI_HELPER_EXECUTOR;
 
 import android.content.Context;
 import android.graphics.Point;
+import android.graphics.Rect;
 import android.hardware.display.DisplayManager;
 import android.hardware.display.DisplayManager.DisplayListener;
 import android.os.Handler;
@@ -28,6 +29,7 @@ import android.util.DisplayMetrics;
 import android.util.Log;
 import android.view.Display;
 import android.view.WindowManager;
+import android.view.WindowManager.LayoutParams;
 
 import java.util.ArrayList;
 
@@ -45,15 +47,18 @@ public class DefaultDisplay implements DisplayListener {
     public static final int CHANGE_ROTATION = 1 << 1;
     public static final int CHANGE_FRAME_DELAY = 1 << 2;
 
-    private final Context mContext;
+    // Window context for the default display, needed for WindowMetrics.
+    private final Context mWindowContext;
     private final int mId;
     private final ArrayList<DisplayInfoChangeListener> mListeners = new ArrayList<>();
     private final Handler mChangeHandler;
     private Info mInfo;
 
     private DefaultDisplay(Context context) {
-        mContext = context;
-        mInfo = new Info(context);
+        Display display = context.getSystemService(DisplayManager.class)
+                .getDisplay(Display.DEFAULT_DISPLAY);
+        mWindowContext = context.createWindowContext(display, LayoutParams.TYPE_APPLICATION, null);
+        mInfo = new Info(mWindowContext);
         mId = mInfo.id;
         mChangeHandler = new Handler(Looper.getMainLooper(), this::onChange);
 
@@ -74,7 +79,7 @@ public class DefaultDisplay implements DisplayListener {
         }
 
         Info oldInfo = mInfo;
-        Info info = new Info(mContext);
+        Info info = new Info(mWindowContext);
 
         int change = 0;
         if (info.hasDifferentSize(oldInfo)) {
@@ -129,7 +134,7 @@ public class DefaultDisplay implements DisplayListener {
         public final DisplayMetrics metrics;
 
         private Info(Context context) {
-            Display display = context.getSystemService(WindowManager.class).getDefaultDisplay();
+            Display display = context.getDisplay();
 
             id = display.getDisplayId();
             rotation = display.getRotation();
@@ -140,11 +145,13 @@ public class DefaultDisplay implements DisplayListener {
             realSize = new Point();
             smallestSize = new Point();
             largestSize = new Point();
-            display.getRealSize(realSize);
+            Rect bounds = context.getSystemService(WindowManager.class)
+                    .getMaximumWindowMetrics().getBounds();
+            realSize.set(bounds.width(), bounds.height());
             display.getCurrentSizeRange(smallestSize, largestSize);
 
             metrics = new DisplayMetrics();
-            display.getMetrics(metrics);
+            metrics.setTo(context.getResources().getDisplayMetrics());
         }
 
         private boolean hasDifferentSize(Info info) {

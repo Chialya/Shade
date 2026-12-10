@@ -41,9 +41,8 @@ public class FastScrollThumbDrawable extends Drawable {
 
     @Override
     public void getOutline(Outline outline) {
-        if (mPath.isConvex()) {
-            outline.setPath(mPath);
-        }
+        // Since API 30 outlines support any path shape.
+        outline.setPath(mPath);
     }
 
     @Override

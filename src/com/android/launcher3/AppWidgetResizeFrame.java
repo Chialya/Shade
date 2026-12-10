@@ -13,7 +13,9 @@ import android.appwidget.AppWidgetProviderInfo;
 import android.content.Context;
 import android.graphics.Point;
 import android.graphics.Rect;
+import android.os.Bundle;
 import android.util.AttributeSet;
+import android.util.SizeF;
 import android.view.KeyEvent;
 import android.view.MotionEvent;
 import android.view.View;
@@ -25,6 +27,7 @@ import com.android.launcher3.util.FocusLogic;
 import com.android.launcher3.widget.LauncherAppWidgetHostView;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 public class AppWidgetResizeFrame extends AbstractFloatingView implements View.OnKeyListener {
@@ -351,9 +354,19 @@ public class AppWidgetResizeFrame extends AbstractFloatingView implements View.O
 
     static void updateWidgetSizeRanges(AppWidgetHostView widgetView, Launcher launcher,
             int spanX, int spanY) {
-        getWidgetSizeRanges(launcher, spanX, spanY, sTmpRect);
-        widgetView.updateAppWidgetSize(null, sTmpRect.left, sTmpRect.top,
-                sTmpRect.right, sTmpRect.bottom);
+        widgetView.updateAppWidgetSize(new Bundle(), getWidgetSizes(launcher, spanX, spanY));
+    }
+
+    /**
+     * Returns the widget sizes in dp for portrait and landscape, as expected by
+     * {@link AppWidgetHostView#updateAppWidgetSize(Bundle, List)}.
+     */
+    public static List<SizeF> getWidgetSizes(Context context, int spanX, int spanY) {
+        Rect range = getWidgetSizeRanges(context, spanX, spanY, null);
+        // getWidgetSizeRanges returns (portWidth, landHeight, landWidth, portHeight).
+        return Arrays.asList(
+                new SizeF(range.left, range.bottom),
+                new SizeF(range.right, range.top));
     }
 
     public static Rect getWidgetSizeRanges(Context context, int spanX, int spanY, Rect rect) {

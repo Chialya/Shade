@@ -59,18 +59,22 @@ public class DeferredAppWidgetHostView extends LauncherAppWidgetHostView {
         super.onMeasure(widthMeasureSpec, heightMeasureSpec);
 
         AppWidgetProviderInfo info = getAppWidgetInfo();
-        if (info == null || TextUtils.isEmpty(info.label)) {
+        CharSequence label = info == null ? null
+                : info.loadLabel(getContext().getPackageManager());
+        if (TextUtils.isEmpty(label)) {
             return;
         }
 
         // Use double padding so that there is extra space between background and text
         int availableWidth = getMeasuredWidth() - 2 * (getPaddingLeft() + getPaddingRight());
-        if (mSetupTextLayout != null && mSetupTextLayout.getText().equals(info.label)
+        if (mSetupTextLayout != null && mSetupTextLayout.getText().equals(label)
                 && mSetupTextLayout.getWidth() == availableWidth) {
             return;
         }
-        mSetupTextLayout = new StaticLayout(info.label, mPaint, availableWidth,
-                Layout.Alignment.ALIGN_CENTER, 1, 0, true);
+        mSetupTextLayout = StaticLayout.Builder
+                .obtain(label, 0, label.length(), mPaint, availableWidth)
+                .setAlignment(Layout.Alignment.ALIGN_CENTER)
+                .build();
     }
 
     @Override

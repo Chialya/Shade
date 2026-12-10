@@ -46,4 +46,7 @@
     <dimen name="hidden_apps_action_bar_height">64dp</dimen>
 
     <!-- Navigation home button replacement -->
+
+    <!-- Icon shape progress dialog -->
+    <dimen name="progress_dialog_padding">24dp</dimen>
 </resources>

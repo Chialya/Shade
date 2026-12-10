@@ -105,8 +105,11 @@ public class LauncherRootView extends InsettableFrameLayout {
 
     @Override
     public WindowInsets onApplyWindowInsets(WindowInsets insets) {
-        mTempRect.set(insets.getSystemWindowInsetLeft(), insets.getSystemWindowInsetTop(),
-                insets.getSystemWindowInsetRight(), insets.getSystemWindowInsetBottom());
+        // Same insets as the former getSystemWindowInsets() for an adjustPan window.
+        Insets systemInsets = insets.getInsets(
+                WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
+        mTempRect.set(systemInsets.left, systemInsets.top,
+                systemInsets.right, systemInsets.bottom);
         handleSystemWindowInsets(mTempRect);
         return insets.inset(mConsumedInsets.left, mConsumedInsets.top,
                 mConsumedInsets.right, mConsumedInsets.bottom);

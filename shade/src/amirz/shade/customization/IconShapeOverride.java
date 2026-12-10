@@ -17,14 +17,18 @@ package amirz.shade.customization;
 
 import android.annotation.SuppressLint;
 import android.app.AlarmManager;
+import android.app.AlertDialog;
 import android.app.PendingIntent;
-import android.app.ProgressDialog;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.SystemClock;
 import android.text.TextUtils;
 import android.util.Log;
+import android.view.Gravity;
+import android.widget.LinearLayout;
+import android.widget.ProgressBar;
+import android.widget.TextView;
 
 import androidx.core.graphics.PathParser;
 import androidx.preference.ListPreference;
@@ -109,13 +113,33 @@ public class IconShapeOverride {
         @Override
         public boolean onPreferenceChange(Preference preference, Object o) {
             // Value has changed
-            ProgressDialog.show(mContext,
-                    null /* title */,
-                    mContext.getString(R.string.icon_shape_override_progress),
-                    true /* indeterminate */,
-                    false /* cancelable */);
+            showProgressDialog();
             MODEL_EXECUTOR.execute(new OverrideApplyHandler(mContext));
             return true;
+        }
+
+        private void showProgressDialog() {
+            // ProgressDialog is deprecated: an AlertDialog with a ProgressBar replaces it.
+            int padding = mContext.getResources()
+                    .getDimensionPixelSize(R.dimen.progress_dialog_padding);
+            LinearLayout layout = new LinearLayout(mContext);
+            layout.setOrientation(LinearLayout.HORIZONTAL);
+            layout.setGravity(Gravity.CENTER_VERTICAL);
+            layout.setPadding(padding, padding, padding, padding);
+
+            ProgressBar progressBar = new ProgressBar(mContext);
+            progressBar.setIndeterminate(true);
+            layout.addView(progressBar);
+
+            TextView message = new TextView(mContext);
+            message.setText(R.string.icon_shape_override_progress);
+            message.setPaddingRelative(padding, 0, 0, 0);
+            layout.addView(message);
+
+            new AlertDialog.Builder(mContext)
+                    .setView(layout)
+                    .setCancelable(false)
+                    .show();
         }
     }
 
