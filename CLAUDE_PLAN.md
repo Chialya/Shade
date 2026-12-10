@@ -18,7 +18,7 @@ Vollständige Modernisierung von Shade auf Android 17 (API 37) und Abschneiden a
 - Token sparen: MD-Dateien kurz und aktuell halten, Veraltetes ersetzen statt anhängen, keine Verlaufsgeschichte (die steht im Git-Log). Erledigtes nur als Zeile in `CLAUDE_WISSEN.md`. Arbeitsplatz ohne Restdateien.
 
 ## Aktueller Zustand (10.12.2026)
-- Code-HEAD `58abbf9`, Build #150 erfolgreich. Gerätetest bis #149 bestanden, #150 offen.
+- Code-HEAD `c1d6bd3`, Build #151 erfolgreich. Gerätetest bis #150 bestanden, #151 offen.
 - Toolchain: AGP 9.1.1, Gradle 9.3.1, JDK 17, compile/min/targetSdk 37, Java.
 - Erledigt (Details in `CLAUDE_WISSEN.md`): Feed, Dock-/Home-Suche, App-Vorschläge, Icon-Packs, HOME-Fix, Android-Versionszweige im Shade-Code, Widgets Stufe 1 + 2a, AP16, Kalender-Icon-Fix, PackageManager-Bereinigung, AP20 K1 + W1.
 
@@ -38,9 +38,7 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 - ◐ B2 Veraltete API-Aufrufe abbauen. Seit `6e53bb9` (#140) zeigt CI jede Stelle (`-Xlint:deprecation`); Stand #140: 397 Warnungen. Gruppen:
   - B2a Framework-`Fragment`/`PreferenceFragment`/`DialogFragment` (seit API 28 veraltet) → androidx.fragment/androidx.preference: `SettingsActivity`, `DeveloperOptionsFragment`, `InfoBottomSheet`, `ShadeSettings`, `FragmentWithPreview`, `QsbContainerView`, `NotificationDotsPreference`, `FlagTogglerPrefUi` (~150). Größter Brocken, Smartspace/QSB beachten.
   - B2b `AsyncTask` (~35): `SessionCommitReceiver`, `WidgetPreviewLoader`, `WorkModeSwitch`, `AddItemActivity`, `Executors`.
-  - B2c `new Handler()` ohne Looper (18, verteilt).
-  - B2d `getParcelable*`/`readParcelable` ohne Typ (~18).
-  - B2e `android.util.MutableInt/MutableLong` (13): `BgDataModel`, `LoaderTask`; `TraceHelper` (14).
+  - ☑ B2c `new Handler()` → `Handler(Looper.getMainLooper())`; ☑ B2d Parcelables mit Klassenangabe; ☑ B2e MutableInt → Integer-Map, MutableLong → AtomicLong (`c1d6bd3`, #151).
   - B2f Einzelfälle: `getColor/getDrawable(int)`, `setSystemUiVisibility`, `getSystemWindowInset*`, `announceForAccessibility`, `Drawable.getOpacity`, `AccessibilityEvent.obtain`, `updateAppWidgetSize`, `setLayoutFrozen` u. a.
   - Bleibt bewusst: `EXTRA_SHORTCUT_*` in `InstallShortcutReceiver`/`CreateShortcut` (Legacy-Verknüpfungen, geschützt); prüfen, ob der Broadcast-Teil von `InstallShortcutReceiver` seit Android 8 tot ist.
 - ☐ B3 Berechtigungen prüfen/entfernen: READ_EXTERNAL_STORAGE, READ_DEVICE_CONFIG, SYSTEM_ALERT_WINDOW.
@@ -75,4 +73,5 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 | 10.12.2026 | CrashLogger (Absturzprotokoll) | `846bdb1` | #146 ✓ | Protokoll geliefert |
 | 10.12.2026 | Fix Startabsturz: androidx.core 1.13.1 | `7914ff5` | #147 ✓ | ✓ |
 | 10.12.2026 | A5 androidx-Libs (#148 Kotlin-Konflikt) | `ee648d8`, `1782832` | #149 ✓ | ✓ |
-| 10.12.2026 | A5 Protobuf + Nutzungsstatistik entfernt | `58abbf9` | #150 ✓ | offen |
+| 10.12.2026 | A5 Protobuf + Nutzungsstatistik entfernt | `58abbf9` | #150 ✓ | ✓ |
+| 10.12.2026 | B2c–e Handler, Parcelables, MutableInt/Long | `c1d6bd3` | #151 ✓ | offen |
