@@ -18,7 +18,7 @@ Vollständige Modernisierung von Shade auf Android 17 (API 37) und Abschneiden a
 - Token sparen: MD-Dateien kurz und aktuell halten, Veraltetes ersetzen statt anhängen, keine Verlaufsgeschichte (die steht im Git-Log). Erledigtes nur als Zeile in `CLAUDE_WISSEN.md`. Arbeitsplatz ohne Restdateien.
 
 ## Aktueller Zustand (10.12.2026)
-- Code-HEAD `efa9e36`, Build #139 erfolgreich. Gerätetest bis #139 bestanden.
+- Code-HEAD `6e53bb9`, Build #140 erfolgreich (nur Build-Ausgabe geändert). Gerätetest bis #139 bestanden.
 - Toolchain: AGP 9.1.1, Gradle 9.3.1, JDK 17, compile/min/targetSdk 37, Java.
 - Erledigt (Details in `CLAUDE_WISSEN.md`): Feed, Dock-/Home-Suche, App-Vorschläge, Icon-Packs, HOME-Fix, Android-Versionszweige im Shade-Code, Widgets Stufe 1 + 2a, AP16, Kalender-Icon-Fix, PackageManager-Bereinigung, AP20 K1 + W1.
 
@@ -35,7 +35,14 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 
 ### B. Code-Altlasten
 - ☐ B1 Tote Versionsabfragen in `iconloaderlib` (BaseIconFactory, IconNormalizer, NoLocaleSQLiteHelper, BitmapRenderer, BaseIconCache) – alt K2, Icon-Gerätetest.
-- ☐ B2 Deprecation-Warnungen im App-Modul sichtbar machen (`-Xlint:deprecation`), dann gezielt abarbeiten: AsyncTask (5 Dateien), `new Handler()` ohne Looper (19×), alte Inset-/Display-APIs, `getParcelableExtra` ohne Typ.
+- ◐ B2 Veraltete API-Aufrufe abbauen. Seit `6e53bb9` (#140) zeigt CI jede Stelle (`-Xlint:deprecation`); Stand #140: 397 Warnungen. Gruppen:
+  - B2a Framework-`Fragment`/`PreferenceFragment`/`DialogFragment` (seit API 28 veraltet) → androidx.fragment/androidx.preference: `SettingsActivity`, `DeveloperOptionsFragment`, `InfoBottomSheet`, `ShadeSettings`, `FragmentWithPreview`, `QsbContainerView`, `NotificationDotsPreference`, `FlagTogglerPrefUi` (~150). Größter Brocken, Smartspace/QSB beachten.
+  - B2b `AsyncTask` (~35): `SessionCommitReceiver`, `WidgetPreviewLoader`, `WorkModeSwitch`, `AddItemActivity`, `Executors`.
+  - B2c `new Handler()` ohne Looper (18, verteilt).
+  - B2d `getParcelable*`/`readParcelable` ohne Typ (~18).
+  - B2e `android.util.MutableInt/MutableLong` (13): `BgDataModel`, `LoaderTask`; `TraceHelper` (14).
+  - B2f Einzelfälle: `getColor/getDrawable(int)`, `setSystemUiVisibility`, `getSystemWindowInset*`, `announceForAccessibility`, `Drawable.getOpacity`, `AccessibilityEvent.obtain`, `updateAppWidgetSize`, `setLayoutFrozen` u. a.
+  - Bleibt bewusst: `EXTRA_SHORTCUT_*` in `InstallShortcutReceiver`/`CreateShortcut` (Legacy-Verknüpfungen, geschützt); prüfen, ob der Broadcast-Teil von `InstallShortcutReceiver` seit Android 8 tot ist.
 - ☐ B3 Berechtigungen prüfen/entfernen: READ_EXTERNAL_STORAGE, READ_DEVICE_CONFIG, SYSTEM_ALERT_WINDOW.
 
 ### C. Risiken unter Android 17
@@ -47,7 +54,7 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 - ☑ D1 ChatGPT-Dateien bereinigt: `CLAUDE_BESTANDSAUFNAHME.md`, `CLAUDE_MODERNISIERUNG.md`, `CLAUDE_STATUS.md` entfernt, Brauchbares in `CLAUDE_WISSEN.md`/`CLAUDE_PLAN.md` übernommen, `CLAUDE.md` neu.
 
 ## Reihenfolge (Vorschlag)
-1. B2 sichtbar machen → 2. C1, C2 → 3. A3, A4, A5 → 4. B1, B3. C3 sobald Absturzprotokolle vorliegen.
+1. C1, C2 → 2. B2b–B2f → 3. A3, A4, A5 → 4. B1, B3 → 5. B2a. C3 sobald Absturzprotokolle vorliegen.
 
 ## Fortschritt
 | Datum | Punkt | Commit | Build | Gerätetest |
@@ -55,3 +62,4 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 | 10.12.2026 | Plan angelegt | `ad2fb4c` | – | – |
 | 10.12.2026 | D1 Doku bereinigt | `1ed567b` | – | – |
 | 10.12.2026 | A1, A2, A6 Aufräumen (559 Dateien) | `efa9e36` | #139 ✓ | ✓ |
+| 10.12.2026 | B2 Deprecations sichtbar | `6e53bb9` | #140 ✓ | nicht nötig |
