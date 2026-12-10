@@ -68,6 +68,7 @@ AGP-Übergangsflags `android.newDsl=false`, `android.builtInKotlin=false` und `a
 ## 3. Technische Befunde / offene Untersuchungen
 - **AP15/AP15a:** Die allgemeine Javac-Deprecation-Meldung stammt aus zahlreichen veralteten Android-API-Verwendungen; eine vollständige Bereinigung ist nicht Ziel. AP15a: acht risikoarme API-Austausche (Build 106). Die drei expliziten iconloaderlib-Deprecations (`Outline.setConvexPath`, `PackageInfo.versionCode` zweimal) sind seit Build #128 (AP16) beseitigt.
 - **Manifest/HOME:** Doppelte HOME-Aktivität durch Build #110 adressiert; Nutzer hat Shade anschließend als Standard-Launcher erfolgreich gestartet.
+- **Stabilität offen (nicht als behoben markieren):** (1) kurzer Hänger beim ersten schnellen Scrollen in der App-Box nach einem Neustart – mit Build #129 kein Ruckeln beobachtet, aber nicht gezielt reproduziert; (2) sporadischer Absturz/Hänger beim schnellen Navigieren – Ursache nicht belegt, Protokolle (`dumpsys dropbox`, `logcat -b events`) fehlen. Beide bleiben bis zu gezielter Reproduktion offen.
 - **AGP-Flags offen:** Übergangsflags separat bewerten; nicht im Rahmen anderer Arbeitspakete ändern.
 - **Bekannte Reste nach AP18/AP19 (unbenutzt, bewusst nicht entfernt):**
   - Übersetzungsstrings: `needs_usage_access`, `msg_missing_usage_access` (`res_translations_manual`), `all_apps_prediction_tip`, `all_apps_label` (`res_translations`), `app_info_icon_pack`, `app_info_icon_pack_none` (`shade/res_translations`).
@@ -91,9 +92,8 @@ Noch offen:
 13. Build #125 (Widget-UI-Reste) – App-Langdruck → „Verknüpfungen“ öffnet Blatt „<App>-Verknüpfungen“; Homescreen-Menü „Verknüpfungen“; Systemsprache testweise wechseln (z. B. Englisch: „Shortcuts“).
 14. Build #126 (Widget-Stufe 2a) – Chrome „Zum Startbildschirm“ (Dialog, „Automatisch hinzufügen“ und Ziehen), Verknüpfungsliste inkl. Anlegen, Smartspace, Homescreen nach Neustart, Backup/Restore (AP1).
 15. Build #128 (AP16) – Icons und Adaptive-Icon-Umrisse/Schatten, Pfeil im Langdruck-Menü, Drawer-Schnellscroll-Daumen, Icon-Aktualisierung nach App-Update, dynamische Uhr-/Kalender-Icons.
-16. Build #129 (Kalender-Icon) – nach Installation sofort aktueller Tag; Datum manuell auf Folgetag stellen und Shade neu starten → Icon zeigt neuen Tag; Mitternacht bei laufendem Shade; Uhr weiter minutengenau.
 
-Bestätigt: AP18 – kurzer Funktionstest ohne sichtbare Fehler. AP19/HOME-/Feed-/Dock-Funktionsstand: Build #110 als Standard-Launcher sowie Builds #112 und #113 vom Nutzer getestet und bestätigt.
+Bestätigt (10.12.2026, Build #129): Kalender-Icon – Datumswechsel funktioniert, Uhr-Icon aktualisiert sich sofort (Gerätetest Build #129 bestanden). Bestätigt: AP18 – kurzer Funktionstest ohne sichtbare Fehler. AP19/HOME-/Feed-/Dock-Funktionsstand: Build #110 als Standard-Launcher sowie Builds #112 und #113 vom Nutzer getestet und bestätigt.
 
 ## 5. Bereits bestätigte Meilensteine
 - Build 60: stabiler Ausgangspunkt, nicht verändern.
