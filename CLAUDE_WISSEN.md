@@ -13,8 +13,8 @@ Ergänzung zu `CLAUDE_PLAN.md`: technisches Wissen, das für künftige Entscheid
 
 ## Architektur-Wissen
 - **HOME-Fix (#110):** Das Build-Type-Manifest brachte `com.android.launcher3.Launcher` als zweite HOME-Aktivität ein → Absturz als Standard-Launcher. Lösung: `shade/AndroidManifest-variant.xml` für `shadeCustomUIDebug/Release` (in `shade/shade.gradle`). Nicht entfernen.
-- **Widget-Hosts:** 1024 = Homescreen-Widgets (Widget-Modell noch vorhanden, Widgets werden beim Laden verworfen, IDs über `removeGhostWidgets` freigegeben); 1026 = AOSP-Suchwidget (in Shade nicht genutzt); 1027 = Smartspace (eigener `QsbWidgetHost`, Bindung über `BIND_APPWIDGET`). Änderungen an 1024 dürfen 1027 nie berühren.
-- **Muss bleiben:** `QsbContainerView`, `QsbWidgetHostView`, `NavigableAppWidgetHostView`, `AppWidgetResizeFrame.getWidgetSizeRanges` (Smartspace), `WidgetsBottomSheet`/`BaseWidgetSheet` (App-Info-Sheet), Pin-Shortcut-Pfad (`AddItemActivity`, `WidgetCell`, `WidgetPreviewLoader`, `PendingAddShortcutInfo`), `OptionsPopupView`, `WidgetsFullSheet` (Verknüpfungsliste, hängt an Host 1024).
+- **Widget-Hosts:** 1024 = Homescreen-Widgets (seit `7b7e545` wieder aktiv; Custom-/Plugin-Widgets und Widget-Restore aus Backups bleiben entfernt); 1026 = AOSP-Suchwidget (in Shade nicht genutzt); 1027 = Smartspace (eigener `QsbWidgetHost`, Bindung über `BIND_APPWIDGET`). Änderungen an 1024 dürfen 1027 nie berühren.
+- **Muss bleiben:** `QsbContainerView`, `QsbWidgetHostView`, `NavigableAppWidgetHostView`, `AppWidgetResizeFrame.getWidgetSizeRanges` (Smartspace), `WidgetsBottomSheet`/`BaseWidgetSheet` (App-Info-Sheet), Pin-Shortcut-Pfad (`AddItemActivity`, `WidgetCell`, `WidgetPreviewLoader`, `PendingAddShortcutInfo`), `OptionsPopupView`, `WidgetsFullSheet` (Widget- und Verknüpfungsliste).
 - `GO_DISABLE_WIDGETS` ist kein geeigneter Schalter (blendet auch Deep Shortcuts aus).
 - Legacy-Shortcuts (`CREATE_SHORTCUT`) sind nur über die Verknüpfungsliste erreichbar.
 - Kompatibilitäts-Basisklassen (`LauncherAppsCompatVL/VO`, `UserManagerCompatVNMr1`, `AppWidgetManagerCompatVL`) sind abstrakte Zwischenklassen; Zusammenlegen wäre Refactoring.
@@ -47,6 +47,7 @@ Ergänzung zu `CLAUDE_PLAN.md`: technisches Wissen, das für künftige Entscheid
 | MetadataExtractor | `66abed6` | #123 |
 | Widgets Stufe 1 + UI-Reste | `4014a1d`, `884db38` | #124–#125 |
 | Widgets Stufe 2a | `2f62942`, `479483f` | #126–#127 |
+| Widgets wieder aktiviert (Nutzerwunsch; nur die Dock-Suchleiste sollte weg) | `7b7e545` | #158 |
 | AP16 iconloaderlib-Deprecations | `a4e3255` | #128 |
 | Kalender-Icon-Fix | `9a68e79` | #129 |
 | PackageManager-Bereinigung | `c1f2f10`, `26cffe8` | #132 |

@@ -13,14 +13,14 @@ Vollständige Modernisierung von Shade auf Android 17 (API 37) und Abschneiden a
 - Jede Änderung wird committet und gepusht, nichts bleibt nur lokal liegen.
 - Änderungen nur nach Freigabe durch den Nutzer; nach jedem Schritt diese Datei aktualisieren.
 - Geschützt: Smartspace (Widget-Host 1027, QsbContainerView, BIND_APPWIDGET), Drawer-Suche inkl. versteckter Apps, angeheftete Shortcuts, Verknüpfungsliste, dynamische Uhr-/Kalender-Icons, Gesten/Animationen, Variantenmanifest-Fix.
-- Nicht geplant: Kotlin-Umstellung, Widget-Stufe 2b (Host 1024/Widget-Modell entfernen).
+- Nicht geplant: Kotlin-Umstellung. App-Widgets bleiben (Nutzerentscheid 11.12.2026).
 - Kommunikation: Deutsch, knapp, Alltagssprache, beim Thema bleiben. Kleine Änderungen sammeln statt jedes Mal bauen.
 - Token sparen: MD-Dateien kurz und aktuell halten, Veraltetes ersetzen statt anhängen, keine Verlaufsgeschichte (die steht im Git-Log). Erledigtes nur als Zeile in `CLAUDE_WISSEN.md`. Arbeitsplatz ohne Restdateien.
 
 ## Aktueller Zustand (10.12.2026)
-- Code-HEAD `c5eb1e4`, Build #157 erfolgreich. Gerätetest bis #157 bestanden.
+- Code-HEAD `7b7e545`, Build #158 erfolgreich. Gerätetest bis #157 bestanden, #158 offen.
 - Toolchain: AGP 9.1.1, Gradle 9.3.1, JDK 17, compile/min/targetSdk 37, Java.
-- Erledigt (Details in `CLAUDE_WISSEN.md`): Feed, Dock-/Home-Suche, App-Vorschläge, Icon-Packs, HOME-Fix, Android-Versionszweige im Shade-Code, Widgets Stufe 1 + 2a, AP16, Kalender-Icon-Fix, PackageManager-Bereinigung, AP20 K1 + W1.
+- Erledigt (Details in `CLAUDE_WISSEN.md`): Feed, Dock-/Home-Suche, App-Vorschläge, Icon-Packs, HOME-Fix, Android-Versionszweige im Shade-Code, Widgets Stufe 1 + 2a (in #158 zurückgenommen, App-Widgets wieder da), AP16, Kalender-Icon-Fix, PackageManager-Bereinigung, AP20 K1 + W1.
 
 ## Offene Punkte
 Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
@@ -39,7 +39,7 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
   - B2a Framework-`Fragment`/`PreferenceFragment`/`DialogFragment` (seit API 28 veraltet) → androidx.fragment/androidx.preference: `SettingsActivity`, `DeveloperOptionsFragment`, `InfoBottomSheet`, `ShadeSettings`, `FragmentWithPreview`, `QsbContainerView`, `NotificationDotsPreference`, `FlagTogglerPrefUi` (~150). Größter Brocken, Smartspace/QSB beachten.
   - ☑ B2b `AsyncTask` → Launcher-Executors (`b8f2781`, #156).
   - ☑ B2c `new Handler()` → `Handler(Looper.getMainLooper())`; ☑ B2d Parcelables mit Klassenangabe; ☑ B2e MutableInt → Integer-Map, MutableLong → AtomicLong (`c1d6bd3`, #151).
-  - ◐ B2f Einzelfälle: ☑ sichere 1:1-Fälle (`c5eb1e4`, #157). Offen, mit Bedacht: Fenster/Statusleiste (`setSystemUiVisibility`/`SystemUiController` → WindowInsetsController, `getSystemWindowInset*` in `LauncherRootView`/`SettingsActivity`), `announceForAccessibility` (7×), `DefaultDisplay`/`getDefaultDisplay` → WindowMetrics, `ProgressDialog` (`IconShapeOverride`), `HAPTIC_FEEDBACK_ENABLED`, `ACTION_WALLPAPER_CHANGED`, Accessibility-Compat-Reste, `onBackPressed` (→ C1). `Drawable.getOpacity` muss überschrieben bleiben. Widget-Reste (`updateAppWidgetSize`, `StaticLayout`, `AppWidgetProviderInfo.label`) bleiben unangetastet: toter Homescreen-Widget-Code, gehört zu Stufe 2b (nicht geplant).
+  - ◐ B2f Einzelfälle: ☑ sichere 1:1-Fälle (`c5eb1e4`, #157). Offen, mit Bedacht: Fenster/Statusleiste (`setSystemUiVisibility`/`SystemUiController` → WindowInsetsController, `getSystemWindowInset*` in `LauncherRootView`/`SettingsActivity`), `announceForAccessibility` (7×), `DefaultDisplay`/`getDefaultDisplay` → WindowMetrics, `ProgressDialog` (`IconShapeOverride`), `HAPTIC_FEEDBACK_ENABLED`, `ACTION_WALLPAPER_CHANGED`, Accessibility-Compat-Reste, `onBackPressed` (→ C1). `Drawable.getOpacity` muss überschrieben bleiben. Widget-Reste (`updateAppWidgetSize`, `StaticLayout`, `AppWidgetProviderInfo.label`) sind seit #158 wieder aktiver Code: nach dem Widget-Test mitprüfen.
   - Bleibt bewusst: `EXTRA_SHORTCUT_*` in `InstallShortcutReceiver`/`CreateShortcut` (Legacy-Verknüpfungen, geschützt); prüfen, ob der Broadcast-Teil von `InstallShortcutReceiver` seit Android 8 tot ist.
 - ◐ B3 Berechtigungen prüfen/entfernen: ☑ SYSTEM_ALERT_WINDOW (`3676552`); offen READ_EXTERNAL_STORAGE, READ_DEVICE_CONFIG.
 
@@ -82,3 +82,4 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 | 10.12.2026 | Unsichtbare Home-Taste (GestureService) + SYSTEM_ALERT_WINDOW entfernt | `3676552` | #155 ✓ | ✓ |
 | 10.12.2026 | B2b AsyncTask ersetzt | `b8f2781` | #156 ✓ | ✓ |
 | 11.12.2026 | B2f sichere Einzelfälle | `c5eb1e4` | #157 ✓ | ✓ |
+| 11.12.2026 | App-Widgets wieder aktiviert | `7b7e545` | #158 ✓ | offen |
