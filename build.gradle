@@ -108,6 +108,7 @@ dependencies {
     implementation "androidx.dynamicanimation:dynamicanimation:${DYNAMIC_ANIMATION_VERSION}"
     implementation "androidx.recyclerview:recyclerview:${ANDROID_X_VERSION}"
     implementation "androidx.preference:preference:${ANDROID_X_VERSION}"
+    implementation "androidx.core:core:${ANDROIDX_CORE_VERSION}"
     implementation project(':IconLoader')
     implementation fileTree(dir: "${FRAMEWORK_PREBUILTS_DIR}/libs", include: 'launcher_protos.jar')
 }
