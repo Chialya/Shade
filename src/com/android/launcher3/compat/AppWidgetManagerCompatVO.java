@@ -18,12 +18,14 @@ package com.android.launcher3.compat;
 
 import android.appwidget.AppWidgetProviderInfo;
 import android.content.Context;
+import android.os.UserHandle;
+import android.os.UserManager;
 
 import androidx.annotation.Nullable;
 
 import com.android.launcher3.util.PackageUserKey;
 
-import java.util.Collections;
+import java.util.ArrayList;
 import java.util.List;
 
 class AppWidgetManagerCompatVO extends AppWidgetManagerCompatVL {
@@ -34,7 +36,14 @@ class AppWidgetManagerCompatVO extends AppWidgetManagerCompatVL {
 
     @Override
     public List<AppWidgetProviderInfo> getAllProviders(@Nullable PackageUserKey packageUser) {
-        // Home screen widgets are not supported; the picker only lists shortcuts.
-        return Collections.emptyList();
+        if (packageUser != null) {
+            return mAppWidgetManager.getInstalledProvidersForPackage(packageUser.mPackageName,
+                    packageUser.mUser);
+        }
+        List<AppWidgetProviderInfo> providers = new ArrayList<>();
+        for (UserHandle user : mContext.getSystemService(UserManager.class).getUserProfiles()) {
+            providers.addAll(mAppWidgetManager.getInstalledProvidersForProfile(user));
+        }
+        return providers;
     }
 }

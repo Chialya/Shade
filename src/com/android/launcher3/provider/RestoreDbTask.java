@@ -230,7 +230,7 @@ public class RestoreDbTask {
     }
 
     private void restoreAppWidgetIdsIfExists(Context context) {
-        // Home screen widgets are not supported; drop any stored widget id mapping.
+        // Restoring widgets from a backup is not supported; drop any stored widget id mapping.
         SharedPreferences prefs = Utilities.getPrefs(context);
         prefs.edit().remove(APPWIDGET_OLD_IDS)
                 .remove(APPWIDGET_IDS).apply();

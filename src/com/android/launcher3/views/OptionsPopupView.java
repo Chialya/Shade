@@ -146,7 +146,7 @@ public class OptionsPopupView extends ArrowPopup
         options.add(new OptionItem(resString, resDrawable,
                 OptionsPopupView::startWallpaperPicker));
         if (!FeatureFlags.GO_DISABLE_WIDGETS) {
-            options.add(new OptionItem(R.string.shortcuts_button_text, R.drawable.ic_widget,
+            options.add(new OptionItem(R.string.widget_button_text, R.drawable.ic_widget,
                     OptionsPopupView::onWidgetsClicked));
         }
         options.add(new OptionItem(R.string.settings_button_text, R.drawable.ic_setting,

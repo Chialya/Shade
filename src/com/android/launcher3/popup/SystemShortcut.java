@@ -123,7 +123,7 @@ public abstract class SystemShortcut<T extends BaseDraggingActivity>
     public static class Widgets extends SystemShortcut<Launcher> {
 
         public Widgets() {
-            super(R.drawable.ic_widget, R.string.shortcuts_button_text);
+            super(R.drawable.ic_widget, R.string.widget_button_text);
         }
 
         @Override
