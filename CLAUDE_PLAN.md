@@ -56,6 +56,7 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 - F2 Neues Raster 5×6 (5 Spalten × 6 Zeilen) als zusätzliche `grid-option` in `shade/res/xml/device_profiles.xml` (vorhanden: 6×6, 5×5, 4×5, 4×4, 3×3) inkl. Eintrag in der Raster-Einstellung; 3×3 entfernen. Ziel-Auswahl: 4×4, 4×5, 5×5, 5×6, 6×6. Gewünscht 10.12.2026.
 - F3 Smartspace überarbeiten (offen gehalten): Tippen aufs Datum soll nicht mehr Google Kalender/fremde Apps im Chooser anbieten (`SmartspaceQsbWidget.openCalendar`). Lösung später festlegen, z. B. Tippen abschalten oder feste App. Eigenes Untermenü nur, wenn sinnvoll.
 - F4 Wetter im Smartspace aus Quick Weather (`com.ominous.quickweather`, v2.8.7) statt nur Google. Machbarkeit prüfen: Quick Weather hat vermutlich keine Daten-API; möglicher Weg: dessen App-Widget im Smartspace-Bereich hosten (Smartspace-Host 1027 bindet heute fest das Google-Widget). Gewünscht 10.12.2026.
+- F5 Musikanzeige im Smartspace (`amirz/unread/media/MediaListener`) zeigt nur Apps, deren Benachrichtigung eine Media-Session trägt (`hasNotification`). NewPipe geht (#151), MX Player nicht. Prüfen: Bedingung lockern (aktive Session reicht). Gemeldet 10.12.2026.
 
 ## Reihenfolge (Vorschlag)
 1. ☑ A5 → 2. C2-Rest → 3. B2b–B2f → 4. A3, A4 → 5. B1, B3 → 6. B2a + C1. C3 sobald Absturzprotokolle vorliegen.
