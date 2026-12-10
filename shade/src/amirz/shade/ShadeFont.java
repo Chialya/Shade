@@ -40,9 +40,11 @@ public class ShadeFont {
             Map<String, Typeface> newMap = new HashMap<>(sDeviceMap);
 
             AssetManager assets = context.getAssets();
-            Typeface regular = Typeface.createFromAsset(assets, font + "_regular.ttf");
-            Typeface medium = Typeface.createFromAsset(assets, font + "_medium.ttf");
-            Typeface bold = Typeface.createFromAsset(assets, font + "_bold.ttf");
+            // TEST (wird zurückgenommen): sichtbar andere Schrift, um zu prüfen,
+            // ob der sSystemFontMap-Austausch unter Android 17 noch wirkt.
+            Typeface regular = Typeface.SERIF;
+            Typeface medium = Typeface.create(Typeface.SERIF, Typeface.BOLD);
+            Typeface bold = Typeface.create(Typeface.SERIF, Typeface.BOLD);
 
             newMap.put("sans-serif", regular);
             newMap.put("sans-serif-medium", medium);
