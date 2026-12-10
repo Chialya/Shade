@@ -1,0 +1,54 @@
+# Shade – Modernisierungsplan (Projektleitung: Claude)
+
+**Zweck:** Gedächtnis für neue Chats. Plan, Fortschritt und aktueller Zustand an einem Ort.
+**Seit 10.12.2026** leitet Claude das Projekt (vorher ChatGPT). Regeln von ChatGPT in anderen MD-Dateien sind nicht mehr bindend; maßgeblich sind der Nutzer und diese Datei.
+
+## Ziel
+Vollständige Modernisierung von Shade auf Android 17 (API 37) und Abschneiden alter Altlasten. Das Repo bleibt jederzeit baubar, Launcher-Funktionen bleiben erhalten.
+
+## Feste Rahmenbedingungen
+- Repo `Chialya/Shade`, Arbeitsbranch nur `claude/source-modernization`. `main`, `q`, `android17-compat`, `android17-stable-build60` nicht anfassen. Draft PR #4 nicht mergen.
+- Builds nur über GitHub Actions (`assembleShadeCustomUIDebug`, Artefakt `Shade-android17-compat-debug`). Ein Push = ein Build; Doku-Commits mit `[skip ci]`.
+- Vor jeder Arbeit `git fetch` und auf origin fast-forwarden.
+- Jede Änderung wird committet und gepusht, nichts bleibt nur lokal liegen.
+- Änderungen nur nach Freigabe durch den Nutzer; nach jedem Schritt diese Datei aktualisieren.
+- Geschützt: Smartspace (Widget-Host 1027, QsbContainerView, BIND_APPWIDGET), Drawer-Suche inkl. versteckter Apps, angeheftete Shortcuts, Verknüpfungsliste, dynamische Uhr-/Kalender-Icons, Gesten/Animationen, Variantenmanifest-Fix.
+- Nicht geplant: Kotlin-Umstellung, Widget-Stufe 2b (Host 1024/Widget-Modell entfernen).
+- Kommunikation: Deutsch, knapp, Alltagssprache.
+
+## Aktueller Zustand (10.12.2026)
+- Code-HEAD `772b95e`, Build #138 erfolgreich. Gerätetest #137/#138 offen.
+- Toolchain: AGP 9.1.1, Gradle 9.3.1, JDK 17, compile/min/targetSdk 37, Java.
+- Erledigt (Details in `CLAUDE_STATUS.md`): Feed, Dock-/Home-Suche, App-Vorschläge, Icon-Packs, HOME-Fix, Android-Versionszweige im Shade-Code, Widgets Stufe 1 + 2a, AP16, Kalender-Icon-Fix, PackageManager-Bereinigung, AP20 K1 + W1.
+
+## Offene Punkte
+Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
+
+### A. Build-Altlasten (wenig Risiko)
+- ☐ A1 Leere Smali-/dex2jar-Strecke entfernen (`shade/smali.gradle`, `buildSrc/`, AIDL-Konfiguration) – alt K3.
+- ☐ A2 Nie gebaute Varianten/Ordner entfernen: Flavors aosp/l3go/withQuickstep*, `quickstep/`, `go/`, `SecondaryDisplayLauncher/`, `tests/`, `robolectric_tests/`, `src_ui_overrides/`, `src_flags/`, Android.mk/.bp, zugehörige Prebuilts (`sysui_shared.jar`).
+- ☐ A3 AGP-Übergangsflags: zuerst `enableJetifier`, dann `builtInKotlin`, zuletzt `newDsl` (braucht Umbau von `applicationVariants`/`variantFilter`).
+- ☐ A4 Java-Sprachstufe 1.8 → 17.
+- ☐ A5 Bibliotheken aktualisieren (androidx 1.1.0 von 2019); Protobuf „nano“ + protoc alpha ablösen.
+- ☐ A6 Stub-Klasse `shade/src_backport/android/app/Person.java` entfernen.
+
+### B. Code-Altlasten
+- ☐ B1 Tote Versionsabfragen in `iconloaderlib` (BaseIconFactory, IconNormalizer, NoLocaleSQLiteHelper, BitmapRenderer, BaseIconCache) – alt K2, Icon-Gerätetest.
+- ☐ B2 Deprecation-Warnungen im App-Modul sichtbar machen (`-Xlint:deprecation`), dann gezielt abarbeiten: AsyncTask (5 Dateien), `new Handler()` ohne Looper (19×), alte Inset-/Display-APIs, `getParcelableExtra` ohne Typ.
+- ☐ B3 Berechtigungen prüfen/entfernen: READ_EXTERNAL_STORAGE, READ_DEVICE_CONFIG, SYSTEM_ALERT_WINDOW.
+
+### C. Risiken unter Android 17
+- ☐ C1 Zurück-Navigation: Opt-out `enableOnBackInvokedCallback="false"` ablösen, auf OnBackInvokedCallback umstellen.
+- ☐ C2 Reflection auf versteckte APIs: `ShadeFont` (Typeface.sSystemFontMap), `WallpaperManagerCompatVOMR1` (getColorHints, inzwischen öffentlich), `StatusBarTouchController` (expandNotificationsPanel), `Utilities` (SystemProperties). Funktion prüfen, offizielle APIs nutzen.
+- ☐ C3 Sporadischer Absturz beim schnellen Navigieren – Diagnose: `adb shell dumpsys activity exit-info amirz.shade`, `adb logcat -b crash`, `adb shell dumpsys dropbox`.
+
+### D. Doku
+- ☐ D1 `CLAUDE_BESTANDSAUFNAHME.md` (veraltet, 08.12.) entfernen; `CLAUDE.md`/`CLAUDE_MODERNISIERUNG.md` kurz neu fassen.
+
+## Reihenfolge (Vorschlag)
+1. A1 + A2 + A6 (ein Build) → 2. B2 sichtbar machen → 3. C1, C2 → 4. A3, A4, A5 → 5. B1, B3 → 6. D1. C3 sobald Absturzprotokolle vorliegen.
+
+## Fortschritt
+| Datum | Punkt | Commit | Build | Gerätetest |
+|---|---|---|---|---|
+| 10.12.2026 | Plan angelegt | – | – | – |

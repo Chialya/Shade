@@ -11,6 +11,7 @@ Arbeite ausschließlich nach dem konkreten Nutzerauftrag und den Regeln in `CLAU
 Keine vollständigen Repository-, Quelltext- oder Dokumentationsscans. Keine historischen Berichte suchen oder neu erstellen.
 
 ## Dokumente
+- `CLAUDE_PLAN.md`: Gesamtplan, offene Punkte und Fortschritt (seit 10.12.2026 maßgeblich, Claude leitet das Projekt); zu Beginn lesen.
 - `CLAUDE_MODERNISIERUNG.md`: verbindliche Arbeits- und Sicherheitsregeln; einmal zu Beginn lesen.
 - `CLAUDE_STATUS.md`: kompakter, aktueller Projektstand; nur relevante Abschnitte lesen.
 
