@@ -28,7 +28,6 @@ import android.os.UserHandle;
 import android.util.LongSparseArray;
 import android.util.SparseLongArray;
 
-import androidx.annotation.NonNull;
 
 import com.android.launcher3.LauncherAppWidgetInfo;
 import com.android.launcher3.LauncherProvider.DatabaseHelper;
@@ -37,7 +36,6 @@ import com.android.launcher3.WorkspaceItemInfo;
 import com.android.launcher3.Utilities;
 import com.android.launcher3.logging.FileLog;
 import com.android.launcher3.provider.LauncherDbUtils.SQLiteTransaction;
-import com.android.launcher3.util.IntArray;
 import com.android.launcher3.util.LogConfig;
 
 import java.io.InvalidObjectException;
@@ -236,14 +234,6 @@ public class RestoreDbTask {
         SharedPreferences prefs = Utilities.getPrefs(context);
         prefs.edit().remove(APPWIDGET_OLD_IDS)
                 .remove(APPWIDGET_IDS).apply();
-    }
-
-    public static void setRestoredAppWidgetIds(Context context, @NonNull int[] oldIds,
-            @NonNull int[] newIds) {
-        Utilities.getPrefs(context).edit()
-                .putString(APPWIDGET_OLD_IDS, IntArray.wrap(oldIds).toConcatString())
-                .putString(APPWIDGET_IDS, IntArray.wrap(newIds).toConcatString())
-                .commit();
     }
 
 }
