@@ -69,8 +69,8 @@ public class SessionCommitReceiver extends BroadcastReceiver {
             return;
         }
 
-        SessionInfo info = intent.getParcelableExtra(PackageInstaller.EXTRA_SESSION);
-        UserHandle user = intent.getParcelableExtra(Intent.EXTRA_USER);
+        SessionInfo info = intent.getParcelableExtra(PackageInstaller.EXTRA_SESSION, SessionInfo.class);
+        UserHandle user = intent.getParcelableExtra(Intent.EXTRA_USER, UserHandle.class);
         if (!PackageInstaller.ACTION_SESSION_COMMITTED.equals(intent.getAction())
                 || info == null || user == null) {
             // Invalid intent.

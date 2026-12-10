@@ -26,6 +26,7 @@ import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Handler;
+import android.os.Looper;
 import android.util.SparseArray;
 import android.widget.Toast;
 
@@ -287,7 +288,7 @@ public class LauncherAppWidgetHost extends AppWidgetHost {
     }
 
     private void sendActionCancelled(final BaseActivity activity, final int requestCode) {
-        new Handler().post(() -> activity.onActivityResult(requestCode, RESULT_CANCELED, null));
+        new Handler(Looper.getMainLooper()).post(() -> activity.onActivityResult(requestCode, RESULT_CANCELED, null));
     }
 
     /**

@@ -1,10 +1,11 @@
 package amirz.unread.media;
 
 import android.os.Handler;
+import android.os.Looper;
 import android.view.View;
 
 class MultiClickListener implements Runnable {
-    private final Handler mHandler = new Handler();
+    private final Handler mHandler = new Handler(Looper.getMainLooper());
     private final int mDelay;
     private OnClickListener[] mListeners = new OnClickListener[0];
     private OnClickListener[] mNewListeners = mListeners;

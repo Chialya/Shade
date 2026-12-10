@@ -20,7 +20,7 @@ import android.content.pm.ShortcutInfo;
 import android.os.UserHandle;
 import android.text.TextUtils;
 import android.util.Log;
-import android.util.MutableInt;
+
 
 import com.android.launcher3.AppInfo;
 import com.android.launcher3.FolderInfo;
@@ -85,7 +85,7 @@ public class BgDataModel {
     /**
      * Map of ShortcutKey to the number of times it is pinned.
      */
-    public final Map<ShortcutKey, MutableInt> pinnedShortcutCounts = new HashMap<>();
+    public final Map<ShortcutKey, Integer> pinnedShortcutCounts = new HashMap<>();
 
     /**
      * True if the launcher has permission to access deep shortcuts.
@@ -190,8 +190,12 @@ public class BgDataModel {
                     if (item.getIntent().getPackage() != null) {
                         // Decrement pinned shortcut count
                         ShortcutKey pinnedShortcut = ShortcutKey.fromItemInfo(item);
-                        MutableInt count = pinnedShortcutCounts.get(pinnedShortcut);
-                        if ((count == null || --count.value == 0)
+                        Integer count = pinnedShortcutCounts.get(pinnedShortcut);
+                        if (count != null) {
+                            count--;
+                            pinnedShortcutCounts.put(pinnedShortcut, count);
+                        }
+                        if ((count == null || count == 0)
                                 && !InstallShortcutReceiver.getPendingShortcuts(context)
                                 .contains(pinnedShortcut)) {
                             DeepShortcutManager.getInstance(context).unpinShortcut(pinnedShortcut);
@@ -222,16 +226,10 @@ public class BgDataModel {
             case LauncherSettings.Favorites.ITEM_TYPE_DEEP_SHORTCUT: {
                 // Increment the count for the given shortcut
                 ShortcutKey pinnedShortcut = ShortcutKey.fromItemInfo(item);
-                MutableInt count = pinnedShortcutCounts.get(pinnedShortcut);
-                if (count == null) {
-                    count = new MutableInt(1);
-                    pinnedShortcutCounts.put(pinnedShortcut, count);
-                } else {
-                    count.value++;
-                }
+                int count = pinnedShortcutCounts.merge(pinnedShortcut, 1, Integer::sum);
 
                 // Since this is a new item, pin the shortcut in the system server.
-                if (newItem && count.value == 1) {
+                if (newItem && count == 1) {
                     DeepShortcutManager.getInstance(context).pinShortcut(pinnedShortcut);
                 }
                 // Fall through

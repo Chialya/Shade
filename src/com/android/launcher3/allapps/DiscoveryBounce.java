@@ -24,6 +24,7 @@ import android.animation.AnimatorInflater;
 import android.animation.AnimatorListenerAdapter;
 import android.content.SharedPreferences;
 import android.os.Handler;
+import android.os.Looper;
 import android.view.MotionEvent;
 
 import com.android.launcher3.AbstractFloatingView;
@@ -146,7 +147,7 @@ public class DiscoveryBounce extends AbstractFloatingView {
         }
 
         if (withDelay) {
-            new Handler().postDelayed(() -> showForHomeIfNeeded(launcher, false), DELAY_MS);
+            new Handler(Looper.getMainLooper()).postDelayed(() -> showForHomeIfNeeded(launcher, false), DELAY_MS);
             return;
         }
         incrementHomeBounceCount(launcher);
@@ -171,7 +172,7 @@ public class DiscoveryBounce extends AbstractFloatingView {
         }
 
         if (withDelay) {
-            new Handler().postDelayed(() -> showForOverviewIfNeeded(launcher, false), DELAY_MS);
+            new Handler(Looper.getMainLooper()).postDelayed(() -> showForOverviewIfNeeded(launcher, false), DELAY_MS);
             return;
         } else if (InternalStateHandler.hasPending()
                 || AbstractFloatingView.getTopOpenView(launcher) != null) {

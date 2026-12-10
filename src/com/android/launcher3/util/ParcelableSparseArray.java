@@ -40,7 +40,7 @@ public class ParcelableSparseArray extends SparseArray<Parcelable> implements Pa
             final ClassLoader loader = array.getClass().getClassLoader();
             final int count = source.readInt();
             for (int i = 0; i < count; i++) {
-                array.put(source.readInt(), source.readParcelable(loader));
+                array.put(source.readInt(), source.readParcelable(loader, Parcelable.class));
             }
             return array;
         }

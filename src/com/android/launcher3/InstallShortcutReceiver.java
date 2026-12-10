@@ -209,7 +209,7 @@ public class InstallShortcutReceiver extends BroadcastReceiver {
      * @return true is the extra is either null or is of type {@param type}
      */
     private static boolean isValidExtraType(Intent intent, String key, Class type) {
-        Object extra = intent.getParcelableExtra(key);
+        Object extra = intent.getParcelableExtra(key, Parcelable.class);
         return extra == null || type.isInstance(extra);
     }
 
@@ -337,7 +337,7 @@ public class InstallShortcutReceiver extends BroadcastReceiver {
             this.user = user;
             mContext = context;
 
-            launchIntent = data.getParcelableExtra(Intent.EXTRA_SHORTCUT_INTENT);
+            launchIntent = data.getParcelableExtra(Intent.EXTRA_SHORTCUT_INTENT, Intent.class);
             label = data.getStringExtra(Intent.EXTRA_SHORTCUT_NAME);
         }
 
@@ -374,7 +374,7 @@ public class InstallShortcutReceiver extends BroadcastReceiver {
             this.user = user;
             mContext = context;
 
-            launchIntent = data.getParcelableExtra(Intent.EXTRA_SHORTCUT_INTENT);
+            launchIntent = data.getParcelableExtra(Intent.EXTRA_SHORTCUT_INTENT, Intent.class);
             label = data.getStringExtra(Intent.EXTRA_SHORTCUT_NAME);
         }
 
@@ -449,9 +449,10 @@ public class InstallShortcutReceiver extends BroadcastReceiver {
                 // name if not supplied
                 String name = ensureValidName(mContext, launchIntent, label).toString();
                 Bitmap icon = data == null ? null
-                        : data.getParcelableExtra(Intent.EXTRA_SHORTCUT_ICON);
+                        : data.getParcelableExtra(Intent.EXTRA_SHORTCUT_ICON, Bitmap.class);
                 Intent.ShortcutIconResource iconResource = data == null ? null
-                    : data.getParcelableExtra(Intent.EXTRA_SHORTCUT_ICON_RESOURCE);
+                    : data.getParcelableExtra(Intent.EXTRA_SHORTCUT_ICON_RESOURCE,
+                            Intent.ShortcutIconResource.class);
 
                 // Only encode the parameters which are supported by the API.
                 JSONStringer json = new JSONStringer()
@@ -635,9 +636,9 @@ public class InstallShortcutReceiver extends BroadcastReceiver {
             return null;
         }
 
-        Intent intent = data.getParcelableExtra(Intent.EXTRA_SHORTCUT_INTENT);
+        Intent intent = data.getParcelableExtra(Intent.EXTRA_SHORTCUT_INTENT, Intent.class);
         String name = data.getStringExtra(Intent.EXTRA_SHORTCUT_NAME);
-        Parcelable bitmap = data.getParcelableExtra(Intent.EXTRA_SHORTCUT_ICON);
+        Parcelable bitmap = data.getParcelableExtra(Intent.EXTRA_SHORTCUT_ICON, Parcelable.class);
 
         if (intent == null) {
             // If the intent is null, return null as we can't construct a valid WorkspaceItemInfo
@@ -653,7 +654,8 @@ public class InstallShortcutReceiver extends BroadcastReceiver {
         if (bitmap instanceof Bitmap) {
             iconInfo = li.createIconBitmap((Bitmap) bitmap);
         } else {
-            Parcelable extra = data.getParcelableExtra(Intent.EXTRA_SHORTCUT_ICON_RESOURCE);
+            Parcelable extra = data.getParcelableExtra(Intent.EXTRA_SHORTCUT_ICON_RESOURCE,
+                    Parcelable.class);
             if (extra instanceof Intent.ShortcutIconResource) {
                 info.iconResource = (Intent.ShortcutIconResource) extra;
                 iconInfo = li.createIconBitmap(info.iconResource);

@@ -3,6 +3,7 @@ package com.android.launcher3.uioverrides.touchcontrollers;
 import android.annotation.SuppressLint;
 import android.graphics.PointF;
 import android.os.Handler;
+import android.os.Looper;
 import android.util.SparseArray;
 import android.view.MotionEvent;
 import android.view.ViewConfiguration;
@@ -38,7 +39,7 @@ public class StatusBarTouchController implements TouchController {
 
     private static final int SET_SLIPPERY_DELAY = 33;
 
-    private final Handler mHandler = new Handler();
+    private final Handler mHandler = new Handler(Looper.getMainLooper());
     private final Runnable mSetSlippery = () -> setWindowSlippery(true);
 
     private final Launcher mLauncher;

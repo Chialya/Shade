@@ -19,6 +19,7 @@ import android.content.ContentValues;
 import android.content.Intent;
 import android.os.Parcel;
 import android.os.Parcelable;
+import android.os.UserHandle;
 
 import com.android.launcher3.ItemInfo;
 import com.android.launcher3.widget.WidgetAddFlowHandler;
@@ -53,11 +54,11 @@ public class PendingRequestArgs extends ItemInfo implements Parcelable {
 
     public PendingRequestArgs(Parcel parcel) {
         readFromValues(ContentValues.CREATOR.createFromParcel(parcel));
-        user = parcel.readParcelable(null);
+        user = parcel.readParcelable(null, UserHandle.class);
 
         mArg1 = parcel.readInt();
         mObjectType = parcel.readInt();
-        mObject = parcel.readParcelable(getClass().getClassLoader());
+        mObject = parcel.readParcelable(getClass().getClassLoader(), Parcelable.class);
     }
 
     @Override

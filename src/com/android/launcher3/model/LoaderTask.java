@@ -38,7 +38,7 @@ import android.os.UserHandle;
 import android.text.TextUtils;
 import android.util.Log;
 import android.util.LongSparseArray;
-import android.util.MutableInt;
+
 
 import com.android.launcher3.AppInfo;
 import com.android.launcher3.FolderInfo;
@@ -603,8 +603,8 @@ public class LoaderTask implements Runnable {
             HashSet<ShortcutKey> pendingShortcuts =
                     InstallShortcutReceiver.getPendingShortcuts(context);
             for (ShortcutKey key : shortcutKeyToPinnedShortcuts.keySet()) {
-                MutableInt numTimesPinned = mBgDataModel.pinnedShortcutCounts.get(key);
-                if ((numTimesPinned == null || numTimesPinned.value == 0)
+                Integer numTimesPinned = mBgDataModel.pinnedShortcutCounts.get(key);
+                if ((numTimesPinned == null || numTimesPinned == 0)
                         && !pendingShortcuts.contains(key)) {
                     // Shortcut is pinned but doesn't exist on the workspace; unpin it.
                     mShortcutManager.unpinShortcut(key);

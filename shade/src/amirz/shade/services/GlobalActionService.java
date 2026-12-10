@@ -7,6 +7,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.os.Handler;
+import android.os.Looper;
 import android.view.accessibility.AccessibilityEvent;
 
 import com.android.launcher3.BuildConfig;
@@ -50,7 +51,7 @@ public class GlobalActionService extends AccessibilityService {
     @Override
     public void onCreate() {
         super.onCreate();
-        registerReceiver(mSleepReceiver, mSleepFilter, PERM, new Handler(), Context.RECEIVER_NOT_EXPORTED);
+        registerReceiver(mSleepReceiver, mSleepFilter, PERM, new Handler(Looper.getMainLooper()), Context.RECEIVER_NOT_EXPORTED);
         sRunning = true;
     }
 

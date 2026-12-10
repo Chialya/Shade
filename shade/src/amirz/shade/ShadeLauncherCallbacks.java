@@ -5,6 +5,7 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.os.Handler;
+import android.os.Looper;
 import android.os.Process;
 import android.os.UserHandle;
 
@@ -38,7 +39,7 @@ public class ShadeLauncherCallbacks implements LauncherCallbacks,
     private static final String KEY_IDP_GRID_NAME = "idp_grid_name";
 
     private final ShadeLauncher mLauncher;
-    private final Handler mHandler = new Handler();
+    private final Handler mHandler = new Handler(Looper.getMainLooper());
 
     ShadeLauncherCallbacks(ShadeLauncher launcher) {
         mLauncher = launcher;

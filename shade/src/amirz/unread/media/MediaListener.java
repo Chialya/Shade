@@ -6,6 +6,7 @@ import android.content.ComponentName;
 import android.content.Context;
 import android.media.MediaMetadata;
 import android.media.session.MediaController;
+import android.media.session.MediaSession;
 import android.media.session.MediaSessionManager;
 import android.media.session.PlaybackState;
 import android.os.Handler;
@@ -88,7 +89,8 @@ public class MediaListener extends MediaController.Callback
         for (StatusBarNotification sbn : mNotifs.getMap().keySet()) {
             if (mc.getPackageName().equals(sbn.getPackageName())) {
                 if (sbn.getNotification().extras
-                        .getParcelable(Notification.EXTRA_MEDIA_SESSION) != null) {
+                        .getParcelable(Notification.EXTRA_MEDIA_SESSION,
+                                MediaSession.Token.class) != null) {
                     return sbn;
                 }
             }

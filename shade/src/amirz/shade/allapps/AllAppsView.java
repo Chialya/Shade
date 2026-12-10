@@ -2,6 +2,7 @@ package amirz.shade.allapps;
 
 import android.content.Context;
 import android.os.Handler;
+import android.os.Looper;
 import android.os.SystemClock;
 import android.text.TextUtils;
 import android.util.AttributeSet;
@@ -25,7 +26,7 @@ public class AllAppsView extends AllAppsContainerView {
 
     private final AllAppsSpring mController;
 
-    private final Handler mHandler = new Handler();
+    private final Handler mHandler = new Handler(Looper.getMainLooper());
     private boolean mQueuedOpenHiddenApps;
     private final Runnable mOpenHiddenApps = () -> {
         EditText v = findViewById(R.id.fallback_search_view_text);

@@ -57,6 +57,7 @@ import android.graphics.Rect;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
+import android.os.Looper;
 import android.os.Parcelable;
 import android.os.Process;
 import android.os.StrictMode;
@@ -276,7 +277,7 @@ public class Launcher extends BaseDraggingActivity implements LauncherExterns,
     private RotationHelper mRotationHelper;
     private Runnable mCancelTouchController;
 
-    final Handler mHandler = new Handler();
+    final Handler mHandler = new Handler(Looper.getMainLooper());
     private final Runnable mHandleDeferredResume = this::handleDeferredResume;
     private boolean mDeferredResumePending;
 
@@ -1061,13 +1062,14 @@ public class Launcher extends BaseDraggingActivity implements LauncherExterns,
         }
 
         PendingRequestArgs requestArgs = savedState.getParcelable(
-                RUNTIME_STATE_PENDING_REQUEST_ARGS);
+                RUNTIME_STATE_PENDING_REQUEST_ARGS, PendingRequestArgs.class);
         if (requestArgs != null) {
             setWaitingForResult(requestArgs);
         }
         mPendingActivityRequestCode = savedState.getInt(RUNTIME_STATE_PENDING_REQUEST_CODE);
 
-        mPendingActivityResult = savedState.getParcelable(RUNTIME_STATE_PENDING_ACTIVITY_RESULT);
+        mPendingActivityResult = savedState.getParcelable(RUNTIME_STATE_PENDING_ACTIVITY_RESULT,
+                ActivityResultInfo.class);
 
         SparseArray<Parcelable> widgetsState =
                 savedState.getSparseParcelableArray(RUNTIME_STATE_WIDGET_PANEL);

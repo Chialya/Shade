@@ -150,7 +150,7 @@ public abstract class LauncherAppsCompatVO extends LauncherAppsCompatVL {
     }
 
     public static PinItemRequest getPinItemRequest(Intent intent) {
-        Parcelable extra = intent.getParcelableExtra(LauncherApps.EXTRA_PIN_ITEM_REQUEST);
-        return extra instanceof PinItemRequest ? (PinItemRequest) extra : null;
+        return intent.getParcelableExtra(LauncherApps.EXTRA_PIN_ITEM_REQUEST,
+                PinItemRequest.class);
     }
 }

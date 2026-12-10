@@ -21,6 +21,7 @@ import android.animation.AnimatorListenerAdapter;
 import android.animation.AnimatorSet;
 import android.content.Intent;
 import android.os.Handler;
+import android.os.Looper;
 import android.util.Log;
 import android.view.MotionEvent;
 import android.view.ViewConfiguration;
@@ -152,7 +153,7 @@ public class FlingAndHoldTouchController extends PortraitStatesTouchController {
             });
             overviewAnim.start();
             HapticFeedback.vibrate(mLauncher);
-            new Handler().postDelayed(() -> mLauncher.sendBroadcast(new Intent(RECENTS), PERM),
+            new Handler(Looper.getMainLooper()).postDelayed(() -> mLauncher.sendBroadcast(new Intent(RECENTS), PERM),
                     ATOMIC_DURATION_FROM_PAUSED_TO_RECENTS);
         } else {
             super.onDragEnd(velocity);

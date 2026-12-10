@@ -17,6 +17,7 @@
 package com.android.launcher3;
 
 import android.os.Handler;
+import android.os.Looper;
 import android.os.SystemClock;
 
 public class Alarm implements Runnable{
@@ -32,7 +33,7 @@ public class Alarm implements Runnable{
     private boolean mAlarmPending = false;
 
     public Alarm() {
-        mHandler = new Handler();
+        mHandler = new Handler(Looper.getMainLooper());
     }
 
     public void setOnAlarmListener(OnAlarmListener alarmListener) {

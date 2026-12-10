@@ -22,9 +22,10 @@ import android.os.SystemClock;
 import android.os.Trace;
 import android.util.ArrayMap;
 import android.util.Log;
-import android.util.MutableLong;
 
 import com.android.launcher3.config.FeatureFlags;
+
+import java.util.concurrent.atomic.AtomicLong;
 
 /**
  * A wrapper around {@link Trace} with some utility information.
@@ -38,21 +39,21 @@ public class TraceHelper {
     private static final boolean ENABLED = isLoggable("LAUNCHER_TRACE", VERBOSE);
 
     private static final boolean SYSTEM_TRACE = ENABLED;
-    private static final ArrayMap<String, MutableLong> sUpTimes = ENABLED ? new ArrayMap<>() : null;
+    private static final ArrayMap<String, AtomicLong> sUpTimes = ENABLED ? new ArrayMap<>() : null;
 
     public static void beginSection(String sectionName) {
         if (ENABLED) {
             synchronized (sUpTimes) {
-                MutableLong time = sUpTimes.get(sectionName);
+                AtomicLong time = sUpTimes.get(sectionName);
                 if (time == null) {
-                    time = new MutableLong(isLoggable(sectionName, VERBOSE) ? 0 : -1);
+                    time = new AtomicLong(isLoggable(sectionName, VERBOSE) ? 0 : -1);
                     sUpTimes.put(sectionName, time);
                 }
-                if (time.value >= 0) {
+                if (time.get() >= 0) {
                     if (SYSTEM_TRACE) {
                         Trace.beginSection(sectionName);
                     }
-                    time.value = SystemClock.uptimeMillis();
+                    time.set(SystemClock.uptimeMillis());
                 }
             }
         }
@@ -61,8 +62,8 @@ public class TraceHelper {
     public static void partitionSection(String sectionName, String partition) {
         if (ENABLED) {
             synchronized (sUpTimes) {
-                MutableLong time = sUpTimes.get(sectionName);
-                if (time != null && time.value >= 0) {
+                AtomicLong time = sUpTimes.get(sectionName);
+                if (time != null && time.get() >= 0) {
 
                     if (SYSTEM_TRACE) {
                         Trace.endSection();
@@ -70,8 +71,8 @@ public class TraceHelper {
                     }
 
                     long now = SystemClock.uptimeMillis();
-                    Log.d(sectionName, partition + " : " + (now - time.value));
-                    time.value = now;
+                    Log.d(sectionName, partition + " : " + (now - time.get()));
+                    time.set(now);
                 }
             }
         }
@@ -86,12 +87,12 @@ public class TraceHelper {
     public static void endSection(String sectionName, String msg) {
         if (ENABLED) {
             synchronized (sUpTimes) {
-                MutableLong time = sUpTimes.get(sectionName);
-                if (time != null && time.value >= 0) {
+                AtomicLong time = sUpTimes.get(sectionName);
+                if (time != null && time.get() >= 0) {
                     if (SYSTEM_TRACE) {
                         Trace.endSection();
                     }
-                    Log.d(sectionName, msg + " : " + (SystemClock.uptimeMillis() - time.value));
+                    Log.d(sectionName, msg + " : " + (SystemClock.uptimeMillis() - time.get()));
                 }
             }
         }

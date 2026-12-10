@@ -16,6 +16,7 @@
 package com.android.launcher3.allapps.search;
 
 import android.os.Handler;
+import android.os.Looper;
 
 import com.android.launcher3.AppInfo;
 import com.android.launcher3.util.ComponentKey;
@@ -34,7 +35,7 @@ public class DefaultAppSearchAlgorithm implements SearchAlgorithm {
 
     public DefaultAppSearchAlgorithm(List<AppInfo> apps) {
         mApps = apps;
-        mResultHandler = new Handler();
+        mResultHandler = new Handler(Looper.getMainLooper());
     }
 
     @Override

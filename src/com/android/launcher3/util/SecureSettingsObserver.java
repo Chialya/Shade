@@ -20,6 +20,7 @@ import android.content.ContentResolver;
 import android.content.Context;
 import android.database.ContentObserver;
 import android.os.Handler;
+import android.os.Looper;
 import android.provider.Settings;
 
 /**
@@ -37,7 +38,7 @@ public class SecureSettingsObserver extends ContentObserver {
 
     public SecureSettingsObserver(ContentResolver resolver, OnChangeListener listener,
             String keySetting, int defaultValue) {
-        super(new Handler());
+        super(new Handler(Looper.getMainLooper()));
 
         mResolver = resolver;
         mOnChangeListener = listener;
