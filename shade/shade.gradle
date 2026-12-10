@@ -29,10 +29,9 @@ android {
 
     sourceSets {
         shade {
-            aidl.srcDirs = ['shade/aidl']
             assets.srcDirs = ['shade/assets']
             res.srcDirs = ['shade/res', 'shade/res_translations', 'shade/res_translations_manual']
-            java.srcDirs = ['shade/src', 'shade/src_flags', 'src_shortcuts_overrides', 'shade/src_backport']
+            java.srcDirs = ['shade/src', 'shade/src_flags', 'src_shortcuts_overrides']
             manifest.srcFile "shade/AndroidManifest.xml"
         }
 
@@ -57,5 +56,3 @@ android {
         customUIImplementation fileTree(dir: "${FRAMEWORK_PREBUILTS_DIR}/libs", include: 'plugin_core.jar')
     }
 }
-
-apply from: 'shade/smali.gradle'
