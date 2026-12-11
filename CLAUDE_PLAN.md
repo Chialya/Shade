@@ -18,7 +18,7 @@ Vollständige Modernisierung von Shade auf Android 17 (API 37) und Abschneiden a
 - Token sparen: MD-Dateien kurz und aktuell halten, Veraltetes ersetzen statt anhängen, keine Verlaufsgeschichte (die steht im Git-Log). Erledigtes nur als Zeile in `CLAUDE_WISSEN.md`. Arbeitsplatz ohne Restdateien.
 
 ## Aktueller Zustand (10.12.2026)
-- Code-HEAD `1fbb725`, Build #168 erfolgreich (116 Deprecation-Warnungen). Gerätetest bis #168 bestanden (Gerät nutzt 3-Tasten-Navigation).
+- Code-HEAD `1d21cf6`, Build #169 erfolgreich (116 Deprecation-Warnungen). Gerätetest bis #168 bestanden (Gerät nutzt 3-Tasten-Navigation), #169 offen.
 - Paketname seit #165: `de.dasuku.shade2` (auch im Debug-Build, kein Suffix), Nutzerentscheid 11.12.2026, für Registrierung im Android-Entwicklerkonto; Java-Pakete `amirz.*` bleiben. Signatur-SHA-256 `76bc7f61…ce10808a` (CN=Chialya).
 - Versionsname: `Build <GitHub-Run-Nummer> (<Datum Uhrzeit Europe/Berlin>)` (`32071c8`, `shade/shade.gradle`).
 - Toolchain: AGP 9.1.1 (neue DSL, built-in Kotlin), Gradle 9.3.1, JDK 17, Java-Sprachstufe 17, compile/min/targetSdk 37.
@@ -32,7 +32,7 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 - ☑ A2 Ungenutzte Flavors/variantFilter, androidTest-Konfiguration, `quickstep/`, `go/`, `SecondaryDisplayLauncher/`, `tests/`, `robolectric_tests/`, `src_ui_overrides/`, `src_flags/`, `prebuilts/quickstep`, AOSP-Builddateien entfernt (`efa9e36`, #139).
 - ☑ A3 AGP-Übergangsflags entfernt (Jetifier, newDsl, builtInKotlin); `applicationVariants` → `androidComponents.onVariants` (`847957a`, #161).
 - ☑ A4 Java-Sprachstufe 17 (`847957a`, #161).
-- ☑ A5 Bibliotheken: androidx.core 1.13.1, RecyclerView 1.4.0, Preference 1.2.1, AppCompat 1.7.0, kotlin-bom 1.8.22 (#149); Protobuf samt toter Nutzungsstatistik entfernt (`58abbf9`, #150). Rest: DynamicAnimation 1.0.0 (unkritisch).
+- ☑ A5 Bibliotheken: androidx.core 1.13.1, RecyclerView 1.4.0, Preference 1.2.1, AppCompat 1.7.0, kotlin-bom 1.8.22 (#149); Protobuf samt toter Nutzungsstatistik entfernt (`58abbf9`, #150). DynamicAnimation 1.1.0 seit #169.
 - ☑ A6 Stub `android.app.Person` entfernt (`efa9e36`, #139).
 
 ### B. Code-Altlasten
@@ -46,7 +46,7 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
   - Bleibt bewusst: `EXTRA_SHORTCUT_*` in `InstallShortcutReceiver`/`CreateShortcut` (Legacy-Verknüpfungen, geschützt); prüfen, ob der Broadcast-Teil von `InstallShortcutReceiver` seit Android 8 tot ist.
 - ☑ B3 Berechtigungen: SYSTEM_ALERT_WINDOW (`3676552`), READ_EXTERNAL_STORAGE + READ_DEVICE_CONFIG (`3fec059`, #162) entfernt.
 
-- ☐ B4 Einstellungen im Material-3-Design (Nutzerentscheid 11.12.2026, nach C1, eigener Build): Material-Components-Bibliothek, AppCompatActivity + M3-DayNight-Theme mit dynamischen Farben; Shade-Akzentfarbe/Schrift beachten.
+- ◐ B4 Einstellungen im Material-3-Design (`1d21cf6`, #169): material 1.14.0, `SettingsActivity` = AppCompatActivity, `Shade.SettingsTheme` = Theme.Material3.DayNight.NoActionBar, Layout `settings_activity.xml` (CollapsingToolbar), DynamicColors (Pixel-Stil = Hintergrundbild, Shade-Stil = Palette aus `shadeColorAccent`), `SwitchPreferenceCompat` + `preference_material_switch.xml`. Fragment-Animationen bei Wischgesten (fragment ≥1.7) bewusst nicht, Nutzer hat 3-Tasten-Navigation.
 
 ### C. Risiken unter Android 17
 - ☑ C1 Zurück-Navigation (`1fbb725`, #168): `enableOnBackInvokedCallback="true"`, `Launcher.onBackInvoked` als OnBackInvokedCallback, `ExtendedEditText` meldet per Zurück geschlossene Tastatur über WindowInsetsAnimation an `onBackKey` (Ordnername, leere Suche).
@@ -65,7 +65,7 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 - F6 Farbe der App-Benachrichtigungspunkte wählbar (einfache Farbpalette in den Einstellungen). Heute automatisch aus Symbolfarbe (`BubbleTextView`: `IconPalette.getMutedColor(info.iconColor, 0.54f)`), bei grauen Symbolen kaum sichtbar. Gewünscht 10.12.2026.
 
 ## Reihenfolge (Vorschlag)
-1. ☑ A5 → 2. C2-Rest → 3. ☑ B2b–B2f → 4. ☑ A3, A4 → 5. ☑ B1, B3 → 6. ☑ B2a + C1 → 7. B4 Material 3. C3 sobald Absturzprotokolle vorliegen.
+1. ☑ A5 → 2. C2-Rest → 3. ☑ B2b–B2f → 4. ☑ A3, A4 → 5. ☑ B1, B3 → 6. ☑ B2a + C1 → 7. ◐ B4 Material 3. C3 sobald Absturzprotokolle vorliegen.
 
 ## Fortschritt
 | Datum | Punkt | Commit | Build | Gerätetest |
@@ -96,3 +96,4 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 | 11.12.2026 | B2a Einstellungen auf androidx | `8348811` | #166 ✓ | ✗ Absturz Auswahl-Fenster |
 | 11.12.2026 | Fix B2a: AppCompat-Dialogdesign | `e47137a` | #167 ✓ | ✓ |
 | 11.12.2026 | C1 neue Zurück-Geste, Einstellungs-Insets | `1fbb725` | #168 ✓ | ✓ |
+| 11.12.2026 | B4 Einstellungen Material 3 | `1d21cf6` | #169 ✓ | offen |
