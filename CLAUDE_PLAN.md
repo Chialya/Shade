@@ -18,8 +18,8 @@ Vollständige Modernisierung von Shade auf Android 17 (API 37) und Abschneiden a
 - Token sparen: MD-Dateien kurz und aktuell halten, Veraltetes ersetzen statt anhängen, keine Verlaufsgeschichte (die steht im Git-Log). Erledigtes nur als Zeile in `CLAUDE_WISSEN.md`. Arbeitsplatz ohne Restdateien.
 
 ## Aktueller Zustand (10.12.2026)
-- Code-HEAD `7239c6e`, Build #164 erfolgreich. Gerätetest bis #161 bestanden, #162–#164 offen.
-- Paketname seit #164: `de.dasuku.shade2` (Debug `.debug`), Nutzerentscheid 11.12.2026, für Registrierung im Android-Entwicklerkonto; Java-Pakete `amirz.*` bleiben. Signatur-SHA-256 `76bc7f61…ce10808a` (CN=Chialya).
+- Code-HEAD `7b1c450`, Build #165 erfolgreich. Gerätetest bis #161 bestanden, #162–#165 offen.
+- Paketname seit #165: `de.dasuku.shade2` (auch im Debug-Build, kein Suffix), Nutzerentscheid 11.12.2026, für Registrierung im Android-Entwicklerkonto; Java-Pakete `amirz.*` bleiben. Signatur-SHA-256 `76bc7f61…ce10808a` (CN=Chialya).
 - Versionsname: `Build <GitHub-Run-Nummer> (<Datum Uhrzeit Europe/Berlin>)` (`32071c8`, `shade/shade.gradle`).
 - Toolchain: AGP 9.1.1 (neue DSL, built-in Kotlin), Gradle 9.3.1, JDK 17, Java-Sprachstufe 17, compile/min/targetSdk 37.
 - Erledigt (Details in `CLAUDE_WISSEN.md`): Feed, Dock-/Home-Suche, App-Vorschläge, Icon-Packs, HOME-Fix, Android-Versionszweige im Shade-Code, Widgets Stufe 1 + 2a (in #158 zurückgenommen, App-Widgets wieder da), AP16, Kalender-Icon-Fix, PackageManager-Bereinigung, AP20 K1 + W1.
@@ -89,4 +89,4 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 | 11.12.2026 | A3 + A4 neue DSL, Java 17 | `847957a` | #161 ✓ | ✓ |
 | 11.12.2026 | B1 + B3, Versionsname mit Build-Nummer | `32071c8`, `3fec059` | #162 ✓ | offen |
 | 11.12.2026 | Einstellungen: „Über“ → github.com/Chialya/Shade, Spenden entfernt | `1320114` | #163 ✓ | offen |
-| 11.12.2026 | Paketname de.dasuku.shade2 | `7239c6e` | #164 ✓ | offen |
+| 11.12.2026 | Paketname de.dasuku.shade2 (#164 noch mit .debug) | `7239c6e`, `7b1c450` | #165 ✓ | offen |
