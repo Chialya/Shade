@@ -1000,7 +1000,11 @@ public class Workspace extends PagedView<WorkspacePageIndicator>
     }
 
     public void showPageIndicatorAtCurrentScroll() {
-        if (mPageIndicator != null) {
+        // With a single real page (the empty page offered while dragging does not count) there
+        // is nothing to indicate, so the line stays hidden.
+        int realPages = getChildCount()
+                - (mWorkspaceScreens.containsKey(EXTRA_EMPTY_SCREEN_ID) ? 1 : 0);
+        if (mPageIndicator != null && realPages > 1) {
             mPageIndicator.setScroll(getScrollX(), computeMaxScrollX());
         }
     }
