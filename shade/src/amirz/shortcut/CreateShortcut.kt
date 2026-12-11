@@ -28,7 +28,7 @@ import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
-import androidx.activity.EdgeToEdge
+import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -74,7 +74,7 @@ class CreateShortcut : AppCompatActivity() {
         ShadeStyle.override(this)
         DynamicColors.applyToActivityIfAvailable(this)
         super.onCreate(savedInstanceState)
-        EdgeToEdge.enable(this)
+        enableEdgeToEdge()
         setContentView(R.layout.create_shortcut_activity)
 
         val toolbar = findViewById<Toolbar>(R.id.shortcut_toolbar)
