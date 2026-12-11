@@ -97,5 +97,5 @@
 	<string name="loading">"Loading..."</string>
 	<string name="any_activity_shortcut">"Choose activity"</string>
 	<string name="dt2s_service_name">"Shade 2: Home screen gestures"</string>
-	<string name="dt2s_service_label">"Shade 2 uses this service only for home screen gestures:\n\n• Double tap an empty spot: turn off the screen\n• Swipe down: open notifications\n• Swipe up slightly and hold: open app overview\n\nShade 2 does not read any screen content."</string>
+	<string name="dt2s_service_label">"Shade 2 uses this service only for home screen gestures:\n\n• Double tap an empty spot: turn off the screen\n• Swipe down: open notifications\n• Swipe up briefly and hold: open Overview\n\nShade 2 does not read any screen content."</string>
 </resources>
