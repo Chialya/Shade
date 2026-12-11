@@ -52,6 +52,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.android.launcher3.LauncherFiles;
 import com.google.android.material.appbar.AppBarLayout;
+import com.google.android.material.appbar.CollapsingToolbarLayout;
 import com.android.launcher3.R;
 import com.android.launcher3.Utilities;
 import com.android.launcher3.config.FeatureFlags;
@@ -110,7 +111,14 @@ public class SettingsActivity extends AppCompatActivity
         FragmentManager fm = getSupportFragmentManager();
         fm.addOnBackStackChangedListener(() -> {
             int count = fm.getBackStackEntryCount();
-            setTitle(count == 0 ? getDefaultTitle() : fm.getBackStackEntryAt(count - 1).getName());
+            CharSequence title =
+                    count == 0 ? getDefaultTitle() : fm.getBackStackEntryAt(count - 1).getName();
+            setTitle(title);
+            // The large header keeps its first title unless it is set explicitly.
+            CollapsingToolbarLayout header = findViewById(R.id.settings_collapsing_toolbar);
+            if (header != null) {
+                header.setTitle(title);
+            }
         });
 
         if (savedInstanceState == null) {
@@ -272,6 +280,23 @@ public class SettingsActivity extends AppCompatActivity
             outState.putBoolean(SAVE_HIGHLIGHTED_KEY, mPreferenceHighlighted);
         }
 
+        /**
+         * Row tap runs {@code rowAction}; the gear opens the preference's fragment (sub page)
+         * with the preference title in the header.
+         */
+        protected void initGearPreference(GearPreference pref,
+                java.util.function.Consumer<Preference> rowAction) {
+            pref.setOnPreferenceClickListener(p -> {
+                rowAction.accept(p);
+                return true;
+            });
+            pref.setOnGearClickListener(v -> {
+                if (getActivity() instanceof SettingsActivity) {
+                    ((SettingsActivity) getActivity()).onPreferenceStartFragment(this, pref);
+                }
+            });
+        }
+
         protected String getParentKeyForPref(String key) {
             return null;
         }
@@ -296,6 +321,15 @@ public class SettingsActivity extends AppCompatActivity
                             Settings.Secure.getUriFor(NOTIFICATION_ENABLED_LISTENERS), false,
                             mNotificationDotsObserver);
                     mNotificationDotsObserver.dispatchOnChange();
+                    initGearPreference((GearPreference) preference, p -> {
+                        // Row: the system switch that is still missing; gear: sub page.
+                        Context c = p.getContext();
+                        if (PermissionGuideFragment.isNotificationAccessGranted(c)) {
+                            PermissionGuideFragment.openBadgingSetting(c);
+                        } else {
+                            PermissionGuideFragment.openNotificationAccess(c);
+                        }
+                    });
                     return true;
 
                 case ADD_ICON_PREFERENCE_KEY:

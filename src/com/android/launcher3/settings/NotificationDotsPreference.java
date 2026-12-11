@@ -18,23 +18,18 @@ package com.android.launcher3.settings;
 
 import android.content.Context;
 import android.util.AttributeSet;
-import android.view.View;
 
 import com.android.launcher3.R;
 import com.android.launcher3.util.SecureSettingsObserver;
 
-import androidx.preference.Preference;
 
-import androidx.preference.PreferenceViewHolder;
 
 /**
- * A {@link Preference} for indicating notification dots status.
+ * A preference for indicating notification dots status.
  * Also has utility methods for updating UI based on dots status changes.
  */
-public class NotificationDotsPreference extends Preference
+public class NotificationDotsPreference extends GearPreference
         implements SecureSettingsObserver.OnChangeListener {
-
-    private boolean mWidgetFrameVisible = false;
 
     public NotificationDotsPreference(
             Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
@@ -53,39 +48,19 @@ public class NotificationDotsPreference extends Preference
         super(context);
     }
 
-    private void setWidgetFrameVisible(boolean isVisible) {
-        if (mWidgetFrameVisible != isVisible) {
-            mWidgetFrameVisible = isVisible;
-            notifyChanged();
-        }
-    }
-
-    @Override
-    public void onBindViewHolder(PreferenceViewHolder holder) {
-        super.onBindViewHolder(holder);
-
-        View widgetFrame = holder.findViewById(android.R.id.widget_frame);
-        if (widgetFrame != null) {
-            widgetFrame.setVisibility(mWidgetFrameVisible ? View.VISIBLE : View.GONE);
-        }
-    }
-
     @Override
     public void onSettingsChanged(boolean enabled) {
         // Dots need two system switches: "Notification dot on app icon" and Shade's
         // notification access (a restricted setting for apps not from the Play Store).
+        // The entry always opens its sub page; the summary tells whether something is missing.
         boolean ready = enabled
                 && PermissionGuideFragment.isNotificationAccessGranted(getContext());
-        setWidgetFrameVisible(!ready);
+        getExtras().putString(PermissionGuideFragment.ARG_TYPE,
+                PermissionGuideFragment.TYPE_DOTS);
         if (ready) {
-            setFragment(null);
             setSummary(R.string.notification_dots_desc_on);
         } else {
-            setFragment(PermissionGuideFragment.class.getName());
-            getExtras().putString(PermissionGuideFragment.ARG_TYPE,
-                    PermissionGuideFragment.TYPE_DOTS);
             setSummary(PermissionGuideFragment.missingPermissionSummary(getContext()));
         }
-        setOnPreferenceClickListener(null);
     }
 }

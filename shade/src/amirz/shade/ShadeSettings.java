@@ -17,9 +17,9 @@ import androidx.preference.Preference;
 
 import com.android.launcher3.BuildConfig;
 import com.android.launcher3.R;
+import com.android.launcher3.settings.GearPreference;
 import com.android.launcher3.settings.PermissionGuideFragment;
 import com.android.launcher3.settings.SettingsActivity;
-import com.android.launcher3.settings.WarningPreference;
 
 import amirz.shade.customization.ShadeStyle;
 import amirz.shade.services.GlobalActionService;
@@ -62,25 +62,22 @@ public class ShadeSettings extends SettingsActivity {
         public void onResume() {
             super.onResume();
             // The service can be switched on or off in the system settings while we are away.
-            WarningPreference gestures = findPreference(KEY_GESTURES);
+            Preference gestures = findPreference(KEY_GESTURES);
             if (gestures == null) {
                 return;
             }
             boolean on = PermissionGuideFragment.isAccessibilityServiceEnabled(
                     requireContext(), gestureService());
-            gestures.setWarningVisible(!on);
             if (on) {
                 gestures.setSummary(R.string.gestures_on);
-                gestures.setFragment(null);
             } else {
                 gestures.setSummary(
                         PermissionGuideFragment.missingPermissionSummary(requireContext()));
-                gestures.setFragment(PermissionGuideFragment.class.getName());
-                gestures.getExtras().putString(PermissionGuideFragment.ARG_TYPE,
-                        PermissionGuideFragment.TYPE_GESTURES);
-                gestures.getExtras().putString(PermissionGuideFragment.ARG_SERVICE,
-                        gestureService().flattenToString());
             }
+            gestures.getExtras().putString(PermissionGuideFragment.ARG_TYPE,
+                    PermissionGuideFragment.TYPE_GESTURES);
+            gestures.getExtras().putString(PermissionGuideFragment.ARG_SERVICE,
+                    gestureService().flattenToString());
         }
 
         private ComponentName gestureService() {
@@ -109,17 +106,10 @@ public class ShadeSettings extends SettingsActivity {
             findPreference(KEY_FONT).setOnPreferenceChangeListener(restart);
 
             Preference gestures = findPreference(KEY_GESTURES);
-            if (gestures != null) {
-                // While the service is on, open the system page directly; otherwise the
-                // preference's fragment (the guide) is shown.
-                gestures.setOnPreferenceClickListener(p -> {
-                    if (p.getFragment() != null) {
-                        return false;
-                    }
-                    PermissionGuideFragment.openAccessibilitySettings(
-                            requireContext(), gestureService().flattenToString());
-                    return true;
-                });
+            if (gestures instanceof GearPreference) {
+                initGearPreference((GearPreference) gestures,
+                        p -> PermissionGuideFragment.openAccessibilitySettings(
+                                requireContext(), gestureService().flattenToString()));
             }
 
             // About

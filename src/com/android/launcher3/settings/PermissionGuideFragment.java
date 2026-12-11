@@ -16,6 +16,7 @@ import android.provider.Settings;
 import android.text.SpannableString;
 import android.text.Spanned;
 import android.text.style.ForegroundColorSpan;
+import android.text.style.StyleSpan;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.LayoutInflater;
@@ -92,11 +93,18 @@ public class PermissionGuideFragment extends Fragment {
         SpannableString s = new SpannableString(text);
         int start = text.lastIndexOf(word);
         if (start >= 0) {
-            s.setSpan(new ForegroundColorSpan(MaterialColors.getColor(context,
-                            androidx.appcompat.R.attr.colorError, Color.RED)),
+            // A clear, bright red (the palette's error colour is too dark to stand out).
+            s.setSpan(new ForegroundColorSpan(isNight(context) ? 0xFFFF6E6E : 0xFFD32F2F),
+                    start, start + word.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            s.setSpan(new StyleSpan(Typeface.BOLD),
                     start, start + word.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         }
         return s;
+    }
+
+    private static boolean isNight(Context context) {
+        return (context.getResources().getConfiguration().uiMode
+                & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
     }
 
     // ---- System pages ----
@@ -212,12 +220,10 @@ public class PermissionGuideFragment extends Fragment {
         String label = getString(R.string.guide_status);
         String value = getString(on ? R.string.guide_status_on : R.string.guide_status_off);
         SpannableString s = new SpannableString(label + " " + value);
-        boolean night = (ctx.getResources().getConfiguration().uiMode
-                & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
+        boolean night = isNight(ctx);
         int color = on
                 ? (night ? 0xFF81C784 : 0xFF2E7D32)
-                : MaterialColors.getColor(ctx,
-                        androidx.appcompat.R.attr.colorError, Color.RED);
+                : (night ? 0xFFFF6E6E : 0xFFD32F2F);
         s.setSpan(new ForegroundColorSpan(color), label.length() + 1, s.length(),
                 Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         return s;

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Divider and gear on the right of an entry, like the system settings: the gear opens the
+     entry's own sub page, a tap on the rest of the row opens the system setting. -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="match_parent"
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
+
+    <View
+        android:layout_width="1dp"
+        android:layout_height="32dp"
+        android:background="?attr/colorOutlineVariant" />
+
+    <ImageView
+        android:id="@+id/settings_gear"
+        android:layout_width="56dp"
+        android:layout_height="match_parent"
+        android:background="?android:attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/settings_button_text"
+        android:scaleType="center"
+        android:src="@drawable/ic_setting"
+        android:tint="?android:attr/textColorSecondary" />
+</LinearLayout>
