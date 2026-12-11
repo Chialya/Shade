@@ -40,7 +40,7 @@ public class SettingsCardDecoration extends RecyclerView.ItemDecoration {
         mInnerRadius = 4 * density;
         mGap = Math.round(2 * density);
         // Free space below the last card, above the navigation bar.
-        mEndSpace = Math.round(16 * density);
+        mEndSpace = Math.round(6 * density);
         mPaint.setColor(MaterialColors.getColor(context,
                 com.google.android.material.R.attr.colorSurfaceBright,
                 0xFFFFFFFF));
