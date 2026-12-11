@@ -18,7 +18,7 @@ Vollständige Modernisierung von Shade auf Android 17 (API 37) und Abschneiden a
 - Token sparen: MD-Dateien kurz und aktuell halten, Veraltetes ersetzen statt anhängen, keine Verlaufsgeschichte (die steht im Git-Log). Erledigtes nur als Zeile in `CLAUDE_WISSEN.md`. Arbeitsplatz ohne Restdateien.
 
 ## Aktueller Zustand (10.12.2026)
-- Code-HEAD `1fbb725`, Build #168 erfolgreich (116 Deprecation-Warnungen). Gerätetest #167 bestanden (Einstellungen), #168 offen.
+- Code-HEAD `1fbb725`, Build #168 erfolgreich (116 Deprecation-Warnungen). Gerätetest bis #168 bestanden (Gerät nutzt 3-Tasten-Navigation).
 - Paketname seit #165: `de.dasuku.shade2` (auch im Debug-Build, kein Suffix), Nutzerentscheid 11.12.2026, für Registrierung im Android-Entwicklerkonto; Java-Pakete `amirz.*` bleiben. Signatur-SHA-256 `76bc7f61…ce10808a` (CN=Chialya).
 - Versionsname: `Build <GitHub-Run-Nummer> (<Datum Uhrzeit Europe/Berlin>)` (`32071c8`, `shade/shade.gradle`).
 - Toolchain: AGP 9.1.1 (neue DSL, built-in Kotlin), Gradle 9.3.1, JDK 17, Java-Sprachstufe 17, compile/min/targetSdk 37.
@@ -95,4 +95,4 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 | 11.12.2026 | Paketname de.dasuku.shade2 (#164 noch mit .debug) | `7239c6e`, `7b1c450` | #165 ✓ | offen |
 | 11.12.2026 | B2a Einstellungen auf androidx | `8348811` | #166 ✓ | ✗ Absturz Auswahl-Fenster |
 | 11.12.2026 | Fix B2a: AppCompat-Dialogdesign | `e47137a` | #167 ✓ | ✓ |
-| 11.12.2026 | C1 neue Zurück-Geste, Einstellungs-Insets | `1fbb725` | #168 ✓ | offen |
+| 11.12.2026 | C1 neue Zurück-Geste, Einstellungs-Insets | `1fbb725` | #168 ✓ | ✓ |
