@@ -150,7 +150,11 @@ public class WorkspacePageIndicator extends View implements Insettable, PageIndi
         if (getAlpha() == 0) {
             return;
         }
-        animateLineToAlpha(mActiveAlpha);
+        // Only show the line when the pages actually move (or while dragging an item), not when
+        // the home screen is merely re-laid out after an update; that made it flash briefly.
+        if (currentScroll != mCurrentScroll || !mShouldAutoHide) {
+            animateLineToAlpha(mActiveAlpha);
+        }
 
         mCurrentScroll = currentScroll;
         if (mTotalScroll == 0) {
