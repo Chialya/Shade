@@ -24,6 +24,7 @@ import android.provider.Settings;
 import android.text.SpannableString;
 import android.text.Spanned;
 import android.text.style.ForegroundColorSpan;
+import android.text.style.LeadingMarginSpan;
 import android.text.style.StyleSpan;
 import android.util.TypedValue;
 import android.view.Gravity;
@@ -175,7 +176,14 @@ public class PermissionGuideFragment extends Fragment {
             c.setPadding(dp(20), dp(8), dp(20), dp(18));
             for (int res : new int[] {R.string.gestures_info_double_tap,
                     R.string.gestures_info_swipe_down, R.string.gestures_info_swipe_up}) {
-                TextView line = body(ctx, getText(res));
+                // Hanging indent: the line after the colon starts under the text, not the bullet.
+                TextView line = body(ctx, "");
+                CharSequence text = getText(res);
+                SpannableString s = new SpannableString(text);
+                int indent = Math.round(line.getPaint().measureText("\u2022 "));
+                s.setSpan(new LeadingMarginSpan.Standard(0, indent), 0, s.length(),
+                        Spanned.SPAN_INCLUSIVE_INCLUSIVE);
+                line.setText(s);
                 ((LinearLayout.LayoutParams) line.getLayoutParams()).setMarginStart(0);
                 c.addView(line);
             }
