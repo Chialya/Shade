@@ -18,7 +18,7 @@ Vollständige Modernisierung von Shade auf Android 17 (API 37) und Abschneiden a
 - Token sparen: MD-Dateien kurz und aktuell halten, Veraltetes ersetzen statt anhängen, keine Verlaufsgeschichte (die steht im Git-Log). Erledigtes nur als Zeile in `CLAUDE_WISSEN.md`. Arbeitsplatz ohne Restdateien.
 
 ## Aktueller Zustand (11.12.2026)
-- **Modernisierung abgeschlossen** mit Build #195 (alle Gerätetests durch D bestanden). Nächster Schritt: Kotlin-Umstellung in neuem Thread (Plan dafür erst mit D abstimmen, Smartspace/App-Info-Fenster-Fragments dabei auf androidx).
+- **Modernisierung abgeschlossen** mit Build #195 (alle Gerätetests durch D bestanden). Jetzt: Kotlin-Umstellung, siehe Abschnitt K.
 - Runde 5 (#188–#195): Gesten-Anleitung im Punkte-Design (2 Schritte); Zurück-Pfeil-Kreis (`settings_back_background.xml`); Einstellungen mit Druck-Ripple in Kartenform (`SettingsCardDecoration.applyCardBackground`) und `MaterialSharedAxis.X`-Seitenwechsel; „Aktivität auswählen“ (`CreateShortcut`) als Material-3-Liste mit Suche, Ergebnis per `ShortcutManager.createShortcutResultIntent`; Buchstaben-Scrollen springt direkt (Lücken-Bug weg, Vergrößer-Effekt entfernt, D-Entscheid); Seitenanzeige nur bei mehr als einer echten Seite (vorher Zucken bei Ziehen/neuem Widget); TalkBack-Ansagen über Live-Region; toter INSTALL_SHORTCUT-Broadcast entfernt; App verkleinert (R8 + shrinkResources, `-dontobfuscate`, `debuggable = false` im installierten debug-Build): 18,26 → 7,34 MB. Warnungen 75.
 - Gesten (D-Wortlaut, Info-Seite + Bedienungshilfe): Zweimal tippen = Bildschirm aus; nach unten wischen = Benachrichtigungen; schnell nach oben = App-Schublade; kurz nach oben wischen und halten = Übersicht laufender Apps (`FlingAndHoldTouchController`, braucht aktive Startbildschirm-Gesten, geht auch mit 3 Tasten).
 - Bekannt, bewusst so: kurzes Haken beim allerersten Durchscrollen der Schublade nach App-Start (erster Aufbau der Symbole; Option später: Vorab-Erzeugen wie neueres AOSP).
@@ -41,7 +41,7 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 - ☑ A2 Ungenutzte Flavors/variantFilter, androidTest-Konfiguration, `quickstep/`, `go/`, `SecondaryDisplayLauncher/`, `tests/`, `robolectric_tests/`, `src_ui_overrides/`, `src_flags/`, `prebuilts/quickstep`, AOSP-Builddateien entfernt (`efa9e36`, #139).
 - ☑ A3 AGP-Übergangsflags entfernt (Jetifier, newDsl, builtInKotlin); `applicationVariants` → `androidComponents.onVariants` (`847957a`, #161).
 - ☑ A4 Java-Sprachstufe 17 (`847957a`, #161).
-- ☑ A5 Bibliotheken: androidx.core 1.13.1, RecyclerView 1.4.0, Preference 1.2.1, AppCompat 1.7.0, kotlin-bom 1.8.22 (#149); Protobuf samt toter Nutzungsstatistik entfernt (`58abbf9`, #150). DynamicAnimation 1.1.0 seit #169.
+- ☑ A5 Bibliotheken: androidx.core 1.13.1, RecyclerView 1.4.0, Preference 1.2.1, AppCompat 1.7.0 (#149), kotlin-bom 2.2.10 (Kotlin-Paket 1); Protobuf samt toter Nutzungsstatistik entfernt (`58abbf9`, #150). DynamicAnimation 1.1.0 seit #169.
 - ☑ A6 Stub `android.app.Person` entfernt (`efa9e36`, #139).
 
 ### B. Code-Altlasten
@@ -64,6 +64,14 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 - ☑ C1 Zurück-Navigation (`1fbb725`, #168): `enableOnBackInvokedCallback="true"`, `Launcher.onBackInvoked` als OnBackInvokedCallback, `ExtendedEditText` meldet per Zurück geschlossene Tastatur über WindowInsetsAnimation an `onBackKey` (Ordnername, leere Suche).
 - ☑ C2 Reflection auf versteckte APIs: ☑ `WallpaperManagerCompatVOMR1` nutzt öffentliches `getColorHints()` (API 31). ☑ `ShadeFont` nutzt Font-Ressourcen (`shade/res/font`) + Theme-Overlay `ShadeFontGoogleSans` (nur `android:fontFamily`) statt sSystemFontMap; Layouts ohne eigene sans-serif-Schrift, Medium über `textFontWeight=500`. Keine `?attr`-Schriften in Layouts (Absturz #143). ☑ `StatusBarTouchController` nutzt `GlobalActionService.openNotifications()` statt Reflection, EXPAND_STATUS_BAR entfernt (`f2a5378`, #177; Geste nur bei aktivem Bedienungshilfe-Dienst). Bleibt bewusst: `Utilities.getSystemProperty("sys.boot_completed")` in `isBootCompleted` (kein öffentlicher Ersatz, AOSP identisch; Fehler → Standard „bereit“).
 - ☑ C3 Sporadischer Absturz: seit Monaten nicht mehr aufgetreten, gestrichen (Nutzer 11.12.2026). `CrashLogger` bleibt, siehe F7.
+
+### K. Kotlin-Umstellung (Plan mit D abgestimmt 11.12.2026)
+1:1-Übersetzung Java → Kotlin, sieht gleich aus. Pro Paket ein Build, nur mit D-Freigabe. Kotlin kommt aus AGP 9 (2.2.10).
+- ◐ K1 Paket 1: kotlin-bom 2.2.10, `shade/src`, `shade/src_flags`, `shade/src_ui_overrides` (79 Dateien) übersetzt, wartet auf Build-Freigabe.
+- ☐ K2 Paket 2: `iconloaderlib`, `src_plugins`, `src_shortcuts_overrides` (~30 Dateien).
+- ☐ K3–K10 Launcher-Kern `src/` (~340 Dateien) ordnerweise; dabei B2a-Rest (Smartspace, App-Info-Fenster auf androidx).
+- ☐ K11 Abschluss: Java-Reste, Warnungen, Doku.
+- Regeln Java↔Kotlin: Java-Aufrufe brauchen `@JvmStatic`/`@JvmField`/`const`; erweiterte Klassen `open`; Verschachtelte Fragment-Klassen behalten ihren Namen (XML/Proguard).
 
 ### D. Doku
 - ☑ D1 ChatGPT-Dateien bereinigt: `CLAUDE_BESTANDSAUFNAHME.md`, `CLAUDE_MODERNISIERUNG.md`, `CLAUDE_STATUS.md` entfernt, Brauchbares in `CLAUDE_WISSEN.md`/`CLAUDE_PLAN.md` übernommen, `CLAUDE.md` neu.

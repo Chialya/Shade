@@ -109,8 +109,8 @@ dependencies {
     implementation "androidx.fragment:fragment:${ANDROIDX_FRAGMENT_VERSION}"
     implementation "androidx.appcompat:appcompat:${ANDROIDX_APPCOMPAT_VERSION}"
     implementation "com.google.android.material:material:${MATERIAL_VERSION}"
-    // Aligns kotlin-stdlib-jdk7/-jdk8 (pulled by older androidx libs) with kotlin-stdlib.
-    implementation platform("org.jetbrains.kotlin:kotlin-bom:1.8.22")
+    // Aligns all kotlin-stdlib artifacts with the Kotlin version built into AGP 9 (2.2.10).
+    implementation platform("org.jetbrains.kotlin:kotlin-bom:2.2.10")
     implementation "androidx.core:core:${ANDROIDX_CORE_VERSION}"
     implementation project(':IconLoader')
 }
