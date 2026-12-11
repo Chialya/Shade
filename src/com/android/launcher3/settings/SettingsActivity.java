@@ -27,10 +27,12 @@ import android.content.ComponentName;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
+import android.graphics.Insets;
 import android.os.Bundle;
 import android.provider.Settings;
 import android.text.TextUtils;
 import android.view.View;
+import android.view.WindowInsets;
 
 import androidx.annotation.NonNull;
 import androidx.fragment.app.DialogFragment;
@@ -83,8 +85,8 @@ public class SettingsActivity extends FragmentActivity
         // On current Android versions the app is laid out edge-to-edge by default.
         View content = findViewById(android.R.id.content);
         content.setOnApplyWindowInsetsListener((view, insets) -> {
-            view.setPadding(view.getPaddingLeft(), insets.getSystemWindowInsetTop(),
-                    view.getPaddingRight(), insets.getSystemWindowInsetBottom());
+            Insets bars = insets.getInsets(WindowInsets.Type.systemBars());
+            view.setPadding(view.getPaddingLeft(), bars.top, view.getPaddingRight(), bars.bottom);
             return insets;
         });
 

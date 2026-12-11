@@ -21,8 +21,12 @@ import android.util.AttributeSet;
 import android.view.DragEvent;
 import android.view.KeyEvent;
 import android.view.View;
+import android.view.WindowInsets;
+import android.view.WindowInsetsAnimation;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
+
+import java.util.List;
 
 import com.android.launcher3.util.UiThreadHelper;
 
@@ -60,6 +64,29 @@ public class ExtendedEditText extends EditText {
 
     public void setOnBackKeyListener(OnBackKeyListener listener) {
         mBackKeyListener = listener;
+        // With predictive back the IME consumes the back gesture itself and onKeyPreIme is not
+        // called. Treat the keyboard being hidden while this field still has focus as back.
+        setWindowInsetsAnimationCallback(listener == null ? null
+                : new WindowInsetsAnimation.Callback(
+                        WindowInsetsAnimation.Callback.DISPATCH_MODE_CONTINUE_ON_SUBTREE) {
+                    @Override
+                    public WindowInsets onProgress(WindowInsets insets,
+                            List<WindowInsetsAnimation> runningAnimations) {
+                        return insets;
+                    }
+
+                    @Override
+                    public void onEnd(WindowInsetsAnimation animation) {
+                        if ((animation.getTypeMask() & WindowInsets.Type.ime()) == 0) {
+                            return;
+                        }
+                        WindowInsets insets = getRootWindowInsets();
+                        if (insets != null && !insets.isVisible(WindowInsets.Type.ime())
+                                && hasFocus() && mBackKeyListener != null) {
+                            mBackKeyListener.onBackKey();
+                        }
+                    }
+                });
     }
 
     @Override

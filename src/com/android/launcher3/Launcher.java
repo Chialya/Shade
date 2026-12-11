@@ -69,6 +69,7 @@ import android.util.SparseArray;
 import android.view.WindowInsets;
 import android.view.WindowMetrics;
 import android.view.KeyEvent;
+import android.window.OnBackInvokedDispatcher;
 import android.view.KeyboardShortcutGroup;
 import android.view.KeyboardShortcutInfo;
 import android.view.LayoutInflater;
@@ -308,6 +309,8 @@ public class Launcher extends BaseDraggingActivity implements LauncherExterns,
         TraceHelper.beginSection("Launcher-onCreate");
 
         super.onCreate(savedInstanceState);
+        getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
+                OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::onBackInvoked);
         TraceHelper.partitionSection("Launcher-onCreate", "super call");
 
         LauncherAppState app = LauncherAppState.getInstance(this);
@@ -1725,8 +1728,11 @@ public class Launcher extends BaseDraggingActivity implements LauncherExterns,
         return (event.getKeyCode() == KeyEvent.KEYCODE_HOME) || super.dispatchKeyEvent(event);
     }
 
-    @Override
-    public void onBackPressed() {
+    /**
+     * Handles the system back gesture/button. Registered as OnBackInvokedCallback in onCreate
+     * (predictive back is enabled in the manifest, so onBackPressed is no longer called).
+     */
+    protected void onBackInvoked() {
         if (finishAutoCancelActionMode()) {
             return;
         }
