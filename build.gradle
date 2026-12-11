@@ -42,8 +42,7 @@ android {
 
     buildTypes {
         debug {
-            // Install the development build alongside a release build.
-            applicationIdSuffix = ".debug"
+            // No applicationIdSuffix: the debug build uses the registered package name.
             minifyEnabled = false
             if (System.getenv("ANDROID_KEYSTORE_PATH")) {
                 signingConfig = signingConfigs.dsk
