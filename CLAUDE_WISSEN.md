@@ -24,7 +24,7 @@ Ergänzung zu `CLAUDE_PLAN.md`: technisches Wissen, das für künftige Entscheid
 - Absturzprotokolle: `CrashLogger` (in `ShadeLauncher`) → Downloads/`shade-crash-*.txt`.
 - Doppeltippen-Sperren/Recents: `GlobalActionService` (Bedienungshilfe, läuft im Launcher-Prozess) wird direkt über statische Methoden aufgerufen (`lockScreen`, `openRecents`); Broadcast-Weg kam unter Android 17 nicht an. Nutzer muss „Eingeschränkte Einstellungen zulassen“ und den Dienst einschalten. Einziger Bedienungshilfe-Eintrag „Shade: Doppeltippen zum Sperren“ (Home-Tasten-Dienst entfernt, #155). Das „Kurzbefehl“-Untermenü baut Android selbst ein.
 - Theme folgt dem System-Nachtmodus (seit #117/#137, keine eigene Einstellung mehr).
-- Predictive Back ist per `android:enableOnBackInvokedCallback="false"` in `shade/AndroidManifest.xml` abgeschaltet (AP8); Zurück-Navigation vom Nutzer bestätigt.
+- Predictive Back seit `1fbb725` (#168) an: Launcher nutzt OnBackInvokedCallback, nicht `onBackPressed`; `onKeyPreIme` KEYCODE_BACK kommt nicht mehr, wenn die Tastatur offen ist (Ersatz in `ExtendedEditText`).
 
 ## Bekannte harmlose Reste
 - Ungenutzte Übersetzungsstrings: `feed_provider`, `dock_search`, `needs_usage_access`, `msg_missing_usage_access`, `all_apps_prediction_tip`, `all_apps_label`, `app_info_icon_pack(_none)`, `device_theme_*`.

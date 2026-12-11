@@ -18,7 +18,7 @@ Vollständige Modernisierung von Shade auf Android 17 (API 37) und Abschneiden a
 - Token sparen: MD-Dateien kurz und aktuell halten, Veraltetes ersetzen statt anhängen, keine Verlaufsgeschichte (die steht im Git-Log). Erledigtes nur als Zeile in `CLAUDE_WISSEN.md`. Arbeitsplatz ohne Restdateien.
 
 ## Aktueller Zustand (10.12.2026)
-- Code-HEAD `e47137a`, Build #167 erfolgreich (119 Deprecation-Warnungen). Gerätetest bis #161 bestanden, #162–#167 offen.
+- Code-HEAD `1fbb725`, Build #168 erfolgreich (116 Deprecation-Warnungen). Gerätetest #167 bestanden (Einstellungen), #168 offen.
 - Paketname seit #165: `de.dasuku.shade2` (auch im Debug-Build, kein Suffix), Nutzerentscheid 11.12.2026, für Registrierung im Android-Entwicklerkonto; Java-Pakete `amirz.*` bleiben. Signatur-SHA-256 `76bc7f61…ce10808a` (CN=Chialya).
 - Versionsname: `Build <GitHub-Run-Nummer> (<Datum Uhrzeit Europe/Berlin>)` (`32071c8`, `shade/shade.gradle`).
 - Toolchain: AGP 9.1.1 (neue DSL, built-in Kotlin), Gradle 9.3.1, JDK 17, Java-Sprachstufe 17, compile/min/targetSdk 37.
@@ -38,18 +38,18 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 ### B. Code-Altlasten
 - ☑ B1 Tote Versionsabfragen in `iconloaderlib` entfernt, ungenutzte `Utilities.ATLEAST_*` weg (`3fec059`, #162).
 - ◐ B2 Veraltete API-Aufrufe abbauen. Seit `6e53bb9` (#140) zeigt CI jede Stelle (`-Xlint:deprecation`); Stand #140: 397 Warnungen. Gruppen:
-  - ◐ B2a Framework-`Fragment`/`PreferenceFragment`/`DialogFragment` (seit API 28 veraltet) → androidx.fragment/androidx.preference: `SettingsActivity`, `DeveloperOptionsFragment`, `InfoBottomSheet`, `ShadeSettings`, `FragmentWithPreview`, `QsbContainerView`, `NotificationDotsPreference`, `FlagTogglerPrefUi` (~150). Größter Brocken, Smartspace/QSB beachten. Nutzerentscheid 11.12.2026: B2a und C1 einzeln bauen; Einstellungs-Seiten erledigt (`8348811`, #166): `SettingsActivity` = FragmentActivity, `PreferenceFragmentCompat`, androidx-DialogFragment, Menü per MenuProvider, `androidx.fragment` 1.5.4 explizit. Fix `e47137a` (#167): `Shade.SettingsTheme` braucht AppCompat-`alertDialogTheme` (`Shade.SettingsTheme.DialogAlertCompat`), sonst Absturz in Auswahl-Fenstern (#166). Noch offen dort: `getSystemWindowInsetTop/Bottom` in `SettingsActivity` (mit C1-Build erledigen).
+  - ◐ B2a Framework-`Fragment`/`PreferenceFragment`/`DialogFragment` (seit API 28 veraltet) → androidx.fragment/androidx.preference: `SettingsActivity`, `DeveloperOptionsFragment`, `InfoBottomSheet`, `ShadeSettings`, `FragmentWithPreview`, `QsbContainerView`, `NotificationDotsPreference`, `FlagTogglerPrefUi` (~150). Größter Brocken, Smartspace/QSB beachten. Nutzerentscheid 11.12.2026: B2a und C1 einzeln bauen; Einstellungs-Seiten erledigt (`8348811`, #166): `SettingsActivity` = FragmentActivity, `PreferenceFragmentCompat`, androidx-DialogFragment, Menü per MenuProvider, `androidx.fragment` 1.5.4 explizit. Fix `e47137a` (#167): `Shade.SettingsTheme` braucht AppCompat-`alertDialogTheme` (`Shade.SettingsTheme.DialogAlertCompat`), sonst Absturz in Auswahl-Fenstern (#166).
   - ☐ B2a-Rest (zurückgestellt, beim Kotlin-Schritt): Smartspace (`QsbContainerView`/`FragmentWithPreview`, `LauncherPreviewRenderer`) und App-Info-Fenster (`InfoBottomSheet`) hängen am Launcher selbst (Framework-FragmentManager); Umstellung bräuchte `Launcher` als FragmentActivity. AOSP nutzt dort weiter Framework-Fragments.
   - ☑ B2b `AsyncTask` → Launcher-Executors (`b8f2781`, #156).
   - ☑ B2c `new Handler()` → `Handler(Looper.getMainLooper())`; ☑ B2d Parcelables mit Klassenangabe; ☑ B2e MutableInt → Integer-Map, MutableLong → AtomicLong (`c1d6bd3`, #151).
-  - ☑ B2f Einzelfälle: sichere 1:1-Fälle (`c5eb1e4`, #157); Systemleisten/WindowInsetsController, Edge-to-edge, WindowMetrics, ProgressDialog, Widget-APIs, Vibration USAGE_TOUCH (`e1fcdf6`, `3ea9b9e`, #160). Bleibt bewusst: `announceForAccessibility` (kein gleichwertiger Ersatz, TalkBack-Ansagen), `ACTION_WALLPAPER_CHANGED` (AOSP-Launcher nutzt ihn weiter), Accessibility-Compat (`AccessibilityRecordCompat` usw., zusammen mit B2a), `Drawable.getOpacity` (muss überschrieben bleiben), `QsbContainerView` Bundle.get (Smartspace), `StylusEventHelper.getTouchSlop` (Fallback ohne View), `onBackPressed` (→ C1).
+  - ☑ B2f Einzelfälle: sichere 1:1-Fälle (`c5eb1e4`, #157); Systemleisten/WindowInsetsController, Edge-to-edge, WindowMetrics, ProgressDialog, Widget-APIs, Vibration USAGE_TOUCH (`e1fcdf6`, `3ea9b9e`, #160). Bleibt bewusst: `announceForAccessibility` (kein gleichwertiger Ersatz, TalkBack-Ansagen), `ACTION_WALLPAPER_CHANGED` (AOSP-Launcher nutzt ihn weiter), Accessibility-Compat (`AccessibilityRecordCompat` usw., zusammen mit B2a), `Drawable.getOpacity` (muss überschrieben bleiben), `QsbContainerView` Bundle.get (Smartspace), `StylusEventHelper.getTouchSlop` (Fallback ohne View), `onBackPressed` (erledigt mit C1).
   - Bleibt bewusst: `EXTRA_SHORTCUT_*` in `InstallShortcutReceiver`/`CreateShortcut` (Legacy-Verknüpfungen, geschützt); prüfen, ob der Broadcast-Teil von `InstallShortcutReceiver` seit Android 8 tot ist.
 - ☑ B3 Berechtigungen: SYSTEM_ALERT_WINDOW (`3676552`), READ_EXTERNAL_STORAGE + READ_DEVICE_CONFIG (`3fec059`, #162) entfernt.
 
 - ☐ B4 Einstellungen im Material-3-Design (Nutzerentscheid 11.12.2026, nach C1, eigener Build): Material-Components-Bibliothek, AppCompatActivity + M3-DayNight-Theme mit dynamischen Farben; Shade-Akzentfarbe/Schrift beachten.
 
 ### C. Risiken unter Android 17
-- ☐ C1 Zurück-Navigation: Opt-out `enableOnBackInvokedCallback="false"` ist laut Android-Doku (Stand 12/2026) weiter unterstützt, keine Abschaffung angekündigt → nicht dringend. Später: nur `Launcher` per Activity-Attribut einschalten + `OnBackInvokedCallback` (ruft bisherige `onBackPressed`-Logik; Achtung `ExtendedEditText.onKeyPreIme` KEYCODE_BACK); Einstellungen zusammen mit B2a (androidx).
+- ☑ C1 Zurück-Navigation (`1fbb725`, #168): `enableOnBackInvokedCallback="true"`, `Launcher.onBackInvoked` als OnBackInvokedCallback, `ExtendedEditText` meldet per Zurück geschlossene Tastatur über WindowInsetsAnimation an `onBackKey` (Ordnername, leere Suche).
 - ◐ C2 Reflection auf versteckte APIs: ☑ `WallpaperManagerCompatVOMR1` nutzt öffentliches `getColorHints()` (API 31). ☑ `ShadeFont` nutzt Font-Ressourcen (`shade/res/font`) + Theme-Overlay `ShadeFontGoogleSans` (nur `android:fontFamily`) statt sSystemFontMap; Layouts ohne eigene sans-serif-Schrift, Medium über `textFontWeight=500`. Keine `?attr`-Schriften in Layouts (Absturz #143). Offen: `StatusBarTouchController` (expandNotificationsPanel, funktioniert laut Gesten-Tests; Alternative GlobalActionService), `Utilities.getSystemProperty` (unkritisch).
 - ☐ C3 Sporadischer Absturz beim schnellen Navigieren – Diagnose: `adb shell dumpsys activity exit-info amirz.shade`, `adb logcat -b crash`, `adb shell dumpsys dropbox`. Seit `846bdb1` schreibt `CrashLogger` jede Ausnahme als `shade-crash-*.txt` in Downloads (Nutzer lädt sie hoch).
 
@@ -65,7 +65,7 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 - F6 Farbe der App-Benachrichtigungspunkte wählbar (einfache Farbpalette in den Einstellungen). Heute automatisch aus Symbolfarbe (`BubbleTextView`: `IconPalette.getMutedColor(info.iconColor, 0.54f)`), bei grauen Symbolen kaum sichtbar. Gewünscht 10.12.2026.
 
 ## Reihenfolge (Vorschlag)
-1. ☑ A5 → 2. C2-Rest → 3. ☑ B2b–B2f → 4. ☑ A3, A4 → 5. ☑ B1, B3 → 6. B2a + C1. C3 sobald Absturzprotokolle vorliegen.
+1. ☑ A5 → 2. C2-Rest → 3. ☑ B2b–B2f → 4. ☑ A3, A4 → 5. ☑ B1, B3 → 6. ☑ B2a + C1 → 7. B4 Material 3. C3 sobald Absturzprotokolle vorliegen.
 
 ## Fortschritt
 | Datum | Punkt | Commit | Build | Gerätetest |
@@ -94,4 +94,5 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 | 11.12.2026 | Einstellungen: „Über“ → github.com/Chialya/Shade, Spenden entfernt | `1320114` | #163 ✓ | offen |
 | 11.12.2026 | Paketname de.dasuku.shade2 (#164 noch mit .debug) | `7239c6e`, `7b1c450` | #165 ✓ | offen |
 | 11.12.2026 | B2a Einstellungen auf androidx | `8348811` | #166 ✓ | ✗ Absturz Auswahl-Fenster |
-| 11.12.2026 | Fix B2a: AppCompat-Dialogdesign | `e47137a` | #167 ✓ | offen |
+| 11.12.2026 | Fix B2a: AppCompat-Dialogdesign | `e47137a` | #167 ✓ | ✓ |
+| 11.12.2026 | C1 neue Zurück-Geste, Einstellungs-Insets | `1fbb725` | #168 ✓ | offen |
