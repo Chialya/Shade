@@ -35,12 +35,12 @@ public class SettingsCardDecoration extends RecyclerView.ItemDecoration {
         float density = context.getResources().getDisplayMetrics().density;
         mMargin = Math.round(16 * density);
         mRadius = 24 * density;
-        // One continuous card per category, no gaps between entries.
-        mInnerRadius = 0;
-        mGap = 0;
+        // Like the system settings: small gaps between entries, small inner corners.
+        mInnerRadius = 4 * density;
+        mGap = Math.round(2 * density);
         mPaint.setColor(MaterialColors.getColor(context,
-                com.google.android.material.R.attr.colorSurfaceContainerHigh,
-                0xFFEEEEEE));
+                com.google.android.material.R.attr.colorSurfaceBright,
+                0xFFFFFFFF));
     }
 
     private static Preference getPreference(RecyclerView parent, int position) {

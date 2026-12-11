@@ -86,6 +86,7 @@
          DynamicColors (Hintergrundbild oder gewählte Shade-Akzentfarbe). -->
     <style name="Shade.SettingsTheme" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="android:colorAccent">?attr/colorPrimary</item>
+        <item name="android:windowBackground">?attr/colorSurfaceContainer</item>
         <item name="preferenceTheme">@style/Shade.PreferenceTheme</item>
     </style>
 
