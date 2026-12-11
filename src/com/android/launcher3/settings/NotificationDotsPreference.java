@@ -121,13 +121,14 @@ public class NotificationDotsPreference extends Preference
         @NonNull
         public Dialog onCreateDialog(Bundle savedInstanceState) {
             final Context context = requireActivity();
+            // Andere Sprachen enthalten noch den Platzhalter fuer den App-Namen.
             String msg = context.getString(R.string.msg_missing_notification_access,
                     context.getString(R.string.derived_app_name));
             return new MaterialAlertDialogBuilder(context)
                     .setTitle(R.string.title_missing_notification_access)
                     .setMessage(msg)
                     .setNegativeButton(android.R.string.cancel, null)
-                    .setPositiveButton(R.string.title_change_settings, this)
+                    .setPositiveButton(R.string.open_settings_button, this)
                     .create();
         }
 

@@ -136,7 +136,7 @@ public class ShadeSettings extends SettingsActivity {
                                 .setTitle(R.string.gestures_title)
                                 .setMessage(R.string.gestures_dialog_message)
                                 .setNegativeButton(android.R.string.cancel, null)
-                                .setPositiveButton(R.string.gestures_open_settings,
+                                .setPositiveButton(R.string.open_settings_button,
                                         (d, w) -> openGestureSettings())
                                 .show();
                     }
