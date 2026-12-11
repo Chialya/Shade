@@ -18,7 +18,7 @@ Vollständige Modernisierung von Shade auf Android 17 (API 37) und Abschneiden a
 - Token sparen: MD-Dateien kurz und aktuell halten, Veraltetes ersetzen statt anhängen, keine Verlaufsgeschichte (die steht im Git-Log). Erledigtes nur als Zeile in `CLAUDE_WISSEN.md`. Arbeitsplatz ohne Restdateien.
 
 ## Aktueller Zustand (10.12.2026)
-- Code-HEAD `c5afd88`, Build #183 erfolgreich (#182 Build-Fehler). Gerätetest bis #179 (Gerät nutzt 3-Tasten-Navigation); #180–#183 offen.
+- Code-HEAD `41c3a65`, Build #184 erfolgreich. Gerätetest bis #183 teilweise (Gerät nutzt 3-Tasten-Navigation); #184 offen.
 - Freigabe-Anleitung (D-Entwurf, genau so umsetzen): `PermissionGuideFragment` mit Schrittkarten, Screenshot `restricted_settings_warning.png`, Knöpfen zu System-Seiten; Punkte zeigen Status beider Schalter. Menüzeilen: Zeile ohne Funktion, nur Zahnrad (rechts, mit Trennstrich) öffnet Unterseite mit eigenem Titel; „Berechtigung fehlt“ (fehlt kräftig rot, fett). Texte erst im Chat abstimmen, Namen in „“ nicht umbrechen; „Shade Launcher 2“ ausschreiben außer beim Bedienungshilfen-Eintrag.
 - Benachrichtigungspunkte (#180): Zugriff wird über `NotificationManager.isNotificationListenerAccessGranted` geprüft (versteckte Einstellung `enabled_notification_listeners` lieferte unter Android 17 falsch „An“), Weiterleitung `ACTION_NOTIFICATION_LISTENER_DETAIL_SETTINGS`. Punkte brauchen beides: System-Schalter „Benachrichtigungspunkt auf App-Symbol“ und Benachrichtigungszugriff (eingeschränkte Einstellung).
 - Einstellungen › Allgemein › „Startbildschirm-Gesten“ (`pref_gestures`, #179): Status An/Aus über `GlobalActionService.isRunning()`, öffnet `ACTION_ACCESSIBILITY_SETTINGS`; wenn aus, Anleitung für eingeschränkte Einstellungen. Bedienungshilfe hat intro/summary und Gestenliste.
@@ -116,5 +116,5 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 | 11.12.2026 | Akzent-Auswahl entfernt, Systemfarben; Abstand unten 6 dp | `46a5825` | #176 ✓ | ✓ |
 | 11.12.2026 | C2 Benachrichtigungs-Wischen über Bedienungshilfe | `f2a5378` | #177 ✓ | ✓ |
 | 11.12.2026 | Eintrag Startbildschirm-Gesten, Gestenliste in Bedienungshilfe (#178 Buildfehler) | `66319f3`, `6fe28c8` | #179 ✓ | ◐ Benachrichtigungspunkte falsch „An“ |
-| 11.12.2026 | Geführte Freigabe-Anleitung (Gesten, Punkte) | `c5afd88` | #183 ✓ | offen |
+| 11.12.2026 | Geführte Freigabe-Anleitung (Gesten, Punkte), Zahnrad-Unterseiten, halbfette Titel | `41c3a65` | #184 ✓ | offen |
 | 11.12.2026 | Fix Status Benachrichtigungszugriff/Gesten über offizielle APIs | `c1a87d2` | #180 ✓ | offen |
