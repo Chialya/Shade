@@ -13,7 +13,7 @@ Vollständige Modernisierung von Shade auf Android 17 (API 37) und Abschneiden a
 - Jede Änderung wird committet und gepusht, nichts bleibt nur lokal liegen.
 - Änderungen nur nach Freigabe durch den Nutzer; nach jedem Schritt diese Datei aktualisieren.
 - Geschützt: Smartspace (Widget-Host 1027, QsbContainerView, BIND_APPWIDGET), Drawer-Suche inkl. versteckter Apps, angeheftete Shortcuts, Verknüpfungsliste, dynamische Uhr-/Kalender-Icons, Gesten/Animationen, Variantenmanifest-Fix.
-- Nicht geplant: Kotlin-Umstellung. App-Widgets bleiben (Nutzerentscheid 11.12.2026).
+- Kotlin-Umstellung: vom Nutzer nach Abschluss der Modernisierung gewünscht (11.12.2026). App-Widgets bleiben (Nutzerentscheid 11.12.2026).
 - Kommunikation: Deutsch, knapp, Alltagssprache, beim Thema bleiben. Kleine Änderungen sammeln statt jedes Mal bauen.
 - Token sparen: MD-Dateien kurz und aktuell halten, Veraltetes ersetzen statt anhängen, keine Verlaufsgeschichte (die steht im Git-Log). Erledigtes nur als Zeile in `CLAUDE_WISSEN.md`. Arbeitsplatz ohne Restdateien.
 
