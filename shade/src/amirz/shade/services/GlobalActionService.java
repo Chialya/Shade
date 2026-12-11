@@ -4,7 +4,8 @@ import android.accessibilityservice.AccessibilityService;
 import android.view.accessibility.AccessibilityEvent;
 
 /**
- * Accessibility service for double tap to sleep and opening recents.
+ * Accessibility service for home screen gestures: double tap to sleep, opening recents and
+ * pulling down the notification shade (official replacement for the hidden StatusBarManager API).
  * Runs in the launcher process, so the launcher calls it directly.
  */
 public class GlobalActionService extends AccessibilityService {
@@ -24,6 +25,12 @@ public class GlobalActionService extends AccessibilityService {
     public static boolean openRecents() {
         return sInstance != null
                 && sInstance.performGlobalAction(GLOBAL_ACTION_RECENTS);
+    }
+
+    /** Opens the notification shade. Returns false if the service is not enabled. */
+    public static boolean openNotifications() {
+        return sInstance != null
+                && sInstance.performGlobalAction(GLOBAL_ACTION_NOTIFICATIONS);
     }
 
     @Override

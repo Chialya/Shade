@@ -28,7 +28,6 @@
     <uses-feature android:name="android.hardware.telephony" android:required="false" />
 
     <!-- Swipe down for notifications -->
-    <uses-permission android:name="android.permission.EXPAND_STATUS_BAR" />
 
     <uses-permission android:name="android.permission.VIBRATE" />
 
