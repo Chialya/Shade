@@ -56,7 +56,9 @@
     <string name="guide_activate_label">Turn on:</string>
     <string name="guide_tap_even_if_grey">⚠️ Tap it even if it is grey.</string>
     <string name="guide_activate_button">turn on</string>
-    <string name="guide_open_label">Open:</string>
+    <string name="guide_open_label">Open</string>
+    <string name="guide_open_and">and</string>
     <string name="guide_app_info_button">App info</string>
-    <string name="guide_menu_choose">Tap <b>⋮</b> at the top right and choose:\n<b>Allow restricted settings</b></string>
+    <string name="guide_menu_choose">tap <b>⋮</b> at the top right and choose:\n<b>Allow restricted settings</b></string>
+    <string name="guide_badging_switch_title">Notification dot on\napp icon</string>
 </resources>

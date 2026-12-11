@@ -190,7 +190,7 @@ public class PermissionGuideFragment extends Fragment {
             cards.add(restrictedCard(ctx, 2));
 
             LinearLayout c3 = card(ctx, 3,
-                    activateTitle(getString(R.string.guide_badging_switch)));
+                    activateTitle(getString(R.string.guide_badging_switch_title)));
             c3.addView(shimmerButton(ctx, v -> openBadgingSetting(ctx)));
             mBadgingStatus = body(ctx, "");
             c3.addView(mBadgingStatus);
@@ -299,6 +299,11 @@ public class PermissionGuideFragment extends Fragment {
         blp.topMargin = 0;
         blp.setMarginStart(0);
         row.addView(appInfo);
+        TextView and = body(ctx, getString(R.string.guide_open_and));
+        LinearLayout.LayoutParams alp = (LinearLayout.LayoutParams) and.getLayoutParams();
+        alp.topMargin = 0;
+        alp.setMarginStart(dp(8));
+        row.addView(and);
         LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         rlp.topMargin = dp(10);

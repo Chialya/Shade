@@ -54,9 +54,11 @@
     <string name="gestures_info_swipe_down">• Nach unten wischen: Benachrichtigungen öffnen</string>
     <string name="gestures_info_swipe_up">• Nach oben wischen und halten: zuletzt verwendete Apps</string>
     <string name="guide_activate_label">Aktiviere:</string>
-    <string name="guide_tap_even_if_grey">⚠️ Tippe auch darauf, wenn er grau ist.</string>
+    <string name="guide_tap_even_if_grey">⚠️ Tippe auch darauf, wenn es grau ist.</string>
     <string name="guide_activate_button">aktivieren</string>
-    <string name="guide_open_label">Öffne:</string>
+    <string name="guide_open_label">Öffne</string>
+    <string name="guide_open_and">und</string>
     <string name="guide_app_info_button">App-Info</string>
-    <string name="guide_menu_choose">Tippe oben rechts auf <b>⋮</b> und wähle:\n<b>Eingeschränkte Einstellungen zulassen</b></string>
+    <string name="guide_menu_choose">tippe oben rechts auf <b>⋮</b> und wähle:\n<b>Eingeschränkte Einstellungen zulassen</b></string>
+    <string name="guide_badging_switch_title">Benachrichtigungspunkt auf\nApp-Symbol</string>
 </resources>
