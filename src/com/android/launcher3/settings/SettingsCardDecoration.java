@@ -26,6 +26,7 @@ public class SettingsCardDecoration extends RecyclerView.ItemDecoration {
     private final float mRadius;
     private final float mInnerRadius;
     private final int mGap;
+    private final int mEndSpace;
     private final Paint mPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Path mPath = new Path();
     private final RectF mRect = new RectF();
@@ -38,6 +39,8 @@ public class SettingsCardDecoration extends RecyclerView.ItemDecoration {
         // Like the system settings: small gaps between entries, small inner corners.
         mInnerRadius = 4 * density;
         mGap = Math.round(2 * density);
+        // Free space below the last card, above the navigation bar.
+        mEndSpace = Math.round(16 * density);
         mPaint.setColor(MaterialColors.getColor(context,
                 com.google.android.material.R.attr.colorSurfaceBright,
                 0xFFFFFFFF));
@@ -60,6 +63,10 @@ public class SettingsCardDecoration extends RecyclerView.ItemDecoration {
     public void getItemOffsets(@NonNull Rect outRect, @NonNull View view,
             @NonNull RecyclerView parent, @NonNull RecyclerView.State state) {
         int position = parent.getChildAdapterPosition(view);
+        RecyclerView.Adapter<?> adapter = parent.getAdapter();
+        if (adapter != null && position == adapter.getItemCount() - 1) {
+            outRect.bottom = mEndSpace;
+        }
         if (!isCard(getPreference(parent, position))) {
             return;
         }

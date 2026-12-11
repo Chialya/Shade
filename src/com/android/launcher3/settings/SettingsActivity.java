@@ -51,6 +51,7 @@ import androidx.preference.PreferenceScreen;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.android.launcher3.LauncherFiles;
+import com.google.android.material.appbar.AppBarLayout;
 import com.android.launcher3.R;
 import com.android.launcher3.Utilities;
 import com.android.launcher3.config.FeatureFlags;
@@ -90,7 +91,12 @@ public class SettingsActivity extends AppCompatActivity
         // Edge-to-edge: the app bar extends under the status bar, the list stays clear of the
         // navigation bar.
         View root = findViewById(R.id.settings_root);
-        View appBar = findViewById(R.id.settings_app_bar);
+        AppBarLayout appBar = findViewById(R.id.settings_app_bar);
+        if (savedInstanceState == null) {
+            // Like the system settings: open with the large title already collapsed into the
+            // top bar; scrolling down reveals it again.
+            appBar.setExpanded(false, false);
+        }
         View container = findViewById(R.id.settings_container);
         root.setOnApplyWindowInsetsListener((view, insets) -> {
             Insets bars = insets.getInsets(WindowInsets.Type.systemBars()
