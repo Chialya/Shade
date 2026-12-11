@@ -45,6 +45,9 @@ android {
             // No applicationIdSuffix: the debug build uses the registered package name.
             // The installed test build is the debug build, so it is shrunk like a release build
             // (unused code and resources removed). Names stay readable for crash logs.
+            // Not debuggable: Android then runs the app at full speed (debuggable apps are
+            // compiled less, which caused short stutters on the first scroll after a start).
+            debuggable = false
             minifyEnabled = true
             shrinkResources = true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard.flags'
