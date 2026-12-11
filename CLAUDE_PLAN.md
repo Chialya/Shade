@@ -18,7 +18,7 @@ Vollständige Modernisierung von Shade auf Android 17 (API 37) und Abschneiden a
 - Token sparen: MD-Dateien kurz und aktuell halten, Veraltetes ersetzen statt anhängen, keine Verlaufsgeschichte (die steht im Git-Log). Erledigtes nur als Zeile in `CLAUDE_WISSEN.md`. Arbeitsplatz ohne Restdateien.
 
 ## Aktueller Zustand (10.12.2026)
-- Code-HEAD `847957a`, Build #161 erfolgreich (208 Warnungen). Gerätetest bis #160 bestanden, #161 offen.
+- Code-HEAD `847957a`, Build #161 erfolgreich (208 Warnungen). Gerätetest bis #161 bestanden.
 - Toolchain: AGP 9.1.1 (neue DSL, built-in Kotlin), Gradle 9.3.1, JDK 17, Java-Sprachstufe 17, compile/min/targetSdk 37.
 - Erledigt (Details in `CLAUDE_WISSEN.md`): Feed, Dock-/Home-Suche, App-Vorschläge, Icon-Packs, HOME-Fix, Android-Versionszweige im Shade-Code, Widgets Stufe 1 + 2a (in #158 zurückgenommen, App-Widgets wieder da), AP16, Kalender-Icon-Fix, PackageManager-Bereinigung, AP20 K1 + W1.
 
@@ -84,4 +84,4 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 | 11.12.2026 | B2f sichere Einzelfälle | `c5eb1e4` | #157 ✓ | ✓ |
 | 11.12.2026 | App-Widgets wieder aktiviert | `7b7e545` | #158 ✓ | ✓ |
 | 11.12.2026 | B2f Teil 2 (#159 ok, Nachbesserung) | `e1fcdf6`, `3ea9b9e` | #160 ✓ | ✓ |
-| 11.12.2026 | A3 + A4 neue DSL, Java 17 | `847957a` | #161 ✓ | offen |
+| 11.12.2026 | A3 + A4 neue DSL, Java 17 | `847957a` | #161 ✓ | ✓ |

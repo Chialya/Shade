@@ -4,7 +4,11 @@ androidComponents {
     onVariants(selector().all()) { variant ->
         if (variant.flavorName.startsWith("shade")) {
             variant.outputs.each { output ->
-                output.versionName.set(new Date().format("yyyy-MM-dd HH:mm"))
+                // Shown in Shade settings as "Build <GitHub run number> (<date time>) <build type>".
+                String buildNumber = System.getenv("GITHUB_RUN_NUMBER") ?: "lokal"
+                String buildTime = new Date().format("dd.MM.yyyy HH:mm",
+                        TimeZone.getTimeZone("Europe/Berlin"))
+                output.versionName.set("Build ${buildNumber} (${buildTime})".toString())
                 if (variant.buildType == "release") {
                     output.versionCode.set((System.currentTimeMillis() / 60000) as int)
                 }
