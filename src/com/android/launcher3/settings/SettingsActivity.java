@@ -53,11 +53,13 @@ import androidx.preference.PreferenceFragmentCompat.OnPreferenceStartFragmentCal
 import androidx.preference.PreferenceFragmentCompat.OnPreferenceStartScreenCallback;
 import androidx.preference.PreferenceGroup.PreferencePositionCallback;
 import androidx.preference.PreferenceScreen;
+import androidx.preference.PreferenceViewHolder;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.android.launcher3.LauncherFiles;
 import com.google.android.material.appbar.AppBarLayout;
 import com.google.android.material.appbar.CollapsingToolbarLayout;
+import com.google.android.material.transition.MaterialSharedAxis;
 import com.android.launcher3.R;
 import com.android.launcher3.Utilities;
 import com.android.launcher3.config.FeatureFlags;
@@ -202,8 +204,18 @@ public class SettingsActivity extends AppCompatActivity
         if (f instanceof DialogFragment) {
             ((DialogFragment) f).show(fm, null);
         } else {
+            // Material shared-axis motion like the system settings: the new page slides in from
+            // the side, the old one moves out; reversed when going back.
+            Fragment current = fm.findFragmentById(R.id.settings_container);
+            if (current != null) {
+                current.setExitTransition(new MaterialSharedAxis(MaterialSharedAxis.X, true));
+                current.setReenterTransition(new MaterialSharedAxis(MaterialSharedAxis.X, false));
+            }
+            f.setEnterTransition(new MaterialSharedAxis(MaterialSharedAxis.X, true));
+            f.setReturnTransition(new MaterialSharedAxis(MaterialSharedAxis.X, false));
             fm
                     .beginTransaction()
+                    .setReorderingAllowed(true)
                     .replace(R.id.settings_container, f)
                     .addToBackStack(title == null ? null : title.toString())
                     .commit();
@@ -234,6 +246,22 @@ public class SettingsActivity extends AppCompatActivity
 
         private String mHighLightKey;
         private boolean mPreferenceHighlighted = false;
+        private SettingsCardDecoration mCardDecoration;
+
+        @NonNull
+        @Override
+        protected RecyclerView.Adapter onCreateAdapter(@NonNull PreferenceScreen screen) {
+            // Card background with a press ripple per entry, set whenever an entry is bound.
+            return new PreferenceGroupAdapter(screen) {
+                @Override
+                public void onBindViewHolder(@NonNull PreferenceViewHolder holder, int position) {
+                    super.onBindViewHolder(holder, position);
+                    if (mCardDecoration != null) {
+                        mCardDecoration.applyCardBackground(this, holder.itemView, position);
+                    }
+                }
+            };
+        }
 
         @Override
         public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
@@ -288,7 +316,8 @@ public class SettingsActivity extends AppCompatActivity
             super.onViewCreated(view, savedInstanceState);
             // Material 3 grouping: no divider lines, each category's entries on a rounded card.
             setDivider(null);
-            getListView().addItemDecoration(new SettingsCardDecoration(view.getContext()));
+            mCardDecoration = new SettingsCardDecoration(view.getContext());
+            getListView().addItemDecoration(mCardDecoration);
             // Entry titles medium weight like the system settings. Set on the view directly:
             // the theme's text appearance did not reach the preference titles (#185).
             RecyclerView list = getListView();

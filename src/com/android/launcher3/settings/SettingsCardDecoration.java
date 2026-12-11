@@ -1,11 +1,10 @@
 package com.android.launcher3.settings;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
+import android.content.res.ColorStateList;
 import android.graphics.Rect;
-import android.graphics.RectF;
+import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.RippleDrawable;
 import android.view.View;
 
 import androidx.annotation.NonNull;
@@ -17,8 +16,9 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.material.color.MaterialColors;
 
 /**
- * Draws the entries of each preference category on one rounded card (Material 3 settings
- * style). Category headers stay on the page background.
+ * Shows the entries of each preference category as one rounded card (Material 3 settings
+ * style): spacing here, backgrounds per entry via {@link #applyCardBackground}. Category
+ * headers stay on the page background.
  */
 public class SettingsCardDecoration extends RecyclerView.ItemDecoration {
 
@@ -27,10 +27,8 @@ public class SettingsCardDecoration extends RecyclerView.ItemDecoration {
     private final float mInnerRadius;
     private final int mGap;
     private final int mEndSpace;
-    private final Paint mPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final Path mPath = new Path();
-    private final RectF mRect = new RectF();
-    private final float[] mRadii = new float[8];
+    private final int mCardColor;
+    private final int mRippleColor;
 
     public SettingsCardDecoration(Context context) {
         float density = context.getResources().getDisplayMetrics().density;
@@ -41,9 +39,10 @@ public class SettingsCardDecoration extends RecyclerView.ItemDecoration {
         mGap = Math.round(2 * density);
         // Free space below the last card, above the navigation bar.
         mEndSpace = Math.round(6 * density);
-        mPaint.setColor(MaterialColors.getColor(context,
-                com.google.android.material.R.attr.colorSurfaceBright,
-                0xFFFFFFFF));
+        mCardColor = MaterialColors.getColor(context,
+                com.google.android.material.R.attr.colorSurfaceBright, 0xFFFFFFFF);
+        mRippleColor = MaterialColors.getColor(context,
+                androidx.appcompat.R.attr.colorControlHighlight, 0x1F000000);
     }
 
     private static Preference getPreference(RecyclerView parent, int position) {
@@ -77,26 +76,29 @@ public class SettingsCardDecoration extends RecyclerView.ItemDecoration {
         }
     }
 
-    @Override
-    public void onDraw(@NonNull Canvas c, @NonNull RecyclerView parent,
-            @NonNull RecyclerView.State state) {
-        for (int i = 0; i < parent.getChildCount(); i++) {
-            View child = parent.getChildAt(i);
-            int position = parent.getChildAdapterPosition(child);
-            if (position == RecyclerView.NO_POSITION
-                    || !isCard(getPreference(parent, position))) {
-                continue;
-            }
-            float top = isCard(getPreference(parent, position - 1)) ? mInnerRadius : mRadius;
-            float bottom = isCard(getPreference(parent, position + 1)) ? mInnerRadius : mRadius;
-            mRadii[0] = mRadii[1] = mRadii[2] = mRadii[3] = top;
-            mRadii[4] = mRadii[5] = mRadii[6] = mRadii[7] = bottom;
-            float ty = child.getTranslationY();
-            mRect.set(child.getLeft(), child.getTop() + ty, child.getRight(),
-                    child.getBottom() + ty);
-            mPath.reset();
-            mPath.addRoundRect(mRect, mRadii, Path.Direction.CW);
-            c.drawPath(mPath, mPaint);
+    /**
+     * Gives an entry its card background: rounded like its position in the card, with a press
+     * ripple clipped to the same shape (like the system settings). Called when the entry is bound.
+     */
+    public void applyCardBackground(RecyclerView.Adapter<?> adapter, View view, int position) {
+        if (!(adapter instanceof PreferenceGroupAdapter)) {
+            return;
         }
+        PreferenceGroupAdapter a = (PreferenceGroupAdapter) adapter;
+        if (!isCard(getItem(a, position))) {
+            view.setBackground(null);
+            return;
+        }
+        float top = isCard(getItem(a, position - 1)) ? mInnerRadius : mRadius;
+        float bottom = isCard(getItem(a, position + 1)) ? mInnerRadius : mRadius;
+        GradientDrawable card = new GradientDrawable();
+        card.setColor(mCardColor);
+        card.setCornerRadii(new float[] {top, top, top, top, bottom, bottom, bottom, bottom});
+        view.setBackground(new RippleDrawable(ColorStateList.valueOf(mRippleColor), card, null));
+    }
+
+    private static Preference getItem(PreferenceGroupAdapter adapter, int position) {
+        return position < 0 || position >= adapter.getItemCount()
+                ? null : adapter.getItem(position);
     }
 }

@@ -79,7 +79,7 @@ public class PreferenceHighlighter extends ItemDecoration implements Runnable {
     }
 
     @Override
-    public void onDraw(Canvas c, RecyclerView parent, State state) {
+    public void onDrawOver(Canvas c, RecyclerView parent, State state) {
         ViewHolder holder = parent.findViewHolderForAdapterPosition(mIndex);
         if (holder == null) {
             return;
