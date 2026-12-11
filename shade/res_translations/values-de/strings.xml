@@ -66,6 +66,6 @@
 	<string name="icon_shape">"Form"</string>
 	<string name="loading">"Laden..."</string>
 	<string name="any_activity_shortcut">"Aktivität auswählen"</string>
-	<string name="dt2s_service_name">"Shade: Doppeltippen zum Sperren"</string>
+	<string name="dt2s_service_name">"Shade 2: Doppeltippen zum Sperren"</string>
 	<string name="dt2s_service_label">"Zweimal auf eine leere Stelle des Startbildschirms tippen schaltet den Bildschirm aus. Auf dem Startbildschirm nach oben wischen und halten öffnet die zuletzt verwendeten Apps."</string>
 </resources>
