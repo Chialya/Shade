@@ -18,7 +18,8 @@ Vollständige Modernisierung von Shade auf Android 17 (API 37) und Abschneiden a
 - Token sparen: MD-Dateien kurz und aktuell halten, Veraltetes ersetzen statt anhängen, keine Verlaufsgeschichte (die steht im Git-Log). Erledigtes nur als Zeile in `CLAUDE_WISSEN.md`. Arbeitsplatz ohne Restdateien.
 
 ## Aktueller Zustand (10.12.2026)
-- Code-HEAD `fc8d9c7`, Build #172 erfolgreich. Gerätetest bis #171 (Gerät nutzt 3-Tasten-Navigation); #172 offen.
+- Code-HEAD `6c81335`, Build #173 erfolgreich. Gerätetest bis #172 (Gerät nutzt 3-Tasten-Navigation); #173 offen.
+- App-Name seit #173: „Shade Launcher 2“ (Apps-Liste, `shade_app_name`), Symbol „Shade 2“ (`shade_app_name_short`), Nutzerwunsch 11.12.2026.
 - Paketname seit #165: `de.dasuku.shade2` (auch im Debug-Build, kein Suffix), Nutzerentscheid 11.12.2026, für Registrierung im Android-Entwicklerkonto; Java-Pakete `amirz.*` bleiben. Signatur-SHA-256 `76bc7f61…ce10808a` (CN=Chialya).
 - Versionsname: `Build <GitHub-Run-Nummer> (<Datum Uhrzeit Europe/Berlin>)` (`32071c8`, `shade/shade.gradle`).
 - Toolchain: AGP 9.1.1 (neue DSL, built-in Kotlin), Gradle 9.3.1, JDK 17, Java-Sprachstufe 17, compile/min/targetSdk 37.
@@ -100,3 +101,4 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 | 11.12.2026 | B4 Statusleiste, abgerundete Gruppen | `4364b7b` | #170 ✓ | ◐ Kopf leer, Lücken |
 | 11.12.2026 | B4 feste Kopfzeile, Gruppen ohne Lücken | `c489e2e` | #171 ✓ | ◐ Kopf-Farbwechsel |
 | 11.12.2026 | B4 Kopfzeile ohne Farbwechsel (liftOnScroll aus) | `fc8d9c7` | #172 ✓ | offen |
+| 11.12.2026 | Name Shade Launcher 2/Shade 2, Anleitung Benachrichtigungszugriff | `6c81335` | #173 ✓ | offen |
