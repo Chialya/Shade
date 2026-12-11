@@ -36,6 +36,7 @@ public class ShadeSettings extends SettingsActivity {
         applyMaterialColors();
         super.onCreate(savedInstanceState);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        styleBackButton();
     }
 
     /** Material 3 colours from the Android system palette, like the system settings. */

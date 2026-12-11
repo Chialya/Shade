@@ -41,7 +41,9 @@ import androidx.fragment.app.DialogFragment;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import android.graphics.Typeface;
+import android.widget.ImageButton;
 import android.widget.TextView;
+import androidx.appcompat.widget.Toolbar;
 import androidx.preference.PreferenceGroupAdapter;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceCategory;
@@ -83,6 +85,18 @@ public class SettingsActivity extends AppCompatActivity
     public static final String SAVE_HIGHLIGHTED_KEY = "android:preference_highlighted";
 
     public static final String GRID_OPTIONS_PREFERENCE_KEY = "pref_grid_options";
+
+    /** Round background behind the back arrow, always visible like in the Android settings. */
+    protected void styleBackButton() {
+        Toolbar toolbar = findViewById(R.id.settings_toolbar);
+        for (int i = 0; i < toolbar.getChildCount(); i++) {
+            View child = toolbar.getChildAt(i);
+            if (child instanceof ImageButton && ((ImageButton) child).getDrawable() != null
+                    && ((ImageButton) child).getDrawable() == toolbar.getNavigationIcon()) {
+                child.setBackgroundResource(R.drawable.settings_back_background);
+            }
+        }
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
