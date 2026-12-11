@@ -281,15 +281,11 @@ public class SettingsActivity extends AppCompatActivity
         }
 
         /**
-         * Row tap runs {@code rowAction}; the gear opens the preference's fragment (sub page)
-         * with the preference title in the header.
+         * Only the gear is active: it opens the preference's fragment (sub page) with the
+         * preference title in the header. A tap on the row does nothing.
          */
-        protected void initGearPreference(GearPreference pref,
-                java.util.function.Consumer<Preference> rowAction) {
-            pref.setOnPreferenceClickListener(p -> {
-                rowAction.accept(p);
-                return true;
-            });
+        protected void initGearPreference(GearPreference pref) {
+            pref.setSelectable(false);
             pref.setOnGearClickListener(v -> {
                 if (getActivity() instanceof SettingsActivity) {
                     ((SettingsActivity) getActivity()).onPreferenceStartFragment(this, pref);
@@ -321,15 +317,7 @@ public class SettingsActivity extends AppCompatActivity
                             Settings.Secure.getUriFor(NOTIFICATION_ENABLED_LISTENERS), false,
                             mNotificationDotsObserver);
                     mNotificationDotsObserver.dispatchOnChange();
-                    initGearPreference((GearPreference) preference, p -> {
-                        // Row: the system switch that is still missing; gear: sub page.
-                        Context c = p.getContext();
-                        if (PermissionGuideFragment.isNotificationAccessGranted(c)) {
-                            PermissionGuideFragment.openBadgingSetting(c);
-                        } else {
-                            PermissionGuideFragment.openNotificationAccess(c);
-                        }
-                    });
+                    initGearPreference((GearPreference) preference);
                     return true;
 
                 case ADD_ICON_PREFERENCE_KEY:

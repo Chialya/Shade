@@ -107,9 +107,7 @@ public class ShadeSettings extends SettingsActivity {
 
             Preference gestures = findPreference(KEY_GESTURES);
             if (gestures instanceof GearPreference) {
-                initGearPreference((GearPreference) gestures,
-                        p -> PermissionGuideFragment.openAccessibilitySettings(
-                                requireContext(), gestureService().flattenToString()));
+                initGearPreference((GearPreference) gestures);
             }
 
             // About
