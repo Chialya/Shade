@@ -18,7 +18,7 @@ Vollständige Modernisierung von Shade auf Android 17 (API 37) und Abschneiden a
 - Token sparen: MD-Dateien kurz und aktuell halten, Veraltetes ersetzen statt anhängen, keine Verlaufsgeschichte (die steht im Git-Log). Erledigtes nur als Zeile in `CLAUDE_WISSEN.md`. Arbeitsplatz ohne Restdateien.
 
 ## Aktueller Zustand (10.12.2026)
-- Code-HEAD `7b1c450`, Build #165 erfolgreich. Gerätetest bis #161 bestanden, #162–#165 offen.
+- Code-HEAD `8348811`, Build #166 erfolgreich (119 Deprecation-Warnungen). Gerätetest bis #161 bestanden, #162–#166 offen.
 - Paketname seit #165: `de.dasuku.shade2` (auch im Debug-Build, kein Suffix), Nutzerentscheid 11.12.2026, für Registrierung im Android-Entwicklerkonto; Java-Pakete `amirz.*` bleiben. Signatur-SHA-256 `76bc7f61…ce10808a` (CN=Chialya).
 - Versionsname: `Build <GitHub-Run-Nummer> (<Datum Uhrzeit Europe/Berlin>)` (`32071c8`, `shade/shade.gradle`).
 - Toolchain: AGP 9.1.1 (neue DSL, built-in Kotlin), Gradle 9.3.1, JDK 17, Java-Sprachstufe 17, compile/min/targetSdk 37.
@@ -38,7 +38,7 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 ### B. Code-Altlasten
 - ☑ B1 Tote Versionsabfragen in `iconloaderlib` entfernt, ungenutzte `Utilities.ATLEAST_*` weg (`3fec059`, #162).
 - ◐ B2 Veraltete API-Aufrufe abbauen. Seit `6e53bb9` (#140) zeigt CI jede Stelle (`-Xlint:deprecation`); Stand #140: 397 Warnungen. Gruppen:
-  - B2a Framework-`Fragment`/`PreferenceFragment`/`DialogFragment` (seit API 28 veraltet) → androidx.fragment/androidx.preference: `SettingsActivity`, `DeveloperOptionsFragment`, `InfoBottomSheet`, `ShadeSettings`, `FragmentWithPreview`, `QsbContainerView`, `NotificationDotsPreference`, `FlagTogglerPrefUi` (~150). Größter Brocken, Smartspace/QSB beachten. Nutzerentscheid 11.12.2026: B2a und C1 einzeln bauen; zuerst nur Einstellungs-Seiten (`SettingsActivity`, `ShadeSettings`, `NotificationDotsPreference`, `DeveloperOptionsFragment`, `FlagTogglerPrefUi`).
+  - ◐ B2a Framework-`Fragment`/`PreferenceFragment`/`DialogFragment` (seit API 28 veraltet) → androidx.fragment/androidx.preference: `SettingsActivity`, `DeveloperOptionsFragment`, `InfoBottomSheet`, `ShadeSettings`, `FragmentWithPreview`, `QsbContainerView`, `NotificationDotsPreference`, `FlagTogglerPrefUi` (~150). Größter Brocken, Smartspace/QSB beachten. Nutzerentscheid 11.12.2026: B2a und C1 einzeln bauen; Einstellungs-Seiten erledigt (`8348811`, #166): `SettingsActivity` = FragmentActivity, `PreferenceFragmentCompat`, androidx-DialogFragment, Menü per MenuProvider, `androidx.fragment` 1.5.4 explizit. Noch offen dort: `getSystemWindowInsetTop/Bottom` in `SettingsActivity` (mit C1-Build erledigen).
   - ☐ B2a-Rest (zurückgestellt, beim Kotlin-Schritt): Smartspace (`QsbContainerView`/`FragmentWithPreview`, `LauncherPreviewRenderer`) und App-Info-Fenster (`InfoBottomSheet`) hängen am Launcher selbst (Framework-FragmentManager); Umstellung bräuchte `Launcher` als FragmentActivity. AOSP nutzt dort weiter Framework-Fragments.
   - ☑ B2b `AsyncTask` → Launcher-Executors (`b8f2781`, #156).
   - ☑ B2c `new Handler()` → `Handler(Looper.getMainLooper())`; ☑ B2d Parcelables mit Klassenangabe; ☑ B2e MutableInt → Integer-Map, MutableLong → AtomicLong (`c1d6bd3`, #151).
@@ -91,3 +91,4 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 | 11.12.2026 | B1 + B3, Versionsname mit Build-Nummer | `32071c8`, `3fec059` | #162 ✓ | offen |
 | 11.12.2026 | Einstellungen: „Über“ → github.com/Chialya/Shade, Spenden entfernt | `1320114` | #163 ✓ | offen |
 | 11.12.2026 | Paketname de.dasuku.shade2 (#164 noch mit .debug) | `7239c6e`, `7b1c450` | #165 ✓ | offen |
+| 11.12.2026 | B2a Einstellungen auf androidx | `8348811` | #166 ✓ | offen |
