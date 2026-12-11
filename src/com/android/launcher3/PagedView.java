@@ -443,8 +443,13 @@ public abstract class PagedView<T extends View & PageIndicator> extends ViewGrou
     protected void announcePageForAccessibility() {
         if (isAccessibilityEnabled(getContext())) {
             // Notify the user when the page changes
-            announceForAccessibility(getCurrentPageDescription());
+            announcePage(getCurrentPageDescription());
         }
+    }
+
+    /** Speaks the page description for screen readers. */
+    protected void announcePage(CharSequence text) {
+        AccessibilityManagerCompat.announce(this, text);
     }
 
     protected boolean computeScrollHelper(boolean shouldInvalidate) {

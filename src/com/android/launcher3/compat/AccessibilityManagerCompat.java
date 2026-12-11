@@ -26,6 +26,13 @@ import android.view.accessibility.AccessibilityNodeInfo;
 import com.android.launcher3.testing.TestProtocol;
 import com.android.launcher3.Utilities;
 
+import android.graphics.Color;
+import android.text.TextUtils;
+import android.view.ViewGroup;
+import android.widget.TextView;
+
+import com.android.launcher3.views.ActivityContext;
+
 import java.util.function.Consumer;
 
 public class AccessibilityManagerCompat {
@@ -46,6 +53,42 @@ public class AccessibilityManagerCompat {
             event.getText().add(text);
             getManager(target.getContext()).sendAccessibilityEvent(event);
         }
+    }
+
+    private static final String ANNOUNCER_TAG = "accessibility_announcer";
+
+    /**
+     * Spoken feedback for screen readers (replaces the deprecated
+     * {@link View#announceForAccessibility}): the text is placed in an invisible 1-pixel
+     * live region in the drag layer, which TalkBack reads out when it changes.
+     */
+    public static void announce(View anchor, CharSequence text) {
+        Context context = anchor.getContext();
+        if (TextUtils.isEmpty(text) || !isAccessibilityEnabled(context)) {
+            return;
+        }
+        ViewGroup host;
+        try {
+            host = ActivityContext.lookupContext(context).getDragLayer();
+        } catch (IllegalArgumentException e) {
+            return;
+        }
+        if (host == null) {
+            return;
+        }
+        TextView announcer = host.findViewWithTag(ANNOUNCER_TAG);
+        if (announcer == null) {
+            announcer = new TextView(context);
+            announcer.setTag(ANNOUNCER_TAG);
+            announcer.setTextColor(Color.TRANSPARENT);
+            announcer.setFocusable(false);
+            announcer.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_YES);
+            announcer.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+            host.addView(announcer, 1, 1);
+        }
+        // Clear first so that repeating the same text is announced again.
+        announcer.setText(null);
+        announcer.setText(text);
     }
 
     private static AccessibilityManager getManager(Context context) {

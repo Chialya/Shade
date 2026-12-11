@@ -16,6 +16,8 @@
 
 package com.android.launcher3;
 
+import com.android.launcher3.compat.AccessibilityManagerCompat;
+
 
 import android.content.Context;
 import android.text.TextUtils;
@@ -127,8 +129,8 @@ public class DeleteDropTarget extends ButtonDropTarget {
         // a folder) in Folder.beginDrag()
         mLauncher.removeItem(view, item, true /* deleteFromDb */);
         mLauncher.getWorkspace().stripEmptyScreens();
-        mLauncher.getDragLayer()
-                .announceForAccessibility(getContext().getString(R.string.item_removed));
+        AccessibilityManagerCompat.announce(mLauncher.getDragLayer(),
+                getContext().getString(R.string.item_removed));
     }
 
 }

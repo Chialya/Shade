@@ -16,6 +16,8 @@
 
 package com.android.launcher3.accessibility;
 
+import com.android.launcher3.compat.AccessibilityManagerCompat;
+
 import static com.android.launcher3.compat.AccessibilityManagerCompat.isAccessibilityEnabled;
 
 import android.view.View;
@@ -55,7 +57,8 @@ public class DragViewStateAnnouncer implements Runnable {
     public void completeAction(int announceResId) {
         cancel();
         Launcher launcher = Launcher.getLauncher(mTargetView.getContext());
-        launcher.getDragLayer().announceForAccessibility(launcher.getText(announceResId));
+        AccessibilityManagerCompat.announce(launcher.getDragLayer(),
+                launcher.getText(announceResId));
     }
 
     public static DragViewStateAnnouncer createFor(View v) {

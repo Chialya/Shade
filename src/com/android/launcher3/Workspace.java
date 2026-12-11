@@ -1181,10 +1181,10 @@ public class Workspace extends PagedView<WorkspacePageIndicator>
     }
 
     @Override
-    public void announceForAccessibility(CharSequence text) {
+    protected void announcePage(CharSequence text) {
         // Don't announce if apps is on top of us.
         if (!mLauncher.isInState(ALL_APPS)) {
-            super.announceForAccessibility(text);
+            super.announcePage(text);
         }
     }
 

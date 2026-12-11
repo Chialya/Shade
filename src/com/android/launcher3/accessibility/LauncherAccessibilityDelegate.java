@@ -1,5 +1,7 @@
 package com.android.launcher3.accessibility;
 
+import com.android.launcher3.compat.AccessibilityManagerCompat;
+
 import static android.view.accessibility.AccessibilityNodeInfo.ACTION_LONG_CLICK;
 
 import static com.android.launcher3.LauncherState.NORMAL;
@@ -336,7 +338,7 @@ public class LauncherAccessibilityDelegate extends AccessibilityDelegate impleme
     }
 
     @Thunk void announceConfirmation(String confirmation) {
-        mLauncher.getDragLayer().announceForAccessibility(confirmation);
+        AccessibilityManagerCompat.announce(mLauncher.getDragLayer(), confirmation);
 
     }
 
