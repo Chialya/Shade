@@ -126,23 +126,13 @@
         </Preference>
 
         <Preference
-            android:key="pref_contact"
-            android:title="@string/about_contact"
-            android:summary="@string/about_contact_desc"
+            android:key="pref_about"
+            android:title="@string/about_project"
+            android:summary="@string/about_project_desc"
             android:persistent="false">
             <intent
                 android:action="android.intent.action.VIEW"
-                android:data="@string/about_contact_url" />
-        </Preference>
-
-        <Preference
-            android:key="pref_donate"
-            android:title="@string/about_donate"
-            android:summary="@string/about_donate_desc"
-            android:persistent="false">
-            <intent
-                android:action="android.intent.action.VIEW"
-                android:data="@string/about_donate_url" />
+                android:data="@string/about_project_url" />
         </Preference>
 
     </PreferenceCategory>

@@ -53,5 +53,4 @@
 	<string name="app_info_version">"Версия"</string>
 	<string name="app_info_icon_pack_none">"Няма"</string>
 	<string name="app_info_source_unknown">"Неизвестно"</string>
-	<string name="about_donate">"Дарете"</string>
 </resources>

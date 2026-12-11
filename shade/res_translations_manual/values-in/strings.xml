@@ -23,8 +23,6 @@
     <string name="grid_division_crazybig">Raksasa (3×3)</string>
     <string name="fading_transition">Transisi luntur</string>
     <string name="fading_transition_desc">Ketika membuka apl</string>
-    <string name="about_contact">Kontak</string>
-    <string name="about_donate_desc">Menggunakan saldo Google Play</string>
     <string name="shadespace_text_charging">Pengisian ke %1$d%%</string>
     <string name="search_hidden">Sembunyi</string>
 </resources>

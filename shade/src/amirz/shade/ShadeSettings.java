@@ -11,7 +11,6 @@ import android.view.MenuItem;
 
 import androidx.preference.ListPreference;
 import androidx.preference.Preference;
-import androidx.preference.PreferenceCategory;
 
 import com.android.launcher3.BuildConfig;
 import com.android.launcher3.R;
@@ -44,10 +43,8 @@ public class ShadeSettings extends SettingsActivity {
 
     @SuppressWarnings("unused")
     public static class ShadeSettingsFragment extends SettingsActivity.LauncherSettingsFragment {
-        private static final String CATEGORY_ABOUT = "category_about";
 
         private static final String KEY_APP_VERSION = "pref_app_version";
-        private static final String KEY_DONATE = "pref_donate";
 
         @Override
         public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
@@ -86,12 +83,6 @@ public class ShadeSettings extends SettingsActivity {
                     versionName, BuildConfig.BUILD_TYPE));
             Uri intentData = Uri.parse("package:" + BuildConfig.APPLICATION_ID);
             version.setIntent(version.getIntent().setData(intentData));
-
-            Preference donate = findPreference(KEY_DONATE);
-            if (pm.queryIntentActivities(donate.getIntent(), 0).isEmpty()) {
-                PreferenceCategory about = (PreferenceCategory) findPreference(CATEGORY_ABOUT);
-                about.removePreference(donate);
-            }
         }
     }
 }

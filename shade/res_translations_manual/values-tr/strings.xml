@@ -23,8 +23,6 @@
     <string name="grid_division_crazybig">Devasa (3\'e 3)</string>
     <string name="fading_transition">Solarak geçiş</string>
     <string name="fading_transition_desc">Uygulamaları açarken</string>
-    <string name="about_contact">İletişim</string>
-    <string name="about_donate_desc">Play Store ödemesi ile</string>
     <string name="shadespace_text_charging">%%%1$d Şarj oldu</string>
     <string name="search_hidden">Gizli</string>
 </resources>

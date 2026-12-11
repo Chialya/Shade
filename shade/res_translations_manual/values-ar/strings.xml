@@ -23,8 +23,6 @@
     <string name="grid_division_crazybig">ضخم (٣x٣)</string>
     <string name="fading_transition">تأثير التلاشي</string>
     <string name="fading_transition_desc">عند فتح التطبيقات</string>
-    <string name="about_contact">تواصل معي</string>
-    <string name="about_donate_desc">بإستخدام رصيد متجر بلي</string>
     <string name="shadespace_text_charging">مشحون ل%1$d%%</string>
     <string name="search_hidden">مخفي</string>
 </resources>

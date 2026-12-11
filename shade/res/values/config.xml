@@ -101,8 +101,7 @@
         <item>"google_sans"</item>
     </string-array>
 
-    <string name="about_donate_url" translatable="false">market://details?id=amirz.donation</string>
-    <string name="about_contact_url" translatable="false">https://t.me/mirai</string>
+    <string name="about_project_url" translatable="false">https://github.com/Chialya/Shade</string>
 
     <integer name="shade_all_apps_light_alpha">14</integer>
     <integer name="shade_all_apps_dark_alpha">8</integer>

@@ -23,8 +23,6 @@
     <string name="grid_division_crazybig">Gigantesco (3 por 3)</string>
     <string name="fading_transition">Transição de desvanecimento</string>
     <string name="fading_transition_desc">Ao abrir apps</string>
-    <string name="about_contact">Contato</string>
-    <string name="about_donate_desc">Usando o saldo da Google Play</string>
     <string name="shadespace_text_charging">Carregado em %1$d%%</string>
     <string name="search_hidden">Ocultos</string>
 </resources>

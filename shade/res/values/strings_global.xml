@@ -7,7 +7,7 @@
     <string name="font_google_sans" translatable="false">Google Sans</string>
     <string name="about_app_version" translatable="false">@string/app_info_version</string>
     <string name="about_app_version_value" translatable="false">%1$s %2$s</string>
-    <string name="about_contact_desc" translatable="false">Amir Zaidi</string>
+    <string name="about_project_desc" translatable="false">Chialya</string>
     <string name="shadespace_subtext_double" translatable="false">%1$s – %2$s</string>
     <string name="search_hidden_global" translatable="false">Hidden</string>
 </resources>

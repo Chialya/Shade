@@ -23,8 +23,6 @@
     <string name="grid_division_crazybig">विशाल (3 बाय 3)</string>
     <string name="fading_transition">लुप्त होती संक्रमण</string>
     <string name="fading_transition_desc">एप खोलते समय</string>
-    <string name="about_contact">संपर्क</string>
-    <string name="about_donate_desc">प्ले बैलेंस का उपयोग करना</string>
     <string name="shadespace_text_charging">%1$d%% पर चार्ज किया गया</string>
     <string name="search_hidden">छुपा</string>
 </resources>

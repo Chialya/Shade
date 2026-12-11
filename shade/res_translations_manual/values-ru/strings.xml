@@ -23,8 +23,6 @@
     <string name="grid_division_crazybig">Гигантский (3 на 3)</string>
     <string name="fading_transition">Затухающий переход</string>
     <string name="fading_transition_desc">При открытии приложений</string>
-    <string name="about_contact">Контактные данные</string>
-    <string name="about_donate_desc">С помощью Play баланса</string>
     <string name="shadespace_text_charging">Заряжено на %1$d%%</string>
     <string name="search_hidden">Скрытые</string>
 </resources>
