@@ -1,7 +1,6 @@
 package amirz.shade;
 
 import android.app.ActivityOptions;
-import android.content.ActivityNotFoundException;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
@@ -27,6 +26,8 @@ import amirz.shade.services.GlobalActionService;
 import amirz.shade.customization.IconShapeOverride;
 
 import static amirz.shade.ShadeFont.KEY_FONT;
+import static com.android.launcher3.settings.SettingsActivity.EXTRA_FRAGMENT_ARG_KEY;
+import static com.android.launcher3.settings.SettingsActivity.EXTRA_SHOW_FRAGMENT_ARGS;
 import static amirz.shade.customization.IconShapeOverride.KEY_ICON_SHAPE;
 
 public class ShadeSettings extends SettingsActivity {
@@ -70,16 +71,18 @@ public class ShadeSettings extends SettingsActivity {
             }
         }
 
-        /** Opens the system page of Shade's accessibility service. */
+        /**
+         * Opens the system accessibility settings (public action). The extra asks the Settings
+         * app to highlight Shade's service, like the notification-dots link does.
+         */
         private void openGestureSettings() {
-            Intent intent = new Intent(Settings.ACTION_ACCESSIBILITY_DETAILS_SETTINGS)
-                    .putExtra(Intent.EXTRA_COMPONENT_NAME, new ComponentName(
-                            requireContext(), GlobalActionService.class).flattenToString());
-            try {
-                startActivity(intent);
-            } catch (ActivityNotFoundException e) {
-                startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS));
-            }
+            String component = new ComponentName(
+                    requireContext(), GlobalActionService.class).flattenToString();
+            Bundle args = new Bundle();
+            args.putString(EXTRA_FRAGMENT_ARG_KEY, component);
+            startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)
+                    .putExtra(EXTRA_FRAGMENT_ARG_KEY, component)
+                    .putExtra(EXTRA_SHOW_FRAGMENT_ARGS, args));
         }
 
         @Override
