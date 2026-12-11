@@ -35,9 +35,9 @@ import android.view.View;
 import android.view.WindowInsets;
 
 import androidx.annotation.NonNull;
+import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.DialogFragment;
 import androidx.fragment.app.Fragment;
-import androidx.fragment.app.FragmentActivity;
 import androidx.fragment.app.FragmentManager;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceCategory;
@@ -59,7 +59,7 @@ import com.android.launcher3.util.SecureSettingsObserver;
 /**
  * Settings activity for Launcher. Currently implements the following setting: Allow rotation
  */
-public class SettingsActivity extends FragmentActivity
+public class SettingsActivity extends AppCompatActivity
         implements OnPreferenceStartFragmentCallback, OnPreferenceStartScreenCallback,
         SharedPreferences.OnSharedPreferenceChangeListener{
 
@@ -80,14 +80,27 @@ public class SettingsActivity extends FragmentActivity
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        setContentView(R.layout.settings_activity);
+        setSupportActionBar(findViewById(R.id.settings_toolbar));
 
-        // Keep the settings list clear of the system status and navigation bars.
-        // On current Android versions the app is laid out edge-to-edge by default.
-        View content = findViewById(android.R.id.content);
-        content.setOnApplyWindowInsetsListener((view, insets) -> {
-            Insets bars = insets.getInsets(WindowInsets.Type.systemBars());
-            view.setPadding(view.getPaddingLeft(), bars.top, view.getPaddingRight(), bars.bottom);
-            return insets;
+        // Edge-to-edge: the app bar extends under the status bar, the list stays clear of the
+        // navigation bar.
+        View root = findViewById(R.id.settings_root);
+        View appBar = findViewById(R.id.settings_app_bar);
+        View container = findViewById(R.id.settings_container);
+        root.setOnApplyWindowInsetsListener((view, insets) -> {
+            Insets bars = insets.getInsets(WindowInsets.Type.systemBars()
+                    | WindowInsets.Type.displayCutout());
+            view.setPadding(bars.left, 0, bars.right, 0);
+            appBar.setPadding(0, bars.top, 0, 0);
+            container.setPadding(0, 0, 0, bars.bottom);
+            return WindowInsets.CONSUMED;
+        });
+
+        FragmentManager fm = getSupportFragmentManager();
+        fm.addOnBackStackChangedListener(() -> {
+            int count = fm.getBackStackEntryCount();
+            setTitle(count == 0 ? getDefaultTitle() : fm.getBackStackEntryAt(count - 1).getName());
         });
 
         if (savedInstanceState == null) {
@@ -100,7 +113,7 @@ public class SettingsActivity extends FragmentActivity
             Fragment f = instantiateFragment(getString(R.string.settings_fragment_name), args);
             // Display the fragment as the main content.
             getSupportFragmentManager().beginTransaction()
-                    .replace(android.R.id.content, f)
+                    .replace(R.id.settings_container, f)
                     .commit();
         }
         Utilities.getPrefs(getApplicationContext()).registerOnSharedPreferenceChangeListener(this);
@@ -127,6 +140,15 @@ public class SettingsActivity extends FragmentActivity
         }
     }
 
+    private CharSequence getDefaultTitle() {
+        try {
+            return getPackageManager().getActivityInfo(getComponentName(), 0)
+                    .loadLabel(getPackageManager());
+        } catch (PackageManager.NameNotFoundException e) {
+            return getTitle();
+        }
+    }
+
     private Fragment instantiateFragment(String className, Bundle args) {
         Fragment f = getSupportFragmentManager().getFragmentFactory()
                 .instantiate(getClassLoader(), className);
@@ -134,7 +156,7 @@ public class SettingsActivity extends FragmentActivity
         return f;
     }
 
-    private boolean startFragment(String fragment, Bundle args, String key) {
+    private boolean startFragment(String fragment, Bundle args, CharSequence title) {
         FragmentManager fm = getSupportFragmentManager();
         if (fm.isStateSaved()) {
             // Sometimes onClick can come after onPause because of being posted on the handler.
@@ -143,12 +165,12 @@ public class SettingsActivity extends FragmentActivity
         }
         Fragment f = instantiateFragment(fragment, args);
         if (f instanceof DialogFragment) {
-            ((DialogFragment) f).show(fm, key);
+            ((DialogFragment) f).show(fm, null);
         } else {
             fm
                     .beginTransaction()
-                    .replace(android.R.id.content, f)
-                    .addToBackStack(key)
+                    .replace(R.id.settings_container, f)
+                    .addToBackStack(title == null ? null : title.toString())
                     .commit();
         }
         return true;
@@ -157,7 +179,7 @@ public class SettingsActivity extends FragmentActivity
     @Override
     public boolean onPreferenceStartFragment(
             @NonNull PreferenceFragmentCompat caller, @NonNull Preference pref) {
-        return startFragment(pref.getFragment(), pref.getExtras(), pref.getKey());
+        return startFragment(pref.getFragment(), pref.getExtras(), pref.getTitle());
     }
 
     @Override
@@ -165,7 +187,7 @@ public class SettingsActivity extends FragmentActivity
             @NonNull PreferenceFragmentCompat caller, @NonNull PreferenceScreen pref) {
         Bundle args = new Bundle();
         args.putString(PreferenceFragmentCompat.ARG_PREFERENCE_ROOT, pref.getKey());
-        return startFragment(getString(R.string.settings_fragment_name), args, pref.getKey());
+        return startFragment(getString(R.string.settings_fragment_name), args, pref.getTitle());
     }
 
     /**

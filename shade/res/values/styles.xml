@@ -82,13 +82,10 @@
     <style name="HomeSettingsTheme" parent="@android:style/Theme.DeviceDefault.Settings" />
 
     <!-- Theme for the settings activity. -->
-    <style name="Shade.SettingsTheme" parent="@style/HomeSettingsTheme">
-        <item name="android:colorAccent">?shadeColorAccent</item>
-        <item name="android:alertDialogTheme">@style/Shade.SettingsTheme.DialogAlert.Auto</item>
-        <!-- Auswahl-Fenster der androidx-Einstellungen (PreferenceFragmentCompat) sind
-             AppCompat-Dialoge und brauchen ein AppCompat-Dialogdesign. -->
-        <item name="alertDialogTheme">@style/Shade.SettingsTheme.DialogAlertCompat</item>
-        <item name="android:textViewStyle">@style/Shade.SettingsTheme.TextView</item>
+    <!-- Material 3, hell/dunkel nach System. Farben setzt ShadeSettings zur Laufzeit über
+         DynamicColors (Hintergrundbild oder gewählte Shade-Akzentfarbe). -->
+    <style name="Shade.SettingsTheme" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:colorAccent">?attr/colorPrimary</item>
         <item name="preferenceTheme">@style/Shade.PreferenceTheme</item>
     </style>
 
@@ -100,15 +97,9 @@
         <item name="android:colorAccent">?shadeColorAccent</item>
     </style>
 
-    <!-- Hell/dunkel folgt dem System-Nachtmodus (DayNight). -->
-    <style name="Shade.SettingsTheme.DialogAlertCompat" parent="Theme.AppCompat.DayNight.Dialog.Alert">
-        <item name="colorAccent">?shadeColorAccent</item>
-    </style>
-
     <!-- Overridden in values-night. -->
     <style name="Shade.SettingsTheme.DialogAlert.Auto" parent="Shade.SettingsTheme.DialogAlert.Light" />
 
-    <style name="Shade.SettingsTheme.TextView" parent="android:Widget.TextView" />
 
     <!-- Font overlay applied by ShadeFont when Google Sans is selected. Text without its own
          fontFamily uses the theme font; medium text sets android:textFontWeight="500". -->
@@ -119,6 +110,12 @@
     <!-- Theme for the individual preferences in settings fragments. -->
     <style name="Shade.PreferenceTheme" parent="PreferenceThemeOverlay">
         <item name="android:textAppearanceListItem">@android:style/TextAppearance.Material.Subhead</item>
+        <item name="switchPreferenceCompatStyle">@style/Shade.Preference.Switch</item>
+    </style>
+
+    <!-- Material-3-Schalter in den Einstellungen. -->
+    <style name="Shade.Preference.Switch" parent="Preference.SwitchPreferenceCompat.Material">
+        <item name="android:widgetLayout">@layout/preference_material_switch</item>
     </style>
 
     <!-- Theme for the Add To Home screen popup in Chrome. -->

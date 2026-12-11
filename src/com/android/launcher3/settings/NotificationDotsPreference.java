@@ -18,7 +18,6 @@ package com.android.launcher3.settings;
 import static com.android.launcher3.settings.SettingsActivity.EXTRA_FRAGMENT_ARG_KEY;
 import static com.android.launcher3.settings.SettingsActivity.EXTRA_SHOW_FRAGMENT_ARGS;
 
-import android.app.AlertDialog;
 import android.app.Dialog;
 import android.content.ComponentName;
 import android.content.Context;
@@ -36,6 +35,8 @@ import com.android.launcher3.util.SecureSettingsObserver;
 import androidx.annotation.NonNull;
 import androidx.fragment.app.DialogFragment;
 import androidx.preference.Preference;
+
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import androidx.preference.PreferenceViewHolder;
 
 /**
@@ -131,7 +132,7 @@ public class NotificationDotsPreference extends Preference
             final Context context = requireActivity();
             String msg = context.getString(R.string.msg_missing_notification_access,
                     context.getString(R.string.derived_app_name));
-            return new AlertDialog.Builder(context)
+            return new MaterialAlertDialogBuilder(context)
                     .setTitle(R.string.title_missing_notification_access)
                     .setMessage(msg)
                     .setNegativeButton(android.R.string.cancel, null)
