@@ -20,7 +20,6 @@ import static com.android.launcher3.settings.SettingsActivity.EXTRA_SHOW_FRAGMEN
 
 import android.app.AlertDialog;
 import android.app.Dialog;
-import android.app.DialogFragment;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.DialogInterface;
@@ -34,6 +33,8 @@ import com.android.launcher3.R;
 import com.android.launcher3.notification.NotificationListener;
 import com.android.launcher3.util.SecureSettingsObserver;
 
+import androidx.annotation.NonNull;
+import androidx.fragment.app.DialogFragment;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceViewHolder;
 
@@ -125,8 +126,9 @@ public class NotificationDotsPreference extends Preference
             extends DialogFragment implements DialogInterface.OnClickListener {
 
         @Override
+        @NonNull
         public Dialog onCreateDialog(Bundle savedInstanceState) {
-            final Context context = getActivity();
+            final Context context = requireActivity();
             String msg = context.getString(R.string.msg_missing_notification_access,
                     context.getString(R.string.derived_app_name));
             return new AlertDialog.Builder(context)
@@ -139,7 +141,7 @@ public class NotificationDotsPreference extends Preference
 
         @Override
         public void onClick(DialogInterface dialogInterface, int i) {
-            openSetting(getActivity());
+            openSetting(requireActivity());
         }
     }
 }

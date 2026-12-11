@@ -28,7 +28,7 @@ import android.widget.Toast;
 import com.android.launcher3.R;
 
 import androidx.preference.PreferenceDataStore;
-import androidx.preference.PreferenceFragment;
+import androidx.preference.PreferenceFragmentCompat;
 import androidx.preference.PreferenceGroup;
 import androidx.preference.SwitchPreference;
 import com.android.launcher3.config.BaseFlags.BaseTogglableFlag;
@@ -41,7 +41,7 @@ public final class FlagTogglerPrefUi {
 
     private static final String TAG = "FlagTogglerPrefFrag";
 
-    private final PreferenceFragment mFragment;
+    private final PreferenceFragmentCompat mFragment;
     private final Context mContext;
     private final SharedPreferences mSharedPreferences;
 
@@ -72,9 +72,9 @@ public final class FlagTogglerPrefUi {
         }
     };
 
-    public FlagTogglerPrefUi(PreferenceFragment fragment) {
+    public FlagTogglerPrefUi(PreferenceFragmentCompat fragment) {
         mFragment = fragment;
-        mContext = fragment.getActivity();
+        mContext = fragment.requireActivity();
         mSharedPreferences = mContext.getSharedPreferences(
                 FeatureFlags.FLAGS_PREF_NAME, Context.MODE_PRIVATE);
     }
@@ -110,8 +110,7 @@ public final class FlagTogglerPrefUi {
     }
 
     private void updateMenu() {
-        mFragment.setHasOptionsMenu(anyChanged());
-        mFragment.getActivity().invalidateOptionsMenu();
+        mFragment.requireActivity().invalidateMenu();
     }
 
     public void onCreateOptionsMenu(Menu menu) {
@@ -121,13 +120,14 @@ public final class FlagTogglerPrefUi {
         }
     }
 
-    public void onOptionsItemSelected(MenuItem item) {
+    public boolean onOptionsItemSelected(MenuItem item) {
         if (item.getItemId() == R.id.menu_apply_flags) {
             mSharedPreferences.edit().commit();
             Log.e(TAG,
                     "Killing launcher process " + Process.myPid() + " to apply new flag values");
             System.exit(0);
         }
+        return false;
     }
 
     public void onStop() {
