@@ -46,6 +46,8 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
   - Bleibt bewusst: `EXTRA_SHORTCUT_*` in `InstallShortcutReceiver`/`CreateShortcut` (Legacy-Verknüpfungen, geschützt); prüfen, ob der Broadcast-Teil von `InstallShortcutReceiver` seit Android 8 tot ist.
 - ☑ B3 Berechtigungen: SYSTEM_ALERT_WINDOW (`3676552`), READ_EXTERNAL_STORAGE + READ_DEVICE_CONFIG (`3fec059`, #162) entfernt.
 
+- ☐ B4 Einstellungen im Material-3-Design (Nutzerentscheid 11.12.2026, nach C1, eigener Build): Material-Components-Bibliothek, AppCompatActivity + M3-DayNight-Theme mit dynamischen Farben; Shade-Akzentfarbe/Schrift beachten.
+
 ### C. Risiken unter Android 17
 - ☐ C1 Zurück-Navigation: Opt-out `enableOnBackInvokedCallback="false"` ist laut Android-Doku (Stand 12/2026) weiter unterstützt, keine Abschaffung angekündigt → nicht dringend. Später: nur `Launcher` per Activity-Attribut einschalten + `OnBackInvokedCallback` (ruft bisherige `onBackPressed`-Logik; Achtung `ExtendedEditText.onKeyPreIme` KEYCODE_BACK); Einstellungen zusammen mit B2a (androidx).
 - ◐ C2 Reflection auf versteckte APIs: ☑ `WallpaperManagerCompatVOMR1` nutzt öffentliches `getColorHints()` (API 31). ☑ `ShadeFont` nutzt Font-Ressourcen (`shade/res/font`) + Theme-Overlay `ShadeFontGoogleSans` (nur `android:fontFamily`) statt sSystemFontMap; Layouts ohne eigene sans-serif-Schrift, Medium über `textFontWeight=500`. Keine `?attr`-Schriften in Layouts (Absturz #143). Offen: `StatusBarTouchController` (expandNotificationsPanel, funktioniert laut Gesten-Tests; Alternative GlobalActionService), `Utilities.getSystemProperty` (unkritisch).
