@@ -15,10 +15,9 @@
  */
 package com.android.launcher3.settings;
 
-import static com.android.launcher3.settings.SettingsActivity.EXTRA_FRAGMENT_ARG_KEY;
-import static com.android.launcher3.settings.SettingsActivity.EXTRA_SHOW_FRAGMENT_ARGS;
 
 import android.app.Dialog;
+import android.app.NotificationManager;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.DialogInterface;
@@ -47,9 +46,6 @@ public class NotificationDotsPreference extends Preference
         implements SecureSettingsObserver.OnChangeListener {
 
     private boolean mWidgetFrameVisible = false;
-
-    /** Hidden field Settings.Secure.ENABLED_NOTIFICATION_LISTENERS */
-    private static final String NOTIFICATION_ENABLED_LISTENERS = "enabled_notification_listeners";
 
     public NotificationDotsPreference(
             Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
@@ -93,14 +89,11 @@ public class NotificationDotsPreference extends Preference
 
         boolean serviceEnabled = true;
         if (enabled) {
-            // Check if the listener is enabled or not.
-            String enabledListeners = Settings.Secure.getString(
-                    getContext().getContentResolver(), NOTIFICATION_ENABLED_LISTENERS);
-            ComponentName myListener =
-                    new ComponentName(getContext(), NotificationListener.class);
-            serviceEnabled = enabledListeners != null &&
-                    (enabledListeners.contains(myListener.flattenToString()) ||
-                            enabledListeners.contains(myListener.flattenToShortString()));
+            // Official check whether Shade may read notifications (instead of parsing the
+            // hidden Settings.Secure.ENABLED_NOTIFICATION_LISTENERS value).
+            NotificationManager nm = getContext().getSystemService(NotificationManager.class);
+            serviceEnabled = nm != null && nm.isNotificationListenerAccessGranted(
+                    new ComponentName(getContext(), NotificationListener.class));
             if (!serviceEnabled) {
                 summary = R.string.title_missing_notification_access;
             }
@@ -111,15 +104,13 @@ public class NotificationDotsPreference extends Preference
         setSummary(summary);
     }
 
+    /** Opens the system page with Shade's own notification-access switch. */
     private static void openSetting(Context context) {
         ComponentName cn = new ComponentName(context, NotificationListener.class);
-        Bundle showFragmentArgs = new Bundle();
-        showFragmentArgs.putString(EXTRA_FRAGMENT_ARG_KEY, cn.flattenToString());
-
-        Intent intent = new Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)
+        Intent intent = new Intent(Settings.ACTION_NOTIFICATION_LISTENER_DETAIL_SETTINGS)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                .putExtra(EXTRA_FRAGMENT_ARG_KEY, cn.flattenToString())
-                .putExtra(EXTRA_SHOW_FRAGMENT_ARGS, showFragmentArgs);
+                .putExtra(Settings.EXTRA_NOTIFICATION_LISTENER_COMPONENT_NAME,
+                        cn.flattenToString());
         context.startActivity(intent);
     }
 

@@ -1,5 +1,6 @@
 package amirz.shade;
 
+import android.accessibilityservice.AccessibilityServiceInfo;
 import android.app.ActivityOptions;
 import android.content.ComponentName;
 import android.content.Context;
@@ -10,6 +11,7 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.provider.Settings;
 import android.view.MenuItem;
+import android.view.accessibility.AccessibilityManager;
 
 import androidx.preference.ListPreference;
 
@@ -66,9 +68,27 @@ public class ShadeSettings extends SettingsActivity {
             // The service can be switched on or off in the system settings while we are away.
             Preference gestures = findPreference(KEY_GESTURES);
             if (gestures != null) {
-                gestures.setSummary(GlobalActionService.isRunning()
+                gestures.setSummary(isGestureServiceEnabled()
                         ? R.string.gestures_on : R.string.gestures_off);
             }
+        }
+
+        /** Official check via AccessibilityManager whether Shade's service is switched on. */
+        private boolean isGestureServiceEnabled() {
+            AccessibilityManager am =
+                    requireContext().getSystemService(AccessibilityManager.class);
+            if (am == null) {
+                return false;
+            }
+            ComponentName cn = new ComponentName(requireContext(), GlobalActionService.class);
+            for (AccessibilityServiceInfo info : am.getEnabledAccessibilityServiceList(
+                    AccessibilityServiceInfo.FEEDBACK_ALL_MASK)) {
+                if (cn.equals(new ComponentName(info.getResolveInfo().serviceInfo.packageName,
+                        info.getResolveInfo().serviceInfo.name))) {
+                    return true;
+                }
+            }
+            return false;
         }
 
         /**
@@ -109,7 +129,7 @@ public class ShadeSettings extends SettingsActivity {
             Preference gestures = findPreference(KEY_GESTURES);
             if (gestures != null) {
                 gestures.setOnPreferenceClickListener(p -> {
-                    if (GlobalActionService.isRunning()) {
+                    if (isGestureServiceEnabled()) {
                         openGestureSettings();
                     } else {
                         new MaterialAlertDialogBuilder(requireContext())

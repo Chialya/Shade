@@ -328,6 +328,10 @@ public class SettingsActivity extends AppCompatActivity
         @Override
         public void onResume() {
             super.onResume();
+            // Access may have been granted or revoked in the system settings meanwhile.
+            if (mNotificationDotsObserver != null) {
+                mNotificationDotsObserver.dispatchOnChange();
+            }
 
             if (isAdded() && !mPreferenceHighlighted) {
                 PreferenceHighlighter highlighter = createHighlighter();
