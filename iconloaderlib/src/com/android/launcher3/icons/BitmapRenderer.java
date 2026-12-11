@@ -15,18 +15,16 @@
  */
 package com.android.launcher3.icons;
 
-import android.annotation.TargetApi;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Picture;
-import android.os.Build;
 
 /**
  * Interface representing a bitmap draw operation.
  */
 public interface BitmapRenderer {
 
-    boolean USE_HARDWARE_BITMAP = Build.VERSION.SDK_INT >= Build.VERSION_CODES.P;
+    boolean USE_HARDWARE_BITMAP = true;
 
     static Bitmap createSoftwareBitmap(int width, int height, BitmapRenderer renderer) {
         Bitmap result = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
@@ -34,7 +32,6 @@ public interface BitmapRenderer {
         return result;
     }
 
-    @TargetApi(Build.VERSION_CODES.P)
     static Bitmap createHardwareBitmap(int width, int height, BitmapRenderer renderer) {
         if (!USE_HARDWARE_BITMAP) {
             return createSoftwareBitmap(width, height, renderer);
