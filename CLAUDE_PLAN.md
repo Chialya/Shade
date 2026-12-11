@@ -18,7 +18,8 @@ Vollständige Modernisierung von Shade auf Android 17 (API 37) und Abschneiden a
 - Token sparen: MD-Dateien kurz und aktuell halten, Veraltetes ersetzen statt anhängen, keine Verlaufsgeschichte (die steht im Git-Log). Erledigtes nur als Zeile in `CLAUDE_WISSEN.md`. Arbeitsplatz ohne Restdateien.
 
 ## Aktueller Zustand (10.12.2026)
-- Code-HEAD `f2a5378`, Build #177 erfolgreich. Gerätetest bis #176 (Gerät nutzt 3-Tasten-Navigation); #177 offen.
+- Code-HEAD `6fe28c8`, Build #179 erfolgreich (#178 Buildfehler: `ACTION_ACCESSIBILITY_DETAILS_SETTINGS` ist nicht öffentlich). Gerätetest bis #177 (Gerät nutzt 3-Tasten-Navigation); #179 offen.
+- Einstellungen › Allgemein › „Startbildschirm-Gesten“ (`pref_gestures`, #179): Status An/Aus über `GlobalActionService.isRunning()`, öffnet `ACTION_ACCESSIBILITY_SETTINGS`; wenn aus, Anleitung für eingeschränkte Einstellungen. Bedienungshilfe hat intro/summary und Gestenliste.
 - Akzent-Auswahl entfernt (#176, Nutzerentscheid 11.12.2026): Farben kommen aus Android (`system_accent1_600`/`_200`, Einstellungen per DynamicColors). Gespeicherter Altwert `pref_theme` wird ignoriert; `theme_*`-Strings ungenutzt.
 - App-Name seit #173: „Shade Launcher 2“ (Apps-Liste, `shade_app_name`), Symbol „Shade 2“ (`shade_app_name_short`), Nutzerwunsch 11.12.2026.
 - Paketname seit #165: `de.dasuku.shade2` (auch im Debug-Build, kein Suffix), Nutzerentscheid 11.12.2026, für Registrierung im Android-Entwicklerkonto; Java-Pakete `amirz.*` bleiben. Signatur-SHA-256 `76bc7f61…ce10808a` (CN=Chialya).
@@ -111,4 +112,5 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 | 11.12.2026 | B4 wie Android-Einstellungen (Titel, Farben, „Einstellungen“) | `fe63e48` | #174 ✓ | ◐ Startposition, Abstand unten |
 | 11.12.2026 | B4 Start eingeklappt, Abstand unten | `78b04bf` | #175 ✓ | ✓ |
 | 11.12.2026 | Akzent-Auswahl entfernt, Systemfarben; Abstand unten 6 dp | `46a5825` | #176 ✓ | ✓ |
-| 11.12.2026 | C2 Benachrichtigungs-Wischen über Bedienungshilfe | `f2a5378` | #177 ✓ | offen |
+| 11.12.2026 | C2 Benachrichtigungs-Wischen über Bedienungshilfe | `f2a5378` | #177 ✓ | ✓ |
+| 11.12.2026 | Eintrag Startbildschirm-Gesten, Gestenliste in Bedienungshilfe (#178 Buildfehler) | `66319f3`, `6fe28c8` | #179 ✓ | offen |
