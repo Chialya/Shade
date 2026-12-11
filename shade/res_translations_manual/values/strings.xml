@@ -29,4 +29,11 @@
     <!-- Anleitung für Apps außerhalb des Play Stores (eingeschränkte Einstellungen). -->
     <string name="msg_missing_notification_access">To show notification dots, <xliff:g id="name" example="My App">%1$s</xliff:g> needs notification access. Android blocks this for apps not installed from the Play Store:\n\n1. Tap \"Change settings\" and turn on access for <xliff:g id="name" example="My App">%1$s</xliff:g>. Android will block it the first time.\n2. Open the Android settings, go to Apps and select <xliff:g id="name" example="My App">%1$s</xliff:g>.\n3. Tap the three dots at the top right and choose \"Allow restricted settings\".\n4. Come back here, tap \"Change settings\" again and turn on access.</string>
     <string name="settings_button_text">Settings</string>
+    <string name="gestures_title">Home screen gestures</string>
+    <string name="gestures_on">On: double tap to sleep, swipe for notifications and recent apps</string>
+    <string name="gestures_off">Off. Tap to turn on</string>
+    <string name="gestures_intro">Gestures on the Shade 2 home screen</string>
+    <string name="gestures_summary_short">Double tap to sleep, swipe for notifications and recent apps</string>
+    <string name="gestures_dialog_message">Home screen gestures need an accessibility service. Android blocks this for apps not installed from the Play Store:\n\n1. Tap \"Open settings\" and turn on \"Shade 2: Home screen gestures\". Android will block it the first time.\n2. Open the Android settings, go to Apps and select Shade Launcher 2.\n3. Tap the three dots at the top right and choose \"Allow restricted settings\".\n4. Come back here, tap \"Open settings\" again and turn the service on.</string>
+    <string name="gestures_open_settings">Open settings</string>
 </resources>

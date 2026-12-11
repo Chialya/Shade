@@ -33,6 +33,11 @@
             </intent>
         </com.android.launcher3.settings.NotificationDotsPreference>
 
+        <Preference
+            android:key="pref_gestures"
+            android:title="@string/gestures_title"
+            android:persistent="false" />
+
         <SwitchPreferenceCompat
             android:key="pref_smartspace"
             android:title="@string/smartspace_preferences_in_settings"

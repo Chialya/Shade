@@ -1,17 +1,21 @@
 package amirz.shade;
 
 import android.app.ActivityOptions;
+import android.content.ActivityNotFoundException;
+import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Bundle;
+import android.provider.Settings;
 import android.view.MenuItem;
 
 import androidx.preference.ListPreference;
 
 import com.google.android.material.color.DynamicColors;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import androidx.preference.Preference;
 
 import com.android.launcher3.BuildConfig;
@@ -19,6 +23,7 @@ import com.android.launcher3.R;
 import com.android.launcher3.settings.SettingsActivity;
 
 import amirz.shade.customization.ShadeStyle;
+import amirz.shade.services.GlobalActionService;
 import amirz.shade.customization.IconShapeOverride;
 
 import static amirz.shade.ShadeFont.KEY_FONT;
@@ -52,6 +57,30 @@ public class ShadeSettings extends SettingsActivity {
     public static class ShadeSettingsFragment extends SettingsActivity.LauncherSettingsFragment {
 
         private static final String KEY_APP_VERSION = "pref_app_version";
+        private static final String KEY_GESTURES = "pref_gestures";
+
+        @Override
+        public void onResume() {
+            super.onResume();
+            // The service can be switched on or off in the system settings while we are away.
+            Preference gestures = findPreference(KEY_GESTURES);
+            if (gestures != null) {
+                gestures.setSummary(GlobalActionService.isRunning()
+                        ? R.string.gestures_on : R.string.gestures_off);
+            }
+        }
+
+        /** Opens the system page of Shade's accessibility service. */
+        private void openGestureSettings() {
+            Intent intent = new Intent(Settings.ACTION_ACCESSIBILITY_DETAILS_SETTINGS)
+                    .putExtra(Intent.EXTRA_COMPONENT_NAME, new ComponentName(
+                            requireContext(), GlobalActionService.class).flattenToString());
+            try {
+                startActivity(intent);
+            } catch (ActivityNotFoundException e) {
+                startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS));
+            }
+        }
 
         @Override
         public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
@@ -73,6 +102,24 @@ public class ShadeSettings extends SettingsActivity {
             };
 
             findPreference(KEY_FONT).setOnPreferenceChangeListener(restart);
+
+            Preference gestures = findPreference(KEY_GESTURES);
+            if (gestures != null) {
+                gestures.setOnPreferenceClickListener(p -> {
+                    if (GlobalActionService.isRunning()) {
+                        openGestureSettings();
+                    } else {
+                        new MaterialAlertDialogBuilder(requireContext())
+                                .setTitle(R.string.gestures_title)
+                                .setMessage(R.string.gestures_dialog_message)
+                                .setNegativeButton(android.R.string.cancel, null)
+                                .setPositiveButton(R.string.gestures_open_settings,
+                                        (d, w) -> openGestureSettings())
+                                .show();
+                    }
+                    return true;
+                });
+            }
 
             // About
             String versionName = BuildConfig.VERSION_NAME;

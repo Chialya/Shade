@@ -6,4 +6,6 @@
     android:canRequestTouchExplorationMode="false"
     android:canRetrieveWindowContent="false"
     android:description="@string/dt2s_service_label"
+    android:intro="@string/gestures_intro"
+    android:summary="@string/gestures_summary_short"
     android:notificationTimeout="500" />
