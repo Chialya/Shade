@@ -45,6 +45,7 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
   - ☑ B2b `AsyncTask` → Launcher-Executors (`b8f2781`, #156).
   - ☑ B2c `new Handler()` → `Handler(Looper.getMainLooper())`; ☑ B2d Parcelables mit Klassenangabe; ☑ B2e MutableInt → Integer-Map, MutableLong → AtomicLong (`c1d6bd3`, #151).
   - ☑ B2f Einzelfälle: sichere 1:1-Fälle (`c5eb1e4`, #157); Systemleisten/WindowInsetsController, Edge-to-edge, WindowMetrics, ProgressDialog, Widget-APIs, Vibration USAGE_TOUCH (`e1fcdf6`, `3ea9b9e`, #160). Bleibt bewusst: `announceForAccessibility` (kein gleichwertiger Ersatz, TalkBack-Ansagen), `ACTION_WALLPAPER_CHANGED` (AOSP-Launcher nutzt ihn weiter), Accessibility-Compat (`AccessibilityRecordCompat` usw., zusammen mit B2a), `Drawable.getOpacity` (muss überschrieben bleiben), `QsbContainerView` Bundle.get (Smartspace), `StylusEventHelper.getTouchSlop` (Fallback ohne View), `onBackPressed` (erledigt mit C1).
+  - Stand #176: 116 Warnungen. Gruppen: ~40 Fragment-Reste (Smartspace, App-Info-Fenster → Kotlin-Schritt), ~50 alte Verknüpfungs-Auswahl (`LauncherActivity`, `EXTRA_SHORTCUT_*`), ~20 Bedienungshilfe-Ansagen/Compat (ersetzbar, u. a. Live-Regionen statt `announceForAccessibility`), Rest Einzelfälle (`getOpacity` muss bleiben, `ACTION_WALLPAPER_CHANGED`).
   - Bleibt bewusst: `EXTRA_SHORTCUT_*` in `InstallShortcutReceiver`/`CreateShortcut` (Legacy-Verknüpfungen, geschützt); prüfen, ob der Broadcast-Teil von `InstallShortcutReceiver` seit Android 8 tot ist.
 - ☑ B3 Berechtigungen: SYSTEM_ALERT_WINDOW (`3676552`), READ_EXTERNAL_STORAGE + READ_DEVICE_CONFIG (`3fec059`, #162) entfernt.
 
@@ -55,7 +56,7 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 ### C. Risiken unter Android 17
 - ☑ C1 Zurück-Navigation (`1fbb725`, #168): `enableOnBackInvokedCallback="true"`, `Launcher.onBackInvoked` als OnBackInvokedCallback, `ExtendedEditText` meldet per Zurück geschlossene Tastatur über WindowInsetsAnimation an `onBackKey` (Ordnername, leere Suche).
 - ◐ C2 Reflection auf versteckte APIs: ☑ `WallpaperManagerCompatVOMR1` nutzt öffentliches `getColorHints()` (API 31). ☑ `ShadeFont` nutzt Font-Ressourcen (`shade/res/font`) + Theme-Overlay `ShadeFontGoogleSans` (nur `android:fontFamily`) statt sSystemFontMap; Layouts ohne eigene sans-serif-Schrift, Medium über `textFontWeight=500`. Keine `?attr`-Schriften in Layouts (Absturz #143). Offen: `StatusBarTouchController` (expandNotificationsPanel, funktioniert laut Gesten-Tests; Alternative GlobalActionService), `Utilities.getSystemProperty` (unkritisch).
-- ☐ C3 Sporadischer Absturz beim schnellen Navigieren – Diagnose: `adb shell dumpsys activity exit-info amirz.shade`, `adb logcat -b crash`, `adb shell dumpsys dropbox`. Seit `846bdb1` schreibt `CrashLogger` jede Ausnahme als `shade-crash-*.txt` in Downloads (Nutzer lädt sie hoch).
+- ☑ C3 Sporadischer Absturz: seit Monaten nicht mehr aufgetreten, gestrichen (Nutzer 11.12.2026). `CrashLogger` bleibt, siehe F7.
 
 ### D. Doku
 - ☑ D1 ChatGPT-Dateien bereinigt: `CLAUDE_BESTANDSAUFNAHME.md`, `CLAUDE_MODERNISIERUNG.md`, `CLAUDE_STATUS.md` entfernt, Brauchbares in `CLAUDE_WISSEN.md`/`CLAUDE_PLAN.md` übernommen, `CLAUDE.md` neu.
@@ -67,6 +68,8 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 - F4 Wetter im Smartspace aus Quick Weather (`com.ominous.quickweather`, v2.8.7) statt nur Google. Machbarkeit prüfen: Quick Weather hat vermutlich keine Daten-API; möglicher Weg: dessen App-Widget im Smartspace-Bereich hosten (Smartspace-Host 1027 bindet heute fest das Google-Widget). Gewünscht 10.12.2026.
 - F5 Musikanzeige im Smartspace (`amirz/unread/media/MediaListener`) zeigt nur Apps, deren Benachrichtigung eine Media-Session trägt (`hasNotification`). NewPipe geht (#151), MX Player nicht. Prüfen: Bedingung lockern (aktive Session reicht). Gemeldet 10.12.2026.
 - F6 Farbe der App-Benachrichtigungspunkte wählbar (einfache Farbpalette in den Einstellungen). Heute automatisch aus Symbolfarbe (`BubbleTextView`: `IconPalette.getMutedColor(info.iconColor, 0.54f)`), bei grauen Symbolen kaum sichtbar. Gewünscht 10.12.2026.
+
+- F7 Absturzprotokoll per Schalter in den Einstellungen ein-/ausschaltbar (`CrashLogger` nur bei aktivem Schalter), damit Nutzer bei Problemen einen Bericht erstellen können. Gewünscht 11.12.2026.
 
 ## Reihenfolge (Vorschlag)
 1. ☑ A5 → 2. C2-Rest → 3. ☑ B2b–B2f → 4. ☑ A3, A4 → 5. ☑ B1, B3 → 6. ☑ B2a + C1 → 7. ◐ B4 Material 3. C3 sobald Absturzprotokolle vorliegen.
