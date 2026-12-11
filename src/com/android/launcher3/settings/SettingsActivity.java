@@ -34,6 +34,7 @@ import android.text.TextUtils;
 import android.view.View;
 import android.view.WindowInsets;
 
+import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.DialogFragment;
@@ -41,6 +42,7 @@ import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceCategory;
+import androidx.preference.PreferenceGroup;
 import androidx.preference.PreferenceFragmentCompat;
 import androidx.preference.PreferenceFragmentCompat.OnPreferenceStartFragmentCallback;
 import androidx.preference.PreferenceFragmentCompat.OnPreferenceStartScreenCallback;
@@ -80,6 +82,8 @@ public class SettingsActivity extends AppCompatActivity
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        // Draw behind the system bars with icon colours matching light/dark mode.
+        EdgeToEdge.enable(this);
         setContentView(R.layout.settings_activity);
         setSupportActionBar(findViewById(R.id.settings_toolbar));
 
@@ -230,6 +234,28 @@ public class SettingsActivity extends AppCompatActivity
                     screen.removePreference(preference);
                 }
             }
+            removeIconSpace(screen);
+        }
+
+        /** Settings have no icons: align text to the card edge like the system settings. */
+        private static void removeIconSpace(PreferenceGroup group) {
+            group.setIconSpaceReserved(false);
+            for (int i = 0; i < group.getPreferenceCount(); i++) {
+                Preference p = group.getPreference(i);
+                if (p instanceof PreferenceGroup) {
+                    removeIconSpace((PreferenceGroup) p);
+                } else {
+                    p.setIconSpaceReserved(false);
+                }
+            }
+        }
+
+        @Override
+        public void onViewCreated(@NonNull View view, Bundle savedInstanceState) {
+            super.onViewCreated(view, savedInstanceState);
+            // Material 3 grouping: no divider lines, each category's entries on a rounded card.
+            setDivider(null);
+            getListView().addItemDecoration(new SettingsCardDecoration(view.getContext()));
         }
 
         @Override
