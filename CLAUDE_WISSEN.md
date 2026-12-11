@@ -23,6 +23,7 @@ Ergänzung zu `CLAUDE_PLAN.md`: technisches Wissen, das für künftige Entscheid
 - androidx.core ≥1.2 nötig für Font-Familien (1.1.0 nutzt blockierte Reflection, Absturz #143–#146 in `DoubleShadowTextView`/AppCompat). Versionen in `gradle.properties` (`ANDROIDX_*`); `kotlin-bom` in `build.gradle` gegen doppelte kotlin-stdlib-Klassen.
 - Absturzprotokolle: `CrashLogger` (in `ShadeLauncher`) → Downloads/`shade-crash-*.txt`.
 - Doppeltippen-Sperren/Recents: `GlobalActionService` (Bedienungshilfe, läuft im Launcher-Prozess) wird direkt über statische Methoden aufgerufen (`lockScreen`, `openRecents`); Broadcast-Weg kam unter Android 17 nicht an. Nutzer muss „Eingeschränkte Einstellungen zulassen“ und den Dienst einschalten. Einziger Bedienungshilfe-Eintrag „Shade: Doppeltippen zum Sperren“ (Home-Tasten-Dienst entfernt, #155). Das „Kurzbefehl“-Untermenü baut Android selbst ein.
+- Eingeschränkte Einstellungen (Benachrichtigungszugriff, Bedienungshilfe) bei nicht aus dem Play Store installierten Apps: „Eingeschränkte Einstellungen zulassen“ zeigt Android im Drei-Punkte-Menü der App-Info nur, wenn sie über die System-Einstellungen geöffnet wird, nicht von einer App aus (Schutzfunktion, nicht umgehbar).
 - Theme folgt dem System-Nachtmodus (seit #117/#137, keine eigene Einstellung mehr).
 - Predictive Back seit `1fbb725` (#168) an: Launcher nutzt OnBackInvokedCallback, nicht `onBackPressed`; `onKeyPreIme` KEYCODE_BACK kommt nicht mehr, wenn die Tastatur offen ist (Ersatz in `ExtendedEditText`).
 

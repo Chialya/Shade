@@ -18,7 +18,7 @@ Vollständige Modernisierung von Shade auf Android 17 (API 37) und Abschneiden a
 - Token sparen: MD-Dateien kurz und aktuell halten, Veraltetes ersetzen statt anhängen, keine Verlaufsgeschichte (die steht im Git-Log). Erledigtes nur als Zeile in `CLAUDE_WISSEN.md`. Arbeitsplatz ohne Restdateien.
 
 ## Aktueller Zustand (10.12.2026)
-- Code-HEAD `c489e2e`, Build #171 erfolgreich. Gerätetest bis #170 (Gerät nutzt 3-Tasten-Navigation); #171 offen.
+- Code-HEAD `fc8d9c7`, Build #172 erfolgreich. Gerätetest bis #171 (Gerät nutzt 3-Tasten-Navigation); #172 offen.
 - Paketname seit #165: `de.dasuku.shade2` (auch im Debug-Build, kein Suffix), Nutzerentscheid 11.12.2026, für Registrierung im Android-Entwicklerkonto; Java-Pakete `amirz.*` bleiben. Signatur-SHA-256 `76bc7f61…ce10808a` (CN=Chialya).
 - Versionsname: `Build <GitHub-Run-Nummer> (<Datum Uhrzeit Europe/Berlin>)` (`32071c8`, `shade/shade.gradle`).
 - Toolchain: AGP 9.1.1 (neue DSL, built-in Kotlin), Gradle 9.3.1, JDK 17, Java-Sprachstufe 17, compile/min/targetSdk 37.
@@ -98,4 +98,5 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 | 11.12.2026 | C1 neue Zurück-Geste, Einstellungs-Insets | `1fbb725` | #168 ✓ | ✓ |
 | 11.12.2026 | B4 Einstellungen Material 3 | `1d21cf6` | #169 ✓ | ◐ Statusleiste weiß |
 | 11.12.2026 | B4 Statusleiste, abgerundete Gruppen | `4364b7b` | #170 ✓ | ◐ Kopf leer, Lücken |
-| 11.12.2026 | B4 feste Kopfzeile, Gruppen ohne Lücken | `c489e2e` | #171 ✓ | offen |
+| 11.12.2026 | B4 feste Kopfzeile, Gruppen ohne Lücken | `c489e2e` | #171 ✓ | ◐ Kopf-Farbwechsel |
+| 11.12.2026 | B4 Kopfzeile ohne Farbwechsel (liftOnScroll aus) | `fc8d9c7` | #172 ✓ | offen |
