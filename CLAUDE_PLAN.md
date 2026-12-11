@@ -67,7 +67,7 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 
 ### K. Kotlin-Umstellung (Plan mit D abgestimmt 11.12.2026)
 1:1-Übersetzung Java → Kotlin, sieht gleich aus. Pro Paket ein Build, nur mit D-Freigabe. Kotlin kommt aus AGP 9 (2.2.10).
-- ◐ K1 Paket 1: kotlin-bom 2.2.10, `shade/src`, `shade/src_flags`, `shade/src_ui_overrides` (79 Dateien) übersetzt, wartet auf Build-Freigabe.
+- ◐ K1 Paket 1: kotlin-bom 2.2.10, `shade/src`, `shade/src_flags`, `shade/src_ui_overrides` (79 Dateien) übersetzt, Build #198 ✓ (#196/#197: `kotlin.srcDirs` fehlte, `enableEdgeToEdge`), Gerätetest offen. Eingebautes Kotlin kompiliert nur Ordner aus `kotlin.srcDirs` (in `build.gradle`/`shade.gradle` eingetragen).
 - ☐ K2 Paket 2: `iconloaderlib`, `src_plugins`, `src_shortcuts_overrides` (~30 Dateien).
 - ☐ K3–K10 Launcher-Kern `src/` (~340 Dateien) ordnerweise; dabei B2a-Rest (Smartspace, App-Info-Fenster auf androidx).
 - ☐ K11 Abschluss: Java-Reste, Warnungen, Doku.
@@ -132,3 +132,4 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 | 11.12.2026 | Eintrag Startbildschirm-Gesten, Gestenliste in Bedienungshilfe (#178 Buildfehler) | `66319f3`, `6fe28c8` | #179 ✓ | ◐ Benachrichtigungspunkte falsch „An“ |
 | 11.12.2026 | Freigabe-Anleitung, Zahnrad-/Info-Unterseiten, halbfette Titel, Home → Schublade | `e364386` | #185 ✓ | offen |
 | 11.12.2026 | Fix Status Benachrichtigungszugriff/Gesten über offizielle APIs | `c1a87d2` | #180 ✓ | offen |
+| 11.12.2026 | K1 Kotlin-Paket 1 (#196/#197 Buildfehler) | `c8a8fe6`, `d79484a`, `1e6281c` | #198 ✓ | offen |
