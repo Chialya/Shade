@@ -51,3 +51,17 @@
 -dontwarn android.os.**
 -dontwarn android.graphics.**
 -dontwarn android.content.pm.**
+# ---- Shade (R8 for the installed build) ----
+# Keep class and member names readable so crash logs stay usable.
+-dontobfuscate
+
+# Shade code: services, receivers, settings and reflection-free helpers; keep it whole.
+-keep,allowoptimization class amirz.** { *; }
+
+# Fragments and preferences created by class name from XML (android:fragment, preference tags).
+-keep class ** extends androidx.fragment.app.Fragment {
+    public <init>();
+}
+-keep class ** extends androidx.preference.Preference {
+    public <init>(...);
+}

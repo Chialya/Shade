@@ -43,7 +43,11 @@ android {
     buildTypes {
         debug {
             // No applicationIdSuffix: the debug build uses the registered package name.
-            minifyEnabled = false
+            // The installed test build is the debug build, so it is shrunk like a release build
+            // (unused code and resources removed). Names stay readable for crash logs.
+            minifyEnabled = true
+            shrinkResources = true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard.flags'
             if (System.getenv("ANDROID_KEYSTORE_PATH")) {
                 signingConfig = signingConfigs.dsk
             }
