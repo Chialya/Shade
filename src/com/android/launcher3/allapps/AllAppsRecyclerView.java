@@ -26,6 +26,7 @@ import android.util.SparseIntArray;
 import android.view.MotionEvent;
 import android.view.View;
 
+import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.android.launcher3.BaseRecyclerView;
@@ -46,7 +47,8 @@ import java.util.List;
 public class AllAppsRecyclerView extends BaseRecyclerView {
 
     private AlphabeticalAppsList mApps;
-    private AllAppsFastScrollHelper mFastScrollHelper;
+    // Last section position jumped to while fast scrolling, to avoid re-scrolling.
+    private int mFastScrollPosition = RecyclerView.NO_POSITION;
     private final int mNumAppsPerRow;
 
     // The specific view heights that we use to calculate scroll
@@ -83,7 +85,6 @@ public class AllAppsRecyclerView extends BaseRecyclerView {
      */
     public void setApps(AlphabeticalAppsList apps, boolean usingTabs) {
         mApps = apps;
-        mFastScrollHelper = new AllAppsFastScrollHelper(this, apps);
     }
 
     public AlphabeticalAppsList getApps() {
@@ -196,17 +197,20 @@ public class AllAppsRecyclerView extends BaseRecyclerView {
             lastInfo = info;
         }
 
-        // Update the fast scroll
-        int scrollY = getCurrentScrollY();
-        int availableScrollHeight = getAvailableScrollHeight();
-        mFastScrollHelper.smoothScrollToSection(scrollY, availableScrollHeight, lastInfo);
+        // Jump straight to the section (like current AOSP); the first section shows the top.
+        int position = lastInfo == fastScrollSections.get(0)
+                ? 0 : lastInfo.fastScrollToItem.position;
+        if (position != mFastScrollPosition) {
+            mFastScrollPosition = position;
+            ((LinearLayoutManager) getLayoutManager()).scrollToPositionWithOffset(position, 0);
+        }
         return lastInfo.sectionName;
     }
 
     @Override
     public void onFastScrollCompleted() {
         super.onFastScrollCompleted();
-        mFastScrollHelper.onFastScrollCompleted();
+        mFastScrollPosition = RecyclerView.NO_POSITION;
     }
 
     @Override
@@ -217,7 +221,6 @@ public class AllAppsRecyclerView extends BaseRecyclerView {
                 mCachedScrollPositions.clear();
             }
         });
-        mFastScrollHelper.onSetAdapter((AllAppsGridAdapter) adapter);
     }
 
     @Override
