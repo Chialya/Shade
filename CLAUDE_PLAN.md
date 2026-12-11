@@ -77,6 +77,8 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 - F6 Farbe der App-Benachrichtigungspunkte wählbar (einfache Farbpalette in den Einstellungen). Heute automatisch aus Symbolfarbe (`BubbleTextView`: `IconPalette.getMutedColor(info.iconColor, 0.54f)`), bei grauen Symbolen kaum sichtbar. Gewünscht 10.12.2026.
 
 - F7 Absturzprotokoll per Schalter in den Einstellungen ein-/ausschaltbar (`CrashLogger` nur bei aktivem Schalter), damit Nutzer bei Problemen einen Bericht erstellen können. Gewünscht 11.12.2026.
+- F8 Startbildschirm-Gesten einzeln schaltbar: je ein Schalter für Doppeltippen, nach unten wischen, schnell nach oben wischen, kurz nach oben wischen und halten. Gewünscht 11.12.2026.
+- F9 Smartspace-Einstellungen (ergänzt F3–F5): mehr Konfiguration, u. a. Schalter, damit nicht jede E-Mail/Nachricht im Smartspace erscheint. Gewünscht 11.12.2026.
 
 ## Reihenfolge (Vorschlag)
 1. ☑ A5 → 2. C2-Rest → 3. ☑ B2b–B2f → 4. ☑ A3, A4 → 5. ☑ B1, B3 → 6. ☑ B2a + C1 → 7. ◐ B4 Material 3. C3 sobald Absturzprotokolle vorliegen.
