@@ -34,11 +34,14 @@ android {
         shade {
             res.srcDirs = ['shade/res', 'shade/res_translations', 'shade/res_translations_manual']
             java.srcDirs = ['shade/src', 'shade/src_flags', 'src_shortcuts_overrides']
+            // Built-in Kotlin only compiles .kt files from kotlin.srcDirs.
+            kotlin.srcDirs = ['shade/src', 'shade/src_flags', 'src_shortcuts_overrides']
             manifest.srcFile "shade/AndroidManifest.xml"
         }
 
         customUI {
             java.srcDirs = ['shade/src_ui_overrides']
+            kotlin.srcDirs = ['shade/src_ui_overrides']
             res.srcDirs = ['shade/res_ui_overrides']
         }
 
