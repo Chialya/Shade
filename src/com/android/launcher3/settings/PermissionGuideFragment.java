@@ -66,6 +66,8 @@ public class PermissionGuideFragment extends Fragment {
 
     private TextView mAccessStatus;
     private TextView mBadgingStatus;
+    private TextView mServiceStatus;
+    private ComponentName mService;
     private final List<ValueAnimator> mAnimators = new ArrayList<>();
 
     // ---- Status checks (official APIs where available) ----
@@ -197,13 +199,16 @@ public class PermissionGuideFragment extends Fragment {
             cards.add(c3);
         } else {
             String component = args.getString(ARG_SERVICE);
-            LinearLayout c1 = card(ctx, 1, getString(R.string.guide_activate,
-                    getString(R.string.dt2s_service_name)));
-            c1.addView(button(ctx, R.string.guide_open_accessibility,
-                    v -> openAccessibilitySettings(ctx, component)));
+            mService = component == null ? null : ComponentName.unflattenFromString(component);
+            LinearLayout c1 = card(ctx, 1,
+                    activateTitle(getString(R.string.dt2s_service_name)));
+            c1.addView(body(ctx, getText(R.string.guide_tap_even_if_grey)));
+            c1.addView(shimmerButton(ctx, v -> openAccessibilitySettings(ctx, component)));
+            mServiceStatus = body(ctx, "");
+            c1.addView(mServiceStatus);
             cards.add(c1);
-            cards.add(warningCard(ctx, 2));
-            cards.add(card(ctx, 3, getString(R.string.guide_repeat_1)));
+
+            cards.add(restrictedCard(ctx, 2));
         }
 
         int big = dp(24);
@@ -252,6 +257,10 @@ public class PermissionGuideFragment extends Fragment {
         }
         if (mBadgingStatus != null) {
             mBadgingStatus.setText(status(ctx, isBadgingEnabled(ctx)));
+        }
+        if (mServiceStatus != null) {
+            mServiceStatus.setText(status(ctx,
+                    mService != null && isAccessibilityServiceEnabled(ctx, mService)));
         }
     }
 
@@ -368,28 +377,6 @@ public class PermissionGuideFragment extends Fragment {
         });
         mAnimators.add(anim);
         return b;
-    }
-
-    /** Card "Does this message appear?" with the screenshot and the App info button. */
-    private LinearLayout warningCard(Context ctx, int number) {
-        LinearLayout c = card(ctx, number, getString(R.string.guide_warning_question));
-        ShapeableImageView img = new ShapeableImageView(ctx);
-        img.setImageResource(R.drawable.restricted_settings_warning);
-        img.setAdjustViewBounds(true);
-        img.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        img.setShapeAppearanceModel(ShapeAppearanceModel.builder()
-                .setAllCornerSizes(dp(22)).build());
-        img.setContentDescription(getString(R.string.guide_warning_image_desc));
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
-                dp(250), ViewGroup.LayoutParams.WRAP_CONTENT);
-        lp.topMargin = dp(12);
-        lp.setMarginStart(dp(38));
-        c.addView(img, lp);
-        c.addView(body(ctx, getText(R.string.guide_warning_close)));
-        c.addView(body(ctx, getText(R.string.guide_open_app_info_text)));
-        c.addView(body(ctx, getText(R.string.guide_allow_restricted)));
-        c.addView(button(ctx, R.string.guide_open_app_info, v -> openAppInfo(ctx)));
-        return c;
     }
 
     private LinearLayout card(Context ctx, int number, CharSequence title) {
