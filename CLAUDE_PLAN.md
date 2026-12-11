@@ -18,8 +18,8 @@ Vollständige Modernisierung von Shade auf Android 17 (API 37) und Abschneiden a
 - Token sparen: MD-Dateien kurz und aktuell halten, Veraltetes ersetzen statt anhängen, keine Verlaufsgeschichte (die steht im Git-Log). Erledigtes nur als Zeile in `CLAUDE_WISSEN.md`. Arbeitsplatz ohne Restdateien.
 
 ## Aktueller Zustand (10.12.2026)
-- Code-HEAD `3ea9b9e`, Build #160 erfolgreich (223 Warnungen). Gerätetest bis #160 bestanden.
-- Toolchain: AGP 9.1.1, Gradle 9.3.1, JDK 17, compile/min/targetSdk 37, Java.
+- Code-HEAD `847957a`, Build #161 erfolgreich (208 Warnungen). Gerätetest bis #160 bestanden, #161 offen.
+- Toolchain: AGP 9.1.1 (neue DSL, built-in Kotlin), Gradle 9.3.1, JDK 17, Java-Sprachstufe 17, compile/min/targetSdk 37.
 - Erledigt (Details in `CLAUDE_WISSEN.md`): Feed, Dock-/Home-Suche, App-Vorschläge, Icon-Packs, HOME-Fix, Android-Versionszweige im Shade-Code, Widgets Stufe 1 + 2a (in #158 zurückgenommen, App-Widgets wieder da), AP16, Kalender-Icon-Fix, PackageManager-Bereinigung, AP20 K1 + W1.
 
 ## Offene Punkte
@@ -28,8 +28,8 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 ### A. Build-Altlasten (wenig Risiko)
 - ☑ A1 Smali-/dex2jar-Strecke, `buildSrc/`, AIDL-Konfiguration entfernt (`efa9e36`, #139).
 - ☑ A2 Ungenutzte Flavors/variantFilter, androidTest-Konfiguration, `quickstep/`, `go/`, `SecondaryDisplayLauncher/`, `tests/`, `robolectric_tests/`, `src_ui_overrides/`, `src_flags/`, `prebuilts/quickstep`, AOSP-Builddateien entfernt (`efa9e36`, #139).
-- ☐ A3 AGP-Übergangsflags: zuerst `enableJetifier`, dann `builtInKotlin`, zuletzt `newDsl` (braucht Umbau von `applicationVariants`/`variantFilter`).
-- ☐ A4 Java-Sprachstufe 1.8 → 17.
+- ☑ A3 AGP-Übergangsflags entfernt (Jetifier, newDsl, builtInKotlin); `applicationVariants` → `androidComponents.onVariants` (`847957a`, #161).
+- ☑ A4 Java-Sprachstufe 17 (`847957a`, #161).
 - ☑ A5 Bibliotheken: androidx.core 1.13.1, RecyclerView 1.4.0, Preference 1.2.1, AppCompat 1.7.0, kotlin-bom 1.8.22 (#149); Protobuf samt toter Nutzungsstatistik entfernt (`58abbf9`, #150). Rest: DynamicAnimation 1.0.0 (unkritisch).
 - ☑ A6 Stub `android.app.Person` entfernt (`efa9e36`, #139).
 
@@ -60,7 +60,7 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 - F6 Farbe der App-Benachrichtigungspunkte wählbar (einfache Farbpalette in den Einstellungen). Heute automatisch aus Symbolfarbe (`BubbleTextView`: `IconPalette.getMutedColor(info.iconColor, 0.54f)`), bei grauen Symbolen kaum sichtbar. Gewünscht 10.12.2026.
 
 ## Reihenfolge (Vorschlag)
-1. ☑ A5 → 2. C2-Rest → 3. B2b–B2f → 4. A3, A4 → 5. B1, B3 → 6. B2a + C1. C3 sobald Absturzprotokolle vorliegen.
+1. ☑ A5 → 2. C2-Rest → 3. ☑ B2b–B2f → 4. ☑ A3, A4 → 5. B1, B3 → 6. B2a + C1. C3 sobald Absturzprotokolle vorliegen.
 
 ## Fortschritt
 | Datum | Punkt | Commit | Build | Gerätetest |
@@ -84,3 +84,4 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 | 11.12.2026 | B2f sichere Einzelfälle | `c5eb1e4` | #157 ✓ | ✓ |
 | 11.12.2026 | App-Widgets wieder aktiviert | `7b7e545` | #158 ✓ | ✓ |
 | 11.12.2026 | B2f Teil 2 (#159 ok, Nachbesserung) | `e1fcdf6`, `3ea9b9e` | #160 ✓ | ✓ |
+| 11.12.2026 | A3 + A4 neue DSL, Java 17 | `847957a` | #161 ✓ | offen |
