@@ -149,7 +149,7 @@
             android:exported="true"
             android:icon="@drawable/ic_launcher_shortcut"
             android:label="@string/any_activity_shortcut"
-            android:theme="@style/ShortcutTheme">
+            android:theme="@style/Shade.SettingsTheme">
             <intent-filter>
                 <action android:name="android.intent.action.CREATE_SHORTCUT" />
                 <category android:name="android.intent.category.DEFAULT" />
