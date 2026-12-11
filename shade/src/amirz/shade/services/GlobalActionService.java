@@ -21,6 +21,12 @@ public class GlobalActionService extends AccessibilityService {
                 && sInstance.performGlobalAction(GLOBAL_ACTION_LOCK_SCREEN);
     }
 
+    /** Opens recent apps. Returns false if the service is not enabled. */
+    public static boolean openRecents() {
+        return sInstance != null
+                && sInstance.performGlobalAction(GLOBAL_ACTION_RECENTS);
+    }
+
     /** Opens the notification shade. Returns false if the service is not enabled. */
     public static boolean openNotifications() {
         return sInstance != null
