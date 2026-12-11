@@ -252,6 +252,8 @@ public class SettingsActivity extends AppCompatActivity
                     removeIconSpace((PreferenceGroup) p);
                 } else {
                     p.setIconSpaceReserved(false);
+                    // Long titles wrap instead of being cut off, like the system settings.
+                    p.setSingleLineTitle(false);
                 }
             }
         }

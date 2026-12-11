@@ -88,6 +88,12 @@
         <item name="android:colorAccent">?attr/colorPrimary</item>
         <item name="android:windowBackground">?attr/colorSurfaceContainer</item>
         <item name="preferenceTheme">@style/Shade.PreferenceTheme</item>
+        <!-- Like the system settings: entry titles medium weight, summaries regular. -->
+        <item name="android:textAppearanceListItem">@style/Shade.TextAppearance.PreferenceTitle</item>
+    </style>
+
+    <style name="Shade.TextAppearance.PreferenceTitle" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:textFontWeight">500</item>
     </style>
 
     <style name="Shade.SettingsTheme.DialogAlert" parent="android:Theme.DeviceDefault.Dialog.Alert">
