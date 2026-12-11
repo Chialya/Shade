@@ -1,6 +1,14 @@
 package com.android.launcher3.settings;
 
 import android.accessibilityservice.AccessibilityServiceInfo;
+import androidx.core.graphics.ColorUtils;
+import android.text.style.CharacterStyle;
+import android.text.TextPaint;
+import android.text.SpannableStringBuilder;
+import android.graphics.Shader;
+import android.graphics.Matrix;
+import android.graphics.LinearGradient;
+import android.animation.ValueAnimator;
 import android.app.NotificationManager;
 import android.content.ComponentName;
 import android.content.Context;
@@ -58,6 +66,7 @@ public class PermissionGuideFragment extends Fragment {
 
     private TextView mAccessStatus;
     private TextView mBadgingStatus;
+    private final List<ValueAnimator> mAnimators = new ArrayList<>();
 
     // ---- Status checks (official APIs where available) ----
 
@@ -170,23 +179,22 @@ public class PermissionGuideFragment extends Fragment {
             }
             cards.add(c);
         } else if (dots) {
-            LinearLayout c1 = card(ctx, 1, getString(R.string.guide_activate,
-                    getString(R.string.guide_notification_access_switch)));
+            LinearLayout c1 = card(ctx, 1,
+                    activateTitle(getString(R.string.guide_notification_access_switch)));
+            c1.addView(body(ctx, getText(R.string.guide_tap_even_if_grey)));
+            c1.addView(shimmerButton(ctx, v -> openNotificationAccess(ctx)));
             mAccessStatus = body(ctx, "");
             c1.addView(mAccessStatus);
-            c1.addView(button(ctx, R.string.guide_open_setting,
-                    v -> openNotificationAccess(ctx)));
             cards.add(c1);
 
-            LinearLayout c2 = card(ctx, 2, getString(R.string.guide_activate,
-                    getString(R.string.guide_badging_switch)));
-            mBadgingStatus = body(ctx, "");
-            c2.addView(mBadgingStatus);
-            c2.addView(button(ctx, R.string.guide_open_setting, v -> openBadgingSetting(ctx)));
-            cards.add(c2);
+            cards.add(restrictedCard(ctx, 2));
 
-            cards.add(warningCard(ctx, 3));
-            cards.add(card(ctx, 4, getString(R.string.guide_repeat_1_2)));
+            LinearLayout c3 = card(ctx, 3,
+                    activateTitle(getString(R.string.guide_badging_switch)));
+            c3.addView(shimmerButton(ctx, v -> openBadgingSetting(ctx)));
+            mBadgingStatus = body(ctx, "");
+            c3.addView(mBadgingStatus);
+            cards.add(c3);
         } else {
             String component = args.getString(ARG_SERVICE);
             LinearLayout c1 = card(ctx, 1, getString(R.string.guide_activate,
@@ -218,8 +226,25 @@ public class PermissionGuideFragment extends Fragment {
     }
 
     @Override
+    public void onPause() {
+        super.onPause();
+        for (ValueAnimator a : mAnimators) {
+            a.cancel();
+        }
+    }
+
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        mAnimators.clear();
+    }
+
+    @Override
     public void onResume() {
         super.onResume();
+        for (ValueAnimator a : mAnimators) {
+            a.start();
+        }
         // The user changes the switches in the system settings and comes back here.
         Context ctx = requireContext();
         if (mAccessStatus != null) {
@@ -241,6 +266,103 @@ public class PermissionGuideFragment extends Fragment {
         s.setSpan(new ForegroundColorSpan(color), label.length() + 1, s.length(),
                 Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         return s;
+    }
+
+    /** "Aktiviere:" and, on the next line, the bold system label kept on one line. */
+    private CharSequence activateTitle(String label) {
+        SpannableStringBuilder sb = new SpannableStringBuilder(
+                getString(R.string.guide_activate_label)).append('\n');
+        int start = sb.length();
+        sb.append(label.replace(' ', '\u00A0').replace('-', '\u2011'));
+        sb.setSpan(new StyleSpan(Typeface.BOLD), start, sb.length(),
+                Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        return sb;
+    }
+
+    /** Card "Does this message appear?": screenshot, "Open: [App info]", menu entry. */
+    private LinearLayout restrictedCard(Context ctx, int number) {
+        LinearLayout c = card(ctx, number, getString(R.string.guide_warning_question));
+        c.addView(warningImage(ctx));
+
+        LinearLayout row = new LinearLayout(ctx);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        TextView open = body(ctx, getString(R.string.guide_open_label));
+        LinearLayout.LayoutParams olp = (LinearLayout.LayoutParams) open.getLayoutParams();
+        olp.topMargin = 0;
+        olp.setMarginStart(0);
+        olp.setMarginEnd(dp(8));
+        row.addView(open);
+        MaterialButton appInfo = button(ctx, R.string.guide_app_info_button,
+                v -> openAppInfo(ctx));
+        LinearLayout.LayoutParams blp = (LinearLayout.LayoutParams) appInfo.getLayoutParams();
+        blp.topMargin = 0;
+        blp.setMarginStart(0);
+        row.addView(appInfo);
+        LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        rlp.topMargin = dp(10);
+        rlp.setMarginStart(dp(38));
+        c.addView(row, rlp);
+
+        c.addView(body(ctx, getText(R.string.guide_menu_choose)));
+        return c;
+    }
+
+    private ShapeableImageView warningImage(Context ctx) {
+        ShapeableImageView img = new ShapeableImageView(ctx);
+        img.setImageResource(R.drawable.restricted_settings_warning);
+        img.setAdjustViewBounds(true);
+        img.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        img.setShapeAppearanceModel(ShapeAppearanceModel.builder()
+                .setAllCornerSizes(dp(22)).build());
+        img.setContentDescription(getString(R.string.guide_warning_image_desc));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                dp(250), ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.topMargin = dp(12);
+        lp.setMarginStart(dp(38));
+        img.setLayoutParams(lp);
+        return img;
+    }
+
+    /** "› aktivieren ‹" with a white light sweeping over the word every few seconds. */
+    private MaterialButton shimmerButton(Context ctx, View.OnClickListener click) {
+        MaterialButton b = button(ctx, R.string.guide_activate_button, click);
+        String word = getString(R.string.guide_activate_button);
+        SpannableString text = new SpannableString("\u203A  " + word + "  \u2039");
+        int primary = MaterialColors.getColor(ctx,
+                androidx.appcompat.R.attr.colorPrimary, Color.DKGRAY);
+        int onPrimary = MaterialColors.getColor(ctx,
+                com.google.android.material.R.attr.colorOnPrimary, Color.WHITE);
+        int base = ColorUtils.blendARGB(onPrimary, primary, 0.2f);
+        float width = b.getPaint().measureText(text.toString());
+        LinearGradient shader = new LinearGradient(0, 0, width / 2, 0,
+                new int[] {base, Color.WHITE, base}, new float[] {0f, 0.5f, 1f},
+                Shader.TileMode.CLAMP);
+        Matrix matrix = new Matrix();
+        int start = 3;
+        text.setSpan(new CharacterStyle() {
+            @Override
+            public void updateDrawState(TextPaint tp) {
+                tp.setShader(shader);
+            }
+        }, start, start + word.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        b.setText(text);
+        b.setTextColor(base);
+
+        ValueAnimator anim = ValueAnimator.ofFloat(0f, 1f);
+        anim.setDuration(2600);
+        anim.setRepeatCount(ValueAnimator.INFINITE);
+        anim.addUpdateListener(a -> {
+            float f = a.getAnimatedFraction();
+            // Sweep during the first 60 %, then rest outside the word.
+            float x = f < 0.6f ? -width / 2 + (f / 0.6f) * width * 1.5f : width;
+            matrix.setTranslate(x, 0);
+            shader.setLocalMatrix(matrix);
+            b.invalidate();
+        });
+        mAnimators.add(anim);
+        return b;
     }
 
     /** Card "Does this message appear?" with the screenshot and the App info button. */
@@ -265,7 +387,7 @@ public class PermissionGuideFragment extends Fragment {
         return c;
     }
 
-    private LinearLayout card(Context ctx, int number, String title) {
+    private LinearLayout card(Context ctx, int number, CharSequence title) {
         LinearLayout c = new LinearLayout(ctx);
         c.setOrientation(LinearLayout.VERTICAL);
         c.setPadding(dp(20), dp(18), dp(20), dp(18));

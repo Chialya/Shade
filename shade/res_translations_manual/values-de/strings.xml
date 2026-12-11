@@ -34,7 +34,7 @@
     <string name="permission_missing">Berechtigung fehlt</string>
     <string name="permission_missing_word">fehlt</string>
     <string name="guide_activate">Aktiviere\n„%1$s“.</string>
-    <string name="guide_notification_access_switch">Benachrichtigungszugriff zulassen</string>
+    <string name="guide_notification_access_switch">Benachrichtigungszugriff erlauben</string>
     <string name="guide_badging_switch">Benachrichtigungspunkt auf App-Symbol</string>
     <string name="guide_open_setting">Einstellung öffnen</string>
     <string name="guide_open_accessibility">Bedienungshilfen öffnen</string>
@@ -53,4 +53,10 @@
     <string name="gestures_info_double_tap">• Zweimal auf eine leere Stelle tippen: Bildschirm aus</string>
     <string name="gestures_info_swipe_down">• Nach unten wischen: Benachrichtigungen öffnen</string>
     <string name="gestures_info_swipe_up">• Nach oben wischen und halten: zuletzt verwendete Apps</string>
+    <string name="guide_activate_label">Aktiviere:</string>
+    <string name="guide_tap_even_if_grey">⚠️ Tippe auch darauf, wenn er grau ist.</string>
+    <string name="guide_activate_button">aktivieren</string>
+    <string name="guide_open_label">Öffne:</string>
+    <string name="guide_app_info_button">App-Info</string>
+    <string name="guide_menu_choose">Tippe oben rechts auf <b>⋮</b> und wähle:\n<b>Eingeschränkte Einstellungen zulassen</b></string>
 </resources>

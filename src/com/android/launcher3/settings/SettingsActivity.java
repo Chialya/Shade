@@ -40,6 +40,9 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.DialogFragment;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
+import android.graphics.Typeface;
+import android.widget.TextView;
+import androidx.preference.PreferenceGroupAdapter;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceCategory;
 import androidx.preference.PreferenceGroup;
@@ -272,6 +275,31 @@ public class SettingsActivity extends AppCompatActivity
             // Material 3 grouping: no divider lines, each category's entries on a rounded card.
             setDivider(null);
             getListView().addItemDecoration(new SettingsCardDecoration(view.getContext()));
+            // Entry titles medium weight like the system settings. Set on the view directly:
+            // the theme's text appearance did not reach the preference titles (#185).
+            RecyclerView list = getListView();
+            list.addOnChildAttachStateChangeListener(
+                    new RecyclerView.OnChildAttachStateChangeListener() {
+                        @Override
+                        public void onChildViewAttachedToWindow(@NonNull View child) {
+                            int pos = list.getChildAdapterPosition(child);
+                            if (pos == RecyclerView.NO_POSITION
+                                    || !(list.getAdapter() instanceof PreferenceGroupAdapter)) {
+                                return;
+                            }
+                            Preference p = ((PreferenceGroupAdapter) list.getAdapter())
+                                    .getItem(pos);
+                            TextView title = child.findViewById(android.R.id.title);
+                            if (title != null && !(p instanceof PreferenceCategory)) {
+                                title.setTypeface(Typeface.create(title.getTypeface(), 500,
+                                        false));
+                            }
+                        }
+
+                        @Override
+                        public void onChildViewDetachedFromWindow(@NonNull View child) {
+                        }
+                    });
         }
 
         @Override
