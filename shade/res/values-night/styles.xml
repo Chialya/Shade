@@ -1,4 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="Shade.SettingsTheme.DialogAlert.Auto" parent="Shade.SettingsTheme.DialogAlert" />
+    <!-- Dunkles Design: hellerer Systemakzent wie in Android selbst. -->
+    <style name="ShadeOverride">
+        <item name="shadeColorAllAppsOverlay">@android:color/transparent</item>
+        <item name="shadeColorDarkSearchBar">#212224</item>
+        <item name="shadeColorAccent">@android:color/system_accent1_200</item>
+    </style>
 </resources>

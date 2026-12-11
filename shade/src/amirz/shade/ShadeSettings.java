@@ -7,25 +7,21 @@ import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Bundle;
-import android.util.TypedValue;
 import android.view.MenuItem;
 
 import androidx.preference.ListPreference;
 
 import com.google.android.material.color.DynamicColors;
-import com.google.android.material.color.DynamicColorsOptions;
 import androidx.preference.Preference;
 
 import com.android.launcher3.BuildConfig;
 import com.android.launcher3.R;
-import com.android.launcher3.Utilities;
 import com.android.launcher3.settings.SettingsActivity;
 
 import amirz.shade.customization.ShadeStyle;
 import amirz.shade.customization.IconShapeOverride;
 
 import static amirz.shade.ShadeFont.KEY_FONT;
-import static amirz.shade.customization.ShadeStyle.KEY_THEME;
 import static amirz.shade.customization.IconShapeOverride.KEY_ICON_SHAPE;
 
 public class ShadeSettings extends SettingsActivity {
@@ -38,20 +34,9 @@ public class ShadeSettings extends SettingsActivity {
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
     }
 
-    /**
-     * Material 3 colours: the Pixel style (no Shade theme chosen) follows the wallpaper like the
-     * system settings, a chosen Shade theme generates the palette from its accent colour.
-     */
+    /** Material 3 colours from the Android system palette, like the system settings. */
     private void applyMaterialColors() {
-        DynamicColorsOptions.Builder options = new DynamicColorsOptions.Builder();
-        String theme = Utilities.getPrefs(this).getString(KEY_THEME, "");
-        if (!theme.isEmpty()) {
-            TypedValue accent = new TypedValue();
-            if (getTheme().resolveAttribute(R.attr.shadeColorAccent, accent, true)) {
-                options.setContentBasedSource(accent.data);
-            }
-        }
-        DynamicColors.applyToActivityIfAvailable(this, options.build());
+        DynamicColors.applyToActivityIfAvailable(this);
     }
 
     @Override
@@ -87,7 +72,6 @@ public class ShadeSettings extends SettingsActivity {
                 return true;
             };
 
-            findPreference(KEY_THEME).setOnPreferenceChangeListener(restart);
             findPreference(KEY_FONT).setOnPreferenceChangeListener(restart);
 
             // About

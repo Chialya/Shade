@@ -43,25 +43,7 @@
         <item>@string/icon_shape_cylinder</item>
     </string-array>
 
-    <string-array name="theme_entries">
-        <item>@string/pref_value_default</item>
-        <item>@string/theme_campfire</item> <!-- Red -->
-        <item>@string/theme_sunset</item> <!-- Yellow -->
-        <item>@string/theme_forest</item> <!-- Green -->
-        <item>@string/theme_ocean</item> <!-- Blue -->
-        <item>@string/theme_twilight</item> <!-- Purple -->
-        <item>@string/theme_blossom</item> <!-- Pink -->
-    </string-array>
 
-    <string-array translatable="false" name="theme_entry_values">
-        <item>""</item>
-        <item>"campfire"</item>
-        <item>"sunset"</item>
-        <item>"forest"</item>
-        <item>"ocean"</item>
-        <item>"twilight"</item>
-        <item>"blossom"</item>
-    </string-array>
 
     <string-array translatable="false" name="grid_division_names">
         <item>@string/grid_division_dense</item>

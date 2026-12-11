@@ -27,7 +27,6 @@ import amirz.unread.UnreadSession;
 
 import static amirz.shade.ShadeFont.DEFAULT_FONT;
 import static amirz.shade.ShadeFont.KEY_FONT;
-import static amirz.shade.customization.ShadeStyle.KEY_THEME;
 import static amirz.shade.animations.TransitionManager.KEY_FADING_TRANSITION;
 import static com.android.launcher3.LauncherState.ALL_APPS;
 import static com.android.launcher3.allapps.PersonalWorkSlidingTabStrip.KEY_SHOWED_PEEK_WORK_TAB;
@@ -59,7 +58,7 @@ public class ShadeLauncherCallbacks implements LauncherCallbacks,
         if (KEY_FADING_TRANSITION.equals(key)) {
             TransitionManager transitions = (TransitionManager) mLauncher.getAppTransitionManager();
             transitions.applyWindowPreference(mLauncher);
-        } else if (KEY_THEME.equals(key) || KEY_FONT.equals(key)) {
+        } else if (KEY_FONT.equals(key)) {
             mLauncher.recreate();
         } else if (KEY_SMARTSPACE.equals(key) || KEY_IDP_GRID_NAME.equals(key)) {
             mLauncher.kill();
