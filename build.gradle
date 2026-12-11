@@ -42,7 +42,7 @@ android {
 
     buildTypes {
         debug {
-            // Install the development build alongside the original Shade app.
+            // Install the development build alongside a release build.
             applicationIdSuffix = ".debug"
             minifyEnabled = false
             if (System.getenv("ANDROID_KEYSTORE_PATH")) {
