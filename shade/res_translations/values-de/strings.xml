@@ -67,5 +67,5 @@
 	<string name="loading">"Laden..."</string>
 	<string name="any_activity_shortcut">"Aktivität auswählen"</string>
 	<string name="dt2s_service_name">"Shade 2: Startbildschirm-Gesten"</string>
-	<string name="dt2s_service_label">"Shade 2 nutzt diesen Dienst nur für Gesten auf dem Startbildschirm:\n\n• Zweimal auf eine leere Stelle tippen: Bildschirm aus\n• Nach unten wischen: Benachrichtigungen öffnen\n\nShade 2 liest dabei keine Bildschirminhalte."</string>
+	<string name="dt2s_service_label">"Shade 2 nutzt diesen Dienst nur für Gesten auf dem Startbildschirm:\n\n• Zweimal auf eine leere Stelle tippen: Bildschirm aus\n• Nach unten wischen: Benachrichtigungen öffnen\n• Leicht nach oben wischen und halten: App-Übersicht öffnen\n\nShade 2 liest dabei keine Bildschirminhalte."</string>
 </resources>

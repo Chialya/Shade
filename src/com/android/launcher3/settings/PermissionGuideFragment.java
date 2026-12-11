@@ -175,7 +175,8 @@ public class PermissionGuideFragment extends Fragment {
             c.setOrientation(LinearLayout.VERTICAL);
             c.setPadding(dp(20), dp(8), dp(20), dp(18));
             for (int res : new int[] {R.string.gestures_info_double_tap,
-                    R.string.gestures_info_swipe_down, R.string.gestures_info_swipe_up}) {
+                    R.string.gestures_info_swipe_down, R.string.gestures_info_swipe_up,
+                    R.string.gestures_info_swipe_hold}) {
                 // Hanging indent: the line after the colon starts under the text, not the bullet.
                 TextView line = body(ctx, "");
                 CharSequence text = getText(res);
