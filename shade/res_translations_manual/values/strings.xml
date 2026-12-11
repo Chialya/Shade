@@ -28,7 +28,6 @@
     <string name="about_project">About</string>
     <string name="settings_button_text">Settings</string>
     <string name="gestures_title">Home screen gestures</string>
-    <string name="gestures_on">On: double tap to sleep, swipe for notifications and recent apps</string>
     <string name="gestures_intro">Gestures on the Shade 2 home screen</string>
     <string name="gestures_summary_short">Double tap to sleep, swipe for notifications and recent apps</string>
     <!-- Anleitung für eingeschränkte Einstellungen (Apps außerhalb des Play Stores). -->
@@ -50,4 +49,8 @@
     <string name="guide_open_app_info">Open App info</string>
     <string name="guide_repeat_1">Repeat step 1.</string>
     <string name="guide_repeat_1_2">Repeat steps 1 and 2.</string>
+    <string name="gestures_info_desc">What the gestures do</string>
+    <string name="gestures_info_double_tap">• Double tap an empty spot: screen off</string>
+    <string name="gestures_info_swipe_down">• Swipe down: open notifications</string>
+    <string name="gestures_info_swipe_up">• Swipe up and hold: recent apps</string>
 </resources>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Arrow (info page), divider and gear (sub page) on the right of an entry. -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="match_parent"
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
+
+    <ImageView
+        android:id="@+id/settings_info"
+        android:layout_width="48dp"
+        android:layout_height="match_parent"
+        android:background="?android:attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/gestures_info_desc"
+        android:scaleType="center"
+        android:src="@drawable/ic_chevron_right"
+        android:tint="?android:attr/textColorSecondary" />
+
+    <View
+        android:layout_width="1dp"
+        android:layout_height="32dp"
+        android:background="?attr/colorOutlineVariant" />
+
+    <ImageView
+        android:id="@+id/settings_gear"
+        android:layout_width="56dp"
+        android:layout_height="match_parent"
+        android:background="?android:attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/settings_button_text"
+        android:scaleType="center"
+        android:src="@drawable/ic_setting"
+        android:tint="?android:attr/textColorSecondary" />
+</LinearLayout>

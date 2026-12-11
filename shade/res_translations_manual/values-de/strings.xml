@@ -28,7 +28,6 @@
     <string name="about_project">Über</string>
     <string name="settings_button_text">Einstellungen</string>
     <string name="gestures_title">Startbildschirm-Gesten</string>
-    <string name="gestures_on">An: Doppeltippen zum Sperren, Wischen für Benachrichtigungen und zuletzt verwendete Apps</string>
     <string name="gestures_intro">Gesten auf dem Startbildschirm von Shade 2</string>
     <string name="gestures_summary_short">Doppeltippen zum Sperren, Wischen für Benachrichtigungen und zuletzt verwendete Apps</string>
     <!-- Anleitung für eingeschränkte Einstellungen (Apps außerhalb des Play Stores). -->
@@ -50,4 +49,8 @@
     <string name="guide_open_app_info">App-Info öffnen</string>
     <string name="guide_repeat_1">Wiederhole Schritt 1.</string>
     <string name="guide_repeat_1_2">Wiederhole Schritt 1 und 2.</string>
+    <string name="gestures_info_desc">Was die Gesten können</string>
+    <string name="gestures_info_double_tap">• Zweimal auf eine leere Stelle tippen: Bildschirm aus</string>
+    <string name="gestures_info_swipe_down">• Nach unten wischen: Benachrichtigungen öffnen</string>
+    <string name="gestures_info_swipe_up">• Nach oben wischen und halten: zuletzt verwendete Apps</string>
 </resources>

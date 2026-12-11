@@ -53,6 +53,8 @@ public class PermissionGuideFragment extends Fragment {
     public static final String ARG_SERVICE = "guide_service";
     public static final String TYPE_GESTURES = "gestures";
     public static final String TYPE_DOTS = "dots";
+    /** Info page: what the home screen gestures do. */
+    public static final String TYPE_GESTURES_INFO = "gestures_info";
 
     private TextView mAccessStatus;
     private TextView mBadgingStatus;
@@ -146,7 +148,8 @@ public class PermissionGuideFragment extends Fragment {
             Bundle savedInstanceState) {
         Context ctx = requireContext();
         Bundle args = requireArguments();
-        boolean dots = TYPE_DOTS.equals(args.getString(ARG_TYPE));
+        String type = args.getString(ARG_TYPE);
+        boolean dots = TYPE_DOTS.equals(type);
 
         NestedScrollView scroll = new NestedScrollView(ctx);
         LinearLayout list = new LinearLayout(ctx);
@@ -155,7 +158,18 @@ public class PermissionGuideFragment extends Fragment {
         scroll.addView(list);
 
         List<LinearLayout> cards = new ArrayList<>();
-        if (dots) {
+        if (TYPE_GESTURES_INFO.equals(type)) {
+            LinearLayout c = new LinearLayout(ctx);
+            c.setOrientation(LinearLayout.VERTICAL);
+            c.setPadding(dp(20), dp(8), dp(20), dp(18));
+            for (int res : new int[] {R.string.gestures_info_double_tap,
+                    R.string.gestures_info_swipe_down, R.string.gestures_info_swipe_up}) {
+                TextView line = body(ctx, getText(res));
+                ((LinearLayout.LayoutParams) line.getLayoutParams()).setMarginStart(0);
+                c.addView(line);
+            }
+            cards.add(c);
+        } else if (dots) {
             LinearLayout c1 = card(ctx, 1, getString(R.string.guide_activate,
                     getString(R.string.guide_notification_access_switch)));
             mAccessStatus = body(ctx, "");

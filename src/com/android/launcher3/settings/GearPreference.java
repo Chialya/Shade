@@ -16,6 +16,13 @@ import com.android.launcher3.R;
 public class GearPreference extends Preference {
 
     private View.OnClickListener mGearClickListener;
+    private View.OnClickListener mInfoClickListener;
+
+    /** Arrow before the divider (only in layouts that have one): opens an info page. */
+    public void setOnInfoClickListener(View.OnClickListener listener) {
+        mInfoClickListener = listener;
+        notifyChanged();
+    }
 
     public GearPreference(
             Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
@@ -45,6 +52,10 @@ public class GearPreference extends Preference {
         View gear = holder.findViewById(R.id.settings_gear);
         if (gear != null) {
             gear.setOnClickListener(mGearClickListener);
+        }
+        View info = holder.findViewById(R.id.settings_info);
+        if (info != null) {
+            info.setOnClickListener(mInfoClickListener);
         }
     }
 }

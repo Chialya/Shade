@@ -174,7 +174,7 @@ public class SettingsActivity extends AppCompatActivity
         return f;
     }
 
-    private boolean startFragment(String fragment, Bundle args, CharSequence title) {
+    public boolean startFragment(String fragment, Bundle args, CharSequence title) {
         FragmentManager fm = getSupportFragmentManager();
         if (fm.isStateSaved()) {
             // Sometimes onClick can come after onPause because of being posted on the handler.

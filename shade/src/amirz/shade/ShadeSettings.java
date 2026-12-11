@@ -69,7 +69,7 @@ public class ShadeSettings extends SettingsActivity {
             boolean on = PermissionGuideFragment.isAccessibilityServiceEnabled(
                     requireContext(), gestureService());
             if (on) {
-                gestures.setSummary(R.string.gestures_on);
+                gestures.setSummary(R.string.notification_dots_desc_on);
             } else {
                 gestures.setSummary(
                         PermissionGuideFragment.missingPermissionSummary(requireContext()));
@@ -108,6 +108,13 @@ public class ShadeSettings extends SettingsActivity {
             Preference gestures = findPreference(KEY_GESTURES);
             if (gestures instanceof GearPreference) {
                 initGearPreference((GearPreference) gestures);
+                ((GearPreference) gestures).setOnInfoClickListener(v -> {
+                    Bundle args = new Bundle();
+                    args.putString(PermissionGuideFragment.ARG_TYPE,
+                            PermissionGuideFragment.TYPE_GESTURES_INFO);
+                    ((SettingsActivity) requireActivity()).startFragment(
+                            PermissionGuideFragment.class.getName(), args, gestures.getTitle());
+                });
             }
 
             // About

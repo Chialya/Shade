@@ -32,7 +32,7 @@
             android:title="@string/gestures_title"
             android:persistent="false"
             android:fragment="com.android.launcher3.settings.PermissionGuideFragment"
-            android:widgetLayout="@layout/preference_settings_gear" />
+            android:widgetLayout="@layout/preference_settings_info_gear" />
 
         <SwitchPreferenceCompat
             android:key="pref_smartspace"
