@@ -2,14 +2,11 @@ apply plugin: 'com.android.library'
 
 android {
     namespace = 'com.android.launcher3.icons'
-    compileSdkVersion COMPILE_SDK
-    buildToolsVersion BUILD_TOOLS_VERSION
+    compileSdk = COMPILE_SDK as int
+    buildToolsVersion = BUILD_TOOLS_VERSION
 
     defaultConfig {
-        minSdkVersion 37
-        targetSdkVersion 37
-        versionCode 1
-        versionName "1.0"
+        minSdk = 37
     }
 
     sourceSets {
@@ -24,14 +21,14 @@ android {
         abortOnError = false
     }
 
-    tasks.withType(JavaCompile) {
-        options.compilerArgs << "-Xlint:unchecked" << "-Xlint:deprecation"
-    }
-
     compileOptions {
-        sourceCompatibility JavaVersion.VERSION_1_8
-        targetCompatibility JavaVersion.VERSION_1_8
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
     }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.compilerArgs << "-Xlint:unchecked" << "-Xlint:deprecation"
 }
 
 dependencies {

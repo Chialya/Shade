@@ -1,29 +1,28 @@
 final String FRAMEWORK_PREBUILTS_DIR = "prebuilts"
 
-android {
-    defaultConfig {
-        applicationVariants.all { variant ->
-            if (variant.flavorName.startsWith("shade")) {
-                variant.outputs.each {
-                    it.versionNameOverride = new Date().format("yyyy-MM-dd HH:mm")
-                    if (variant.buildType.name == "release") {
-                        it.versionCodeOverride = ((System.currentTimeMillis() / 60000) as int)
-                    }
+androidComponents {
+    onVariants(selector().all()) { variant ->
+        if (variant.flavorName.startsWith("shade")) {
+            variant.outputs.each { output ->
+                output.versionName.set(new Date().format("yyyy-MM-dd HH:mm"))
+                if (variant.buildType == "release") {
+                    output.versionCode.set((System.currentTimeMillis() / 60000) as int)
                 }
             }
         }
     }
+}
 
+android {
     productFlavors {
         shade {
-            dimension "app"
-            applicationId 'amirz.shade'
-            testApplicationId 'amirz.shade.tests'
-            versionName 'Q'
+            dimension = "app"
+            applicationId = 'amirz.shade'
+            versionName = 'Q'
         }
 
         customUI {
-            dimension "recents"
+            dimension = "recents"
         }
     }
 
@@ -49,9 +48,9 @@ android {
             manifest.srcFile "shade/AndroidManifest-variant.xml"
         }
     }
+}
 
-    dependencies {
-        // Required for AOSP to compile. This is already included in the sysui_shared.jar
-        customUIImplementation fileTree(dir: "${FRAMEWORK_PREBUILTS_DIR}/libs", include: 'plugin_core.jar')
-    }
+dependencies {
+    // Required for AOSP to compile. This is already included in the sysui_shared.jar
+    customUIImplementation fileTree(dir: "${FRAMEWORK_PREBUILTS_DIR}/libs", include: 'plugin_core.jar')
 }

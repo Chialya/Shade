@@ -12,8 +12,8 @@ apply plugin: 'com.android.application'
 
 android {
     namespace = 'com.android.launcher3'
-    compileSdkVersion COMPILE_SDK
-    buildToolsVersion BUILD_TOOLS_VERSION
+    compileSdk = COMPILE_SDK as int
+    buildToolsVersion = BUILD_TOOLS_VERSION
 
     // AGP 8 disables BuildConfig generation by default; Shade still consumes it.
     buildFeatures {
@@ -21,10 +21,10 @@ android {
     }
 
     defaultConfig {
-        minSdkVersion 37
-        targetSdkVersion 37
-        versionCode 1
-        versionName "1.0"
+        minSdk = 37
+        targetSdk = 37
+        versionCode = 1
+        versionName = "1.0"
 
         vectorDrawables.useSupportLibrary = true
     }
@@ -32,10 +32,10 @@ android {
         dsk {
             def keystorePath = System.getenv("ANDROID_KEYSTORE_PATH")
             if (keystorePath) {
-                storeFile file(keystorePath)
-                storePassword System.getenv("ANDROID_KEYSTORE_PASSWORD")
-                keyAlias System.getenv("ANDROID_KEY_ALIAS")
-                keyPassword System.getenv("ANDROID_KEY_PASSWORD")
+                storeFile = file(keystorePath)
+                storePassword = System.getenv("ANDROID_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("ANDROID_KEY_ALIAS")
+                keyPassword = System.getenv("ANDROID_KEY_PASSWORD")
             }
         }
     }
@@ -43,15 +43,15 @@ android {
     buildTypes {
         debug {
             // Install the development build alongside the original Shade app.
-            applicationIdSuffix ".debug"
-            minifyEnabled false
+            applicationIdSuffix = ".debug"
+            minifyEnabled = false
             if (System.getenv("ANDROID_KEYSTORE_PATH")) {
                 signingConfig = signingConfigs.dsk
             }
         }
 
         release {
-            minifyEnabled true
+            minifyEnabled = true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard.flags'
         }
     }
@@ -60,16 +60,12 @@ android {
         abortOnError = false
     }
 
-    tasks.withType(JavaCompile).configureEach {
-        options.compilerArgs << "-Xlint:deprecation" << "-Xmaxwarns" << "2000"
-    }
-
     compileOptions {
-        sourceCompatibility JavaVersion.VERSION_1_8
-        targetCompatibility JavaVersion.VERSION_1_8
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
     }
 
-    flavorDimensions "app", "recents"
+    flavorDimensions = ["app", "recents"]
 
     sourceSets {
         main {
@@ -86,6 +82,10 @@ android {
             manifest.srcFile "AndroidManifest.xml"
         }
     }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.compilerArgs << "-Xlint:deprecation" << "-Xmaxwarns" << "2000"
 }
 
 allprojects {
