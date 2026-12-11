@@ -1396,7 +1396,9 @@ public class Launcher extends BaseDraggingActivity implements LauncherExterns,
                 }
 
                 if (shouldMoveToDefaultScreen && !mWorkspace.isHandlingTouch()) {
-                    mWorkspace.post(mWorkspace::moveToDefaultScreen);
+                    // Shade: Home on the home screen opens the app drawer (no search keyboard),
+                    // just as Home in the app drawer returns to the home screen.
+                    mStateManager.goToState(ALL_APPS, true /* animated */);
                 }
             }
 
