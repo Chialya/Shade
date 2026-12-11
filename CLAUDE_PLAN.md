@@ -18,7 +18,7 @@ Vollständige Modernisierung von Shade auf Android 17 (API 37) und Abschneiden a
 - Token sparen: MD-Dateien kurz und aktuell halten, Veraltetes ersetzen statt anhängen, keine Verlaufsgeschichte (die steht im Git-Log). Erledigtes nur als Zeile in `CLAUDE_WISSEN.md`. Arbeitsplatz ohne Restdateien.
 
 ## Aktueller Zustand (10.12.2026)
-- Code-HEAD `46a5825`, Build #176 erfolgreich. Gerätetest bis #175 (Gerät nutzt 3-Tasten-Navigation); #176 offen.
+- Code-HEAD `f2a5378`, Build #177 erfolgreich. Gerätetest bis #176 (Gerät nutzt 3-Tasten-Navigation); #177 offen.
 - Akzent-Auswahl entfernt (#176, Nutzerentscheid 11.12.2026): Farben kommen aus Android (`system_accent1_600`/`_200`, Einstellungen per DynamicColors). Gespeicherter Altwert `pref_theme` wird ignoriert; `theme_*`-Strings ungenutzt.
 - App-Name seit #173: „Shade Launcher 2“ (Apps-Liste, `shade_app_name`), Symbol „Shade 2“ (`shade_app_name_short`), Nutzerwunsch 11.12.2026.
 - Paketname seit #165: `de.dasuku.shade2` (auch im Debug-Build, kein Suffix), Nutzerentscheid 11.12.2026, für Registrierung im Android-Entwicklerkonto; Java-Pakete `amirz.*` bleiben. Signatur-SHA-256 `76bc7f61…ce10808a` (CN=Chialya).
@@ -55,7 +55,7 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 
 ### C. Risiken unter Android 17
 - ☑ C1 Zurück-Navigation (`1fbb725`, #168): `enableOnBackInvokedCallback="true"`, `Launcher.onBackInvoked` als OnBackInvokedCallback, `ExtendedEditText` meldet per Zurück geschlossene Tastatur über WindowInsetsAnimation an `onBackKey` (Ordnername, leere Suche).
-- ◐ C2 Reflection auf versteckte APIs: ☑ `WallpaperManagerCompatVOMR1` nutzt öffentliches `getColorHints()` (API 31). ☑ `ShadeFont` nutzt Font-Ressourcen (`shade/res/font`) + Theme-Overlay `ShadeFontGoogleSans` (nur `android:fontFamily`) statt sSystemFontMap; Layouts ohne eigene sans-serif-Schrift, Medium über `textFontWeight=500`. Keine `?attr`-Schriften in Layouts (Absturz #143). Offen: `StatusBarTouchController` (expandNotificationsPanel, funktioniert laut Gesten-Tests; Alternative GlobalActionService), `Utilities.getSystemProperty` (unkritisch).
+- ◐ C2 Reflection auf versteckte APIs: ☑ `WallpaperManagerCompatVOMR1` nutzt öffentliches `getColorHints()` (API 31). ☑ `ShadeFont` nutzt Font-Ressourcen (`shade/res/font`) + Theme-Overlay `ShadeFontGoogleSans` (nur `android:fontFamily`) statt sSystemFontMap; Layouts ohne eigene sans-serif-Schrift, Medium über `textFontWeight=500`. Keine `?attr`-Schriften in Layouts (Absturz #143). ☑ `StatusBarTouchController` nutzt `GlobalActionService.openNotifications()` statt Reflection, EXPAND_STATUS_BAR entfernt (`f2a5378`, #177; Geste nur bei aktivem Bedienungshilfe-Dienst). Offen: `Utilities.getSystemProperty` (unkritisch).
 - ☑ C3 Sporadischer Absturz: seit Monaten nicht mehr aufgetreten, gestrichen (Nutzer 11.12.2026). `CrashLogger` bleibt, siehe F7.
 
 ### D. Doku
@@ -110,4 +110,5 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 | 11.12.2026 | Name Shade Launcher 2/Shade 2, Anleitung Benachrichtigungszugriff | `6c81335` | #173 ✓ | offen |
 | 11.12.2026 | B4 wie Android-Einstellungen (Titel, Farben, „Einstellungen“) | `fe63e48` | #174 ✓ | ◐ Startposition, Abstand unten |
 | 11.12.2026 | B4 Start eingeklappt, Abstand unten | `78b04bf` | #175 ✓ | ✓ |
-| 11.12.2026 | Akzent-Auswahl entfernt, Systemfarben; Abstand unten 6 dp | `46a5825` | #176 ✓ | offen |
+| 11.12.2026 | Akzent-Auswahl entfernt, Systemfarben; Abstand unten 6 dp | `46a5825` | #176 ✓ | ✓ |
+| 11.12.2026 | C2 Benachrichtigungs-Wischen über Bedienungshilfe | `f2a5378` | #177 ✓ | offen |
