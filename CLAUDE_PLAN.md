@@ -18,7 +18,8 @@ Vollständige Modernisierung von Shade auf Android 17 (API 37) und Abschneiden a
 - Token sparen: MD-Dateien kurz und aktuell halten, Veraltetes ersetzen statt anhängen, keine Verlaufsgeschichte (die steht im Git-Log). Erledigtes nur als Zeile in `CLAUDE_WISSEN.md`. Arbeitsplatz ohne Restdateien.
 
 ## Aktueller Zustand (10.12.2026)
-- Code-HEAD `847957a`, Build #161 erfolgreich (208 Warnungen). Gerätetest bis #161 bestanden.
+- Code-HEAD `3fec059`, Build #162 erfolgreich (208 Warnungen). Gerätetest bis #161 bestanden, #162 offen.
+- Versionsname: `Build <GitHub-Run-Nummer> (<Datum Uhrzeit Europe/Berlin>)` (`32071c8`, `shade/shade.gradle`).
 - Toolchain: AGP 9.1.1 (neue DSL, built-in Kotlin), Gradle 9.3.1, JDK 17, Java-Sprachstufe 17, compile/min/targetSdk 37.
 - Erledigt (Details in `CLAUDE_WISSEN.md`): Feed, Dock-/Home-Suche, App-Vorschläge, Icon-Packs, HOME-Fix, Android-Versionszweige im Shade-Code, Widgets Stufe 1 + 2a (in #158 zurückgenommen, App-Widgets wieder da), AP16, Kalender-Icon-Fix, PackageManager-Bereinigung, AP20 K1 + W1.
 
@@ -34,14 +35,14 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 - ☑ A6 Stub `android.app.Person` entfernt (`efa9e36`, #139).
 
 ### B. Code-Altlasten
-- ☐ B1 Tote Versionsabfragen in `iconloaderlib` (BaseIconFactory, IconNormalizer, NoLocaleSQLiteHelper, BitmapRenderer, BaseIconCache) – alt K2, Icon-Gerätetest.
+- ☑ B1 Tote Versionsabfragen in `iconloaderlib` entfernt, ungenutzte `Utilities.ATLEAST_*` weg (`3fec059`, #162).
 - ◐ B2 Veraltete API-Aufrufe abbauen. Seit `6e53bb9` (#140) zeigt CI jede Stelle (`-Xlint:deprecation`); Stand #140: 397 Warnungen. Gruppen:
   - B2a Framework-`Fragment`/`PreferenceFragment`/`DialogFragment` (seit API 28 veraltet) → androidx.fragment/androidx.preference: `SettingsActivity`, `DeveloperOptionsFragment`, `InfoBottomSheet`, `ShadeSettings`, `FragmentWithPreview`, `QsbContainerView`, `NotificationDotsPreference`, `FlagTogglerPrefUi` (~150). Größter Brocken, Smartspace/QSB beachten.
   - ☑ B2b `AsyncTask` → Launcher-Executors (`b8f2781`, #156).
   - ☑ B2c `new Handler()` → `Handler(Looper.getMainLooper())`; ☑ B2d Parcelables mit Klassenangabe; ☑ B2e MutableInt → Integer-Map, MutableLong → AtomicLong (`c1d6bd3`, #151).
   - ☑ B2f Einzelfälle: sichere 1:1-Fälle (`c5eb1e4`, #157); Systemleisten/WindowInsetsController, Edge-to-edge, WindowMetrics, ProgressDialog, Widget-APIs, Vibration USAGE_TOUCH (`e1fcdf6`, `3ea9b9e`, #160). Bleibt bewusst: `announceForAccessibility` (kein gleichwertiger Ersatz, TalkBack-Ansagen), `ACTION_WALLPAPER_CHANGED` (AOSP-Launcher nutzt ihn weiter), Accessibility-Compat (`AccessibilityRecordCompat` usw., zusammen mit B2a), `Drawable.getOpacity` (muss überschrieben bleiben), `QsbContainerView` Bundle.get (Smartspace), `StylusEventHelper.getTouchSlop` (Fallback ohne View), `onBackPressed` (→ C1).
   - Bleibt bewusst: `EXTRA_SHORTCUT_*` in `InstallShortcutReceiver`/`CreateShortcut` (Legacy-Verknüpfungen, geschützt); prüfen, ob der Broadcast-Teil von `InstallShortcutReceiver` seit Android 8 tot ist.
-- ◐ B3 Berechtigungen prüfen/entfernen: ☑ SYSTEM_ALERT_WINDOW (`3676552`); offen READ_EXTERNAL_STORAGE, READ_DEVICE_CONFIG.
+- ☑ B3 Berechtigungen: SYSTEM_ALERT_WINDOW (`3676552`), READ_EXTERNAL_STORAGE + READ_DEVICE_CONFIG (`3fec059`, #162) entfernt.
 
 ### C. Risiken unter Android 17
 - ☐ C1 Zurück-Navigation: Opt-out `enableOnBackInvokedCallback="false"` ist laut Android-Doku (Stand 12/2026) weiter unterstützt, keine Abschaffung angekündigt → nicht dringend. Später: nur `Launcher` per Activity-Attribut einschalten + `OnBackInvokedCallback` (ruft bisherige `onBackPressed`-Logik; Achtung `ExtendedEditText.onKeyPreIme` KEYCODE_BACK); Einstellungen zusammen mit B2a (androidx).
@@ -60,7 +61,7 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 - F6 Farbe der App-Benachrichtigungspunkte wählbar (einfache Farbpalette in den Einstellungen). Heute automatisch aus Symbolfarbe (`BubbleTextView`: `IconPalette.getMutedColor(info.iconColor, 0.54f)`), bei grauen Symbolen kaum sichtbar. Gewünscht 10.12.2026.
 
 ## Reihenfolge (Vorschlag)
-1. ☑ A5 → 2. C2-Rest → 3. ☑ B2b–B2f → 4. ☑ A3, A4 → 5. B1, B3 → 6. B2a + C1. C3 sobald Absturzprotokolle vorliegen.
+1. ☑ A5 → 2. C2-Rest → 3. ☑ B2b–B2f → 4. ☑ A3, A4 → 5. ☑ B1, B3 → 6. B2a + C1. C3 sobald Absturzprotokolle vorliegen.
 
 ## Fortschritt
 | Datum | Punkt | Commit | Build | Gerätetest |
@@ -85,3 +86,4 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 | 11.12.2026 | App-Widgets wieder aktiviert | `7b7e545` | #158 ✓ | ✓ |
 | 11.12.2026 | B2f Teil 2 (#159 ok, Nachbesserung) | `e1fcdf6`, `3ea9b9e` | #160 ✓ | ✓ |
 | 11.12.2026 | A3 + A4 neue DSL, Java 17 | `847957a` | #161 ✓ | ✓ |
+| 11.12.2026 | B1 + B3, Versionsname mit Build-Nummer | `32071c8`, `3fec059` | #162 ✓ | offen |
