@@ -29,7 +29,7 @@
     <string name="settings_button_text">Settings</string>
     <string name="gestures_title">Home screen gestures</string>
     <string name="gestures_intro">Gestures on the Shade 2 home screen</string>
-    <string name="gestures_summary_short">Double tap to sleep, swipe for notifications and Overview</string>
+    <string name="gestures_summary_short">Double tap to sleep, swipe for notifications and overview of running apps</string>
     <!-- Anleitung für eingeschränkte Einstellungen (Apps außerhalb des Play Stores). -->
     <string name="permission_missing">Permission missing</string>
     <string name="permission_missing_word">missing</string>
@@ -43,7 +43,7 @@
     <string name="gestures_info_double_tap">• Double tap an empty spot:\nscreen off</string>
     <string name="gestures_info_swipe_down">• Swipe down:\nopen notifications</string>
     <string name="gestures_info_swipe_up">• Swipe up quickly:\nopen app drawer</string>
-    <string name="gestures_info_swipe_hold">• Swipe up briefly and hold:\nopen Overview</string>
+    <string name="gestures_info_swipe_hold">• Swipe up briefly and hold:\nopen overview of running apps</string>
     <string name="guide_activate_label">Turn on:</string>
     <string name="guide_tap_even_if_grey">⚠️ Tap it even if it is grey.</string>
     <string name="guide_activate_button">turn on</string>
