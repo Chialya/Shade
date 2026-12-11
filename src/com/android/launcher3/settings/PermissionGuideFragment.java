@@ -93,7 +93,7 @@ public class PermissionGuideFragment extends Fragment {
         int start = text.lastIndexOf(word);
         if (start >= 0) {
             s.setSpan(new ForegroundColorSpan(MaterialColors.getColor(context,
-                            com.google.android.material.R.attr.colorError, Color.RED)),
+                            androidx.appcompat.R.attr.colorError, Color.RED)),
                     start, start + word.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         }
         return s;
@@ -108,10 +108,11 @@ public class PermissionGuideFragment extends Fragment {
                         cn.flattenToString()));
     }
 
+    /** Same page the settings entry opened before (system action string, no public constant). */
     public static void openBadgingSetting(Context context) {
         Bundle args = new Bundle();
         args.putString(SettingsActivity.EXTRA_FRAGMENT_ARG_KEY, "notification_badging");
-        context.startActivity(new Intent(Settings.ACTION_NOTIFICATION_SETTINGS)
+        context.startActivity(new Intent("android.settings.NOTIFICATION_SETTINGS")
                 .putExtra(SettingsActivity.EXTRA_FRAGMENT_ARG_KEY, "notification_badging")
                 .putExtra(SettingsActivity.EXTRA_SHOW_FRAGMENT_ARGS, args));
     }
@@ -216,7 +217,7 @@ public class PermissionGuideFragment extends Fragment {
         int color = on
                 ? (night ? 0xFF81C784 : 0xFF2E7D32)
                 : MaterialColors.getColor(ctx,
-                        com.google.android.material.R.attr.colorError, Color.RED);
+                        androidx.appcompat.R.attr.colorError, Color.RED);
         s.setSpan(new ForegroundColorSpan(color), label.length() + 1, s.length(),
                 Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         return s;
