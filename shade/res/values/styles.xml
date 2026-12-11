@@ -88,11 +88,10 @@
         <item name="android:colorAccent">?attr/colorPrimary</item>
         <item name="android:windowBackground">?attr/colorSurfaceContainer</item>
         <item name="preferenceTheme">@style/Shade.PreferenceTheme</item>
-        <!-- Like the system settings: entry titles medium weight, summaries regular. -->
-        <item name="android:textAppearanceListItem">@style/Shade.TextAppearance.PreferenceTitle</item>
     </style>
 
-    <style name="Shade.TextAppearance.PreferenceTitle" parent="TextAppearance.Material3.BodyLarge">
+    <!-- Like the system settings: entry titles medium weight, summaries regular. -->
+    <style name="Shade.TextAppearance.PreferenceTitle" parent="@android:style/TextAppearance.Material.Subhead">
         <item name="android:textFontWeight">500</item>
     </style>
 
@@ -116,7 +115,7 @@
 
     <!-- Theme for the individual preferences in settings fragments. -->
     <style name="Shade.PreferenceTheme" parent="PreferenceThemeOverlay">
-        <item name="android:textAppearanceListItem">@android:style/TextAppearance.Material.Subhead</item>
+        <item name="android:textAppearanceListItem">@style/Shade.TextAppearance.PreferenceTitle</item>
         <item name="switchPreferenceCompatStyle">@style/Shade.Preference.Switch</item>
     </style>
 
