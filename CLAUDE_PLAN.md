@@ -18,7 +18,7 @@ Vollständige Modernisierung von Shade auf Android 17 (API 37) und Abschneiden a
 - Token sparen: MD-Dateien kurz und aktuell halten, Veraltetes ersetzen statt anhängen, keine Verlaufsgeschichte (die steht im Git-Log). Erledigtes nur als Zeile in `CLAUDE_WISSEN.md`. Arbeitsplatz ohne Restdateien.
 
 ## Aktueller Zustand (10.12.2026)
-- Code-HEAD `fe63e48`, Build #174 erfolgreich. Gerätetest bis #172 (Gerät nutzt 3-Tasten-Navigation); #173–#174 offen.
+- Code-HEAD `78b04bf`, Build #175 erfolgreich. Gerätetest bis #174 (Gerät nutzt 3-Tasten-Navigation); #175 offen.
 - App-Name seit #173: „Shade Launcher 2“ (Apps-Liste, `shade_app_name`), Symbol „Shade 2“ (`shade_app_name_short`), Nutzerwunsch 11.12.2026.
 - Paketname seit #165: `de.dasuku.shade2` (auch im Debug-Build, kein Suffix), Nutzerentscheid 11.12.2026, für Registrierung im Android-Entwicklerkonto; Java-Pakete `amirz.*` bleiben. Signatur-SHA-256 `76bc7f61…ce10808a` (CN=Chialya).
 - Versionsname: `Build <GitHub-Run-Nummer> (<Datum Uhrzeit Europe/Berlin>)` (`32071c8`, `shade/shade.gradle`).
@@ -47,7 +47,7 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
   - Bleibt bewusst: `EXTRA_SHORTCUT_*` in `InstallShortcutReceiver`/`CreateShortcut` (Legacy-Verknüpfungen, geschützt); prüfen, ob der Broadcast-Teil von `InstallShortcutReceiver` seit Android 8 tot ist.
 - ☑ B3 Berechtigungen: SYSTEM_ALERT_WINDOW (`3676552`), READ_EXTERNAL_STORAGE + READ_DEVICE_CONFIG (`3fec059`, #162) entfernt.
 
-- ◐ B4 Einstellungen im Material-3-Design (`1d21cf6`, #169): material 1.14.0, `SettingsActivity` = AppCompatActivity, `Shade.SettingsTheme` = Theme.Material3.DayNight.NoActionBar, Layout `settings_activity.xml` (großer einklappender Titel wie Android-Einstellungen, Kopf in Seitenfarbe, seit #174), DynamicColors (Pixel-Stil = Hintergrundbild, Shade-Stil = Palette aus `shadeColorAccent`), `SwitchPreferenceCompat` + `preference_material_switch.xml`. #170 (`4364b7b`): `EdgeToEdge.enable`, kein Symbol-Einzug, keine Trennlinien, `SettingsCardDecoration` (abgerundete Gruppen). Farben wie Android-Einstellungen (#174): Seite `colorSurfaceContainer`, Karten `colorSurfaceBright`, 2-dp-Fugen. Titel/Menü „Einstellungen“ (`settings_button_text` überschrieben, de/en). Fragment-Animationen bei Wischgesten (fragment ≥1.7) bewusst nicht, Nutzer hat 3-Tasten-Navigation.
+- ◐ B4 Einstellungen im Material-3-Design (`1d21cf6`, #169): material 1.14.0, `SettingsActivity` = AppCompatActivity, `Shade.SettingsTheme` = Theme.Material3.DayNight.NoActionBar, Layout `settings_activity.xml` (großer einklappender Titel wie Android-Einstellungen, Kopf in Seitenfarbe, seit #174), DynamicColors (Pixel-Stil = Hintergrundbild, Shade-Stil = Palette aus `shadeColorAccent`), `SwitchPreferenceCompat` + `preference_material_switch.xml`. #170 (`4364b7b`): `EdgeToEdge.enable`, kein Symbol-Einzug, keine Trennlinien, `SettingsCardDecoration` (abgerundete Gruppen). Farben wie Android-Einstellungen (#174): Seite `colorSurfaceContainer`, Karten `colorSurfaceBright`, 2-dp-Fugen. Titel/Menü „Einstellungen“ (`settings_button_text` überschrieben, de/en). #175: Start mit eingeklapptem Titel (`setExpanded(false)`), 16 dp unter letzter Karte. Fragment-Animationen bei Wischgesten (fragment ≥1.7) bewusst nicht, Nutzer hat 3-Tasten-Navigation.
 
 ### C. Risiken unter Android 17
 - ☑ C1 Zurück-Navigation (`1fbb725`, #168): `enableOnBackInvokedCallback="true"`, `Launcher.onBackInvoked` als OnBackInvokedCallback, `ExtendedEditText` meldet per Zurück geschlossene Tastatur über WindowInsetsAnimation an `onBackKey` (Ordnername, leere Suche).
@@ -102,4 +102,5 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 | 11.12.2026 | B4 feste Kopfzeile, Gruppen ohne Lücken | `c489e2e` | #171 ✓ | ◐ Kopf-Farbwechsel |
 | 11.12.2026 | B4 Kopfzeile ohne Farbwechsel (liftOnScroll aus) | `fc8d9c7` | #172 ✓ | offen |
 | 11.12.2026 | Name Shade Launcher 2/Shade 2, Anleitung Benachrichtigungszugriff | `6c81335` | #173 ✓ | offen |
-| 11.12.2026 | B4 wie Android-Einstellungen (Titel, Farben, „Einstellungen“) | `fe63e48` | #174 ✓ | offen |
+| 11.12.2026 | B4 wie Android-Einstellungen (Titel, Farben, „Einstellungen“) | `fe63e48` | #174 ✓ | ◐ Startposition, Abstand unten |
+| 11.12.2026 | B4 Start eingeklappt, Abstand unten | `78b04bf` | #175 ✓ | offen |
