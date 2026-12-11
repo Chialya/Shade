@@ -16,26 +16,15 @@
 package com.android.launcher3.settings;
 
 
-import android.app.Dialog;
-import android.app.NotificationManager;
-import android.content.ComponentName;
 import android.content.Context;
-import android.content.DialogInterface;
-import android.content.Intent;
-import android.os.Bundle;
-import android.provider.Settings;
 import android.util.AttributeSet;
 import android.view.View;
 
 import com.android.launcher3.R;
-import com.android.launcher3.notification.NotificationListener;
 import com.android.launcher3.util.SecureSettingsObserver;
 
-import androidx.annotation.NonNull;
-import androidx.fragment.app.DialogFragment;
 import androidx.preference.Preference;
 
-import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import androidx.preference.PreferenceViewHolder;
 
 /**
@@ -83,58 +72,20 @@ public class NotificationDotsPreference extends Preference
 
     @Override
     public void onSettingsChanged(boolean enabled) {
-        int summary = enabled
-                ? R.string.notification_dots_desc_on
-                : R.string.notification_dots_desc_off;
-
-        boolean serviceEnabled = true;
-        if (enabled) {
-            // Official check whether Shade may read notifications (instead of parsing the
-            // hidden Settings.Secure.ENABLED_NOTIFICATION_LISTENERS value).
-            NotificationManager nm = getContext().getSystemService(NotificationManager.class);
-            serviceEnabled = nm != null && nm.isNotificationListenerAccessGranted(
-                    new ComponentName(getContext(), NotificationListener.class));
-            if (!serviceEnabled) {
-                summary = R.string.title_missing_notification_access;
-            }
+        // Dots need two system switches: "Notification dot on app icon" and Shade's
+        // notification access (a restricted setting for apps not from the Play Store).
+        boolean ready = enabled
+                && PermissionGuideFragment.isNotificationAccessGranted(getContext());
+        setWidgetFrameVisible(!ready);
+        if (ready) {
+            setFragment(null);
+            setSummary(R.string.notification_dots_desc_on);
+        } else {
+            setFragment(PermissionGuideFragment.class.getName());
+            getExtras().putString(PermissionGuideFragment.ARG_TYPE,
+                    PermissionGuideFragment.TYPE_DOTS);
+            setSummary(PermissionGuideFragment.missingPermissionSummary(getContext()));
         }
-        setWidgetFrameVisible(!serviceEnabled);
-        setFragment(serviceEnabled ? null : NotificationAccessConfirmation.class.getName());
         setOnPreferenceClickListener(null);
-        setSummary(summary);
-    }
-
-    /** Opens the system page with Shade's own notification-access switch. */
-    private static void openSetting(Context context) {
-        ComponentName cn = new ComponentName(context, NotificationListener.class);
-        Intent intent = new Intent(Settings.ACTION_NOTIFICATION_LISTENER_DETAIL_SETTINGS)
-                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                .putExtra(Settings.EXTRA_NOTIFICATION_LISTENER_COMPONENT_NAME,
-                        cn.flattenToString());
-        context.startActivity(intent);
-    }
-
-    public static class NotificationAccessConfirmation
-            extends DialogFragment implements DialogInterface.OnClickListener {
-
-        @Override
-        @NonNull
-        public Dialog onCreateDialog(Bundle savedInstanceState) {
-            final Context context = requireActivity();
-            // Andere Sprachen enthalten noch den Platzhalter fuer den App-Namen.
-            String msg = context.getString(R.string.msg_missing_notification_access,
-                    context.getString(R.string.derived_app_name));
-            return new MaterialAlertDialogBuilder(context)
-                    .setTitle(R.string.title_missing_notification_access)
-                    .setMessage(msg)
-                    .setNegativeButton(android.R.string.cancel, null)
-                    .setPositiveButton(R.string.open_settings_button, this)
-                    .create();
-        }
-
-        @Override
-        public void onClick(DialogInterface dialogInterface, int i) {
-            openSetting(requireActivity());
-        }
     }
 }

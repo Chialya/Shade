@@ -26,14 +26,28 @@
     <string name="shadespace_text_charging">Charged to %1$d%%</string>
     <string name="search_hidden">@string/search_hidden_global</string>
     <string name="about_project">About</string>
-    <!-- Anleitung für Apps außerhalb des Play Stores (eingeschränkte Einstellungen). -->
-    <string name="msg_missing_notification_access">Notification dots need notification access for Shade 2. Android blocks this for apps not installed from the Play Store:\n\n1. Tap \"Open settings\" and try to turn on access. Android then shows a warning. This warning must appear, otherwise unlocking will not work afterwards.\n2. Open the Android settings, go to Apps and select Shade Launcher 2.\n3. Tap the three dots at the top right and choose \"Allow restricted settings\".\n4. Come back here, tap \"Open settings\" again and turn on access.</string>
     <string name="settings_button_text">Settings</string>
     <string name="gestures_title">Home screen gestures</string>
     <string name="gestures_on">On: double tap to sleep, swipe for notifications and recent apps</string>
-    <string name="gestures_off">Off. Tap to turn on</string>
     <string name="gestures_intro">Gestures on the Shade 2 home screen</string>
     <string name="gestures_summary_short">Double tap to sleep, swipe for notifications and recent apps</string>
-    <string name="gestures_dialog_message">Home screen gestures need an accessibility service for Shade 2. Android blocks this for apps not installed from the Play Store:\n\n1. Tap \"Open settings\" and try to turn on \"Shade 2: Home screen gestures\". Android then shows a warning. This warning must appear, otherwise unlocking will not work afterwards.\n2. Open the Android settings, go to Apps and select Shade Launcher 2.\n3. Tap the three dots at the top right and choose \"Allow restricted settings\".\n4. Come back here, tap \"Open settings\" again and turn on \"Shade 2: Home screen gestures\".</string>
-    <string name="open_settings_button">Open settings</string>
+    <!-- Anleitung für eingeschränkte Einstellungen (Apps außerhalb des Play Stores). -->
+    <string name="permission_missing">Permission missing</string>
+    <string name="permission_missing_word">missing</string>
+    <string name="guide_activate">Turn on\n“%1$s”.</string>
+    <string name="guide_notification_access_switch">Allow notification access</string>
+    <string name="guide_badging_switch">Notification dot on app icon</string>
+    <string name="guide_open_setting">Open setting</string>
+    <string name="guide_open_accessibility">Open accessibility</string>
+    <string name="guide_status">Status:</string>
+    <string name="guide_status_on">✓ On</string>
+    <string name="guide_status_off">✗ Off</string>
+    <string name="guide_warning_question">Does this message appear?</string>
+    <string name="guide_warning_image_desc">Android message: app was denied access, with a Close button</string>
+    <string name="guide_warning_close">Tap <b>Close</b> and then the Back button\u00A0◀.</string>
+    <string name="guide_open_app_info_text">Open App info.</string>
+    <string name="guide_allow_restricted">Tap <b>⋮</b> at the top right and choose\n“Allow restricted settings”.</string>
+    <string name="guide_open_app_info">Open App info</string>
+    <string name="guide_repeat_1">Repeat step 1.</string>
+    <string name="guide_repeat_1_2">Repeat steps 1 and 2.</string>
 </resources>

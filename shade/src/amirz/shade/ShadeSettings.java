@@ -1,6 +1,5 @@
 package amirz.shade;
 
-import android.accessibilityservice.AccessibilityServiceInfo;
 import android.app.ActivityOptions;
 import android.content.ComponentName;
 import android.content.Context;
@@ -9,27 +8,24 @@ import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Bundle;
-import android.provider.Settings;
 import android.view.MenuItem;
-import android.view.accessibility.AccessibilityManager;
 
 import androidx.preference.ListPreference;
 
 import com.google.android.material.color.DynamicColors;
-import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import androidx.preference.Preference;
 
 import com.android.launcher3.BuildConfig;
 import com.android.launcher3.R;
+import com.android.launcher3.settings.PermissionGuideFragment;
 import com.android.launcher3.settings.SettingsActivity;
+import com.android.launcher3.settings.WarningPreference;
 
 import amirz.shade.customization.ShadeStyle;
 import amirz.shade.services.GlobalActionService;
 import amirz.shade.customization.IconShapeOverride;
 
 import static amirz.shade.ShadeFont.KEY_FONT;
-import static com.android.launcher3.settings.SettingsActivity.EXTRA_FRAGMENT_ARG_KEY;
-import static com.android.launcher3.settings.SettingsActivity.EXTRA_SHOW_FRAGMENT_ARGS;
 import static amirz.shade.customization.IconShapeOverride.KEY_ICON_SHAPE;
 
 public class ShadeSettings extends SettingsActivity {
@@ -66,43 +62,29 @@ public class ShadeSettings extends SettingsActivity {
         public void onResume() {
             super.onResume();
             // The service can be switched on or off in the system settings while we are away.
-            Preference gestures = findPreference(KEY_GESTURES);
-            if (gestures != null) {
-                gestures.setSummary(isGestureServiceEnabled()
-                        ? R.string.gestures_on : R.string.gestures_off);
+            WarningPreference gestures = findPreference(KEY_GESTURES);
+            if (gestures == null) {
+                return;
+            }
+            boolean on = PermissionGuideFragment.isAccessibilityServiceEnabled(
+                    requireContext(), gestureService());
+            gestures.setWarningVisible(!on);
+            if (on) {
+                gestures.setSummary(R.string.gestures_on);
+                gestures.setFragment(null);
+            } else {
+                gestures.setSummary(
+                        PermissionGuideFragment.missingPermissionSummary(requireContext()));
+                gestures.setFragment(PermissionGuideFragment.class.getName());
+                gestures.getExtras().putString(PermissionGuideFragment.ARG_TYPE,
+                        PermissionGuideFragment.TYPE_GESTURES);
+                gestures.getExtras().putString(PermissionGuideFragment.ARG_SERVICE,
+                        gestureService().flattenToString());
             }
         }
 
-        /** Official check via AccessibilityManager whether Shade's service is switched on. */
-        private boolean isGestureServiceEnabled() {
-            AccessibilityManager am =
-                    requireContext().getSystemService(AccessibilityManager.class);
-            if (am == null) {
-                return false;
-            }
-            ComponentName cn = new ComponentName(requireContext(), GlobalActionService.class);
-            for (AccessibilityServiceInfo info : am.getEnabledAccessibilityServiceList(
-                    AccessibilityServiceInfo.FEEDBACK_ALL_MASK)) {
-                if (cn.equals(new ComponentName(info.getResolveInfo().serviceInfo.packageName,
-                        info.getResolveInfo().serviceInfo.name))) {
-                    return true;
-                }
-            }
-            return false;
-        }
-
-        /**
-         * Opens the system accessibility settings (public action). The extra asks the Settings
-         * app to highlight Shade's service, like the notification-dots link does.
-         */
-        private void openGestureSettings() {
-            String component = new ComponentName(
-                    requireContext(), GlobalActionService.class).flattenToString();
-            Bundle args = new Bundle();
-            args.putString(EXTRA_FRAGMENT_ARG_KEY, component);
-            startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)
-                    .putExtra(EXTRA_FRAGMENT_ARG_KEY, component)
-                    .putExtra(EXTRA_SHOW_FRAGMENT_ARGS, args));
+        private ComponentName gestureService() {
+            return new ComponentName(requireContext(), GlobalActionService.class);
         }
 
         @Override
@@ -128,18 +110,14 @@ public class ShadeSettings extends SettingsActivity {
 
             Preference gestures = findPreference(KEY_GESTURES);
             if (gestures != null) {
+                // While the service is on, open the system page directly; otherwise the
+                // preference's fragment (the guide) is shown.
                 gestures.setOnPreferenceClickListener(p -> {
-                    if (isGestureServiceEnabled()) {
-                        openGestureSettings();
-                    } else {
-                        new MaterialAlertDialogBuilder(requireContext())
-                                .setTitle(R.string.gestures_title)
-                                .setMessage(R.string.gestures_dialog_message)
-                                .setNegativeButton(android.R.string.cancel, null)
-                                .setPositiveButton(R.string.open_settings_button,
-                                        (d, w) -> openGestureSettings())
-                                .show();
+                    if (p.getFragment() != null) {
+                        return false;
                     }
+                    PermissionGuideFragment.openAccessibilitySettings(
+                            requireContext(), gestureService().flattenToString());
                     return true;
                 });
             }

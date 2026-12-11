@@ -26,14 +26,28 @@
     <string name="shadespace_text_charging">Geladen zu %1$d%%</string>
     <string name="search_hidden">Versteckt</string>
     <string name="about_project">Über</string>
-    <!-- Anleitung für Apps außerhalb des Play Stores (eingeschränkte Einstellungen). -->
-    <string name="msg_missing_notification_access">Für die Benachrichtigungspunkte braucht Shade 2 Zugriff auf Benachrichtigungen. Android sperrt das bei Apps, die nicht aus dem Play Store kommen:\n\n1. Tippe auf \"Einstellungen öffnen\" und versuche, den Zugriff einzuschalten. Android zeigt dann eine Warnmeldung. Diese Meldung muss unbedingt erscheinen, sonst klappt das Freischalten danach nicht.\n2. Öffne die Android-Einstellungen, gehe zu Apps und wähle Shade Launcher 2.\n3. Tippe oben rechts auf die drei Punkte und wähle \"Eingeschränkte Einstellungen zulassen\".\n4. Komm hierher zurück, tippe nochmal auf \"Einstellungen öffnen\" und schalte den Zugriff ein.</string>
     <string name="settings_button_text">Einstellungen</string>
     <string name="gestures_title">Startbildschirm-Gesten</string>
     <string name="gestures_on">An: Doppeltippen zum Sperren, Wischen für Benachrichtigungen und zuletzt verwendete Apps</string>
-    <string name="gestures_off">Aus. Tippen zum Einschalten</string>
     <string name="gestures_intro">Gesten auf dem Startbildschirm von Shade 2</string>
     <string name="gestures_summary_short">Doppeltippen zum Sperren, Wischen für Benachrichtigungen und zuletzt verwendete Apps</string>
-    <string name="gestures_dialog_message">Für die Startbildschirm-Gesten braucht Shade 2 eine Bedienungshilfe. Android sperrt das bei Apps, die nicht aus dem Play Store kommen:\n\n1. Tippe auf \"Einstellungen öffnen\" und versuche, \"Shade 2: Startbildschirm-Gesten\" einzuschalten. Android zeigt dann eine Warnmeldung. Diese Meldung muss unbedingt erscheinen, sonst klappt das Freischalten danach nicht.\n2. Öffne die Android-Einstellungen, gehe zu Apps und wähle Shade Launcher 2.\n3. Tippe oben rechts auf die drei Punkte und wähle \"Eingeschränkte Einstellungen zulassen\".\n4. Komm hierher zurück, tippe nochmal auf \"Einstellungen öffnen\" und schalte \"Shade 2: Startbildschirm-Gesten\" ein.</string>
-    <string name="open_settings_button">Einstellungen öffnen</string>
+    <!-- Anleitung für eingeschränkte Einstellungen (Apps außerhalb des Play Stores). -->
+    <string name="permission_missing">Berechtigung fehlt</string>
+    <string name="permission_missing_word">fehlt</string>
+    <string name="guide_activate">Aktiviere\n„%1$s“.</string>
+    <string name="guide_notification_access_switch">Benachrichtigungszugriff zulassen</string>
+    <string name="guide_badging_switch">Benachrichtigungspunkt auf App-Symbol</string>
+    <string name="guide_open_setting">Einstellung öffnen</string>
+    <string name="guide_open_accessibility">Bedienungshilfen öffnen</string>
+    <string name="guide_status">Status:</string>
+    <string name="guide_status_on">✓ An</string>
+    <string name="guide_status_off">✗ Aus</string>
+    <string name="guide_warning_question">Erscheint diese Meldung?</string>
+    <string name="guide_warning_image_desc">Android-Meldung: App wurde Zugriff verweigert, mit Knopf Schließen</string>
+    <string name="guide_warning_close">Tippe auf <b>Schließen</b> und dann auf die Zurück-Taste\u00A0◀.</string>
+    <string name="guide_open_app_info_text">Öffne die App-Info.</string>
+    <string name="guide_allow_restricted">Tippe oben rechts auf <b>⋮</b> und wähle\n„Eingeschränkte Einstellungen zulassen“.</string>
+    <string name="guide_open_app_info">App-Info öffnen</string>
+    <string name="guide_repeat_1">Wiederhole Schritt 1.</string>
+    <string name="guide_repeat_1_2">Wiederhole Schritt 1 und 2.</string>
 </resources>
