@@ -63,3 +63,4 @@ Ergänzung zu `CLAUDE_PLAN.md`: technisches Wissen, das für künftige Entscheid
 | B2c–e Handler mit Looper, typsichere Parcelables, MutableInt/Long ersetzt | `c1d6bd3` | #151 |
 
 Gerätetests bestätigt bis #156 (#142–#146, #148 verworfen).
+- Kotlin-Prüfung ohne Build (Container ohne Android-SDK, Google-Maven gesperrt): kotlinc 2.2.10 (GitHub-Release) + Robolectric `android-all` (Maven Central) als android.jar + selbstgeschriebene androidx/material-Stubs + generierte R/BuildConfig; alle Quellordner zusammen kompilieren. Danach javac über die Java-Quellen mit den Kotlin-Klassen im Klassenpfad und Fehler mit dem Stand vorher vergleichen (nur neue Fehler zählen).
