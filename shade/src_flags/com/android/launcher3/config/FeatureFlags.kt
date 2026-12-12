@@ -21,22 +21,25 @@ import com.android.launcher3.uioverrides.TogglableFlag
 /**
  * Defines a set of flags used to control various launcher behaviors
  */
-object FeatureFlags : BaseFlags() {
-    @JvmField
-    val DRAG_HANDLE = TogglableFlag("DRAG_HANDLE_ACCESSIBILITY", false,
-        "Show a drag handle when accessibility services are enabled.")
+// BaseFlags throws in its constructor, so this class must never be instantiated (no object).
+class FeatureFlags private constructor() : BaseFlags() {
+    companion object {
+        @JvmField
+        val DRAG_HANDLE = TogglableFlag("DRAG_HANDLE_ACCESSIBILITY", false,
+            "Show a drag handle when accessibility services are enabled.")
 
-    // Enable moving the QSB on the 0th screen of the workspace
-    @JvmField
-    var QSB_ON_FIRST_SCREEN = true
+        // Enable moving the QSB on the 0th screen of the workspace
+        @JvmField
+        var QSB_ON_FIRST_SCREEN = true
 
-    // When enabled add space for a search widget in the dock.
-    @JvmField
-    var HOTSEAT_WIDGET = false
+        // When enabled add space for a search widget in the dock.
+        @JvmField
+        var HOTSEAT_WIDGET = false
 
-    // When enabled load partner overrides from package.
-    const val PARTNER_CUSTOMIZATION = false
+        // When enabled load partner overrides from package.
+        const val PARTNER_CUSTOMIZATION = false
 
-    // When enabled maintain the app drawer grid separately from the workspace.
-    const val MAINTAIN_DRAWER_GRID = false
+        // When enabled maintain the app drawer grid separately from the workspace.
+        const val MAINTAIN_DRAWER_GRID = false
+    }
 }
