@@ -27,7 +27,7 @@ import android.view.View
 import android.view.WindowInsets
 import android.widget.ImageButton
 import android.widget.TextView
-import androidx.activity.EdgeToEdge
+import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.ACTION_ACCESSIBILITY_FOCUS
@@ -81,7 +81,7 @@ open class SettingsActivity : AppCompatActivity(), OnPreferenceStartFragmentCall
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         // Draw behind the system bars with icon colours matching light/dark mode.
-        EdgeToEdge.enable(this)
+        enableEdgeToEdge()
         setContentView(R.layout.settings_activity)
         setSupportActionBar(findViewById(R.id.settings_toolbar))
 
