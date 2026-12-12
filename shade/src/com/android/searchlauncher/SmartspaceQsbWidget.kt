@@ -79,7 +79,7 @@ open class SmartspaceQsbWidget @JvmOverloads constructor(
 
         override fun createBindOptions(): Bundle {
             val createBindOptions = super.createBindOptions()
-            createBindOptions.putString("attached-launcher-identifier", context.packageName)
+            createBindOptions.putString("attached-launcher-identifier", context!!.packageName)
             createBindOptions.putBoolean("com.google.android.apps.gsa.widget.PREINSTALLED", true)
             return createBindOptions
         }

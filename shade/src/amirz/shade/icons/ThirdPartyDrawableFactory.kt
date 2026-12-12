@@ -16,9 +16,9 @@ class ThirdPartyDrawableFactory(context: Context) : DrawableFactory() {
     private val mDynamicClockDrawer = DynamicClock(context)
     private val mCalendars = DateChangeReceiver(context)
 
-    override fun newIcon(context: Context, info: ItemInfoWithIcon?): FastBitmapDrawable {
-        val component = info?.targetComponent
-        if (info != null && component != null && info.itemType == ITEM_TYPE_APPLICATION) {
+    override fun newIcon(context: Context, info: ItemInfoWithIcon): FastBitmapDrawable {
+        val component = info.targetComponent
+        if (component != null && info.itemType == ITEM_TYPE_APPLICATION) {
             val key = ComponentKey(component, info.user)
             mCalendars.setIsDynamic(key, component.packageName == DynamicCalendar.CALENDAR)
 

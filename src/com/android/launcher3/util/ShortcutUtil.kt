@@ -46,7 +46,7 @@ object ShortcutUtil {
     @JvmStatic
     fun getShortcutIdIfPinnedShortcut(info: ItemInfo): String? {
         return if (isActive(info) && isPinnedShortcut(info))
-            ShortcutKey.fromItemInfo(info).getId() else null
+            ShortcutKey.fromItemInfo(info).id else null
     }
 
     /**
