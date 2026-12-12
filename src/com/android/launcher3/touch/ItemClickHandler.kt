@@ -15,6 +15,7 @@
  */
 package com.android.launcher3.touch
 
+import com.android.launcher3.ItemInfoWithIcon
 import android.app.AlertDialog
 import android.content.Intent
 import android.content.pm.LauncherApps
@@ -28,14 +29,14 @@ import com.android.launcher3.AppInfo
 import com.android.launcher3.BubbleTextView
 import com.android.launcher3.FolderInfo
 import com.android.launcher3.ItemInfo
-import com.android.launcher3.ItemInfoWithIcon.FLAG_DISABLED_BY_PUBLISHER
-import com.android.launcher3.ItemInfoWithIcon.FLAG_DISABLED_LOCKED_USER
-import com.android.launcher3.ItemInfoWithIcon.FLAG_DISABLED_QUIET_USER
-import com.android.launcher3.ItemInfoWithIcon.FLAG_DISABLED_SAFEMODE
-import com.android.launcher3.ItemInfoWithIcon.FLAG_DISABLED_SUSPENDED
+import com.android.launcher3.ItemInfoWithIcon.Companion.FLAG_DISABLED_BY_PUBLISHER
+import com.android.launcher3.ItemInfoWithIcon.Companion.FLAG_DISABLED_LOCKED_USER
+import com.android.launcher3.ItemInfoWithIcon.Companion.FLAG_DISABLED_QUIET_USER
+import com.android.launcher3.ItemInfoWithIcon.Companion.FLAG_DISABLED_SAFEMODE
+import com.android.launcher3.ItemInfoWithIcon.Companion.FLAG_DISABLED_SUSPENDED
 import com.android.launcher3.Launcher
-import com.android.launcher3.Launcher.REQUEST_BIND_PENDING_APPWIDGET
-import com.android.launcher3.Launcher.REQUEST_RECONFIGURE_APPWIDGET
+import com.android.launcher3.Launcher.Companion.REQUEST_BIND_PENDING_APPWIDGET
+import com.android.launcher3.Launcher.Companion.REQUEST_RECONFIGURE_APPWIDGET
 import com.android.launcher3.LauncherAppWidgetInfo
 import com.android.launcher3.PromiseAppInfo
 import com.android.launcher3.R
@@ -201,7 +202,7 @@ class ItemClickHandler private constructor() {
         ) {
             if (shortcut.isDisabled) {
                 val disabledFlags = (shortcut.runtimeStatusFlags
-                        and WorkspaceItemInfo.FLAG_DISABLED_MASK)
+                        and ItemInfoWithIcon.FLAG_DISABLED_MASK)
                 if ((disabledFlags and
                             FLAG_DISABLED_SUSPENDED.inv() and
                             FLAG_DISABLED_QUIET_USER.inv()) == 0
@@ -253,7 +254,7 @@ class ItemClickHandler private constructor() {
             var intent: Intent? = if (item is PromiseAppInfo) {
                 item.getMarketIntent(launcher)
             } else {
-                item.intent
+                item.getIntent()
             }
             if (intent == null) {
                 throw IllegalArgumentException("Input must have a valid intent")

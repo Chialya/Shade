@@ -49,9 +49,9 @@ open class FlingAnimation(
         val from = Rect()
         mFrom = from
         mDragLayer.getViewRectRelativeToSelf(mDragObject.dragView, from)
-        val scale = mDragObject.dragView.scaleX
-        val xOffset = (scale - 1f) * mDragObject.dragView.measuredWidth / 2f
-        val yOffset = (scale - 1f) * mDragObject.dragView.measuredHeight / 2f
+        val scale = mDragObject.dragView!!.scaleX
+        val xOffset = (scale - 1f) * mDragObject.dragView!!.measuredWidth / 2f
+        val yOffset = (scale - 1f) * mDragObject.dragView!!.measuredHeight / 2f
         from.left = (from.left + xOffset).toInt()
         from.right = (from.right - xOffset).toInt()
         from.top = (from.top + yOffset).toInt()
@@ -61,7 +61,7 @@ open class FlingAnimation(
         mAnimationTimeFraction = mDuration.toFloat() / (mDuration + DRAG_END_DELAY)
 
         // Don't highlight the icon as it's animating
-        mDragObject.dragView.setColor(0)
+        mDragObject.dragView!!.setColor(0)
 
         val duration = mDuration + DRAG_END_DELAY
         val startTime = AnimationUtils.currentAnimationTimeMillis()
@@ -89,7 +89,7 @@ open class FlingAnimation(
         }
 
         val onAnimationEndRunnable = Runnable {
-            mLauncher.getStateManager().goToState(NORMAL)
+            mLauncher.stateManager.goToState(NORMAL)
             mDropTarget.completeDrop(mDragObject)
         }
 

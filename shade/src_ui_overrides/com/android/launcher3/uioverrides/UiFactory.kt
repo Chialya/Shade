@@ -26,8 +26,8 @@ import android.os.Bundle
 import android.os.CancellationSignal
 import android.view.View
 import com.android.launcher3.AbstractFloatingView
-import com.android.launcher3.AbstractFloatingView.TYPE_ALL
-import com.android.launcher3.AbstractFloatingView.TYPE_HIDE_BACK_BUTTON
+import com.android.launcher3.AbstractFloatingView.Companion.TYPE_ALL
+import com.android.launcher3.AbstractFloatingView.Companion.TYPE_HIDE_BACK_BUTTON
 import com.android.launcher3.DeviceProfile
 import com.android.launcher3.Launcher
 import com.android.launcher3.LauncherState

@@ -104,7 +104,7 @@ open class LauncherAccessibilityDelegate(
 
         for (target in mLauncher.dropTargetBar.dropTargets) {
             if (target.supportsAccessibilityDrop(item, host)) {
-                info.addAction(mActions.get(target.accessibilityAction))
+                info.addAction(mActions.get(target.getAccessibilityAction()))
             }
         }
 
@@ -215,7 +215,7 @@ open class LauncherAccessibilityDelegate(
         } else {
             for (dropTarget in mLauncher.dropTargetBar.dropTargets) {
                 if (dropTarget.supportsAccessibilityDrop(item, host) &&
-                    action == dropTarget.accessibilityAction) {
+                    action == dropTarget.getAccessibilityAction()) {
                     dropTarget.onAccessibilityDrop(host, item)
                     return true
                 }

@@ -113,7 +113,7 @@ abstract class BaseWidgetSheet(context: Context, attrs: AttributeSet?, defStyleA
     // Drag related handling methods that implement {@link DragSource} interface.
     //
 
-    override fun onDropCompleted(target: View?, d: DragObject?, success: Boolean) {}
+    override fun onDropCompleted(target: View?, d: DragObject, success: Boolean) {}
 
     override fun onCloseComplete() {
         super.onCloseComplete()

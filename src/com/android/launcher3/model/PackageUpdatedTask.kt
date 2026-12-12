@@ -15,6 +15,7 @@
  */
 package com.android.launcher3.model
 
+import com.android.launcher3.ItemInfoWithIcon
 import android.content.ComponentName
 import android.content.Context
 import android.content.pm.ShortcutInfo
@@ -76,7 +77,7 @@ class PackageUpdatedTask(
                 appsList.removePackage(packages[i], mUser)
                 app.widgetCache.removePackage(packages[i], mUser)
             }
-            flagOp = FlagOp.addFlag(WorkspaceItemInfo.FLAG_DISABLED_NOT_AVAILABLE)
+            flagOp = FlagOp.addFlag(ItemInfoWithIcon.FLAG_DISABLED_NOT_AVAILABLE)
         }
 
         when (mOp) {
@@ -89,7 +90,7 @@ class PackageUpdatedTask(
                     }
                     appsList.addPackage(context, packages[i], mUser)
                 }
-                flagOp = FlagOp.removeFlag(WorkspaceItemInfo.FLAG_DISABLED_NOT_AVAILABLE)
+                flagOp = FlagOp.removeFlag(ItemInfoWithIcon.FLAG_DISABLED_NOT_AVAILABLE)
             }
             OP_UPDATE -> {
                 appsList.trackRemoves { a -> removedComponents.add(a.componentName) }.use {
@@ -101,7 +102,7 @@ class PackageUpdatedTask(
                     }
                 }
                 // Since package was just updated, the target must be available now.
-                flagOp = FlagOp.removeFlag(WorkspaceItemInfo.FLAG_DISABLED_NOT_AVAILABLE)
+                flagOp = FlagOp.removeFlag(ItemInfoWithIcon.FLAG_DISABLED_NOT_AVAILABLE)
             }
             OP_REMOVE -> {
                 for (i in 0 until N) {
@@ -114,17 +115,17 @@ class PackageUpdatedTask(
             OP_UNAVAILABLE -> removeUnavailable()
             OP_SUSPEND, OP_UNSUSPEND -> {
                 flagOp = if (mOp == OP_SUSPEND)
-                    FlagOp.addFlag(WorkspaceItemInfo.FLAG_DISABLED_SUSPENDED)
+                    FlagOp.addFlag(ItemInfoWithIcon.FLAG_DISABLED_SUSPENDED)
                 else
-                    FlagOp.removeFlag(WorkspaceItemInfo.FLAG_DISABLED_SUSPENDED)
+                    FlagOp.removeFlag(ItemInfoWithIcon.FLAG_DISABLED_SUSPENDED)
                 if (DEBUG) Log.d(TAG, "mAllAppsList.(un)suspend $N")
                 appsList.updateDisabledFlags(matcher, flagOp)
             }
             OP_USER_AVAILABILITY_CHANGE -> {
                 flagOp = if (UserManagerCompat.getInstance(context).isQuietModeEnabled(mUser))
-                    FlagOp.addFlag(WorkspaceItemInfo.FLAG_DISABLED_QUIET_USER)
+                    FlagOp.addFlag(ItemInfoWithIcon.FLAG_DISABLED_QUIET_USER)
                 else
-                    FlagOp.removeFlag(WorkspaceItemInfo.FLAG_DISABLED_QUIET_USER)
+                    FlagOp.removeFlag(ItemInfoWithIcon.FLAG_DISABLED_QUIET_USER)
                 // We want to update all packages for this user.
                 matcher = ItemInfoMatcher.ofUser(mUser)
                 appsList.updateDisabledFlags(matcher, flagOp)

@@ -143,7 +143,7 @@ open class PackageManagerHelper(private val mContext: Context) {
         if (info is AppInfo) {
             componentName = info.componentName
         } else if (info is WorkspaceItemInfo) {
-            componentName = info.getTargetComponent()
+            componentName = info.targetComponent
         } else if (info is PendingAddItemInfo) {
             componentName = info.componentName
         } else if (info is LauncherAppWidgetInfo) {

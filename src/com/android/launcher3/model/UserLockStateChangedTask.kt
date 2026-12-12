@@ -17,7 +17,7 @@ package com.android.launcher3.model
 
 import android.content.pm.ShortcutInfo
 import android.os.UserHandle
-import com.android.launcher3.ItemInfoWithIcon.FLAG_DISABLED_LOCKED_USER
+import com.android.launcher3.ItemInfoWithIcon.Companion.FLAG_DISABLED_LOCKED_USER
 import com.android.launcher3.LauncherAppState
 import com.android.launcher3.LauncherSettings
 import com.android.launcher3.WorkspaceItemInfo

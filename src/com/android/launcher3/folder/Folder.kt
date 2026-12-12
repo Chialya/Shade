@@ -635,7 +635,7 @@ open class Folder(context: Context, attrs: AttributeSet?) : AbstractFloatingView
         mOnExitAlarm.cancelAlarm()
         // Get the area offset such that the folder only closes if half the drag icon width
         // is outside the folder area
-        mScrollAreaOffset = d.dragView.dragRegionWidth / 2 - d.xOffset
+        mScrollAreaOffset = d.dragView!!.dragRegionWidth / 2 - d.xOffset
     }
 
     @JvmField
@@ -1090,7 +1090,7 @@ open class Folder(context: Context, attrs: AttributeSet?) : AbstractFloatingView
                 mContent.addViewForRank(currentDragView!!, si, mEmptyCellRank)
             }
 
-            if (d.dragView.hasDrawn()) {
+            if (d.dragView!!.hasDrawn()) {
                 // Temporarily reset the scale such that the animation target gets calculated
                 // correctly.
                 val scaleX = scaleX

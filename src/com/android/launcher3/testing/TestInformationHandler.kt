@@ -45,7 +45,7 @@ open class TestInformationHandler : ResourceBasedOverride {
         mDeviceProfile = InvariantDeviceProfile.INSTANCE.get(context).getDeviceProfile(context)
         val appState = LauncherAppState.getInstanceNoCreate()
         mLauncherAppState = appState
-        mLauncher = if (appState != null) appState.getModel().getCallback() as Launcher? else null
+        mLauncher = if (appState != null) appState.model.getCallback() as Launcher? else null
     }
 
     open fun call(method: String?): Bundle? {
@@ -56,7 +56,7 @@ open class TestInformationHandler : ResourceBasedOverride {
 
                 val progress = (LauncherState.OVERVIEW.getVerticalProgress(launcher)
                         - LauncherState.ALL_APPS.getVerticalProgress(launcher))
-                val distance = launcher.getAllAppsController().shiftRange * progress
+                val distance = launcher.allAppsController.shiftRange * progress
                 response.putInt(TestProtocol.TEST_INFO_RESPONSE_FIELD, distance.toInt())
             }
 
@@ -65,7 +65,7 @@ open class TestInformationHandler : ResourceBasedOverride {
 
                 val progress = (LauncherState.NORMAL.getVerticalProgress(launcher)
                         - LauncherState.ALL_APPS.getVerticalProgress(launcher))
-                val distance = launcher.getAllAppsController().shiftRange * progress
+                val distance = launcher.allAppsController.shiftRange * progress
                 response.putInt(TestProtocol.TEST_INFO_RESPONSE_FIELD, distance.toInt())
             }
 
@@ -79,19 +79,19 @@ open class TestInformationHandler : ResourceBasedOverride {
             TestProtocol.REQUEST_DISABLE_DEBUG_TRACING -> TestProtocol.sDebugTracing = false
 
             TestProtocol.REQUEST_FREEZE_APP_LIST -> MAIN_EXECUTOR.execute {
-                mLauncher!!.getAppsView().appsStore.enableDeferUpdates(
+                mLauncher!!.appsView.appsStore.enableDeferUpdates(
                     AllAppsStore.DEFER_UPDATES_TEST)
             }
 
             TestProtocol.REQUEST_UNFREEZE_APP_LIST -> MAIN_EXECUTOR.execute {
-                mLauncher!!.getAppsView().appsStore.disableDeferUpdates(
+                mLauncher!!.appsView.appsStore.disableDeferUpdates(
                     AllAppsStore.DEFER_UPDATES_TEST)
             }
 
             TestProtocol.REQUEST_APP_LIST_FREEZE_FLAGS -> {
                 try {
                     val deferUpdatesFlags: Int = MAIN_EXECUTOR.submit<Int> {
-                        mLauncher!!.getAppsView().appsStore.deferUpdatesFlags
+                        mLauncher!!.appsView.appsStore.deferUpdatesFlags
                     }.get()
                     response.putInt(TestProtocol.TEST_INFO_RESPONSE_FIELD, deferUpdatesFlags)
                 } catch (e: ExecutionException) {
@@ -139,7 +139,7 @@ open class TestInformationHandler : ResourceBasedOverride {
     }
 
     protected open fun isLauncherInitialized(): Boolean {
-        val model = LauncherAppState.getInstance(mContext).getModel()
+        val model = LauncherAppState.getInstance(mContext).model
         return model.getCallback() == null || model.isModelLoaded()
     }
 

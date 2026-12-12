@@ -150,9 +150,9 @@ object FocusLogic {
     // TODO: get rid of the dynamic matrix creation
     @JvmStatic
     fun createSparseMatrix(layout: CellLayout): Array<kotlin.IntArray> {
-        val parent = layout.getShortcutsAndWidgets()
-        val m = layout.getCountX()
-        val n = layout.getCountY()
+        val parent = layout.shortcutsAndWidgets
+        val m = layout.countX
+        val n = layout.countY
         val invert = parent.invertLayoutHorizontally()
 
         val matrix = createFullMatrix(m, n)
@@ -186,19 +186,19 @@ object FocusLogic {
     fun createSparseMatrixWithHotseat(
         iconLayout: CellLayout, hotseatLayout: CellLayout, dp: DeviceProfile
     ): Array<kotlin.IntArray> {
-        val iconParent: ViewGroup = iconLayout.getShortcutsAndWidgets()
-        val hotseatParent: ViewGroup = hotseatLayout.getShortcutsAndWidgets()
+        val iconParent: ViewGroup = iconLayout.shortcutsAndWidgets
+        val hotseatParent: ViewGroup = hotseatLayout.shortcutsAndWidgets
 
-        val isHotseatHorizontal = !dp.isVerticalBarLayout()
+        val isHotseatHorizontal = !dp.isVerticalBarLayout
 
         val m: Int
         val n: Int
         if (isHotseatHorizontal) {
-            m = hotseatLayout.getCountX()
-            n = iconLayout.getCountY() + hotseatLayout.getCountY()
+            m = hotseatLayout.countX
+            n = iconLayout.countY + hotseatLayout.countY
         } else {
-            m = iconLayout.getCountX() + hotseatLayout.getCountX()
-            n = hotseatLayout.getCountY()
+            m = iconLayout.countX + hotseatLayout.countX
+            n = hotseatLayout.countY
         }
         val matrix = createFullMatrix(m, n)
         // Iterate through the children of the workspace.
@@ -216,10 +216,10 @@ object FocusLogic {
         for (i in hotseatParent.childCount - 1 downTo 0) {
             if (isHotseatHorizontal) {
                 val cx = (hotseatParent.getChildAt(i).layoutParams as CellLayout.LayoutParams).cellX
-                matrix[cx][iconLayout.getCountY()] = iconParent.childCount + i
+                matrix[cx][iconLayout.countY] = iconParent.childCount + i
             } else {
                 val cy = (hotseatParent.getChildAt(i).layoutParams as CellLayout.LayoutParams).cellY
-                matrix[iconLayout.getCountX()][cy] = iconParent.childCount + i
+                matrix[iconLayout.countX][cy] = iconParent.childCount + i
             }
         }
         if (DEBUG) {
@@ -243,9 +243,9 @@ object FocusLogic {
     fun createSparseMatrixWithPivotColumn(
         iconLayout: CellLayout, pivotX: Int, pivotY: Int
     ): Array<kotlin.IntArray> {
-        val iconParent: ViewGroup = iconLayout.getShortcutsAndWidgets()
+        val iconParent: ViewGroup = iconLayout.shortcutsAndWidgets
 
-        val matrix = createFullMatrix(iconLayout.getCountX() + 1, iconLayout.getCountY())
+        val matrix = createFullMatrix(iconLayout.countX + 1, iconLayout.countY)
 
         // Iterate thru the children of the top parent.
         for (i in 0 until iconParent.childCount) {
@@ -530,7 +530,7 @@ object FocusLogic {
 
         var column = if ((edgeColumn == NEXT_PAGE_LEFT_COLUMN) xor
             nextPage.invertLayoutHorizontally()) 0
-        else (nextPage.parent as CellLayout).getCountX() - 1
+        else (nextPage.parent as CellLayout).countX - 1
 
         while (column >= 0) {
             for (row in newRow downTo 0) {

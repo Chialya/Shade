@@ -82,7 +82,7 @@ open class ContentWriter(private val mValues: ContentValues, private val mContex
     fun getValues(context: Context?): ContentValues {
         Preconditions.assertNonUiThread()
         val icon = mIcon
-        if (icon != null && !LauncherAppState.getInstance(context).getIconCache()
+        if (icon != null && !LauncherAppState.getInstance(context).iconCache
                 .isDefaultIcon(icon, mUser!!)) {
             mValues.put(LauncherSettings.Favorites.ICON, GraphicsUtils.flattenBitmap(icon))
             mIcon = null

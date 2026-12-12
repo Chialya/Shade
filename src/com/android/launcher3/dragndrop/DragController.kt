@@ -27,7 +27,7 @@ import android.view.KeyEvent
 import android.view.MotionEvent
 import android.view.View
 import com.android.launcher3.AbstractFloatingView
-import com.android.launcher3.AbstractFloatingView.TYPE_DISCOVERY_BOUNCE
+import com.android.launcher3.AbstractFloatingView.Companion.TYPE_DISCOVERY_BOUNCE
 import com.android.launcher3.DragSource
 import com.android.launcher3.DropTarget
 import com.android.launcher3.ItemInfo
@@ -186,7 +186,7 @@ class DragController(private val mLauncher: Launcher) : DragDriver.EventListener
         dragObject.dragSource = source
         dragObject.dragInfo = dragInfo
         dragObject.originalDragInfo = ItemInfo()
-        dragObject.originalDragInfo.copyFrom(dragInfo)
+        dragObject.originalDragInfo!!.copyFrom(dragInfo)
 
         if (dragOffset != null) {
             dragView.dragVisualizeOffset = Point(dragOffset)
@@ -266,7 +266,7 @@ class DragController(private val mLauncher: Launcher) : DragDriver.EventListener
             dragObject.deferDragViewCleanupPostAnimation = false
         }
 
-        dragObject.dragSource.onDropCompleted(dropTarget, dragObject, accepted)
+        dragObject.dragSource!!.onDropCompleted(dropTarget, dragObject, accepted)
     }
 
     fun onAppsRemoved(matcher: ItemInfoMatcher) {
@@ -312,7 +312,7 @@ class DragController(private val mLauncher: Launcher) : DragDriver.EventListener
             originalIcon?.visibility = View.VISIBLE
             onComplete?.run()
         }
-        mDragObject!!.dragView.animateTo(mMotionDownX, mMotionDownY, onCompleteRunnable,
+        mDragObject!!.dragView!!.animateTo(mMotionDownX, mMotionDownY, onCompleteRunnable,
             duration)
     }
 
@@ -452,7 +452,7 @@ class DragController(private val mLauncher: Launcher) : DragDriver.EventListener
 
     private fun handleMoveEvent(x: Int, y: Int) {
         val dragObject = mDragObject!!
-        dragObject.dragView.move(x, y)
+        dragObject.dragView!!.move(x, y)
 
         // Drop on someone?
         val coordinates = mCoordinatesTemp

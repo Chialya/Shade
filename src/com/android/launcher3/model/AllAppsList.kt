@@ -25,8 +25,8 @@ import android.os.UserHandle
 import android.util.Log
 import com.android.launcher3.AppFilter
 import com.android.launcher3.AppInfo
-import com.android.launcher3.AppInfo.COMPONENT_KEY_COMPARATOR
-import com.android.launcher3.AppInfo.EMPTY_ARRAY
+import com.android.launcher3.AppInfo.Companion.COMPONENT_KEY_COMPARATOR
+import com.android.launcher3.AppInfo.Companion.EMPTY_ARRAY
 import com.android.launcher3.PromiseAppInfo
 import com.android.launcher3.compat.AlphabeticIndexCompat
 import com.android.launcher3.compat.LauncherAppsCompat

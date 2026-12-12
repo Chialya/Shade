@@ -439,7 +439,7 @@ open class PopupContainerWithArrow @JvmOverloads constructor(
         }
     }
 
-    override fun onDropCompleted(target: View?, d: DragObject?, success: Boolean) {}
+    override fun onDropCompleted(target: View?, d: DragObject, success: Boolean) {}
 
     override fun onDragStart(dragObject: DropTarget.DragObject, options: DragOptions) {
         // Either the original icon or one of the shortcuts was dragged.

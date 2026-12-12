@@ -38,13 +38,13 @@ fun interface ItemInfoMatcher {
         val filtered = HashSet<ItemInfo>()
         for (i in infos) {
             if (i is WorkspaceItemInfo) {
-                val cn = i.getTargetComponent()
+                val cn = i.targetComponent
                 if (cn != null && matches(i, cn)) {
                     filtered.add(i)
                 }
             } else if (i is FolderInfo) {
                 for (s in i.contents) {
-                    val cn = s.getTargetComponent()
+                    val cn = s.targetComponent
                     if (cn != null && matches(s, cn)) {
                         filtered.add(s)
                     }

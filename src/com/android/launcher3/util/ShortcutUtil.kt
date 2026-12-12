@@ -69,7 +69,7 @@ object ShortcutUtil {
 
     private fun isActive(info: ItemInfo): Boolean {
         val isLoading = info is WorkspaceItemInfo && info.hasPromiseIconUi()
-        return !isLoading && !info.isDisabled() && !BaseFlags.GO_DISABLE_WIDGETS
+        return !isLoading && !info.isDisabled && !BaseFlags.GO_DISABLE_WIDGETS
     }
 
     private fun isApp(info: ItemInfo): Boolean {

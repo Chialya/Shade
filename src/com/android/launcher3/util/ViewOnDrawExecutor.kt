@@ -38,7 +38,7 @@ open class ViewOnDrawExecutor : Executor, OnDrawListener, Runnable, OnAttachStat
     private var mFirstDrawCompleted = false
 
     fun attachTo(launcher: Launcher) {
-        attachTo(launcher, launcher.getWorkspace(), true /* waitForLoadAnimation */)
+        attachTo(launcher, launcher.workspace, true /* waitForLoadAnimation */)
     }
 
     fun attachTo(launcher: Launcher, attachedView: View, waitForLoadAnimation: Boolean) {

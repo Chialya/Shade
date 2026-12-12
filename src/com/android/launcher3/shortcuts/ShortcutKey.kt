@@ -35,7 +35,7 @@ open class ShortcutKey(componentName: ComponentName?, user: UserHandle?) :
         }
 
         @JvmStatic
-        fun fromItemInfo(info: ItemInfo): ShortcutKey = fromIntent(info.intent, info.user)
+        fun fromItemInfo(info: ItemInfo): ShortcutKey = fromIntent(info.getIntent()!!, info.user)
 
         @JvmStatic
         fun makeIntent(si: ShortcutInfo): Intent {

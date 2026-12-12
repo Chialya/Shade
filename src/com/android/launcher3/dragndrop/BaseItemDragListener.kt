@@ -127,17 +127,17 @@ abstract class BaseItemDragListener(
         // dragView from being visible. Instead just skip the fade-in animation here.
         launcher.dragLayer.alpha = 1f
 
-        dragObject.dragView.setColor(
+        dragObject.dragView!!.setColor(
             launcher.resources.getColor(R.color.delete_target_hover_tint, null))
     }
 
     override fun onPreDragEnd(dragObject: DragObject, dragStarted: Boolean) {
         if (dragStarted) {
-            dragObject.dragView.setColor(0)
+            dragObject.dragView!!.setColor(0)
         }
     }
 
-    override fun onDropCompleted(target: View?, d: DragObject?, success: Boolean) {
+    override fun onDropCompleted(target: View?, d: DragObject, success: Boolean) {
         postCleanup()
     }
 

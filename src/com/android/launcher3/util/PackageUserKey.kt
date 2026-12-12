@@ -30,7 +30,7 @@ open class PackageUserKey(packageName: String?, user: UserHandle?) {
      * @return Whether this PackageUserKey was successfully updated - it shouldn't be used if not.
      */
     fun updateFromItemInfo(info: ItemInfo): Boolean {
-        val cn = info.getTargetComponent() ?: return false
+        val cn = info.targetComponent ?: return false
         if (ShortcutUtil.supportsShortcuts(info)) {
             update(cn.packageName, info.user)
             return true
@@ -48,7 +48,7 @@ open class PackageUserKey(packageName: String?, user: UserHandle?) {
     companion object {
         @JvmStatic
         fun fromItemInfo(info: ItemInfo): PackageUserKey? {
-            val cn = info.getTargetComponent() ?: return null
+            val cn = info.targetComponent ?: return null
             return PackageUserKey(cn.packageName, info.user)
         }
 

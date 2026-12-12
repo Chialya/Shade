@@ -32,9 +32,9 @@ import com.android.launcher3.AppInfo
 import com.android.launcher3.InstallShortcutReceiver
 import com.android.launcher3.ItemInfo
 import com.android.launcher3.ItemInfoWithIcon
-import com.android.launcher3.ItemInfoWithIcon.FLAG_DISABLED_LOCKED_USER
-import com.android.launcher3.ItemInfoWithIcon.FLAG_DISABLED_SAFEMODE
-import com.android.launcher3.ItemInfoWithIcon.FLAG_DISABLED_SUSPENDED
+import com.android.launcher3.ItemInfoWithIcon.Companion.FLAG_DISABLED_LOCKED_USER
+import com.android.launcher3.ItemInfoWithIcon.Companion.FLAG_DISABLED_SAFEMODE
+import com.android.launcher3.ItemInfoWithIcon.Companion.FLAG_DISABLED_SUSPENDED
 import com.android.launcher3.LauncherAppState
 import com.android.launcher3.LauncherAppWidgetInfo
 import com.android.launcher3.LauncherSettings
@@ -346,7 +346,7 @@ class LoaderTask(
                                 }
 
                                 var disabledState = if (quietMode.get(c.serialNumber))
-                                    WorkspaceItemInfo.FLAG_DISABLED_QUIET_USER else 0
+                                    ItemInfoWithIcon.FLAG_DISABLED_QUIET_USER else 0
                                 var cn: ComponentName? = intent.component
                                 val targetPkg: String? =
                                     if (cn == null) intent.getPackage() else cn.packageName
@@ -430,7 +430,7 @@ class LoaderTask(
                                     } else if (pmHelper.isAppOnSdcard(targetPkg, user)) {
                                         // Package is present but not available.
                                         disabledState = disabledState or
-                                                WorkspaceItemInfo.FLAG_DISABLED_NOT_AVAILABLE
+                                                ItemInfoWithIcon.FLAG_DISABLED_NOT_AVAILABLE
                                         // Add the icon on the workspace anyway.
                                         allowMissingTarget = true
                                     } else if (!isSdCardReady) {

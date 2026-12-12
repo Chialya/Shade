@@ -236,7 +236,7 @@ open class RecyclerViewFastScroller @JvmOverloads constructor(
     private fun updateFastScrollSectionNameAndThumbOffset(lastY: Int, y: Int) {
         val rv = mRv!!
         // Update the fastscroller section name at this touch position
-        val bottom = rv.scrollbarTrackHeight - thumbHeight
+        val bottom = rv.getScrollbarTrackHeight() - thumbHeight
         val boundedY = Math.max(0, Math.min(bottom, y - mTouchOffsetY)).toFloat()
         val sectionName = rv.scrollToPositionAtProgress(boundedY / bottom)
         if (sectionName != mPopupSectionName) {
@@ -254,11 +254,11 @@ open class RecyclerViewFastScroller @JvmOverloads constructor(
         }
         val rv = mRv!!
         val saveCount = canvas.save()
-        canvas.translate((width / 2).toFloat(), rv.scrollBarTop.toFloat())
-        mThumbDrawOffset.set(width / 2, rv.scrollBarTop)
+        canvas.translate((width / 2).toFloat(), rv.getScrollBarTop().toFloat())
+        mThumbDrawOffset.set(width / 2, rv.getScrollBarTop())
         // Draw the track
         var halfW = (mWidth / 2).toFloat()
-        canvas.drawRoundRect(-halfW, 0f, halfW, rv.scrollbarTrackHeight.toFloat(),
+        canvas.drawRoundRect(-halfW, 0f, halfW, rv.getScrollbarTrackHeight().toFloat(),
             mWidth.toFloat(), mWidth.toFloat(), mTrackPaint)
 
         canvas.translate(0f, thumbOffsetY.toFloat())
@@ -327,9 +327,9 @@ open class RecyclerViewFastScroller @JvmOverloads constructor(
         val popup = mPopupView!!
         val height = popup.height
         // Aligns the rounded corner of the pop up with the top of the thumb.
-        var top = rv.scrollBarTop + lastTouchY + (getScrollThumbRadius() / 2f) - (height / 2f)
+        var top = rv.getScrollBarTop() + lastTouchY + (getScrollThumbRadius() / 2f) - (height / 2f)
         top = Utilities.boundToRange(top, 0f,
-            (getTop() + rv.scrollBarTop + rv.scrollbarTrackHeight - height).toFloat())
+            (getTop() + rv.getScrollBarTop() + rv.getScrollbarTrackHeight() - height).toFloat())
         popup.translationY = top
     }
 
@@ -338,7 +338,7 @@ open class RecyclerViewFastScroller @JvmOverloads constructor(
             return false
         }
         getHitRect(sTempRect)
-        sTempRect.top += mRv!!.scrollBarTop
+        sTempRect.top += mRv!!.getScrollBarTop()
         outOffset?.set(sTempRect.left, sTempRect.top)
         return sTempRect.contains(x.toInt(), y.toInt())
     }

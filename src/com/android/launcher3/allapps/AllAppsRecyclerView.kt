@@ -85,7 +85,7 @@ class AllAppsRecyclerView @JvmOverloads constructor(
      */
     fun scrollToTop() {
         // Ensure we reattach the scrollbar if it was previously detached while fast-scrolling
-        mScrollbar?.reattachThumbToScroll()
+        scrollbarOrNull?.reattachThumbToScroll()
         val layoutManager = layoutManager
         if (layoutManager is AppsGridLayoutManager) {
             if (layoutManager.findFirstCompletelyVisibleItemPosition() == 0) {

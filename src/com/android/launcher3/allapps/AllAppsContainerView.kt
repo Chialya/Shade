@@ -254,7 +254,7 @@ open class AllAppsContainerView @JvmOverloads constructor(
         return super.dispatchKeyEvent(event)
     }
 
-    override fun onDropCompleted(target: View?, d: DragObject?, success: Boolean) {}
+    override fun onDropCompleted(target: View?, d: DragObject, success: Boolean) {}
 
     override fun setInsets(insets: Rect) {
         val grid = mLauncher.deviceProfile
