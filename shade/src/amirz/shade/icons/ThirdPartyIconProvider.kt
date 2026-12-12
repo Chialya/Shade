@@ -13,7 +13,7 @@ import amirz.shade.icons.calendar.DynamicCalendar
 @Suppress("unused")
 class ThirdPartyIconProvider(private val mContext: Context) : RoundIconProvider(mContext) {
 
-    override fun getSystemStateForPackage(systemState: String?, packageName: String?): String {
+    override fun getSystemStateForPackage(systemState: String?, packageName: String?): String? {
         val state = super.getSystemStateForPackage(systemState, packageName)
         if (DynamicCalendar.CALENDAR == packageName) {
             // Invalidate the cached calendar icon when the day changes.
