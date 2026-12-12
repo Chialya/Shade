@@ -137,7 +137,7 @@ class WidgetsFullSheet @JvmOverloads constructor(
     }
 
     override fun onWidgetsBound() {
-        mAdapter.setWidgets(mLauncher.popupDataProvider.allWidgets)
+        mAdapter.setWidgets(mLauncher.popupDataProvider.getAllWidgets())
     }
 
     private fun showInternal(animate: Boolean) {
