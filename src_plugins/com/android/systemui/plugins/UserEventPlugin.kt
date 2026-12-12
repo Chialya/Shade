@@ -14,21 +14,24 @@
  * limitations under the License.
  */
 
-package com.android.systemui.plugins;
+package com.android.systemui.plugins
 
-import com.android.systemui.plugins.annotations.ProvidesInterface;
+import com.android.systemui.plugins.annotations.ProvidesInterface
 
 /**
  * Implement this plugin interface to access user event log on the device for prototype purpose.
  * NOTE: plugin is for internal prototype only and is not visible in production environment.
  */
 @ProvidesInterface(action = UserEventPlugin.ACTION, version = UserEventPlugin.VERSION)
-public interface UserEventPlugin extends Plugin {
-    String ACTION = "com.android.launcher3.action.PLUGIN_USER_EVENT_LOG";
-    int VERSION = 1;
+interface UserEventPlugin : Plugin {
 
     /**
      * Callback to be triggered whenever an user event occurs.
      */
-    void onUserEvent(Object event);
+    fun onUserEvent(event: Any)
+
+    companion object {
+        const val ACTION = "com.android.launcher3.action.PLUGIN_USER_EVENT_LOG"
+        const val VERSION = 1
+    }
 }

@@ -14,22 +14,18 @@
  * limitations under the License.
  */
 
-package com.android.systemui.plugins;
+package com.android.systemui.plugins
 
-import android.app.Activity;
-import android.content.Context;
-import android.widget.FrameLayout;
-
-import com.android.systemui.plugins.annotations.ProvidesInterface;
+import android.app.Activity
+import android.content.Context
+import android.widget.FrameLayout
+import com.android.systemui.plugins.annotations.ProvidesInterface
 
 /**
  * Implement this interface to allow extra card on recents overview.
  */
 @ProvidesInterface(action = RecentsExtraCard.ACTION, version = RecentsExtraCard.VERSION)
-public interface RecentsExtraCard extends Plugin {
-
-    String ACTION = "com.android.systemui.action.PLUGIN_RECENTS_EXTRA_CARD";
-    int VERSION = 1;
+interface RecentsExtraCard : Plugin {
 
     /**
      * Sets up the recents overview extra card and fills in data.
@@ -38,5 +34,10 @@ public interface RecentsExtraCard extends Plugin {
      * @param frameLayout PlaceholderView
      * @param activity Recents activity to hold extra view
      */
-    void setupView(Context context, FrameLayout frameLayout, Activity activity);
+    fun setupView(context: Context, frameLayout: FrameLayout, activity: Activity)
+
+    companion object {
+        const val ACTION = "com.android.systemui.action.PLUGIN_RECENTS_EXTRA_CARD"
+        const val VERSION = 1
+    }
 }

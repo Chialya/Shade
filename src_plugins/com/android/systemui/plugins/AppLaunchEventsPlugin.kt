@@ -13,42 +13,45 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package com.android.systemui.plugins;
 
-import android.content.ComponentName;
-import android.os.UserHandle;
+package com.android.systemui.plugins
 
-import com.android.systemui.plugins.annotations.ProvidesInterface;
+import android.content.ComponentName
+import android.os.UserHandle
+import com.android.systemui.plugins.annotations.ProvidesInterface
 
 /**
  * Plugin interface which sends app launch events.
  */
 @ProvidesInterface(action = AppLaunchEventsPlugin.ACTION, version = AppLaunchEventsPlugin.VERSION)
-public interface AppLaunchEventsPlugin extends Plugin {
-    String ACTION = "com.android.systemui.action.PLUGIN_APP_EVENTS";
-    int VERSION = 1;
+interface AppLaunchEventsPlugin : Plugin {
 
     /**
      * Receives onStartShortcut event from
-     * {@link com.android.launcher3.appprediction.PredictionAppTracker}.
+     * com.android.launcher3.appprediction.PredictionAppTracker.
      */
-    void onStartShortcut(String packageName, String shortcutId, UserHandle user, String container);
+    fun onStartShortcut(packageName: String, shortcutId: String, user: UserHandle, container: String)
 
     /**
      * Receives onStartApp event from
-     * {@link com.android.launcher3.appprediction.PredictionAppTracker}.
+     * com.android.launcher3.appprediction.PredictionAppTracker.
      */
-    void onStartApp(ComponentName componentName, UserHandle user, String container);
+    fun onStartApp(componentName: ComponentName, user: UserHandle, container: String)
 
     /**
      * Receives onDismissApp event from
-     * {@link com.android.launcher3.appprediction.PredictionAppTracker}.
+     * com.android.launcher3.appprediction.PredictionAppTracker.
      */
-    void onDismissApp(ComponentName componentName, UserHandle user, String container);
+    fun onDismissApp(componentName: ComponentName, user: UserHandle, container: String)
 
     /**
      * Receives onReturnedToHome event from
-     * {@link com.android.launcher3.appprediction.PredictionAppTracker}.
+     * com.android.launcher3.appprediction.PredictionAppTracker.
      */
-    void onReturnedToHome();
+    fun onReturnedToHome()
+
+    companion object {
+        const val ACTION = "com.android.systemui.action.PLUGIN_APP_EVENTS"
+        const val VERSION = 1
+    }
 }

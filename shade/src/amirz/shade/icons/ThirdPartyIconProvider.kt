@@ -6,7 +6,7 @@ import android.content.pm.LauncherActivityInfo
 import android.graphics.drawable.AdaptiveIconDrawable
 import android.graphics.drawable.Drawable
 import com.android.launcher3.icons.AdaptiveIconCompat
-import com.android.launcher3.icons.BaseIconFactory.CONFIG_HINT_NO_WRAP
+import com.android.launcher3.icons.BaseIconFactory.Companion.CONFIG_HINT_NO_WRAP
 import com.android.launcher3.util.ComponentKey
 import amirz.shade.icons.calendar.DynamicCalendar
 

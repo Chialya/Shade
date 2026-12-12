@@ -13,39 +13,32 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package com.android.launcher3.icons.cache;
 
-import android.content.ComponentName;
-import android.content.Context;
-import android.os.LocaleList;
-import android.os.UserHandle;
+package com.android.launcher3.icons.cache
 
-import androidx.annotation.Nullable;
+import android.content.ComponentName
+import android.content.Context
+import android.os.LocaleList
+import android.os.UserHandle
+import com.android.launcher3.icons.BitmapInfo
 
-import com.android.launcher3.icons.BitmapInfo;
+interface CachingLogic<T> {
 
-public interface CachingLogic<T> {
+    fun getComponent(`object`: T): ComponentName
 
-    ComponentName getComponent(T object);
+    fun getUser(`object`: T): UserHandle
 
-    UserHandle getUser(T object);
+    fun getLabel(`object`: T): CharSequence?
 
-    CharSequence getLabel(T object);
-
-    void loadIcon(Context context, T object, BitmapInfo target);
+    fun loadIcon(context: Context, `object`: T, target: BitmapInfo)
 
     /**
      * Provides a option list of keywords to associate with this object
      */
-    @Nullable
-    default String getKeywords(T object, LocaleList localeList) {
-        return null;
-    }
+    fun getKeywords(`object`: T, localeList: LocaleList): String? = null
 
     /**
      * Returns true the object should be added to mem cache; otherwise returns false.
      */
-    default boolean addToMemCache() {
-        return true;
-    }
+    fun addToMemCache(): Boolean = true
 }

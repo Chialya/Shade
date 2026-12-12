@@ -14,38 +14,40 @@
  * limitations under the License.
  */
 
-package com.android.systemui.plugins;
+package com.android.systemui.plugins
 
-import android.view.View;
-import android.view.ViewGroup;
-
-import com.android.systemui.plugins.annotations.ProvidesInterface;
+import android.view.View
+import android.view.ViewGroup
+import com.android.systemui.plugins.annotations.ProvidesInterface
 
 /**
  * Implement this plugin interface to add a row of views to the top of the all apps drawer.
  */
 @ProvidesInterface(action = AllAppsRow.ACTION, version = AllAppsRow.VERSION)
-public interface AllAppsRow extends Plugin {
-    String ACTION = "com.android.systemui.action.PLUGIN_ALL_APPS_ACTIONS";
-    int VERSION = 1;
+interface AllAppsRow : Plugin {
 
     /**
      * Setup the row and return the parent view.
      * @param parent The ViewGroup to which launcher will add this row.
      */
-    View setup(ViewGroup parent);
+    fun setup(parent: ViewGroup): View
 
     /**
      * @return The height to reserve in all apps for your views.
      */
-    int getExpectedHeight();
+    fun getExpectedHeight(): Int
 
     /**
-     * Update launcher whenever {@link #getExpectedHeight()} changes.
+     * Update launcher whenever [getExpectedHeight] changes.
      */
-    void setOnHeightUpdatedListener(OnHeightUpdatedListener onHeightUpdatedListener);
+    fun setOnHeightUpdatedListener(onHeightUpdatedListener: OnHeightUpdatedListener)
 
-    interface OnHeightUpdatedListener {
-        void onHeightUpdated();
+    fun interface OnHeightUpdatedListener {
+        fun onHeightUpdated()
+    }
+
+    companion object {
+        const val ACTION = "com.android.systemui.action.PLUGIN_ALL_APPS_ACTIONS"
+        const val VERSION = 1
     }
 }

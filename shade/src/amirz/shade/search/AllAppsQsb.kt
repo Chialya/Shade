@@ -28,7 +28,7 @@ import com.android.launcher3.allapps.AlphabeticalAppsList
 import com.android.launcher3.allapps.SearchUiManager
 import com.android.launcher3.allapps.search.AllAppsSearchBarController
 import com.android.launcher3.anim.PropertySetter
-import com.android.launcher3.icons.IconNormalizer.ICON_VISIBLE_AREA_FACTOR
+import com.android.launcher3.icons.IconNormalizer.Companion.ICON_VISIBLE_AREA_FACTOR
 import com.android.launcher3.qsb.QsbContainerView
 import com.android.launcher3.util.ComponentKey
 import com.android.launcher3.util.Themes

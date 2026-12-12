@@ -14,22 +14,19 @@
  * limitations under the License.
  */
 
-package com.android.systemui.plugins;
+package com.android.systemui.plugins
 
-import android.app.Activity;
-import android.graphics.Bitmap;
-import android.view.ViewGroup;
-
-import com.android.systemui.plugins.annotations.ProvidesInterface;
+import android.app.Activity
+import android.graphics.Bitmap
+import android.view.ViewGroup
+import com.android.systemui.plugins.annotations.ProvidesInterface
 
 /**
  * Implement this interface to add action buttons for overview screenshots, e.g. share, edit etc.
  */
 @ProvidesInterface(
         action = OverviewScreenshotActions.ACTION, version = OverviewScreenshotActions.VERSION)
-public interface OverviewScreenshotActions extends Plugin {
-    String ACTION = "com.android.systemui.action.PLUGIN_OVERVIEW_SCREENSHOT_ACTIONS";
-    int VERSION = 1;
+interface OverviewScreenshotActions : Plugin {
 
     /**
      * Setup the actions for the screenshot, including edit, save, etc.
@@ -37,5 +34,10 @@ public interface OverviewScreenshotActions extends Plugin {
      * @param screenshot The screenshot we will do actions on.
      * @param activity THe host activity.
      */
-    void setupActions(ViewGroup parent, Bitmap screenshot, Activity activity);
+    fun setupActions(parent: ViewGroup, screenshot: Bitmap, activity: Activity)
+
+    companion object {
+        const val ACTION = "com.android.systemui.action.PLUGIN_OVERVIEW_SCREENSHOT_ACTIONS"
+        const val VERSION = 1
+    }
 }

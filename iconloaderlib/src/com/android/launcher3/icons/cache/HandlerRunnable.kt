@@ -13,55 +13,47 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package com.android.launcher3.icons.cache;
 
-import android.os.Handler;
+package com.android.launcher3.icons.cache
+
+import android.os.Handler
 
 /**
- * A runnable that can be posted to a {@link Handler} which can be canceled.
+ * A runnable that can be posted to a [Handler] which can be canceled.
  */
-public abstract class HandlerRunnable implements Runnable {
+abstract class HandlerRunnable(
+    private val mHandler: Handler,
+    private val mEndRunnable: Runnable?
+) : Runnable {
 
-    private final Handler mHandler;
-    private final Runnable mEndRunnable;
-
-    private boolean mEnded = false;
-    private boolean mCanceled = false;
-
-    public HandlerRunnable(Handler handler, Runnable endRunnable) {
-        mHandler = handler;
-        mEndRunnable = endRunnable;
-    }
+    private var mEnded = false
+    private var mCanceled = false
 
     /**
      * Cancels this runnable from being run, only if it has not already run.
      */
-    public void cancel() {
-        mHandler.removeCallbacks(this);
+    open fun cancel() {
+        mHandler.removeCallbacks(this)
         // TODO: This can actually cause onEnd to be called twice if the handler is already running
         //       this runnable
         // NOTE: This is currently run on whichever thread the caller is run on.
-        mCanceled = true;
-        onEnd();
+        mCanceled = true
+        onEnd()
     }
 
     /**
      * @return whether this runnable was canceled.
      */
-    protected boolean isCanceled() {
-        return mCanceled;
-    }
+    protected open fun isCanceled(): Boolean = mCanceled
 
     /**
      * To be called by the implemention of this runnable. The end callback is done on whichever
      * thread the caller is calling from.
      */
-    public void onEnd() {
+    open fun onEnd() {
         if (!mEnded) {
-            mEnded = true;
-            if (mEndRunnable != null) {
-                mEndRunnable.run();
-            }
+            mEnded = true
+            mEndRunnable?.run()
         }
     }
 }

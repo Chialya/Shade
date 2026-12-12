@@ -68,10 +68,10 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 ### K. Kotlin-Umstellung (Plan mit D abgestimmt 11.12.2026)
 1:1-Übersetzung Java → Kotlin, sieht gleich aus. Pro Paket ein Build, nur mit D-Freigabe. Kotlin kommt aus AGP 9 (2.2.10).
 - ☑ K1 Paket 1: kotlin-bom 2.2.10, `shade/src`, `shade/src_flags`, `shade/src_ui_overrides` (79 Dateien) übersetzt, Build #198 ✓ (#196/#197: `kotlin.srcDirs` fehlte, `enableEdgeToEdge`), #198 Startabsturz (FeatureFlags als object), #199 Gerätetest ✓. Eingebautes Kotlin kompiliert nur Ordner aus `kotlin.srcDirs` (in `build.gradle`/`shade.gradle` eingetragen).
-- ☐ K2 Paket 2: `iconloaderlib`, `src_plugins`, `src_shortcuts_overrides` (~30 Dateien).
+- ◐ K2 Paket 2: `iconloaderlib`, `src_plugins`, `src_shortcuts_overrides` (29 Dateien) übersetzt, Build ohne Rückfrage freigegeben (D 12.12.2026).
 - ☐ K3–K10 Launcher-Kern `src/` (~340 Dateien) ordnerweise; dabei B2a-Rest (Smartspace, App-Info-Fenster auf androidx).
 - ☐ K11 Abschluss: Java-Reste, Warnungen, Doku.
-- Regeln Java↔Kotlin: Java-Aufrufe brauchen `@JvmStatic`/`@JvmField`/`const`; erweiterte Klassen `open`; Verschachtelte Fragment-Klassen behalten ihren Namen (XML/Proguard). Kein `object` von Java-Klassen, deren Konstruktor wirft (BaseFlags → Absturz #198).
+- Regeln Java↔Kotlin: Java-Aufrufe brauchen `@JvmStatic`/`@JvmField`/`const`; erweiterte Klassen `open`; Verschachtelte Fragment-Klassen behalten ihren Namen (XML/Proguard). Kein `object` von Java-Klassen, deren Konstruktor wirft (BaseFlags → Absturz #198). Kotlin-`protected` ist nicht paketweit: Zugriff aus Nachbarklassen über `internal`-Brücken (z. B. `BaseIconCache.iconDb`).
 
 ### D. Doku
 - ☑ D1 ChatGPT-Dateien bereinigt: `CLAUDE_BESTANDSAUFNAHME.md`, `CLAUDE_MODERNISIERUNG.md`, `CLAUDE_STATUS.md` entfernt, Brauchbares in `CLAUDE_WISSEN.md`/`CLAUDE_PLAN.md` übernommen, `CLAUDE.md` neu.

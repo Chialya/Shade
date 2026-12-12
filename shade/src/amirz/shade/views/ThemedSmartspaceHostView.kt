@@ -173,7 +173,7 @@ class ThemedSmartspaceHostView(context: Context) : SmartspaceHostView(context) {
                         canvas.translate(shadowSize.toFloat(), shadowSize.toFloat())
 
                         val li = LauncherIcons.obtain(context)
-                        li.shadowGenerator.recreateIcon(
+                        li.getShadowGenerator().recreateIcon(
                             bm,
                             BlurMaskFilter(shadowSize.toFloat(), BlurMaskFilter.Blur.NORMAL),
                             0x64,

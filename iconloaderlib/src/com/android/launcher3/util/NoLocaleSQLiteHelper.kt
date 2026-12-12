@@ -14,22 +14,21 @@
  * limitations under the License.
  */
 
-package com.android.launcher3.util;
+package com.android.launcher3.util
 
-import static android.database.sqlite.SQLiteDatabase.NO_LOCALIZED_COLLATORS;
-
-import android.content.Context;
-import android.database.sqlite.SQLiteDatabase.OpenParams;
-import android.database.sqlite.SQLiteOpenHelper;
+import android.content.Context
+import android.database.sqlite.SQLiteDatabase.NO_LOCALIZED_COLLATORS
+import android.database.sqlite.SQLiteDatabase.OpenParams
+import android.database.sqlite.SQLiteOpenHelper
 
 /**
- * Extension of {@link SQLiteOpenHelper} which creates databases without support for
+ * Extension of [SQLiteOpenHelper] which creates databases without support for
  * localized collators (avoids creating the default locale table).
  */
-public abstract class NoLocaleSQLiteHelper extends SQLiteOpenHelper {
+abstract class NoLocaleSQLiteHelper(context: Context, name: String?, version: Int) :
+    SQLiteOpenHelper(context, name, null, version) {
 
-    public NoLocaleSQLiteHelper(Context context, String name, int version) {
-        super(context, name, null, version);
-        setOpenParams(new OpenParams.Builder().addOpenFlags(NO_LOCALIZED_COLLATORS).build());
+    init {
+        setOpenParams(OpenParams.Builder().addOpenFlags(NO_LOCALIZED_COLLATORS).build())
     }
 }
