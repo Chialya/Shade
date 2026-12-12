@@ -845,7 +845,7 @@ open class Folder(context: Context, attrs: AttributeSet?) : AbstractFloatingView
         val width = folderWidth
         val height = folderHeight
 
-        parent.getDescendantRectRelativeToSelf(mFolderIcon, sTempRect)
+        parent.getDescendantRectRelativeToSelf(mFolderIcon!!, sTempRect)
         val centerX = sTempRect.centerX()
         val centerY = sTempRect.centerY()
         val centeredLeft = centerX - width / 2
@@ -1314,7 +1314,7 @@ open class Folder(context: Context, attrs: AttributeSet?) : AbstractFloatingView
                 }
                 return false
             } else if (!dl.isEventOverView(this, ev)) {
-                if (mLauncher.accessibilityDelegate.isInAccessibleDrag()) {
+                if (mLauncher.accessibilityDelegate!!.isInAccessibleDrag()) {
                     // Do not close the container if in drag and drop.
                     if (!dl.isEventOverView(mLauncher.dropTargetBar, ev)) {
                         return true

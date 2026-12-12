@@ -211,14 +211,14 @@ class AllAppsRecyclerView @JvmOverloads constructor(
 
         // Skip early if there are no items or we haven't been measured
         if (items.isEmpty() || mNumAppsPerRow == 0) {
-            mScrollbar.setThumbOffsetY(-1)
+            mScrollbar.thumbOffsetY = -1
             return
         }
 
         // Skip early if, there no child laid out in the container.
         val scrollY = getCurrentScrollY()
         if (scrollY < 0) {
-            mScrollbar.setThumbOffsetY(-1)
+            mScrollbar.thumbOffsetY = -1
             return
         }
 
@@ -226,7 +226,7 @@ class AllAppsRecyclerView @JvmOverloads constructor(
         val availableScrollBarHeight = getAvailableScrollBarHeight()
         val availableScrollHeight = getAvailableScrollHeight()
         if (availableScrollHeight <= 0) {
-            mScrollbar.setThumbOffsetY(-1)
+            mScrollbar.thumbOffsetY = -1
             return
         }
 
@@ -255,7 +255,7 @@ class AllAppsRecyclerView @JvmOverloads constructor(
                         thumbScrollY += min(offset, diffScrollY)
                     }
                     thumbScrollY = max(0, min(availableScrollBarHeight, thumbScrollY))
-                    mScrollbar.setThumbOffsetY(thumbScrollY)
+                    mScrollbar.thumbOffsetY = thumbScrollY
                     if (scrollBarY == thumbScrollY) {
                         mScrollbar.reattachThumbToScroll()
                     }
@@ -263,7 +263,7 @@ class AllAppsRecyclerView @JvmOverloads constructor(
                     // User is scrolling in an opposite direction to the direction that the thumb
                     // needs to catch up to the scroll position.  Do nothing except for updating
                     // the scroll bar x to match the thumb width.
-                    mScrollbar.setThumbOffsetY(thumbScrollY)
+                    mScrollbar.thumbOffsetY = thumbScrollY
                 }
             }
         } else {

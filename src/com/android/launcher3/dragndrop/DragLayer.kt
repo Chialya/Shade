@@ -172,7 +172,7 @@ class DragLayer(context: Context, attrs: AttributeSet?) :
     }
 
     private val isInAccessibleDrag: Boolean
-        get() = mActivity.accessibilityDelegate.isInAccessibleDrag()
+        get() = mActivity.accessibilityDelegate!!.isInAccessibleDrag()
 
     override fun onRequestSendAccessibilityEvent(child: View, event: AccessibilityEvent): Boolean {
         if (isInAccessibleDrag && child is DropTargetBar) {

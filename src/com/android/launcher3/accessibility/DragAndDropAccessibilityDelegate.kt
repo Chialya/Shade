@@ -40,7 +40,7 @@ abstract class DragAndDropAccessibilityDelegate(forView: CellLayout) :
     protected val mContext: Context = mView.context
     @JvmField
     protected val mDelegate: LauncherAccessibilityDelegate =
-        Launcher.getLauncher(mContext).getAccessibilityDelegate()
+        Launcher.getLauncher(mContext).accessibilityDelegate!!
 
     private val mTempRect = Rect()
 

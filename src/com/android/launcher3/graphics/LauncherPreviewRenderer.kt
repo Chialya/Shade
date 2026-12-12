@@ -15,7 +15,6 @@
  */
 package com.android.launcher3.graphics
 
-import android.app.Fragment
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
@@ -38,6 +37,7 @@ import android.view.View.MeasureSpec.makeMeasureSpec
 import android.view.View.VISIBLE
 import android.view.ViewGroup
 import android.widget.TextClock
+import androidx.fragment.app.FragmentFactory
 import com.android.launcher3.BubbleTextView
 import com.android.launcher3.CellLayout
 import com.android.launcher3.DeviceProfile
@@ -162,13 +162,11 @@ open class LauncherPreviewRenderer(
             }
 
             val ta = context.obtainStyledAttributes(attrs, R.styleable.PreviewFragment)
-            @Suppress("DEPRECATION")
-            val f = Fragment.instantiate(
-                context, ta.getString(R.styleable.PreviewFragment_android_name)) as FragmentWithPreview
+            val f = FragmentFactory().instantiate(context.classLoader,
+                ta.getString(R.styleable.PreviewFragment_android_name)!!) as FragmentWithPreview
             f.enterPreviewMode(context)
             f.onInit(null)
 
-            @Suppress("DEPRECATION")
             val view = f.onCreateView(LayoutInflater.from(context), parent as ViewGroup?, null)
             view!!.id = ta.getInt(R.styleable.PreviewFragment_android_id, View.NO_ID)
             return view
@@ -177,9 +175,11 @@ open class LauncherPreviewRenderer(
         override fun onCreateView(name: String, context: Context, attrs: AttributeSet): View? =
             onCreateView(null, name, context, attrs)
 
-        override fun getDragLayer(): BaseDragLayer<*> = throw UnsupportedOperationException()
+        override val dragLayer: BaseDragLayer<*>
+            get() = throw UnsupportedOperationException()
 
-        override fun getDeviceProfile(): DeviceProfile = mDp
+        override val deviceProfile: DeviceProfile
+            get() = mDp
 
         override fun getHotseat(): Hotseat = mHotseat
 

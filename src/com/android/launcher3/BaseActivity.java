@@ -20,7 +20,6 @@ import static com.android.launcher3.util.SystemUiController.UI_STATE_OVERVIEW;
 
 import static java.lang.annotation.RetentionPolicy.SOURCE;
 
-import android.app.Activity;
 import android.content.Context;
 import android.content.ContextWrapper;
 import android.content.Intent;
@@ -28,6 +27,7 @@ import android.content.res.Configuration;
 import android.view.ContextThemeWrapper;
 
 import androidx.annotation.IntDef;
+import androidx.fragment.app.FragmentActivity;
 
 import com.android.launcher3.DeviceProfile.OnDeviceProfileChangeListener;
 import com.android.launcher3.uioverrides.UiFactory;
@@ -40,7 +40,7 @@ import java.io.PrintWriter;
 import java.lang.annotation.Retention;
 import java.util.ArrayList;
 
-public abstract class BaseActivity extends Activity
+public abstract class BaseActivity extends FragmentActivity
         implements ActivityContext {
 
     public static final int INVISIBLE_BY_STATE_HANDLER = 1 << 0;

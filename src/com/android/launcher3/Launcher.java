@@ -478,9 +478,10 @@ public class Launcher extends BaseDraggingActivity implements LauncherExterns,
         reapplyUi();
         mDragLayer.recreateControllers();
 
-        // Calling onSaveInstanceState ensures that static cache used by listWidgets is
-        // initialized properly.
-        onSaveInstanceState(new Bundle());
+        // Close views that are not safe for rebind (previously done by calling
+        // onSaveInstanceState, which would now also stop the androidx fragments).
+        AbstractFloatingView.closeOpenViews(this, false, TYPE_ALL & ~TYPE_REBIND_SAFE);
+        finishAutoCancelActionMode();
         if (oldWallpaperProfile != getWallpaperDeviceProfile()) {
             rebindModel();
         }
@@ -796,6 +797,10 @@ public class Launcher extends BaseDraggingActivity implements LauncherExterns,
     public void onActivityResult(
             final int requestCode, final int resultCode, final Intent data) {
         mPendingActivityRequestCode = -1;
+        // Results of requests made with registerForActivityResult (e.g. the QSB widget bind).
+        if (getActivityResultRegistry().dispatchResult(requestCode, resultCode, data)) {
+            return;
+        }
         handleActivityResult(requestCode, resultCode, data);
         if (mLauncherCallbacks != null) {
             mLauncherCallbacks.onActivityResult(requestCode, resultCode, data);

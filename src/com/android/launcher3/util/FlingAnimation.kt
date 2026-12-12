@@ -29,7 +29,7 @@ open class FlingAnimation(
 
     @JvmField protected val mDragObject: DragObject = d
     @JvmField protected val mDragOptions: DragOptions? = options
-    @JvmField protected val mDragLayer: DragLayer = mLauncher.getDragLayer()
+    @JvmField protected val mDragLayer: DragLayer = mLauncher.dragLayer
     @JvmField protected val mAlphaInterpolator: TimeInterpolator = DecelerateInterpolator(0.75f)
     @JvmField protected val mUX: Float = vel.x / 1000
     @JvmField protected val mUY: Float = vel.y / 1000

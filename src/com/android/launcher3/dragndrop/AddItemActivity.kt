@@ -263,9 +263,8 @@ open class AddItemActivity : BaseActivity(), OnLongClickListener, OnTouchListene
             .getInt(STATE_EXTRA_WIDGET_ID, mPendingBindWidgetId)
     }
 
-    override fun getDragLayer(): BaseDragLayer<*> {
-        throw UnsupportedOperationException()
-    }
+    override val dragLayer: BaseDragLayer<*>
+        get() = throw UnsupportedOperationException()
 
     companion object {
         private const val SHADOW_SIZE = 10

@@ -34,8 +34,8 @@ open class SmartspaceQsbWidget @JvmOverloads constructor(
         }
 
         override fun createHost(): QsbContainerView.QsbWidgetHost {
-            val host = QsbContainerView.QsbWidgetHost(context,
-                SMART_SPACE_WIDGET_HOST_ID) { ThemedSmartspaceHostView(it) }
+            val host = QsbContainerView.QsbWidgetHost(requireContext(),
+                SMART_SPACE_WIDGET_HOST_ID, { ThemedSmartspaceHostView(it) })
             mQsbWidgetHost = host
             return host
         }
@@ -58,7 +58,7 @@ open class SmartspaceQsbWidget @JvmOverloads constructor(
                 val intent = Intent(ACTION_APPWIDGET_BIND)
                     .putExtra(EXTRA_APPWIDGET_ID, mQsbWidgetHost!!.allocateAppWidgetId())
                     .putExtra(EXTRA_APPWIDGET_PROVIDER, getSearchWidgetProvider()!!.provider)
-                v.setOnClickListener { startActivityForResult(intent, REQUEST_BIND_QSB) }
+                v.setOnClickListener { startBindActivity(intent) }
                 // Try binding immediately when creating the view.
                 v.callOnClick()
             } else {
@@ -79,14 +79,13 @@ open class SmartspaceQsbWidget @JvmOverloads constructor(
 
         override fun createBindOptions(): Bundle {
             val createBindOptions = super.createBindOptions()
-            createBindOptions.putString("attached-launcher-identifier", context!!.packageName)
+            createBindOptions.putString("attached-launcher-identifier", requireContext().packageName)
             createBindOptions.putBoolean("com.google.android.apps.gsa.widget.PREINSTALLED", true)
             return createBindOptions
         }
 
         private companion object {
             const val SMART_SPACE_WIDGET_HOST_ID = 1027
-            const val REQUEST_BIND_QSB = 1
         }
     }
 

@@ -28,8 +28,8 @@
 # support jar.
 -keep class androidx.recyclerview.widget.RecyclerView { *; }
 
-# Preference fragments
--keep class ** extends android.app.Fragment {
+# Fragments created from XML (QSB/Smartspace, app info sheet, settings)
+-keep class ** extends androidx.fragment.app.Fragment {
     public <init>(...);
 }
 

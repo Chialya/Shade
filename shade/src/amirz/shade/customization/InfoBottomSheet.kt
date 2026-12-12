@@ -2,7 +2,6 @@
 
 package amirz.shade.customization
 
-import android.app.FragmentManager
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.ComponentName
@@ -13,8 +12,9 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
+import androidx.fragment.app.FragmentManager
 import androidx.preference.Preference
-import androidx.preference.PreferenceFragment
+import androidx.preference.PreferenceFragmentCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.android.launcher3.ItemInfo
 import com.android.launcher3.Launcher
@@ -30,7 +30,7 @@ class InfoBottomSheet @JvmOverloads constructor(
     attrs: AttributeSet? = null,
     defStyleAttr: Int = 0
 ) : WidgetsBottomSheet(context, attrs, defStyleAttr) {
-    private val mFragmentManager: FragmentManager = Launcher.getLauncher(context).fragmentManager
+    private val mFragmentManager: FragmentManager = Launcher.getLauncher(context).supportFragmentManager
     private var mOnAppInfoClick: View.OnClickListener? = null
 
     fun setOnAppInfoClick(onclick: View.OnClickListener) {
@@ -70,7 +70,7 @@ class InfoBottomSheet @JvmOverloads constructor(
 
     override fun onWidgetsBound() {}
 
-    class PrefsFragment : PreferenceFragment(), Preference.OnPreferenceClickListener {
+    class PrefsFragment : PreferenceFragmentCompat(), Preference.OnPreferenceClickListener {
         private var mContext: Context? = null
         private var mComponent: ComponentName? = null
         private var mKey: ComponentKey? = null

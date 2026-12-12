@@ -39,7 +39,7 @@ open class CustomActionsPopup(private val mLauncher: Launcher, private val mIcon
 
     init {
         val container = PopupContainerWithArrow.getOpen(mLauncher)
-        mDelegate = container?.getAccessibilityDelegate() ?: mLauncher.getAccessibilityDelegate()
+        mDelegate = container?.getAccessibilityDelegate() ?: mLauncher.accessibilityDelegate!!
     }
 
     private fun getActionList(): List<AccessibilityAction> {
