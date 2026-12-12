@@ -81,7 +81,7 @@ open class AppInfo : ItemInfoWithIcon {
         return super.dumpProperties() + " componentName=" + componentName
     }
 
-    fun makeWorkspaceItem(): WorkspaceItemInfo {
+    open fun makeWorkspaceItem(): WorkspaceItemInfo {
         return WorkspaceItemInfo(this)
     }
 
