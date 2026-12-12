@@ -14,7 +14,7 @@ class ParsedNotification(context: Context, sbn: StatusBarNotification) {
     init {
         val notif = NotificationInfo(context, sbn)
         pi = notif.intent
-        pkg = notif.packageUserKey.mPackageName
+        pkg = notif.packageUserKey.mPackageName!!
         val title = notif.title?.toString() ?: ""
         splitTitle = splitTitle(title)
         body = notif.text?.toString()?.trim()?.split("\n")?.get(0) ?: "" // First line

@@ -36,7 +36,7 @@ import com.android.launcher3.anim.Interpolators
 import com.android.launcher3.anim.Interpolators.ACCEL
 import com.android.launcher3.anim.Interpolators.DEACCEL
 import com.android.launcher3.anim.Interpolators.LINEAR
-import com.android.launcher3.config.BaseFlags.QUICKSTEP_SPRINGS
+import com.android.launcher3.config.BaseFlags.Companion.QUICKSTEP_SPRINGS
 import com.android.launcher3.touch.AbstractStateChangeTouchController
 import com.android.launcher3.touch.SingleAxisSwipeDetector
 import com.android.launcher3.uioverrides.states.OverviewState
