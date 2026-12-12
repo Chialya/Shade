@@ -1296,7 +1296,7 @@ open class CellLayout @JvmOverloads constructor(
 
         @Suppress("UNCHECKED_CAST")
         val views: ArrayList<View> = views.clone() as ArrayList<View>
-        val boundingRect = Rect()
+        private val mBoundingRect = Rect()
 
         val leftEdge = IntArray(mCountY)
         val rightEdge = IntArray(mCountY)
@@ -1419,9 +1419,9 @@ open class CellLayout @JvmOverloads constructor(
 
         fun getBoundingRect(): Rect {
             if (boundingRectDirty) {
-                config.getBoundingRectForViews(views, boundingRect)
+                config.getBoundingRectForViews(views, mBoundingRect)
             }
-            return boundingRect
+            return mBoundingRect
         }
 
         inner class PositionComparator : Comparator<View> {
@@ -1948,7 +1948,7 @@ open class CellLayout @JvmOverloads constructor(
         var initScale = 0f
         var repeating = false
 
-        var animationProgress = 0f
+        private var mAnimationProgress = 0f
         var a: ValueAnimator? = null
 
         init {
@@ -2039,14 +2039,16 @@ open class CellLayout @JvmOverloads constructor(
             va.start()
         }
 
+        fun getAnimationProgress(): Float = mAnimationProgress
+
         fun setAnimationProgress(progress: Float) {
-            animationProgress = progress
-            val r1 = if (mode == MODE_HINT && repeating) 1.0f else animationProgress
+            mAnimationProgress = progress
+            val r1 = if (mode == MODE_HINT && repeating) 1.0f else mAnimationProgress
             val x = r1 * finalDeltaX + (1 - r1) * initDeltaX
             val y = r1 * finalDeltaY + (1 - r1) * initDeltaY
             child.translationX = x
             child.translationY = y
-            val s = animationProgress * finalScale + (1 - animationProgress) * initScale
+            val s = mAnimationProgress * finalScale + (1 - mAnimationProgress) * initScale
             child.scaleX = s
             child.scaleY = s
         }
@@ -2854,7 +2856,7 @@ open class CellLayout @JvmOverloads constructor(
         private val ANIMATION_PROGRESS: Property<ReorderPreviewAnimation, Float> =
             object : Property<ReorderPreviewAnimation, Float>(Float::class.javaPrimitiveType, "animationProgress") {
                 override fun get(anim: ReorderPreviewAnimation): Float {
-                    return anim.animationProgress
+                    return anim.getAnimationProgress()
                 }
 
                 override fun set(anim: ReorderPreviewAnimation, progress: Float) {
