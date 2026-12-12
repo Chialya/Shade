@@ -175,7 +175,7 @@ open class LauncherAccessibilityDelegate(
             }
             return true
         } else if (action == MOVE_TO_WORKSPACE) {
-            val folder = Folder.getOpen(mLauncher)
+            val folder = Folder.getOpen(mLauncher)!!
             folder.close(true)
             val info = item as WorkspaceItemInfo
             folder.info.remove(info, false)

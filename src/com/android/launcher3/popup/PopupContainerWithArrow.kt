@@ -441,7 +441,7 @@ open class PopupContainerWithArrow @JvmOverloads constructor(
 
     override fun onDropCompleted(target: View?, d: DragObject?, success: Boolean) {}
 
-    override fun onDragStart(dragObject: DropTarget.DragObject?, options: DragOptions?) {
+    override fun onDragStart(dragObject: DropTarget.DragObject, options: DragOptions) {
         // Either the original icon or one of the shortcuts was dragged.
         // Hide the container, but don't remove it yet because that interferes with touch events.
         mDeferContainerRemoval = true

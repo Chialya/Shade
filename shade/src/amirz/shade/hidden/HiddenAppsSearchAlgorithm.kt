@@ -9,6 +9,7 @@ import com.android.launcher3.allapps.AllAppsStore
 import com.android.launcher3.allapps.AppInfoComparator
 import com.android.launcher3.allapps.search.AllAppsSearchBarController
 import com.android.launcher3.allapps.search.DefaultAppSearchAlgorithm
+import com.android.launcher3.allapps.search.DefaultAppSearchAlgorithm.StringMatcher
 import com.android.launcher3.util.ComponentKey
 import java.util.Locale
 
@@ -46,7 +47,7 @@ class HiddenAppsSearchAlgorithm(
         val result = ArrayList<AppInfo>()
         val matcher = StringMatcher.getInstance()
         for (info in mApps.apps) {
-            if (matches(info, queryTextLower, matcher) || (showHidden &&
+            if (DefaultAppSearchAlgorithm.matches(info, queryTextLower, matcher) || (showHidden &&
                     HiddenAppsDatabase.isHidden(mContext, info.componentName, info.user))) {
                 result.add(info)
             }

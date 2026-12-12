@@ -35,8 +35,8 @@ import com.android.launcher3.LauncherState.ScaleAndTranslation
 import com.android.launcher3.LauncherStateManager.StateHandler
 import com.android.launcher3.R
 import com.android.launcher3.Utilities
-import com.android.launcher3.allapps.DiscoveryBounce.HOME_BOUNCE_SEEN
-import com.android.launcher3.allapps.DiscoveryBounce.SHELF_BOUNCE_SEEN
+import com.android.launcher3.allapps.DiscoveryBounce.Companion.HOME_BOUNCE_SEEN
+import com.android.launcher3.allapps.DiscoveryBounce.Companion.SHELF_BOUNCE_SEEN
 import com.android.launcher3.graphics.RotationMode
 import amirz.shade.hidden.HiddenAppsDrawerState
 import java.io.PrintWriter
