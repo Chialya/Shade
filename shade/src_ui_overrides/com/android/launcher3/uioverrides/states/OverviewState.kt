@@ -23,18 +23,18 @@ import com.android.launcher3.LauncherAnimUtils.OVERVIEW_TRANSITION_MS
 import com.android.launcher3.LauncherState
 import com.android.launcher3.R
 import com.android.launcher3.anim.AnimatorSetBuilder
-import com.android.launcher3.anim.AnimatorSetBuilder.ANIM_OVERVIEW_FADE
-import com.android.launcher3.anim.AnimatorSetBuilder.ANIM_OVERVIEW_SCALE
-import com.android.launcher3.anim.AnimatorSetBuilder.ANIM_OVERVIEW_TRANSLATE_X
-import com.android.launcher3.anim.AnimatorSetBuilder.ANIM_OVERVIEW_TRANSLATE_Y
-import com.android.launcher3.anim.AnimatorSetBuilder.ANIM_WORKSPACE_FADE
-import com.android.launcher3.anim.AnimatorSetBuilder.ANIM_WORKSPACE_SCALE
-import com.android.launcher3.anim.AnimatorSetBuilder.ANIM_WORKSPACE_TRANSLATE
+import com.android.launcher3.anim.AnimatorSetBuilder.Companion.ANIM_OVERVIEW_FADE
+import com.android.launcher3.anim.AnimatorSetBuilder.Companion.ANIM_OVERVIEW_SCALE
+import com.android.launcher3.anim.AnimatorSetBuilder.Companion.ANIM_OVERVIEW_TRANSLATE_X
+import com.android.launcher3.anim.AnimatorSetBuilder.Companion.ANIM_OVERVIEW_TRANSLATE_Y
+import com.android.launcher3.anim.AnimatorSetBuilder.Companion.ANIM_WORKSPACE_FADE
+import com.android.launcher3.anim.AnimatorSetBuilder.Companion.ANIM_WORKSPACE_SCALE
+import com.android.launcher3.anim.AnimatorSetBuilder.Companion.ANIM_WORKSPACE_TRANSLATE
 import com.android.launcher3.anim.Interpolators.ACCEL
 import com.android.launcher3.anim.Interpolators.DEACCEL_2
 import com.android.launcher3.anim.Interpolators.OVERSHOOT_1_2
 import com.android.launcher3.anim.Interpolators.OVERSHOOT_1_7
-import com.android.launcher3.states.RotationHelper.REQUEST_ROTATE
+import com.android.launcher3.states.RotationHelper.Companion.REQUEST_ROTATE
 import com.android.quickstep.util.LayoutUtils
 import kotlin.math.min
 

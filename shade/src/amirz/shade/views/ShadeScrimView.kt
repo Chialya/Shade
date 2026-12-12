@@ -38,7 +38,7 @@ import com.android.launcher3.anim.AnimatorSetBuilder
 import com.android.launcher3.anim.Interpolators.ACCEL
 import com.android.launcher3.anim.Interpolators.DEACCEL_3
 import com.android.launcher3.anim.Interpolators.LINEAR
-import com.android.launcher3.anim.PropertySetter.NO_ANIM_PROPERTY_SETTER
+import com.android.launcher3.anim.PropertySetter.Companion.NO_ANIM_PROPERTY_SETTER
 import com.android.launcher3.icons.GraphicsUtils.setColorAlphaBound
 import com.android.launcher3.uioverrides.WallpaperColorInfo
 import com.android.launcher3.util.Themes

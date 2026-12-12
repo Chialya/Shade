@@ -33,11 +33,11 @@ import com.android.launcher3.LauncherState.NORMAL
 import com.android.launcher3.LauncherState.OVERVIEW
 import com.android.launcher3.LauncherStateManager.ANIM_ALL
 import com.android.launcher3.anim.AnimatorSetBuilder
-import com.android.launcher3.anim.AnimatorSetBuilder.ANIM_ALL_APPS_FADE
-import com.android.launcher3.anim.AnimatorSetBuilder.ANIM_VERTICAL_PROGRESS
-import com.android.launcher3.anim.AnimatorSetBuilder.ANIM_WORKSPACE_FADE
-import com.android.launcher3.anim.AnimatorSetBuilder.ANIM_WORKSPACE_SCALE
-import com.android.launcher3.anim.AnimatorSetBuilder.ANIM_WORKSPACE_TRANSLATE
+import com.android.launcher3.anim.AnimatorSetBuilder.Companion.ANIM_ALL_APPS_FADE
+import com.android.launcher3.anim.AnimatorSetBuilder.Companion.ANIM_VERTICAL_PROGRESS
+import com.android.launcher3.anim.AnimatorSetBuilder.Companion.ANIM_WORKSPACE_FADE
+import com.android.launcher3.anim.AnimatorSetBuilder.Companion.ANIM_WORKSPACE_SCALE
+import com.android.launcher3.anim.AnimatorSetBuilder.Companion.ANIM_WORKSPACE_TRANSLATE
 import com.android.launcher3.anim.Interpolators.DEACCEL_3
 import com.android.quickstep.util.MotionPauseDetector
 

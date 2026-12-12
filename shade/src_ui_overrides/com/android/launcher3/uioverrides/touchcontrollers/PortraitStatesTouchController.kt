@@ -29,9 +29,9 @@ import com.android.launcher3.LauncherState.NORMAL
 import com.android.launcher3.LauncherState.OVERVIEW
 import com.android.launcher3.LauncherStateManager.AnimationComponents
 import com.android.launcher3.anim.AnimatorSetBuilder
-import com.android.launcher3.anim.AnimatorSetBuilder.ANIM_ALL_APPS_FADE
-import com.android.launcher3.anim.AnimatorSetBuilder.ANIM_OVERVIEW_FADE
-import com.android.launcher3.anim.AnimatorSetBuilder.ANIM_VERTICAL_PROGRESS
+import com.android.launcher3.anim.AnimatorSetBuilder.Companion.ANIM_ALL_APPS_FADE
+import com.android.launcher3.anim.AnimatorSetBuilder.Companion.ANIM_OVERVIEW_FADE
+import com.android.launcher3.anim.AnimatorSetBuilder.Companion.ANIM_VERTICAL_PROGRESS
 import com.android.launcher3.anim.Interpolators
 import com.android.launcher3.anim.Interpolators.ACCEL
 import com.android.launcher3.anim.Interpolators.DEACCEL
