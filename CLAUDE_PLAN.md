@@ -69,9 +69,10 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 1:1-Übersetzung Java → Kotlin, sieht gleich aus. Pro Paket ein Build, nur mit D-Freigabe. Kotlin kommt aus AGP 9 (2.2.10).
 - ☑ K1 Paket 1: kotlin-bom 2.2.10, `shade/src`, `shade/src_flags`, `shade/src_ui_overrides` (79 Dateien) übersetzt, Build #198 ✓ (#196/#197: `kotlin.srcDirs` fehlte, `enableEdgeToEdge`), #198 Startabsturz (FeatureFlags als object), #199 Gerätetest ✓. Eingebautes Kotlin kompiliert nur Ordner aus `kotlin.srcDirs` (in `build.gradle`/`shade.gradle` eingetragen).
 - ☑ K2 Paket 2: `iconloaderlib`, `src_plugins`, `src_shortcuts_overrides` (29 Dateien) übersetzt, Build #200 ✓ (ohne Rückfrage freigegeben, D 12.12.2026), Gerätetest ✓.
-- ☐ K3–K10 Launcher-Kern `src/` (~340 Dateien) ordnerweise; dabei B2a-Rest (Smartspace, App-Info-Fenster auf androidx).
+- ◐ K3 Paket 3: `util`, `config`, `logging`, `testing` (55 Dateien) übersetzt, Build #201 ✓, Gerätetest offen. Angepasst: Kotlin-Importe von Companion-Mitgliedern (`VibratorWrapper.Companion.OVERVIEW_HAPTIC`, `BaseFlags.Companion.QUICKSTEP_SPRINGS`), `PackageUserKey.mPackageName` nullable.
+- ☐ K4–K10 restlicher Launcher-Kern `src/` (~285 Dateien) ordnerweise; dabei B2a-Rest (Smartspace, App-Info-Fenster auf androidx).
 - ☐ K11 Abschluss: Java-Reste, Warnungen, Doku.
-- Regeln Java↔Kotlin: Java-Aufrufe brauchen `@JvmStatic`/`@JvmField`/`const`; erweiterte Klassen `open`; Verschachtelte Fragment-Klassen behalten ihren Namen (XML/Proguard). Kein `object` von Java-Klassen, deren Konstruktor wirft (BaseFlags → Absturz #198). Kotlin-`protected` ist nicht paketweit: Zugriff aus Nachbarklassen über `internal`-Brücken (z. B. `BaseIconCache.iconDb`).
+- Regeln Java↔Kotlin: Getter als Kotlin-Property übersetzen (Kotlin-Aufrufer nutzen `.looper` usw.); Java-Parameter, die null sein können, nullable lassen; Companion-Mitglieder in Kotlin nicht über Unterklassen erreichbar (`BaseFlags.X` statt `FeatureFlags.X`). Java-Aufrufe brauchen `@JvmStatic`/`@JvmField`/`const`; erweiterte Klassen `open`; Verschachtelte Fragment-Klassen behalten ihren Namen (XML/Proguard). Kein `object` von Java-Klassen, deren Konstruktor wirft (BaseFlags → Absturz #198). Kotlin-`protected` ist nicht paketweit: Zugriff aus Nachbarklassen über `internal`-Brücken (z. B. `BaseIconCache.iconDb`).
 
 ### D. Doku
 - ☑ D1 ChatGPT-Dateien bereinigt: `CLAUDE_BESTANDSAUFNAHME.md`, `CLAUDE_MODERNISIERUNG.md`, `CLAUDE_STATUS.md` entfernt, Brauchbares in `CLAUDE_WISSEN.md`/`CLAUDE_PLAN.md` übernommen, `CLAUDE.md` neu.
@@ -135,3 +136,4 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 | 11.12.2026 | K1 Kotlin-Paket 1 (#196/#197 Buildfehler) | `c8a8fe6`, `d79484a`, `1e6281c` | #198 ✓ | ✗ Startabsturz |
 | 12.12.2026 | Fix K1 Startabsturz FeatureFlags | `1665a7e` | #199 ✓ | ✓ |
 | 12.12.2026 | K2 Kotlin-Paket 2 | `7581d76` | #200 ✓ | ✓ |
+| 12.12.2026 | K3 Kotlin-Paket 3 | `613f49e` | #201 ✓ | offen |
