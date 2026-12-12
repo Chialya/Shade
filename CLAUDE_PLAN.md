@@ -91,6 +91,7 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 - F8 Startbildschirm-Gesten einzeln schaltbar: je ein Schalter für Doppeltippen, nach unten wischen, schnell nach oben wischen, kurz nach oben wischen und halten. Gewünscht 11.12.2026.
 - F9 Smartspace-Einstellungen (ergänzt F3–F5): mehr Konfiguration, u. a. Schalter, damit nicht jede E-Mail/Nachricht im Smartspace erscheint. Gewünscht 11.12.2026.
 - F10 Nach der Kotlin-Umstellung: Unterbau bereichsweise mit aktuellem AOSP-Launcher3 vergleichen und neuere Techniken übernehmen (keine Extras). Kandidaten: Seitenanzeige (zuckender Strich), App-/Symbol-Laden und Cache, Seiten-/Ordner-Animationen, Widgets, Ziehen und Ablegen. Gewünscht 12.12.2026.
+- F11 Beim Start prüfen, ob Berechtigungen fehlen (z. B. Startbildschirm-Gesten nach Cache-Leeren/Beenden erzwingen), und dann eine Benachrichtigung schicken, die zur Freigabe-Anleitung führt. Texte vorher mit D abstimmen. Gewünscht 12.12.2026.
 
 ## Reihenfolge (Vorschlag)
 1. ☑ A5 → 2. C2-Rest → 3. ☑ B2b–B2f → 4. ☑ A3, A4 → 5. ☑ B1, B3 → 6. ☑ B2a + C1 → 7. ◐ B4 Material 3. C3 sobald Absturzprotokolle vorliegen.
