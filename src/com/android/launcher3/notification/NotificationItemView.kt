@@ -28,7 +28,7 @@ import com.android.launcher3.R
 import com.android.launcher3.graphics.IconPalette
 import com.android.launcher3.popup.PopupContainerWithArrow
 import com.android.launcher3.touch.SingleAxisSwipeDetector
-import com.android.launcher3.touch.SingleAxisSwipeDetector.HORIZONTAL
+import com.android.launcher3.touch.SingleAxisSwipeDetector.Companion.HORIZONTAL
 import com.android.launcher3.util.Themes
 
 /**

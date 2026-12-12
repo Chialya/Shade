@@ -13,7 +13,7 @@ import com.android.launcher3.LauncherState.ALL_APPS
 import com.android.launcher3.Utilities
 import com.android.launcher3.allapps.PersonalWorkSlidingTabStrip.KEY_SHOWED_PEEK_WORK_TAB
 import com.android.launcher3.compat.UserManagerCompat
-import com.android.launcher3.settings.SettingsActivity.GRID_OPTIONS_PREFERENCE_KEY
+import com.android.launcher3.settings.SettingsActivity.Companion.GRID_OPTIONS_PREFERENCE_KEY
 import com.android.searchlauncher.SmartspaceQsbWidget.Companion.KEY_SMARTSPACE
 import amirz.shade.ShadeFont.DEFAULT_FONT
 import amirz.shade.ShadeFont.KEY_FONT

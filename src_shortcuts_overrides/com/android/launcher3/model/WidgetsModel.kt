@@ -207,7 +207,7 @@ class WidgetsModel {
                             items[i] = WidgetItem(item.activityInfo, app.iconCache,
                                     app.context.packageManager)
                         } else {
-                            items[i] = WidgetItem(item.widgetInfo,
+                            items[i] = WidgetItem(item.widgetInfo!!,
                                     app.invariantDeviceProfile, app.iconCache)
                         }
                     }

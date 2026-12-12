@@ -69,7 +69,7 @@ open class PortraitStatesTouchController(
         if (mCurrentAnimation != null) {
             if (mFinishFastOnSecondTouch) {
                 // TODO: Animate to finish instead.
-                mCurrentAnimation.skipToEnd()
+                mCurrentAnimation!!.skipToEnd()
             }
 
             // If we are already animating from a previous state, we can intercept.
@@ -157,13 +157,13 @@ open class PortraitStatesTouchController(
         val range = shiftRange
         val maxAccuracy = (2 * range).toLong()
 
-        val startVerticalShift = mFromState.getVerticalProgress(mLauncher) * range
-        val endVerticalShift = mToState.getVerticalProgress(mLauncher) * range
+        val startVerticalShift = mFromState!!.getVerticalProgress(mLauncher) * range
+        val endVerticalShift = mToState!!.getVerticalProgress(mLauncher) * range
 
         var totalShift = endVerticalShift - startVerticalShift
 
         val builder = if (totalShift == 0f) AnimatorSetBuilder()
-                else getAnimatorSetBuilderForStates(mFromState, mToState)
+                else getAnimatorSetBuilderForStates(mFromState!!, mToState!!)
         updateAnimatorBuilderOnReinit(builder)
 
         cancelPendingAnim()
@@ -173,7 +173,7 @@ open class PortraitStatesTouchController(
                         animComponents)
 
         if (totalShift == 0f) {
-            totalShift = (mFromState.ordinal - mToState.ordinal).toFloat().sign *
+            totalShift = (mFromState!!.ordinal - mToState!!.ordinal).toFloat().sign *
                     OverviewState.getDefaultSwipeHeight(mLauncher)
         }
         return 1 / totalShift
@@ -212,7 +212,7 @@ open class PortraitStatesTouchController(
             mFinishFastOnSecondTouch = true
             if (isFling && expectedDuration != 0L) {
                 // Update all apps interpolator to add a bit of overshoot starting from currFraction
-                val currFraction = mCurrentAnimation.progressFraction
+                val currFraction = mCurrentAnimation!!.progressFraction
                 mAllAppsInterpolatorWrapper.baseInterpolator = Interpolators.clampToProgress(
                         Interpolators.overshootInterpolatorForVelocity(velocity), currFraction, 1f)
                 animator.setDuration(min(expectedDuration, ATOMIC_DURATION))
