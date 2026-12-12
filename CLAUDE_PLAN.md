@@ -73,7 +73,7 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 - ☑ K4 Paket 4: `accessibility`, `anim`, `compat`, `dot`, `icons`, `keyboard`, `pageindicators`, `states` (51 Dateien) übersetzt, Build #202 ✓, Gerätetest ✓. Offen (D 12.12.): Seitenanzeige-Strich zuckt trotz Runde-5-Fix gelegentlich (Seitenwechsel, neues Widget); Übersetzung 1:1, also älterer Rest.
 - ☑ K5 Paket 5: `graphics`, `notification`, `popup`, `shortcuts` (38 Dateien) übersetzt, Build #203 Startabsturz (`OverviewScrim`: Overview-Panel beim Anlegen noch null, Kotlin-Property war non-null), Fix #204 ✓, Gerätetest ✓. Angepasst: `ThirdPartyDrawableFactory.newIcon` non-null, `ShortcutUtil` nutzt `ShortcutKey.id`, `SmartspaceQsbWidget` `context!!` (Fragment-Kontext jetzt nullable). Nested Klassen aus Java-Oberklassen sind in Kotlin nicht über Unterklassen erreichbar (`BaseDragLayer.LayoutParams` statt `DragLayer.LayoutParams`).
 - ☑ K6 Paket 6: `model` (22), `provider` (4), `settings` (7), `touch` (8) = 41 Dateien übersetzt, Build #207 ✓ (#206: `EdgeToEdge` heißt in Kotlin `enableEdgeToEdge()`), Gerätetest ✓. Angepasst: `PortraitStatesTouchController` `!!`, `WorkspaceTouchListener`/`GridSizeMigrationTask` `open`, `PackageItemInfo.packageName` non-null, `LoaderCursor.loadIcon(info, li)` public.
-- ☑ K7 Paket 7: `allapps` (20), `dragndrop` (14), `folder` (11) = 45 Dateien übersetzt, Build #209 ✓ (#208: Kotlin-Aufrufer nutzten alte Getter `getShiftRange()`/`getAppsStore()`/`getAnimatedView()`), Gerätetest offen. Hinweise: `FolderPagedView.isRtl` ersetzt Feld `mIsRtl` (kommt aus `PagedView`); `Folder.mFolderIcon` nullable; `getPageAt()`/`currentCellLayout` nullable.
+- ☑ K7 Paket 7: `allapps` (20), `dragndrop` (14), `folder` (11) = 45 Dateien übersetzt, Build #209 ✓ (#208: Kotlin-Aufrufer nutzten alte Getter `getShiftRange()`/`getAppsStore()`/`getAnimatedView()`), Gerätetest ✓. Hinweise: `FolderPagedView.isRtl` ersetzt Feld `mIsRtl` (kommt aus `PagedView`); `Folder.mFolderIcon` nullable; `getPageAt()`/`currentCellLayout` nullable.
 - ☐ K8 `views` (17), `widget` (20), `qsb` (2, mit Widget/Smartspace); dabei B2a-Rest (Smartspace, App-Info-Fenster auf androidx).
 - ☐ K9–K10 Wurzelordner `src/com/android/launcher3` (71) in zwei Hälften.
 - ☐ K11 Abschluss: Java-Reste, Warnungen, Doku.
@@ -147,4 +147,4 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 | 12.12.2026 | K4 Kotlin-Paket 4 | `26f79ce` | #202 ✓ | ✓ |
 | 12.12.2026 | K5 Kotlin-Paket 5 | `731057b`, `3c6ae87` | #204 ✓ | ✓ (#203 Startabsturz behoben) |
 | 12.12.2026 | K6 Kotlin-Paket 6 | `12914ce`, `51f3263` | #207 ✓ | ✓ |
-| 12.12.2026 | K7 Kotlin-Paket 7 | `4ab7bd1`, `9e55a5a` | #209 ✓ | offen |
+| 12.12.2026 | K7 Kotlin-Paket 7 | `4ab7bd1`, `9e55a5a` | #209 ✓ | ✓ |
