@@ -28,7 +28,7 @@ import com.android.launcher3.LauncherState.OVERVIEW
  */
 open class OverviewScrim(view: View) : Scrim(view) {
 
-    private var mStableScrimmedView: View = mLauncher.getOverviewPanel<View>()
+    private var mStableScrimmedView: View? = mLauncher.getOverviewPanel<View?>()
     // Might be higher up if mStableScrimmedView is invisible.
     private var mCurrentScrimmedView: View? = mStableScrimmedView
 
@@ -38,9 +38,9 @@ open class OverviewScrim(view: View) : Scrim(view) {
 
     fun onInsetsChanged(insets: Rect) {
         mStableScrimmedView = if ((OVERVIEW.getVisibleElements(mLauncher) and HOTSEAT_ICONS) != 0)
-            mLauncher.hotseat
+            mLauncher.hotseat as View?
         else
-            mLauncher.getOverviewPanel<View>()
+            mLauncher.getOverviewPanel<View?>()
     }
 
     fun updateCurrentScrimmedView(root: ViewGroup) {
