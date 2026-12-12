@@ -56,7 +56,7 @@ open class TestInformationHandler : ResourceBasedOverride {
 
                 val progress = (LauncherState.OVERVIEW.getVerticalProgress(launcher)
                         - LauncherState.ALL_APPS.getVerticalProgress(launcher))
-                val distance = launcher.getAllAppsController().getShiftRange() * progress
+                val distance = launcher.getAllAppsController().shiftRange * progress
                 response.putInt(TestProtocol.TEST_INFO_RESPONSE_FIELD, distance.toInt())
             }
 
@@ -65,7 +65,7 @@ open class TestInformationHandler : ResourceBasedOverride {
 
                 val progress = (LauncherState.NORMAL.getVerticalProgress(launcher)
                         - LauncherState.ALL_APPS.getVerticalProgress(launcher))
-                val distance = launcher.getAllAppsController().getShiftRange() * progress
+                val distance = launcher.getAllAppsController().shiftRange * progress
                 response.putInt(TestProtocol.TEST_INFO_RESPONSE_FIELD, distance.toInt())
             }
 
@@ -79,19 +79,19 @@ open class TestInformationHandler : ResourceBasedOverride {
             TestProtocol.REQUEST_DISABLE_DEBUG_TRACING -> TestProtocol.sDebugTracing = false
 
             TestProtocol.REQUEST_FREEZE_APP_LIST -> MAIN_EXECUTOR.execute {
-                mLauncher!!.getAppsView().getAppsStore().enableDeferUpdates(
+                mLauncher!!.getAppsView().appsStore.enableDeferUpdates(
                     AllAppsStore.DEFER_UPDATES_TEST)
             }
 
             TestProtocol.REQUEST_UNFREEZE_APP_LIST -> MAIN_EXECUTOR.execute {
-                mLauncher!!.getAppsView().getAppsStore().disableDeferUpdates(
+                mLauncher!!.getAppsView().appsStore.disableDeferUpdates(
                     AllAppsStore.DEFER_UPDATES_TEST)
             }
 
             TestProtocol.REQUEST_APP_LIST_FREEZE_FLAGS -> {
                 try {
                     val deferUpdatesFlags: Int = MAIN_EXECUTOR.submit<Int> {
-                        mLauncher!!.getAppsView().getAppsStore().getDeferUpdatesFlags()
+                        mLauncher!!.getAppsView().appsStore.deferUpdatesFlags
                     }.get()
                     response.putInt(TestProtocol.TEST_INFO_RESPONSE_FIELD, deferUpdatesFlags)
                 } catch (e: ExecutionException) {

@@ -119,8 +119,8 @@ class AllAppsQsb @JvmOverloads constructor(
 
         val dp = mLauncher.deviceProfile
         val appsView = mAppsView!!
-        val rowWidth = myRequestedWidth - appsView.activeRecyclerView.paddingLeft -
-                appsView.activeRecyclerView.paddingRight
+        val rowWidth = myRequestedWidth - appsView.activeRecyclerView!!.paddingLeft -
+                appsView.activeRecyclerView!!.paddingRight
 
         val cellWidth = DeviceProfile.calculateCellWidth(rowWidth, dp.inv.numHotseatIcons)
         val iconVisibleSize = (ICON_VISIBLE_AREA_FACTOR * dp.iconSizePx).roundToInt()

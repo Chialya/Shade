@@ -160,7 +160,7 @@ open class FlingAnimation(
         var t = animation.animatedFraction
         t = if (t > mAnimationTimeFraction) 1f else t / mAnimationTimeFraction
         val from = mFrom!!
-        val dragView = mDragLayer.getAnimatedView() as DragView
+        val dragView = mDragLayer.animatedView as DragView
         val time = t * mDuration
         dragView.translationX = time * mUX + from.left + mAX * time * time / 2
         dragView.translationY = time * mUY + from.top + mAY * time * time / 2

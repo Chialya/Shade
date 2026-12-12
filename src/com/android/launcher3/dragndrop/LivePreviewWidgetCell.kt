@@ -31,7 +31,7 @@ class LivePreviewWidgetCell @JvmOverloads constructor(
         val previewViews = mPreview
         if (previewViews != null && mActiveRequest == null) {
             val preview = generateFromRemoteViews(
-                mActivity, previewViews, mItem.widgetInfo, mPresetPreviewSize, IntArray(1))
+                mActivity, previewViews, mItem.widgetInfo!!, mPresetPreviewSize, IntArray(1))
             if (preview != null) {
                 applyPreview(preview)
                 return

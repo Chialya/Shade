@@ -23,6 +23,7 @@ import android.text.method.TextKeyListener
 import android.util.AttributeSet
 import android.view.KeyEvent
 import android.view.View
+import android.view.ViewGroup
 import android.view.View.MeasureSpec.EXACTLY
 import android.view.View.MeasureSpec.getSize
 import android.view.View.MeasureSpec.makeMeasureSpec
@@ -170,7 +171,7 @@ class AppsSearchContainerLayout @JvmOverloads constructor(
     }
 
     override fun setInsets(insets: Rect) {
-        val mlp = layoutParams as MarginLayoutParams
+        val mlp = layoutParams as ViewGroup.MarginLayoutParams
         mlp.topMargin = max(-mFixedTranslationY, insets.top - mMarginTopAdjusting).roundToInt()
         requestLayout()
     }
