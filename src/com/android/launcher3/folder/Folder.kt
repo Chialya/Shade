@@ -624,7 +624,7 @@ open class Folder(context: Context, attrs: AttributeSet?) : AbstractFloatingView
 
     override fun acceptDrop(d: DragObject): Boolean {
         val item = d.dragInfo
-        val itemType = item.itemType
+        val itemType = item!!.itemType
         return (itemType == LauncherSettings.Favorites.ITEM_TYPE_APPLICATION ||
                 itemType == LauncherSettings.Favorites.ITEM_TYPE_SHORTCUT ||
                 itemType == LauncherSettings.Favorites.ITEM_TYPE_DEEP_SHORTCUT)
@@ -968,7 +968,7 @@ open class Folder(context: Context, attrs: AttributeSet?) : AbstractFloatingView
                     // folder
                     val cellLayout = mLauncher.getCellLayout(mInfo.container, mInfo.screenId)
                     val finalItem = mInfo.contents.removeAt(0)
-                    newIcon = mLauncher.createShortcut(cellLayout, finalItem)
+                    newIcon = mLauncher.createShortcut(cellLayout!!, finalItem)
                     mLauncher.modelWriter.addOrMoveItemInDatabase(
                         finalItem,
                         mInfo.container, mInfo.screenId, mInfo.cellX, mInfo.cellY
@@ -1097,7 +1097,7 @@ open class Folder(context: Context, attrs: AttributeSet?) : AbstractFloatingView
                 val scaleY = scaleY
                 setScaleX(1.0f)
                 setScaleY(1.0f)
-                mLauncher.dragLayer.animateViewIntoPosition(d.dragView, currentDragView!!, null)
+                mLauncher.dragLayer.animateViewIntoPosition(d.dragView!!, currentDragView!!, null)
                 setScaleX(scaleX)
                 setScaleY(scaleY)
             } else {

@@ -61,12 +61,12 @@ open class AddWorkspaceItemsTask
                     item.itemType == LauncherSettings.Favorites.ITEM_TYPE_SHORTCUT
                 ) {
                     // Short-circuit this logic if the icon exists somewhere on the workspace
-                    if (shortcutExists(dataModel, item.intent, item.user)) {
+                    if (shortcutExists(dataModel, item.getIntent()!!, item.user)) {
                         continue
                     }
 
                     // b/139663018 Short-circuit this logic if the icon is a system app
-                    if (PackageManagerHelper.isSystemApp(app.context, item.intent)) {
+                    if (PackageManagerHelper.isSystemApp(app.context, item.getIntent()!!)) {
                         continue
                     }
                 }

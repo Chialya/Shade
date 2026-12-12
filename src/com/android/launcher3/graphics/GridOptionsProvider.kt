@@ -77,7 +77,7 @@ open class GridOptionsProvider : ContentProvider() {
                         break
                     }
                     if (type == XmlPullParser.START_TAG && GridOption.TAG_NAME == parser.name) {
-                        result.add(GridOption(context, Xml.asAttributeSet(parser)))
+                        result.add(GridOption(context!!, Xml.asAttributeSet(parser)))
                     }
                 }
             }
@@ -123,7 +123,7 @@ open class GridOptionsProvider : ContentProvider() {
             return 0
         }
 
-        InvariantDeviceProfile.INSTANCE.get(context!!).setCurrentGrid(context, gridName)
+        InvariantDeviceProfile.INSTANCE.get(context!!).setCurrentGrid(context!!, gridName)
         return 1
     }
 
@@ -140,7 +140,7 @@ open class GridOptionsProvider : ContentProvider() {
 
         val idp: InvariantDeviceProfile
         try {
-            idp = InvariantDeviceProfile(context, profileName)
+            idp = InvariantDeviceProfile(context!!, profileName)
         } catch (e: Exception) {
             throw FileNotFoundException(e.message)
         }

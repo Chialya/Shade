@@ -39,7 +39,7 @@ class AppInfoComparator(context: Context) : Comparator<AppInfo> {
         }
 
         // If labels are same, compare component names
-        result = a.componentName.compareTo(b.componentName)
+        result = a.componentName!!.compareTo(b.componentName!!)
         if (result != 0) {
             return result
         }

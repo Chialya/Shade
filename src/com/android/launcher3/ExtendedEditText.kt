@@ -111,7 +111,7 @@ open class ExtendedEditText : EditText {
         mShowImeAfterFirstLayout = !showSoftInput()
     }
 
-    fun hideKeyboard() {
+    open fun hideKeyboard() {
         UiThreadHelper.hideKeyboardAsync(context, windowToken)
     }
 

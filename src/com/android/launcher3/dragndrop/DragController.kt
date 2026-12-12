@@ -370,7 +370,7 @@ class DragController(private val mLauncher: Launcher) : DragDriver.EventListener
 
     override fun onDriverDragExitWindow() {
         mLastDropTarget?.let {
-            it.onDragExit(mDragObject)
+            it.onDragExit(mDragObject!!)
             mLastDropTarget = null
         }
     }
@@ -492,12 +492,12 @@ class DragController(private val mLauncher: Launcher) : DragDriver.EventListener
     private fun checkTouchMove(dropTarget: DropTarget?) {
         if (dropTarget != null) {
             if (mLastDropTarget !== dropTarget) {
-                mLastDropTarget?.onDragExit(mDragObject)
-                dropTarget.onDragEnter(mDragObject)
+                mLastDropTarget?.onDragExit(mDragObject!!)
+                dropTarget.onDragEnter(mDragObject!!)
             }
-            dropTarget.onDragOver(mDragObject)
+            dropTarget.onDragOver(mDragObject!!)
         } else {
-            mLastDropTarget?.onDragExit(mDragObject)
+            mLastDropTarget?.onDragExit(mDragObject!!)
         }
         mLastDropTarget = dropTarget
     }
@@ -588,7 +588,7 @@ class DragController(private val mLauncher: Launcher) : DragDriver.EventListener
                 if (flingAnimation != null) {
                     flingAnimation.run()
                 } else {
-                    dropTarget.onDrop(dragObject, mOptions)
+                    dropTarget.onDrop(dragObject, mOptions!!)
                 }
                 accepted = true
             }
@@ -607,7 +607,7 @@ class DragController(private val mLauncher: Launcher) : DragDriver.EventListener
         val count = dropTargets.size
         for (i in count - 1 downTo 0) {
             val target = dropTargets[i]
-            if (!target.isDropEnabled) continue
+            if (!target.isDropEnabled()) continue
 
             target.getHitRectRelativeToDragLayer(r)
             if (r.contains(x, y)) {

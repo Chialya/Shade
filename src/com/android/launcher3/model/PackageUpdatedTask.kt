@@ -93,7 +93,7 @@ class PackageUpdatedTask(
                 flagOp = FlagOp.removeFlag(ItemInfoWithIcon.FLAG_DISABLED_NOT_AVAILABLE)
             }
             OP_UPDATE -> {
-                appsList.trackRemoves { a -> removedComponents.add(a.componentName) }.use {
+                appsList.trackRemoves { a -> removedComponents.add(a.componentName!!) }.use {
                     for (i in 0 until N) {
                         if (DEBUG) Log.d(TAG, "mAllAppsList.updatePackage " + packages[i])
                         iconCache.updateIconsForPkg(packages[i], mUser)

@@ -189,7 +189,7 @@ abstract class BaseDraggingActivity : BaseActivity(), WallpaperColorInfo.OnChang
                     val id = (info as WorkspaceItemInfo).deepShortcutId
                     val packageName = intent.getPackage()
                     DeepShortcutManager.getInstance(this).startShortcut(
-                        packageName, id, intent.sourceBounds, optsBundle, info.user)
+                        packageName!!, id, intent.sourceBounds, optsBundle, info.user)
                     AppLaunchTracker.INSTANCE.get(this).onStartShortcut(
                         packageName, id, info.user, sourceContainer)
                 } else {

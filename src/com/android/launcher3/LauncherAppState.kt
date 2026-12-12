@@ -133,7 +133,7 @@ class LauncherAppState private constructor(context: Context) {
         mNotificationDotsObserver?.unregister()
     }
 
-    fun setLauncher(launcher: Launcher): LauncherModel {
+    fun setLauncher(launcher: Launcher?): LauncherModel {
         getLocalProvider(context)!!.setLauncherProviderChangeListener(launcher)
         model.initialize(launcher)
         return model
@@ -146,8 +146,8 @@ class LauncherAppState private constructor(context: Context) {
         private val INSTANCE = MainThreadInitializedObject { context -> LauncherAppState(context) }
 
         @JvmStatic
-        fun getInstance(context: Context): LauncherAppState {
-            return INSTANCE.get(context)
+        fun getInstance(context: Context?): LauncherAppState {
+            return INSTANCE.get(context!!)
         }
 
         @JvmStatic
@@ -159,8 +159,8 @@ class LauncherAppState private constructor(context: Context) {
          * Shorthand for [invariantDeviceProfile]
          */
         @JvmStatic
-        fun getIDP(context: Context): InvariantDeviceProfile {
-            return InvariantDeviceProfile.INSTANCE.get(context)
+        fun getIDP(context: Context?): InvariantDeviceProfile {
+            return InvariantDeviceProfile.INSTANCE.get(context!!)
         }
 
         private fun getLocalProvider(context: Context): LauncherProvider? {

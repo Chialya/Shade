@@ -22,6 +22,7 @@ import android.view.SoundEffectConstants
 import android.view.View
 import android.view.ViewGroup
 import com.android.launcher3.config.FeatureFlags
+import com.android.launcher3.config.BaseFlags
 import com.android.launcher3.folder.Folder
 import com.android.launcher3.folder.FolderPagedView
 import com.android.launcher3.util.FocusLogic
@@ -82,7 +83,7 @@ object FocusHelper {
             }
 
             if (v.parent !is ShortcutAndWidgetContainer) {
-                if (FeatureFlags.IS_DOGFOOD_BUILD) {
+                if (BaseFlags.IS_DOGFOOD_BUILD) {
                     throw IllegalStateException("Parent of the focused item is not supported.")
                 } else {
                     return false

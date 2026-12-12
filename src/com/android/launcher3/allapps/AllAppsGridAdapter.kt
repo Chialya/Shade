@@ -197,7 +197,7 @@ class AllAppsGridAdapter(
                     parent, false)
                 searchMarketView.setOnClickListener { v ->
                     mLauncher.startActivitySafely(
-                        v, mMarketSearchIntent, null, AppLaunchTracker.CONTAINER_SEARCH)
+                        v, mMarketSearchIntent!!, null, AppLaunchTracker.CONTAINER_SEARCH)
                 }
                 return ViewHolder(searchMarketView)
             }
@@ -217,7 +217,7 @@ class AllAppsGridAdapter(
                 val info = mApps.adapterItems[position].appInfo
                 val icon = holder.itemView as BubbleTextView
                 icon.reset()
-                icon.applyFromApplicationInfo(info)
+                icon.applyFromApplicationInfo(info!!)
             }
             VIEW_TYPE_EMPTY_SEARCH -> {
                 val emptyViewText = holder.itemView as TextView

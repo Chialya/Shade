@@ -36,7 +36,7 @@ import android.util.Patterns
 import android.util.Xml
 import com.android.launcher3.LauncherProvider.SqlArguments
 import com.android.launcher3.LauncherSettings.Favorites
-import com.android.launcher3.config.FeatureFlags.PARTNER_CUSTOMIZATION
+import com.android.launcher3.config.FeatureFlags.Companion.PARTNER_CUSTOMIZATION
 import com.android.launcher3.icons.GraphicsUtils
 import com.android.launcher3.icons.LauncherIcons
 import com.android.launcher3.qsb.QsbContainerView
@@ -232,7 +232,7 @@ open class AutoInstallsLayout(
             val className = getAttributeValue(parser, ATTR_CLASS_NAME)
 
             if (!TextUtils.isEmpty(packageName) && !TextUtils.isEmpty(className)) {
-                val info: ActivityInfo
+                var info: ActivityInfo
                 try {
                     var cn: ComponentName
                     try {

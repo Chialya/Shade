@@ -72,10 +72,10 @@ class AllAppsList(
      * If the app is already in the list, doesn't add it.
      */
     fun add(info: AppInfo, activityInfo: LauncherActivityInfo?) {
-        if (!mAppFilter.shouldShowApp(info.componentName, info.user)) {
+        if (!mAppFilter.shouldShowApp(info.componentName!!, info.user)) {
             return
         }
-        if (findAppInfo(info.componentName, info.user) != null) {
+        if (findAppInfo(info.componentName!!, info.user) != null) {
             return
         }
         mIconCache.getTitleAndIcon(info, activityInfo, true /* useLowResIcon */)
@@ -158,7 +158,7 @@ class AllAppsList(
         val data: List<AppInfo> = this.data
         for (i in data.size - 1 downTo 0) {
             val info = data[i]
-            if (info.user == user && packageName == info.componentName.packageName) {
+            if (info.user == user && packageName == info.componentName!!.packageName) {
                 removeApp(i)
             }
         }
@@ -180,7 +180,7 @@ class AllAppsList(
 
     fun updateIconsAndLabels(packages: HashSet<String>, user: UserHandle) {
         for (info in data) {
-            if (info.user == user && packages.contains(info.componentName.packageName)) {
+            if (info.user == user && packages.contains(info.componentName!!.packageName)) {
                 mIconCache.updateTitleAndIcon(info)
                 info.sectionName = mIndex.computeSectionName(info.title)
                 mDataChanged = true
@@ -200,11 +200,11 @@ class AllAppsList(
             for (i in data.size - 1 downTo 0) {
                 val applicationInfo = data[i]
                 if (user == applicationInfo.user
-                    && packageName == applicationInfo.componentName.packageName
+                    && packageName == applicationInfo.componentName!!.packageName
                 ) {
-                    if (!findActivity(matches, applicationInfo.componentName)
+                    if (!findActivity(matches, applicationInfo.componentName!!)
                         || !mAppFilter.shouldShowApp(
-                            applicationInfo.componentName, applicationInfo.user
+                            applicationInfo.componentName!!, applicationInfo.user
                         )
                     ) {
                         Log.w(TAG, "Changing shortcut target due to app component name change.")
@@ -231,9 +231,9 @@ class AllAppsList(
             for (i in data.size - 1 downTo 0) {
                 val applicationInfo = data[i]
                 if (user == applicationInfo.user
-                    && packageName == applicationInfo.componentName.packageName
+                    && packageName == applicationInfo.componentName!!.packageName
                 ) {
-                    mIconCache.remove(applicationInfo.componentName, user)
+                    mIconCache.remove(applicationInfo.componentName!!, user)
                     removeApp(i)
                 }
             }

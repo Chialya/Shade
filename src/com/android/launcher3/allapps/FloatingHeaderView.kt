@@ -60,7 +60,7 @@ open class FloatingHeaderView @JvmOverloads constructor(
                     mAnimator.cancel()
                 }
 
-                val current = -mCurrentRV!!.currentScrollY
+                val current = -mCurrentRV!!.getCurrentScrollY()
                 moved(current)
                 applyVerticalMove()
             }

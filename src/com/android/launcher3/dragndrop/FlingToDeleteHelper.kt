@@ -89,7 +89,7 @@ class FlingToDeleteHelper(private val mLauncher: Launcher) {
             mDropTarget = mLauncher.findViewById<ButtonDropTarget>(R.id.delete_target_text)
         }
         val dropTarget = mDropTarget
-        if (dropTarget == null || !dropTarget.isDropEnabled) return null
+        if (dropTarget == null || !dropTarget.isDropEnabled()) return null
         val config = ViewConfiguration.get(mLauncher)
         tracker.computeCurrentVelocity(1000, config.scaledMaximumFlingVelocity.toFloat())
         val vel = PointF(tracker.xVelocity, tracker.yVelocity)

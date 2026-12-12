@@ -163,7 +163,7 @@ open class FolderPagedView(context: Context, attrs: AttributeSet?) :
 
         val lp = view.layoutParams as CellLayout.LayoutParams
         lp.setXY(mOrganizer.getPosForRank(rank))
-        getPageAt(pageNo)!!.addViewToCellLayout(view, -1, item.viewId, lp, true)
+        getPageAt(pageNo)!!.addViewToCellLayout(view, -1, item.getViewId(), lp, true)
     }
 
     @SuppressLint("InflateParams")
@@ -271,7 +271,7 @@ open class FolderPagedView(context: Context, attrs: AttributeSet?) :
                 val lp = v.layoutParams as CellLayout.LayoutParams
                 val info = v.tag as ItemInfo
                 lp.setXY(mOrganizer.getPosForRank(rank))
-                curPage!!.addViewToCellLayout(v, -1, info.viewId, lp, true)
+                curPage!!.addViewToCellLayout(v, -1, info.getViewId(), lp, true)
 
                 if (mOrganizer.isItemInPreview(rank) && v is BubbleTextView) {
                     v.verifyHighRes()

@@ -602,7 +602,7 @@ open class CellLayout @JvmOverloads constructor(
         }
     }
 
-    override fun removeView(view: View) {
+    override fun removeView(view: View?) {
         markCellsAsUnoccupiedForView(view)
         mShortcutsAndWidgets.removeView(view)
     }
@@ -840,12 +840,13 @@ open class CellLayout @JvmOverloads constructor(
     }
 
     fun animateChildToPosition(
-        child: View, cellX: Int, cellY: Int, duration: Int,
+        childOrNull: View?, cellX: Int, cellY: Int, duration: Int,
         delay: Int, permanent: Boolean, adjustOccupied: Boolean
     ): Boolean {
         val clc = shortcutsAndWidgets
 
-        if (clc.indexOfChild(child) != -1) {
+        if (clc.indexOfChild(childOrNull) != -1) {
+            val child: View = childOrNull!!
             val lp = child.layoutParams as LayoutParams
             val info = child.tag as ItemInfo
 
@@ -2066,7 +2067,7 @@ open class CellLayout @JvmOverloads constructor(
                 .build(child)
                 .setDuration(REORDER_ANIMATION_DURATION.toLong())
             a = anim
-            Launcher.cast(mActivity).dragController.addFirstFrameAnimationHelper(anim)
+            Launcher.cast<Launcher>(mActivity).dragController.addFirstFrameAnimationHelper(anim)
             anim.interpolator = DEACCEL_1_5
             anim.start()
         }
@@ -2082,7 +2083,7 @@ open class CellLayout @JvmOverloads constructor(
     private fun commitTempPlacement() {
         mTmpOccupied.copyTo(mOccupied)
 
-        var screenId = Launcher.cast(mActivity).workspace.getIdForScreen(this)
+        var screenId = Launcher.cast<Launcher>(mActivity).workspace.getIdForScreen(this)
         var container = Favorites.CONTAINER_DESKTOP
 
         if (mContainerType == HOTSEAT) {
@@ -2110,7 +2111,7 @@ open class CellLayout @JvmOverloads constructor(
                 info.spanY = lp.cellVSpan
 
                 if (requiresDbUpdate) {
-                    Launcher.cast(mActivity).modelWriter.modifyItemInDatabase(
+                    Launcher.cast<Launcher>(mActivity).modelWriter.modifyItemInDatabase(
                         info, container,
                         screenId, info.cellX, info.cellY, info.spanX, info.spanY
                     )

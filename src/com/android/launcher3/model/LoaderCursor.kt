@@ -147,7 +147,7 @@ open class LoaderCursor(c: Cursor, app: LauncherAppState) : CursorWrapper(c) {
     fun loadSimpleWorkspaceItem(): WorkspaceItemInfo {
         val info = WorkspaceItemInfo()
         // Non-app shortcuts are only supported for current user.
-        info.user = user
+        info.user = user!!
         info.itemType = itemType
         info.title = title
         // the fallback icon
@@ -215,7 +215,7 @@ open class LoaderCursor(c: Cursor, app: LauncherAppState) : CursorWrapper(c) {
      */
     fun getRestoredItemInfo(intent: Intent?): WorkspaceItemInfo {
         val info = WorkspaceItemInfo()
-        info.user = user
+        info.user = user!!
         info.intent = intent
 
         // the fallback icon
@@ -236,7 +236,7 @@ open class LoaderCursor(c: Cursor, app: LauncherAppState) : CursorWrapper(c) {
             throw InvalidParameterException("Invalid restoreType $restoreFlag")
         }
 
-        info.contentDescription = mPM.getUserBadgedLabel(info.title, info.user)
+        info.contentDescription = info.title?.let { mPM.getUserBadgedLabel(it, info.user) }
         info.itemType = itemType
         info.status = restoreFlag
         return info
@@ -294,7 +294,7 @@ open class LoaderCursor(c: Cursor, app: LauncherAppState) : CursorWrapper(c) {
             info.title = componentName.className
         }
 
-        info.contentDescription = mPM.getUserBadgedLabel(info.title, info.user)
+        info.contentDescription = info.title?.let { mPM.getUserBadgedLabel(it, info.user) }
         return info
     }
 

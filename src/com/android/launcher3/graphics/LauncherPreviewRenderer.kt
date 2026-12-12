@@ -72,7 +72,7 @@ open class LauncherPreviewRenderer(
 ) : Callable<Bitmap> {
 
     private val mUiHandler = Handler(Looper.getMainLooper())
-    private val mDp: DeviceProfile = mIdp.portraitProfile.copy(mContext)
+    private val mDp: DeviceProfile = mIdp.portraitProfile!!.copy(mContext)
     private val mInsets = Rect()
 
     private val mWorkspaceItemInfo: WorkspaceItemInfo

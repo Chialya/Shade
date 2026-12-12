@@ -243,7 +243,7 @@ open class RecyclerViewFastScroller @JvmOverloads constructor(
             mPopupSectionName = sectionName
             mPopupView!!.text = sectionName
         }
-        animatePopupVisibility(sectionName.isNotEmpty())
+        animatePopupVisibility(!sectionName.isNullOrEmpty())
         mLastTouchY = boundedY
         thumbOffsetY = mLastTouchY.toInt()
     }

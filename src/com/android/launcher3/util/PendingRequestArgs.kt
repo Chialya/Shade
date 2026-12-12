@@ -49,7 +49,7 @@ open class PendingRequestArgs : ItemInfo, Parcelable {
 
     constructor(parcel: Parcel) {
         readFromValues(ContentValues.CREATOR.createFromParcel(parcel))
-        user = parcel.readParcelable(null, UserHandle::class.java)
+        user = parcel.readParcelable(null, UserHandle::class.java)!!
 
         mArg1 = parcel.readInt()
         mObjectType = parcel.readInt()

@@ -42,7 +42,7 @@ open class TestInformationHandler : ResourceBasedOverride {
 
     open fun init(context: Context?) {
         mContext = context
-        mDeviceProfile = InvariantDeviceProfile.INSTANCE.get(context).getDeviceProfile(context)
+        mDeviceProfile = InvariantDeviceProfile.INSTANCE.get(context!!).getDeviceProfile(context!!)
         val appState = LauncherAppState.getInstanceNoCreate()
         mLauncherAppState = appState
         mLauncher = if (appState != null) appState.model.getCallback() as Launcher? else null

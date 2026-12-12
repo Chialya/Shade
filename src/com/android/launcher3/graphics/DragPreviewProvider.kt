@@ -65,7 +65,7 @@ open class DragPreviewProvider @JvmOverloads constructor(
 
     init {
         previewPadding = if (mView is BubbleTextView) {
-            val d = mView.icon
+            val d = mView.icon!!
             val bounds = getDrawableBounds(d)
             blurSizeOutline - bounds.left - bounds.top
         } else {
@@ -81,7 +81,7 @@ open class DragPreviewProvider @JvmOverloads constructor(
         destCanvas.scale(scale, scale)
 
         if (mView is BubbleTextView) {
-            val d = mView.icon
+            val d = mView.icon!!
             val bounds = getDrawableBounds(d)
             destCanvas.translate((blurSizeOutline / 2 - bounds.left).toFloat(),
                 (blurSizeOutline / 2 - bounds.top).toFloat())
@@ -124,7 +124,7 @@ open class DragPreviewProvider @JvmOverloads constructor(
         var height = mView.height
 
         if (mView is BubbleTextView) {
-            val d = mView.icon
+            val d = mView.icon!!
             val bounds = getDrawableBounds(d)
             width = bounds.width()
             height = bounds.height()

@@ -42,7 +42,7 @@ open class AllAppsSearchBackground @JvmOverloads constructor(
 
     private val mOnScrollListener = object : RecyclerView.OnScrollListener() {
         override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
-            setShadowAlpha((recyclerView as BaseRecyclerView).currentScrollY)
+            setShadowAlpha((recyclerView as BaseRecyclerView).getCurrentScrollY())
         }
     }
 

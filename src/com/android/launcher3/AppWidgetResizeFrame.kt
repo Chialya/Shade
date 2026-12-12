@@ -123,7 +123,7 @@ class AppWidgetResizeFrame @JvmOverloads constructor(
 
         @Suppress("DEPRECATION")
         mWidgetPadding = AppWidgetHostView.getDefaultPaddingForWidget(
-            context, widgetView.appWidgetInfo.provider, null)
+            context, widgetView.appWidgetInfo!!.provider, null)
 
         if (info.minSpanX > 1) {
             mResizeMode = mResizeMode or AppWidgetProviderInfo.RESIZE_HORIZONTAL

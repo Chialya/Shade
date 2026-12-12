@@ -191,7 +191,7 @@ open class BgDataModel {
                     workspaceItems.remove(item)
                 }
                 LauncherSettings.Favorites.ITEM_TYPE_DEEP_SHORTCUT -> {
-                    if (item.intent.getPackage() != null) {
+                    if (item.getIntent()!!.getPackage() != null) {
                         // Decrement pinned shortcut count
                         val pinnedShortcut = ShortcutKey.fromItemInfo(item)
                         var count = pinnedShortcutCounts[pinnedShortcut]

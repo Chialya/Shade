@@ -205,7 +205,7 @@ open class AddItemActivity : BaseActivity(), OnLongClickListener, OnTouchListene
      */
     fun onPlaceAutomaticallyClick(@Suppress("UNUSED_PARAMETER") v: View?) {
         if (mRequest.requestType == PinItemRequest.REQUEST_TYPE_SHORTCUT) {
-            InstallShortcutReceiver.queueShortcut(mRequest.shortcutInfo, this)
+            InstallShortcutReceiver.queueShortcut(mRequest.shortcutInfo!!, this)
             mRequest.accept()
             finish()
             return
@@ -226,7 +226,7 @@ open class AddItemActivity : BaseActivity(), OnLongClickListener, OnTouchListene
     }
 
     private fun acceptWidget(widgetId: Int) {
-        InstallShortcutReceiver.queueWidget(mRequest.getAppWidgetProviderInfo(this), widgetId,
+        InstallShortcutReceiver.queueWidget(mRequest.getAppWidgetProviderInfo(this)!!, widgetId,
             this)
         val widgetOptions = mWidgetOptions!!
         widgetOptions.putInt(AppWidgetManager.EXTRA_APPWIDGET_ID, widgetId)

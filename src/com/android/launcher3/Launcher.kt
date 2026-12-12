@@ -82,6 +82,7 @@ import com.android.launcher3.anim.PropertyListBuilder
 import com.android.launcher3.compat.AppWidgetManagerCompat
 import com.android.launcher3.compat.LauncherAppsCompatVO
 import com.android.launcher3.config.FeatureFlags
+import com.android.launcher3.config.BaseFlags
 import com.android.launcher3.dot.DotInfo
 import com.android.launcher3.dragndrop.DragController
 import com.android.launcher3.dragndrop.DragLayer
@@ -366,7 +367,7 @@ open class Launcher : BaseDraggingActivity(), LauncherExterns, Callbacks,
     }
 
     private fun supportsFakeLandscapeUI(): Boolean =
-        FeatureFlags.FAKE_LANDSCAPE_UI.get() && !mRotationHelper.homeScreenCanRotate()
+        BaseFlags.FAKE_LANDSCAPE_UI.get() && !mRotationHelper.homeScreenCanRotate()
 
     override fun reapplyUi() {
         reapplyUi(true /* cancelCurrentAnimation */)
@@ -1697,7 +1698,7 @@ open class Launcher : BaseDraggingActivity(), LauncherExterns, Callbacks,
             orderedScreenIds.indexOf(Workspace.FIRST_SCREEN_ID) != 0) {
             orderedScreenIds.removeValue(Workspace.FIRST_SCREEN_ID)
             orderedScreenIds.add(0, Workspace.FIRST_SCREEN_ID)
-        } else if (!FeatureFlags.QSB_ON_FIRST_SCREEN && orderedScreenIds.isEmpty) {
+        } else if (!FeatureFlags.QSB_ON_FIRST_SCREEN && orderedScreenIds.isEmpty()) {
             // If there are no screens, we need to have an empty screen
             mWorkspace.addExtraEmptyScreen()
         }
@@ -1801,7 +1802,7 @@ open class Launcher : BaseDraggingActivity(), LauncherExterns, Callbacks,
                     val tag = v?.tag
                     val desc = "Collision while binding workspace item: " + item +
                             ". Collides with " + tag
-                    if (FeatureFlags.IS_DOGFOOD_BUILD) {
+                    if (BaseFlags.IS_DOGFOOD_BUILD) {
                         throw RuntimeException(desc)
                     } else {
                         Log.d(TAG, desc)
@@ -2360,7 +2361,7 @@ open class Launcher : BaseDraggingActivity(), LauncherExterns, Callbacks,
         private const val SCRIM_VIEW_ALPHA_CHANNEL_INDEX = 0
 
         @JvmStatic
-        fun getLauncher(context: Context): Launcher = fromContext(context)
+        fun getLauncher(context: Context?): Launcher = fromContext(context)
 
         /**
          * Just a wrapper around the type cast to allow easier tracking of calls.

@@ -254,7 +254,7 @@ class AlphabeticalAppsList(
                 val sectionName = info.sectionName
 
                 // Add it to the mapping
-                sectionMap.getOrPut(sectionName) { ArrayList() }.add(info)
+                sectionMap.getOrPut(sectionName!!) { ArrayList() }.add(info)
             }
 
             // Add each of the section apps to the list in order

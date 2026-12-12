@@ -48,7 +48,7 @@ open class FlingAnimation(
         // Initiate from
         val from = Rect()
         mFrom = from
-        mDragLayer.getViewRectRelativeToSelf(mDragObject.dragView, from)
+        mDragLayer.getViewRectRelativeToSelf(mDragObject.dragView!!, from)
         val scale = mDragObject.dragView!!.scaleX
         val xOffset = (scale - 1f) * mDragObject.dragView!!.measuredWidth / 2f
         val yOffset = (scale - 1f) * mDragObject.dragView!!.measuredHeight / 2f
@@ -93,8 +93,8 @@ open class FlingAnimation(
             mDropTarget.completeDrop(mDragObject)
         }
 
-        mDropTarget.onDrop(mDragObject, mDragOptions)
-        mDragLayer.animateView(mDragObject.dragView, this, duration, tInterpolator,
+        mDropTarget.onDrop(mDragObject, mDragOptions!!)
+        mDragLayer.animateView(mDragObject.dragView!!, this, duration, tInterpolator,
             onAnimationEndRunnable, DragLayer.ANIMATION_END_DISAPPEAR, null)
     }
 

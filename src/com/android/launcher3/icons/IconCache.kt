@@ -139,7 +139,7 @@ open class IconCache(context: Context, inv: InvariantDeviceProfile) : BaseIconCa
      */
     @Synchronized
     fun updateTitleAndIcon(application: AppInfo) {
-        val entry = cacheLocked(application.componentName,
+        val entry = cacheLocked(application.componentName!!,
             application.user, Supplier<LauncherActivityInfo?> { null },
             mLauncherActivityInfoCachingLogic, false, application.usingLowResIcon())
         if (entry.icon != null && !isDefaultIcon(entry.icon, application.user)) {
@@ -171,7 +171,7 @@ open class IconCache(context: Context, inv: InvariantDeviceProfile) : BaseIconCa
             info.title = ""
             info.contentDescription = ""
         } else {
-            val intent = info.intent
+            val intent = info.getIntent()
             getTitleAndIcon(info, Supplier { mLauncherApps.resolveActivity(intent, info.user) },
                 true, useLowResIcon)
         }

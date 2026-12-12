@@ -91,7 +91,7 @@ object UiFactory : RecentsUiFactory() {
                 launcher.hasWindowFocus()
         if (shouldBackButtonBeHidden) {
             // Show the back button if there is a floating view visible.
-            shouldBackButtonBeHidden = AbstractFloatingView.getTopOpenViewWithType(launcher,
+            shouldBackButtonBeHidden = AbstractFloatingView.getTopOpenViewWithType(launcher!!,
                 TYPE_ALL and TYPE_HIDE_BACK_BUTTON.inv()) == null
         }
         if (launcher != null && launcher.dragLayer != null) {

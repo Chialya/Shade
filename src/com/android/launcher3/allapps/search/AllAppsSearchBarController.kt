@@ -123,7 +123,7 @@ open class AllAppsSearchBarController : TextWatcher, OnEditorActionListener,
         }
 
         return mLauncher.startActivitySafely(v,
-            intent, itemInfo,
+            intent!!, itemInfo,
             AppLaunchTracker.CONTAINER_SEARCH)
     }
 

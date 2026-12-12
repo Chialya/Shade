@@ -226,7 +226,7 @@ abstract class BaseActivity : FragmentActivity(), ActivityContext {
 
         @JvmStatic
         @Suppress("UNCHECKED_CAST")
-        fun <T : BaseActivity> fromContext(context: Context): T {
+        fun <T : BaseActivity> fromContext(context: Context?): T {
             return when (context) {
                 is BaseActivity -> context as T
                 is ContextThemeWrapper -> fromContext((context as ContextWrapper).baseContext)
