@@ -229,7 +229,7 @@ jobs:
           echo "$FDROID_REPO_SIGNING" | base64 --decode > fdroid_build/keystore.p12
           test -s fdroid_build/keystore.p12
           cat > fdroid_build/config.yml <<EOF
-          repo_url: "https://chialya.github.io/shade/fdroid/repo"
+          repo_url: "https://chialya.github.io/Shade/fdroid/repo"
           repo_name: "Shade Launcher 2"
           repo_description: >-
             Eigene Paketquelle fuer Shade Launcher 2. Enthaelt die offiziellen
