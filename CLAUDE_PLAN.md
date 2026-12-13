@@ -85,8 +85,8 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 - README komplett neu (`ac0bda7`, #224): veraltete Play-Store/F-Droid-Links und alter Projektname raus, Installation nur über GitHub Releases.
 
 ### E. Eigene F-Droid-Paketquelle
-- ☑ Branch `gh-pages` (`fdroid/repo/...`) + GitHub Pages aktiv unter `https://chialya.github.io/shade/fdroid/repo`. Eigener Signaturschlüssel für die Paketquelle (separat vom App-Schlüssel), Fingerabdruck und Datei: siehe `/mnt/project-files/shade/fdroid-repo-signing/LIESMICH.txt`.
-- ☑ Automatisierung: `tools/fdroid/` (icon_patch.py, update_repo.py, metadata/) + neuer CI-Job `publish-fdroid` in `.github/workflows/shade-ci.yml` aktualisiert die Paketquelle bei jedem Release automatisch (kein Android-SDK nötig, androguard+jarsigner statt apksigner). Braucht die Secrets `FDROID_REPO_KEYSTORE_B64` und `FDROID_REPO_KEYSTORE_PASSWORD` (von D einzutragen, Werte in den Projektdateien).
+- ☑ Branch `gh-pages` (`fdroid/repo/...`) + GitHub Pages aktiv unter `https://chialya.github.io/Shade/fdroid/repo` (Achtung Großschreibung: Repo heißt `Shade`, GitHub Pages ist dabei case-sensitiv, `shade` klein gibt 404). Eigener Signaturschlüssel für die Paketquelle (separat vom App-Schlüssel), Fingerabdruck und Datei: siehe `/mnt/project-files/shade/fdroid-repo-signing/LIESMICH.txt`.
+- ☑ Automatisierung: `tools/fdroid/` (icon_patch.py, update_repo.py, metadata/) + CI-Job `publish-fdroid` in `.github/workflows/shade-ci.yml` aktualisiert die Paketquelle bei jedem Release automatisch (kein Android-SDK nötig, androguard+jarsigner statt apksigner). Braucht 3 Secrets (an App-Schlüssel-Schema angeglichen, D-Wunsch 13.12.2026): `FDROID_REPO_SIGNING`, `FDROID_REPO_KEYSTORE_PASSWORD`, `FDROID_REPO_KEY_PASSWORD` (Werte in den Projektdateien; Keystore ist PKCS12, daher beide Passwörter zwangsläufig gleich).
 
 ## Feature-Ideen (nach der Modernisierung)
 - F1 Schriftauswahl über Google Fonts (Downloadable Fonts via Play-Dienste): Auswahl/Suche in den Einstellungen, Nutzer können neue Schriften wählen ohne Neukompilieren. Gewünscht 10.12.2026.
