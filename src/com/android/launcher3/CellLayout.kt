@@ -848,7 +848,7 @@ open class CellLayout @JvmOverloads constructor(
         if (clc.indexOfChild(childOrNull) != -1) {
             val child: View = childOrNull!!
             val lp = child.layoutParams as LayoutParams
-            val info = child.tag as ItemInfo
+            val info = child.tag as ItemInfo?
 
             // We cancel any existing animations
             if (mReorderAnimators.containsKey(lp)) {
@@ -865,7 +865,7 @@ open class CellLayout @JvmOverloads constructor(
             }
             lp.isLockedToGrid = true
             if (permanent) {
-                info.cellX = cellX
+                info!!.cellX = cellX
                 lp.cellX = cellX
                 info.cellY = cellY
                 lp.cellY = cellY
