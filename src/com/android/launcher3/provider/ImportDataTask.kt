@@ -423,7 +423,7 @@ class ImportDataTask private constructor(
                 .remove(KEY_DATA_IMPORT_SRC_AUTHORITY).commit()
 
             if (!Settings.call(context.contentResolver, Settings.METHOD_WAS_EMPTY_DB_CREATED)
-                    .getBoolean(Settings.EXTRA_VALUE, false)
+                    !!.getBoolean(Settings.EXTRA_VALUE, false)
             ) {
                 // Only migration if a new DB was created.
                 return false

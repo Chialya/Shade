@@ -190,7 +190,7 @@ open class GridSizeMigrationTask private constructor(
                     val newScreenId = LauncherSettings.Settings.call(
                         mContext.contentResolver,
                         LauncherSettings.Settings.METHOD_NEW_SCREEN_ID
-                    ).getInt(EXTRA_VALUE)
+                    )!!.getInt(EXTRA_VALUE)
                     for (item in placement.finalPlacedItems!!) {
                         if (!mCarryOver.remove(itemMap.get(item.id))) {
                             throw Exception("Unable to find matching items")
@@ -939,7 +939,7 @@ open class GridSizeMigrationTask private constructor(
             try {
                 (Settings.call(
                     context.contentResolver, Settings.METHOD_NEW_TRANSACTION
-                ).getBinder(Settings.EXTRA_VALUE) as SQLiteTransaction).use { transaction ->
+                )!!.getBinder(Settings.EXTRA_VALUE) as SQLiteTransaction).use { transaction ->
 
                     var srcHotseatCount = prefs.getInt(
                         KEY_MIGRATION_SRC_HOTSEAT_COUNT, idp.numHotseatIcons
@@ -1039,7 +1039,7 @@ open class GridSizeMigrationTask private constructor(
         fun removeBrokenHotseatItems(context: Context): IntSparseArrayMap<Any> {
             (Settings.call(
                 context.contentResolver, Settings.METHOD_NEW_TRANSACTION
-            ).getBinder(Settings.EXTRA_VALUE) as SQLiteTransaction).use { transaction ->
+            )!!.getBinder(Settings.EXTRA_VALUE) as SQLiteTransaction).use { transaction ->
                 val task = GridSizeMigrationTask(
                     context, transaction.db, getValidPackages(context),
                     Int.MAX_VALUE, Int.MAX_VALUE

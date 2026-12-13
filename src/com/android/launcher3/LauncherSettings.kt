@@ -310,8 +310,8 @@ object LauncherSettings {
         const val EXTRA_VALUE = "value"
 
         @JvmStatic
-        fun call(cr: ContentResolver, method: String): Bundle {
-            return cr.call(CONTENT_URI, method, null, null)!!
+        fun call(cr: ContentResolver, method: String): Bundle? {
+            return cr.call(CONTENT_URI, method, null, null)
         }
     }
 }

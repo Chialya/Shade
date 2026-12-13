@@ -302,7 +302,7 @@ open class AddWorkspaceItemsTask
             screenId = LauncherSettings.Settings.call(
                 app.context.contentResolver,
                 LauncherSettings.Settings.METHOD_NEW_SCREEN_ID
-            )
+            )!!
                 .getInt(LauncherSettings.Settings.EXTRA_VALUE)
 
             // Save the screen id for binding in the workspace

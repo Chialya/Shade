@@ -218,7 +218,7 @@ class ModelWriter(
         updateItemInfoProps(item, container, screenId, cellX, cellY)
 
         val cr = mContext.contentResolver
-        item.id = Settings.call(cr, Settings.METHOD_NEW_ITEM_ID).getInt(Settings.EXTRA_VALUE)
+        item.id = Settings.call(cr, Settings.METHOD_NEW_ITEM_ID)!!.getInt(Settings.EXTRA_VALUE)
 
         val verifier = ModelVerifier()
         val stackTrace = Throwable().stackTrace

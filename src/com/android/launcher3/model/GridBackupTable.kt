@@ -48,7 +48,7 @@ class GridBackupTable(
         // Check if backup table exists
         if (!tableExists(mDb, BACKUP_TABLE_NAME)) {
             if (Settings.call(mContext.contentResolver, Settings.METHOD_WAS_EMPTY_DB_CREATED)
-                    .getBoolean(Settings.EXTRA_VALUE, false)
+                    !!.getBoolean(Settings.EXTRA_VALUE, false)
             ) {
                 // No need to copy if empty DB was created.
                 return false

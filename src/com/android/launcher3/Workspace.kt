@@ -674,7 +674,7 @@ open class Workspace @JvmOverloads constructor(
         val newId = LauncherSettings.Settings.call(
             context.contentResolver,
             LauncherSettings.Settings.METHOD_NEW_SCREEN_ID
-        ).getInt(LauncherSettings.Settings.EXTRA_VALUE)
+        )!!.getInt(LauncherSettings.Settings.EXTRA_VALUE)
         mWorkspaceScreens.put(newId, cl)
         mScreenOrder.add(newId)
 

@@ -756,7 +756,7 @@ class LoaderTask(
                     .call(
                         contentResolver,
                         LauncherSettings.Settings.METHOD_DELETE_EMPTY_FOLDERS
-                    )
+                    )!!
                     .getIntArray(LauncherSettings.Settings.EXTRA_VALUE)!!
                 for (folderId in deletedFolderIds) {
                     mBgDataModel.workspaceItems.remove(mBgDataModel.folders.get(folderId))
