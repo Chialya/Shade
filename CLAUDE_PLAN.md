@@ -7,8 +7,8 @@
 Vollständige Modernisierung von Shade auf Android 17 (API 37) und Abschneiden alter Altlasten. Das Repo bleibt jederzeit baubar, Launcher-Funktionen bleiben erhalten.
 
 ## Feste Rahmenbedingungen
-- Repo `Chialya/Shade`, Arbeitsbranch nur `claude/source-modernization`. `main`, `q`, `android17-compat`, `android17-stable-build60` nicht anfassen. Draft PR #4 nicht mergen.
-- Builds nur über GitHub Actions (`assembleShadeCustomUIDebug`, Artefakt `Shade-android17-compat-debug`). Ein Push = ein Build; Doku-Commits mit `[skip ci]`.
+- Repo `Chialya/Shade`, einziger Branch `main` (seit 13.12.2026, Standard). Alte Branches als Tags `archiv/q`, `archiv/android17-compat`, `archiv/android17-stable-build60` gesichert.
+- Builds nur über GitHub Actions per workflow_dispatch: Testbuild `assembleShadeCustomUIDebug`; mit Schalter `release` `assembleShadeCustomUIRelease` + öffentlicher GitHub-Release `build-<Nummer>`. Version = Build-Nummer (auch versionCode), keine Versionsnummern wie 1.0 (D). Doku-Commits mit `[skip ci]`.
 - Vor jeder Arbeit `git fetch` und auf origin fast-forwarden.
 - Jede Änderung wird committet und gepusht, nichts bleibt nur lokal liegen.
 - Änderungen nur nach Freigabe durch den Nutzer; nach jedem Schritt diese Datei aktualisieren.

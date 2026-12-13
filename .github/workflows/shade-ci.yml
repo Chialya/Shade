@@ -3,9 +3,13 @@ name: Shade CI
 on:
   push:
     branches:
-      - android17-compat
-      - claude/source-modernization
+      - main
   workflow_dispatch:
+    inputs:
+      release:
+        description: 'Release-APK bauen und auf GitHub veröffentlichen'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -112,7 +116,8 @@ jobs:
           export PATH="$JAVA_HOME/bin:$PATH"
           java -version
           gradle --version
-          gradle --no-daemon --warning-mode all --stacktrace assembleShadeCustomUIDebug
+          if [ "${{ inputs.release }}" = "true" ]; then TASK=assembleShadeCustomUIRelease; else TASK=assembleShadeCustomUIDebug; fi
+          gradle --no-daemon --warning-mode all --stacktrace "$TASK"
 
       - name: Verify DSK signature
         shell: bash
@@ -145,3 +150,32 @@ jobs:
           path: ${{ runner.temp }}/Shade-android17-compat-debug.apk
           if-no-files-found: error
           retention-days: 7
+
+  publish-release:
+    name: Publish GitHub release
+    needs: build-test
+    if: ${{ inputs.release }}
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: write
+    steps:
+      - name: Download release APK
+        uses: actions/download-artifact@v4
+        with:
+          name: Shade-android17-compat-debug
+          path: apk
+
+      - name: Create GitHub release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          TAG="build-${{ github.run_number }}"
+          APK="apk/Shade-Launcher-2-build-${{ github.run_number }}.apk"
+          mv apk/*.apk "$APK"
+          gh release create "$TAG" "$APK" \
+            --repo "${{ github.repository }}" \
+            --target "${{ github.sha }}" \
+            --title "Shade Launcher 2 – Build ${{ github.run_number }}" \
+            --notes "Shade Launcher 2 für Android 17. Zum Installieren die APK herunterladen und öffnen."

@@ -5,7 +5,7 @@ Projektleitung: Claude (seit 10.12.2026). Maßgeblich sind die Aufträge des Nut
 - `CLAUDE_WISSEN.md`: technisches Projektwissen und erledigte Arbeiten – bei Bedarf lesen.
 
 ## Start jeder Session
-1. `git fetch` und auf `origin/claude/source-modernization` fast-forwarden; Branch und `git status` prüfen.
+1. `git fetch` und auf `origin/main` fast-forwarden; Branch und `git status` prüfen.
 2. `CLAUDE_PLAN.md` lesen.
 3. Nur die für den Auftrag nötigen Quelldateien öffnen.
 

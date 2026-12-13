@@ -7,8 +7,10 @@ androidComponents {
                 String buildTime = new Date().format("dd.MM.yyyy HH:mm",
                         TimeZone.getTimeZone("Europe/Berlin"))
                 output.versionName.set("Build ${buildNumber} (${buildTime})".toString())
-                if (variant.buildType == "release") {
-                    output.versionCode.set((System.currentTimeMillis() / 60000) as int)
+                // The build number is the only version: it always increases, so Android
+                // recognizes every new build as an update.
+                if (System.getenv("GITHUB_RUN_NUMBER")) {
+                    output.versionCode.set(System.getenv("GITHUB_RUN_NUMBER") as int)
                 }
             }
         }
