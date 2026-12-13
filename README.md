@@ -4,11 +4,16 @@
 
 ## Installation
 
-Es gibt keinen Play-Store- oder F-Droid-Eintrag. Die APK gibt es ausschließlich hier:
+Es gibt keinen offiziellen Play-Store- oder F-Droid-Eintrag, aber zwei Wege:
 
 **[Neueste Version unter GitHub Releases](https://github.com/Chialya/Shade/releases/latest)**
+APK herunterladen und öffnen.
 
-Zum Installieren die APK herunterladen und öffnen.
+**Eigene F-Droid-Paketquelle** – in F-Droid unter Einstellungen → Paketquellen → „+" hinzufügen:
+```
+https://chialya.github.io/Shade/fdroid/repo?fingerprint=94208AD4C8653C05A89AE233F1CE9675042BC4F81C7D17859355E0921C9487E4
+```
+Danach erscheint „Shade Launcher 2" in F-Droid und aktualisiert sich dort automatisch.
 
 ## Build
 
