@@ -1,25 +1,24 @@
-# Shade Launcher
+# Shade Launcher 2
 
-**Make your phone feel like home. Free, open source, no ads.**
+**Ein schlanker, werbefreier Android-Launcher.** Fortführung und Modernisierung des ursprünglichen Shade Launcher von Amir Zaidi, auf Android 17 (API 37) gebracht.
 
-By Amir Zaidi
+## Installation
 
-## Links
+Es gibt keinen Play-Store- oder F-Droid-Eintrag. Die APK gibt es ausschließlich hier:
 
-[![Contact - Telegram](https://img.shields.io/static/v1?label=Contact&message=Telegram&color=Blue)](https://t.me/mirai)
-[![Channel - Telegram](https://img.shields.io/static/v1?label=Channel&message=Telegram&color=Blue)](https://t.me/appforks)
-[![Localization - Crowdin](https://img.shields.io/static/v1?label=Localization&message=Crowdin&color=Green)](https://crwd.in/shade)
-[![Screenshots - Photos](https://img.shields.io/static/v1?label=Screenshots&message=Photos&color=Red)](https://photos.app.goo.gl/LNJWyWr4yanQ5kPJ7)
+**[Neueste Version unter GitHub Releases](https://github.com/Chialya/Shade/releases/latest)**
 
-[<img alt="Get it on Google Play" src="https://play.google.com/intl/en_us/badges/images/generic/en_badge_web_generic.png" height="80px" />](https://play.google.com/store/apps/details?id=amirz.shade)
-[<img alt="Get it on F-Droid" height="80" src="https://tachibanagenerallaboratories.github.io/images/badges/F-Droid/get-it-on.png" />](https://apt.izzysoft.de/fdroid/index/apk/amirz.shade)
-[<img alt="Get it on APKMirror" height="80" src="https://raw.githubusercontent.com/proninyaroslav/TachibanaGeneralLaboratories.github.io/master/images/badges/APKMirror/get-it-on-apkmirror.png" />](https://www.apkmirror.com/apk/amir-zaidi/shade-launcher/)
+Zum Installieren die APK herunterladen und öffnen.
 
-Or get the APK from [GitHub Releases](https://github.com/amirzaidi/Shade/releases).
+## Build
 
-## Contribute
-Please report any issues and suggest features on the [issue tracker](https://github.com/amirzaidi/Shade/issues). If your language is missing and you want to help me translate Shade to your language, please contact me on Telegram.
+Builds entstehen ausschließlich über GitHub Actions (workflow_dispatch). Die Versionsnummer ist die Build-Nummer des jeweiligen Laufs.
+
+## Mitwirken
+
+Probleme und Vorschläge bitte über den [Issue Tracker](https://github.com/Chialya/Shade/issues).
 
 ## Credits
-- Google's Launcher3 and Pixel Launcher
+
+- Basiert auf Google's Launcher3 und dem ursprünglichen [Shade Launcher](https://github.com/amirzaidi/Shade) von Amir Zaidi
 - Lawnchair Team: Deletescape & Paphonb
