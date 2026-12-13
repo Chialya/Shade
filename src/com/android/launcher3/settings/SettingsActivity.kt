@@ -52,7 +52,6 @@ import com.android.launcher3.config.BaseFlags
 import com.android.launcher3.graphics.GridOptionsProvider
 import com.android.launcher3.states.RotationHelper.Companion.ALLOW_ROTATION_PREFERENCE_KEY
 import com.android.launcher3.states.RotationHelper.Companion.getAllowRotationDefaultValue
-import com.android.launcher3.uioverrides.plugins.PluginManagerWrapper
 import com.android.launcher3.util.SecureSettingsObserver
 import com.android.launcher3.util.SecureSettingsObserver.Companion.newNotificationSettingsObserver
 import com.google.android.material.appbar.AppBarLayout
@@ -371,9 +370,8 @@ open class SettingsActivity : AppCompatActivity(), OnPreferenceStartFragmentCall
                     return BaseFlags.showFlagTogglerUi(requireContext())
 
                 DEVELOPER_OPTIONS_KEY ->
-                    // Show if plugins are enabled or flag UI is enabled.
-                    return BaseFlags.showFlagTogglerUi(requireContext()) ||
-                            PluginManagerWrapper.hasPlugins(context)
+                    // Show if flag UI is enabled.
+                    return BaseFlags.showFlagTogglerUi(requireContext())
 
                 GRID_OPTIONS_PREFERENCE_KEY ->
                     return Utilities.isDevelopersOptionsEnabled(requireContext()) &&

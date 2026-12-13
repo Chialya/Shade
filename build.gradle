@@ -76,8 +76,8 @@ android {
     sourceSets {
         main {
             res.srcDirs = ['res']
-            java.srcDirs = ['src', 'src_plugins']
-            kotlin.srcDirs = ['src', 'src_plugins']
+            java.srcDirs = ['src']
+            kotlin.srcDirs = ['src']
             manifest.srcFile 'AndroidManifest-common.xml'
         }
 

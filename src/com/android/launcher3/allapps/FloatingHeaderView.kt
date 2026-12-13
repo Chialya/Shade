@@ -19,7 +19,6 @@ import android.animation.ValueAnimator
 import android.content.Context
 import android.graphics.Point
 import android.graphics.Rect
-import android.util.ArrayMap
 import android.util.AttributeSet
 import android.view.MotionEvent
 import android.view.View
@@ -31,18 +30,13 @@ import com.android.launcher3.Insettable
 import com.android.launcher3.Launcher
 import com.android.launcher3.R
 import com.android.launcher3.anim.PropertySetter
-import com.android.launcher3.uioverrides.plugins.PluginManagerWrapper
-import com.android.systemui.plugins.AllAppsRow
-import com.android.systemui.plugins.AllAppsRow.OnHeightUpdatedListener
-import com.android.systemui.plugins.PluginListener
 import kotlin.math.abs
 import kotlin.math.max
 
 open class FloatingHeaderView @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null
-) : LinearLayout(context, attrs), ValueAnimator.AnimatorUpdateListener,
-    PluginListener<AllAppsRow>, Insettable, OnHeightUpdatedListener {
+) : LinearLayout(context, attrs), ValueAnimator.AnimatorUpdateListener, Insettable {
 
     private val mClip = Rect(0, 0, Int.MAX_VALUE, Int.MAX_VALUE)
     private val mAnimator: ValueAnimator = ValueAnimator.ofInt(0, 0)
@@ -69,8 +63,6 @@ open class FloatingHeaderView @JvmOverloads constructor(
     private val mHeaderTopPadding: Int = context.resources
         .getDimensionPixelSize(R.dimen.all_apps_header_top_padding)
 
-    protected val mPluginRows: MutableMap<AllAppsRow, PluginHeaderRow> = ArrayMap()
-
     protected lateinit var mTabLayout: ViewGroup
     private var mMainRV: AllAppsRecyclerView? = null
     private var mWorkRV: AllAppsRecyclerView? = null
@@ -93,8 +85,7 @@ open class FloatingHeaderView @JvmOverloads constructor(
     // cannot be added or removed dynamically.
     private var mFixedRows: Array<FloatingHeaderRow> = FloatingHeaderRow.NO_ROWS
 
-    // Array of all fixed rows and plugin rows. This is initialized every time a plugin is
-    // enabled or disabled, and represent the current set of all rows.
+    // Array of all rows.
     private var mAllRows: Array<FloatingHeaderRow> = FloatingHeaderRow.NO_ROWS
 
     override fun onFinishInflate() {
@@ -114,38 +105,7 @@ open class FloatingHeaderView @JvmOverloads constructor(
         mAllRows = mFixedRows
     }
 
-    override fun onAttachedToWindow() {
-        super.onAttachedToWindow()
-        PluginManagerWrapper.INSTANCE.get(context).addPluginListener(this,
-            AllAppsRow::class.java, true /* allowMultiple */)
-    }
-
-    override fun onDetachedFromWindow() {
-        super.onDetachedFromWindow()
-        PluginManagerWrapper.INSTANCE.get(context).removePluginListener(this)
-    }
-
-    private fun recreateAllRowsArray() {
-        val pluginCount = mPluginRows.size
-        mAllRows = if (pluginCount == 0) {
-            mFixedRows
-        } else {
-            val rows = ArrayList<FloatingHeaderRow>(mFixedRows.size + pluginCount)
-            rows.addAll(mFixedRows)
-            rows.addAll(mPluginRows.values)
-            rows.toTypedArray()
-        }
-    }
-
-    override fun onPluginConnected(allAppsRowPlugin: AllAppsRow, context: Context) {
-        val headerRow = PluginHeaderRow(allAppsRowPlugin, this)
-        addView(headerRow.mView, indexOfChild(mTabLayout))
-        mPluginRows[allAppsRowPlugin] = headerRow
-        recreateAllRowsArray()
-        allAppsRowPlugin.setOnHeightUpdatedListener(this)
-    }
-
-    override fun onHeightUpdated() {
+    private fun onHeightUpdated() {
         val oldMaxHeight = mMaxTranslation
         updateExpectedHeight()
 
@@ -153,14 +113,6 @@ open class FloatingHeaderView @JvmOverloads constructor(
             val parent = parent as AllAppsContainerView?
             parent?.setupHeader()
         }
-    }
-
-    override fun onPluginDisconnected(plugin: AllAppsRow) {
-        val row = mPluginRows[plugin]
-        removeView(row!!.mView)
-        mPluginRows.remove(plugin)
-        recreateAllRowsArray()
-        onHeightUpdated()
     }
 
     fun setup(mAH: Array<AllAppsContainerView.AdapterHolder>, tabsHidden: Boolean) {
