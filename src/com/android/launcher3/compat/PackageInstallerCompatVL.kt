@@ -105,7 +105,7 @@ open class PackageInstallerCompatVL internal constructor(context: Context) :
                     PackageUserKey(session.appPackageName, user))
                 addSessionInfoToCache(session, user)
                 val app = LauncherAppState.getInstanceNoCreate()
-                app?.model?.updateSessionDisplayInfo(session.appPackageName, user)
+                session.appPackageName?.let { app?.model?.updateSessionDisplayInfo(it, user) }
                 return session
             }
             return null

@@ -376,9 +376,9 @@ open class SettingsActivity : AppCompatActivity(), OnPreferenceStartFragmentCall
                             PluginManagerWrapper.hasPlugins(context)
 
                 GRID_OPTIONS_PREFERENCE_KEY ->
-                    return Utilities.isDevelopersOptionsEnabled(context) &&
+                    return Utilities.isDevelopersOptionsEnabled(requireContext()) &&
                             Utilities.IS_DEBUG_DEVICE &&
-                            Utilities.existsStyleWallpapers(context)
+                            Utilities.existsStyleWallpapers(requireContext())
             }
 
             return true
