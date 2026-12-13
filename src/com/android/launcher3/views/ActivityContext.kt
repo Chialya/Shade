@@ -49,6 +49,12 @@ interface ActivityContext {
      */
     val dragLayer: BaseDragLayer<*>
 
+    /**
+     * Like [dragLayer], but null while the activity has not created it yet.
+     */
+    val dragLayerOrNull: BaseDragLayer<*>?
+        get() = dragLayer
+
     val deviceProfile: DeviceProfile
 
     /**

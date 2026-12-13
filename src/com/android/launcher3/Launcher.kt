@@ -1150,6 +1150,12 @@ open class Launcher : BaseDraggingActivity(), LauncherExterns, Callbacks,
     override val dragLayer: DragLayer
         get() = mDragLayer
 
+    override val dragLayerOrNull: DragLayer?
+        get() = if (::mDragLayer.isInitialized) mDragLayer else null
+
+    val isWorkspaceReady: Boolean
+        get() = ::mWorkspace.isInitialized
+
     val appsView: AllAppsContainerView
         get() = mAppsView
 

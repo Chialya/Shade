@@ -94,7 +94,7 @@ object UiFactory : RecentsUiFactory() {
             shouldBackButtonBeHidden = AbstractFloatingView.getTopOpenViewWithType(launcher!!,
                 TYPE_ALL and TYPE_HIDE_BACK_BUTTON.inv()) == null
         }
-        if (launcher != null && launcher.dragLayer != null) {
+        if (launcher != null && launcher.dragLayerOrNull != null) {
             launcher.rootView.setDisallowBackGesture(shouldBackButtonBeHidden)
         }
     }

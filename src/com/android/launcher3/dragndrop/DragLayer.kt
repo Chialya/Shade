@@ -118,7 +118,7 @@ class DragLayer(context: Context, attrs: AttributeSet?) :
 
     override fun onInterceptHoverEvent(ev: MotionEvent): Boolean {
         @Suppress("SENSELESS_COMPARISON")
-        if (mActivity == null || mActivity.workspace == null) {
+        if (mActivity == null || !mActivity.isWorkspaceReady) {
             return false
         }
         val topView = AbstractFloatingView.getTopOpenView(mActivity)

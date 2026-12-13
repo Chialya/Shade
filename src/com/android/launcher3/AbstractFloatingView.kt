@@ -163,7 +163,7 @@ abstract class AbstractFloatingView : LinearLayout, TouchController {
         fun <T : AbstractFloatingView> getOpenView(
             activity: ActivityContext, @FloatingViewType type: Int
         ): T? {
-            val dragLayer: BaseDragLayer<*> = activity.dragLayer ?: return null
+            val dragLayer: BaseDragLayer<*> = activity.dragLayerOrNull ?: return null
             // Iterate in reverse order. AbstractFloatingView is added later to the dragLayer,
             // and will be one of the last views.
             for (i in dragLayer.childCount - 1 downTo 0) {
@@ -187,7 +187,7 @@ abstract class AbstractFloatingView : LinearLayout, TouchController {
         fun closeOpenViews(
             activity: ActivityContext, animate: Boolean, @FloatingViewType type: Int
         ) {
-            val dragLayer: BaseDragLayer<*> = activity.dragLayer ?: return
+            val dragLayer: BaseDragLayer<*> = activity.dragLayerOrNull ?: return
             // Iterate in reverse order. AbstractFloatingView is added later to the dragLayer,
             // and will be one of the last views.
             for (i in dragLayer.childCount - 1 downTo 0) {
