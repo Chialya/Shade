@@ -101,7 +101,7 @@ class ModelWriter(
                 modelItem is WorkspaceItemInfo && item is WorkspaceItemInfo
             ) {
                 if (modelItem.title.toString() == item.title.toString() &&
-                    modelItem.intent.filterEquals(item.intent) &&
+                    modelItem.intent!!.filterEquals(item.intent) &&
                     modelItem.id == item.id &&
                     modelItem.itemType == item.itemType &&
                     modelItem.container == item.container &&

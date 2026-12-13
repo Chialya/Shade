@@ -33,7 +33,7 @@ import com.android.launcher3.DropTarget
 import com.android.launcher3.ItemInfo
 import com.android.launcher3.Launcher
 import com.android.launcher3.LauncherAnimUtils.SPRING_LOADED_EXIT_DELAY
-import com.android.launcher3.LauncherState.NORMAL
+import com.android.launcher3.LauncherState.Companion.NORMAL
 import com.android.launcher3.R
 import com.android.launcher3.WorkspaceItemInfo
 import com.android.launcher3.accessibility.DragViewStateAnnouncer

@@ -142,7 +142,7 @@ abstract class BaseDraggingActivity : BaseActivity(), WallpaperColorInfo.OnChang
             val isShortcut = (item is WorkspaceItemInfo) &&
                     (item.itemType == Favorites.ITEM_TYPE_SHORTCUT ||
                             item.itemType == Favorites.ITEM_TYPE_DEEP_SHORTCUT) &&
-                    !item.isPromise()
+                    !item.isPromise
             if (isShortcut) {
                 // Shortcuts need some special checks due to legacy reasons.
                 startShortcutIntentSafely(intent, optsBundle, item!!, sourceContainer)
@@ -186,7 +186,7 @@ abstract class BaseDraggingActivity : BaseActivity(), WallpaperColorInfo.OnChang
                     StrictMode.VmPolicy.Builder().detectAll().penaltyLog().build())
 
                 if (info.itemType == Favorites.ITEM_TYPE_DEEP_SHORTCUT) {
-                    val id = (info as WorkspaceItemInfo).deepShortcutId
+                    val id = (info as WorkspaceItemInfo).deepShortcutId!!
                     val packageName = intent.getPackage()
                     DeepShortcutManager.getInstance(this).startShortcut(
                         packageName!!, id, intent.sourceBounds, optsBundle, info.user)

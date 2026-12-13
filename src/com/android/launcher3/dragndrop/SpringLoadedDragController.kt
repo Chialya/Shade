@@ -45,7 +45,7 @@ class SpringLoadedDragController(private val mLauncher: Launcher) : OnAlarmListe
     }
 
     // this is called when our timer runs out
-    override fun onAlarm(alarm: Alarm?) {
+    override fun onAlarm(alarm: Alarm) {
         val screen = mScreen
         if (screen != null) {
             // Snap to the screen that we are hovering over now

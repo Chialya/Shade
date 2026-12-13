@@ -48,9 +48,9 @@ class ShortcutsChangedTask(
         for (itemInfo in dataModel.itemsIdMap) {
             if (itemInfo.itemType == LauncherSettings.Favorites.ITEM_TYPE_DEEP_SHORTCUT) {
                 val si = itemInfo as WorkspaceItemInfo
-                if (mPackageName == si.intent.getPackage() && si.user == mUser) {
+                if (mPackageName == si.intent!!.getPackage() && si.user == mUser) {
                     keyToShortcutInfo.addToList(ShortcutKey.fromItemInfo(si), si)
-                    allIds.add(si.deepShortcutId)
+                    allIds.add(si.deepShortcutId!!)
                 }
             }
         }

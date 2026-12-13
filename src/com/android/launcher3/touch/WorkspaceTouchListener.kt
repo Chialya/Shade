@@ -31,7 +31,7 @@ import android.view.ViewConfiguration
 import com.android.launcher3.AbstractFloatingView
 import com.android.launcher3.CellLayout
 import com.android.launcher3.Launcher
-import com.android.launcher3.LauncherState.NORMAL
+import com.android.launcher3.LauncherState.Companion.NORMAL
 import com.android.launcher3.Workspace
 import com.android.launcher3.views.OptionsPopupView
 

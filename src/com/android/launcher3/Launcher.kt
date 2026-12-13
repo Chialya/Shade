@@ -69,10 +69,10 @@ import com.android.launcher3.AbstractFloatingView.Companion.TYPE_REBIND_SAFE
 import com.android.launcher3.AbstractFloatingView.Companion.TYPE_SNACKBAR
 import com.android.launcher3.DropTarget.DragObject
 import com.android.launcher3.LauncherAnimUtils.SPRING_LOADED_EXIT_DELAY
-import com.android.launcher3.LauncherState.ALL_APPS
-import com.android.launcher3.LauncherState.NORMAL
-import com.android.launcher3.LauncherState.OVERVIEW
-import com.android.launcher3.LauncherState.OVERVIEW_PEEK
+import com.android.launcher3.LauncherState.Companion.ALL_APPS
+import com.android.launcher3.LauncherState.Companion.NORMAL
+import com.android.launcher3.LauncherState.Companion.OVERVIEW
+import com.android.launcher3.LauncherState.Companion.OVERVIEW_PEEK
 import com.android.launcher3.accessibility.LauncherAccessibilityDelegate
 import com.android.launcher3.allapps.AllAppsContainerView
 import com.android.launcher3.allapps.AllAppsStore
@@ -627,7 +627,7 @@ open class Launcher : BaseDraggingActivity(), LauncherExterns, Callbacks,
                     // we make sure that the drop page actually exists.
                     requestArgs.screenId = ensurePendingDropLayoutExists(requestArgs.screenId)
                 }
-                val dropLayout = mWorkspace.getScreenWithId(requestArgs.screenId)
+                val dropLayout = mWorkspace.getScreenWithId(requestArgs.screenId)!!
 
                 dropLayout.setDropPending(true)
                 val onComplete = Runnable {
@@ -745,7 +745,7 @@ open class Launcher : BaseDraggingActivity(), LauncherExterns, Callbacks,
             animationType = Workspace.CANCEL_TWO_STAGE_WIDGET_DROP_ANIMATION
         }
         if (mDragLayer.animatedView != null) {
-            mWorkspace.animateWidgetDrop(requestArgs, cellLayout,
+            mWorkspace.animateWidgetDrop(requestArgs, cellLayout!!,
                 mDragLayer.animatedView as DragView, onCompleteRunnable,
                 animationType, boundWidget, true)
         } else onCompleteRunnable?.run()
@@ -1026,9 +1026,9 @@ open class Launcher : BaseDraggingActivity(), LauncherExterns, Callbacks,
                 Log.e(TAG, "Unable to parse a valid custom shortcut result")
                 return
             } else if (!PackageManagerHelper(this).hasPermissionForActivity(
-                    info.intent, args.pendingIntent!!.component!!.packageName)) {
+                    info.intent!!, args.pendingIntent!!.component!!.packageName)) {
                 // The app is trying to add a shortcut without sufficient permissions
-                Log.e(TAG, "Ignoring malicious intent " + info.intent.toUri(0))
+                Log.e(TAG, "Ignoring malicious intent " + info.intent!!.toUri(0))
                 return
             }
         }
@@ -1044,13 +1044,13 @@ open class Launcher : BaseDraggingActivity(), LauncherExterns, Callbacks,
                 foundCellSpan = true
 
                 // If appropriate, either create a folder or add to an existing folder
-                if (mWorkspace.createUserFolderIfNecessary(view, container, layout, cellXY, 0f,
+                if (mWorkspace.createUserFolderIfNecessary(view, container, layout!!, cellXY, 0f,
                         true, null)) {
                     return
                 }
                 val dragObject = DragObject()
                 dragObject.dragInfo = info
-                if (mWorkspace.addToExistingFolderIfNecessary(view, layout, cellXY, 0f, dragObject,
+                if (mWorkspace.addToExistingFolderIfNecessary(view, layout!!, cellXY, 0f, dragObject,
                         true)) {
                     return
                 }
@@ -1180,7 +1180,8 @@ open class Launcher : BaseDraggingActivity(), LauncherExterns, Callbacks,
     val modelWriter: ModelWriter
         get() = mModelWriter
 
-    override fun getSharedPrefs(): SharedPreferences = mSharedPrefs
+    override val sharedPrefs: SharedPreferences
+        get() = mSharedPrefs
 
     val orientation: Int
         get() = mOldConfig.orientation
@@ -1488,7 +1489,7 @@ open class Launcher : BaseDraggingActivity(), LauncherExterns, Callbacks,
         mWorkspace.addInScreen(newFolder, folderInfo)
         // Force measure the new folder icon
         val parent = mWorkspace.getParentCellLayoutForView(newFolder)
-        parent.shortcutsAndWidgets.measureChild(newFolder)
+        parent!!.shortcutsAndWidgets.measureChild(newFolder)
         return newFolder
     }
 
@@ -1890,7 +1891,7 @@ open class Launcher : BaseDraggingActivity(), LauncherExterns, Callbacks,
                 null
             } else if (item.hasRestoreFlag(LauncherAppWidgetInfo.FLAG_ID_NOT_VALID)) {
                 // The widget id is not valid. Try to find the widget based on the provider info.
-                mAppWidgetManager.findProvider(item.providerName, item.user)
+                mAppWidgetManager.findProvider(item.providerName!!, item.user)
             } else {
                 mAppWidgetManager.getLauncherAppWidgetInfo(item.appWidgetId)
             }
@@ -1926,8 +1927,9 @@ open class Launcher : BaseDraggingActivity(), LauncherExterns, Callbacks,
 
                     val isDirectConfig =
                         item.hasRestoreFlag(LauncherAppWidgetInfo.FLAG_DIRECT_CONFIG)
-                    if (isDirectConfig && item.bindOptions != null) {
-                        val newOptions = item.bindOptions.extras
+                    val bindOptions = item.bindOptions
+                    if (isDirectConfig && bindOptions != null) {
+                        val newOptions = bindOptions.extras
                         if (options != null) {
                             newOptions!!.putAll(options)
                         }

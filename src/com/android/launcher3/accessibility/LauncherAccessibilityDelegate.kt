@@ -24,7 +24,7 @@ import com.android.launcher3.ItemInfo
 import com.android.launcher3.Launcher
 import com.android.launcher3.LauncherAppWidgetInfo
 import com.android.launcher3.LauncherSettings.Favorites
-import com.android.launcher3.LauncherState.NORMAL
+import com.android.launcher3.LauncherState.Companion.NORMAL
 import com.android.launcher3.PendingAddItemInfo
 import com.android.launcher3.R
 import com.android.launcher3.WorkspaceItemInfo
@@ -385,7 +385,7 @@ open class LauncherAccessibilityDelegate(
 
         workspace.addExtraEmptyScreen()
         screenId = workspace.commitExtraEmptyScreen()
-        layout = workspace.getScreenWithId(screenId)
+        layout = workspace.getScreenWithId(screenId)!!
         found = layout.findCellForSpan(outCoordinates, info.spanX, info.spanY)
 
         if (!found) {

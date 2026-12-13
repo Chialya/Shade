@@ -705,7 +705,7 @@ class LoaderTask(
                                         continue
                                     }
 
-                                    val providerName = appWidgetInfo.providerName.flattenToString()
+                                    val providerName = appWidgetInfo.providerName!!.flattenToString()
                                     if (providerName != savedProvider ||
                                         (appWidgetInfo.restoreStatus != c.restoreFlag)
                                     ) {
@@ -724,7 +724,7 @@ class LoaderTask(
                                     if (appWidgetInfo.restoreStatus !=
                                         LauncherAppWidgetInfo.RESTORE_COMPLETED
                                     ) {
-                                        val pkg = appWidgetInfo.providerName.packageName
+                                        val pkg = appWidgetInfo.providerName!!.packageName
                                         val pendingItemInfo = PackageItemInfo(pkg)
                                         appWidgetInfo.pendingItemInfo = pendingItemInfo
                                         pendingItemInfo.user = appWidgetInfo.user
@@ -831,7 +831,7 @@ class LoaderTask(
                 } else if (info is LauncherAppWidgetInfo) {
                     val lawi = info
                     if (lawi.hasRestoreFlag(LauncherAppWidgetInfo.FLAG_PROVIDER_NOT_READY)) {
-                        packagesToIgnore.add(lawi.providerName.packageName)
+                        packagesToIgnore.add(lawi.providerName!!.packageName)
                     }
                 }
             }

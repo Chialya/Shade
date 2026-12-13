@@ -11,7 +11,7 @@ import android.view.animation.DecelerateInterpolator
 import com.android.launcher3.ButtonDropTarget
 import com.android.launcher3.DropTarget.DragObject
 import com.android.launcher3.Launcher
-import com.android.launcher3.LauncherState.NORMAL
+import com.android.launcher3.LauncherState.Companion.NORMAL
 import com.android.launcher3.dragndrop.DragLayer
 import com.android.launcher3.dragndrop.DragOptions
 import com.android.launcher3.dragndrop.DragView

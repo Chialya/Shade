@@ -630,8 +630,9 @@ object InstallShortcutReceiver {
 
         val title = Utilities.trim(name)
         info.title = title
-        info.contentDescription = app.context.packageManager
-            .getUserBadgedLabel(title, info.user)
+        info.contentDescription = title?.let {
+            app.context.packageManager.getUserBadgedLabel(it, info.user)
+        }
         info.intent = intent
         return info
     }

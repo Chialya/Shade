@@ -39,9 +39,9 @@ open class AlphabeticIndexCompat(locales: LocaleList) {
      * Computes the section name for an given string `cs`.
      */
     fun computeSectionName(cs: CharSequence?): String {
-        val s = Utilities.trim(cs)
+        val s = Utilities.trim(cs)!!
         val sectionName = mBaseIndex.getBucket(mBaseIndex.getBucketIndex(s)).label
-        if (Utilities.trim(sectionName).isEmpty() && s.length > 0) {
+        if (Utilities.trim(sectionName)!!.isEmpty() && s.length > 0) {
             val c = s.codePointAt(0)
             val startsWithDigit = Character.isDigit(c)
             if (startsWithDigit) {

@@ -28,9 +28,9 @@ import android.view.animation.Interpolator
 import androidx.core.graphics.ColorUtils
 import androidx.core.graphics.ColorUtils.compositeColors
 import com.android.launcher3.LauncherState
-import com.android.launcher3.LauncherState.ALL_APPS_HEADER_EXTRA
-import com.android.launcher3.LauncherState.BACKGROUND_APP
-import com.android.launcher3.LauncherState.OVERVIEW
+import com.android.launcher3.LauncherState.Companion.ALL_APPS_HEADER_EXTRA
+import com.android.launcher3.LauncherState.Companion.BACKGROUND_APP
+import com.android.launcher3.LauncherState.Companion.OVERVIEW
 import com.android.launcher3.LauncherStateManager
 import com.android.launcher3.R
 import com.android.launcher3.Utilities

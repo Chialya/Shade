@@ -65,7 +65,7 @@ open class SpringLoadedState(id: Int) :
     override fun onStateEnabled(launcher: Launcher) {
         val ws = launcher.workspace
         ws.showPageIndicatorAtCurrentScroll()
-        ws.pageIndicator.setShouldAutoHide(false)
+        ws.pageIndicator?.setShouldAutoHide(false)
 
         // Prevent any Un/InstallShortcutReceivers from updating the db while we are
         // in spring loaded mode
@@ -76,7 +76,7 @@ open class SpringLoadedState(id: Int) :
     override fun getWorkspaceScrimAlpha(launcher: Launcher): Float = 0.3f
 
     override fun onStateDisabled(launcher: Launcher) {
-        launcher.workspace.pageIndicator.setShouldAutoHide(true)
+        launcher.workspace.pageIndicator?.setShouldAutoHide(true)
 
         // Re-enable any Un/InstallShortcutReceiver and now process any queued items
         InstallShortcutReceiver.disableAndFlushInstallQueue(

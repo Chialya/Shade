@@ -28,10 +28,10 @@ import amirz.shade.services.GlobalActionService
 import amirz.shade.util.HapticFeedback
 import com.android.launcher3.Launcher
 import com.android.launcher3.LauncherState
-import com.android.launcher3.LauncherState.ALL_APPS
-import com.android.launcher3.LauncherState.NORMAL
-import com.android.launcher3.LauncherState.OVERVIEW
-import com.android.launcher3.LauncherStateManager.ANIM_ALL
+import com.android.launcher3.LauncherState.Companion.ALL_APPS
+import com.android.launcher3.LauncherState.Companion.NORMAL
+import com.android.launcher3.LauncherState.Companion.OVERVIEW
+import com.android.launcher3.LauncherStateManager.Companion.ANIM_ALL
 import com.android.launcher3.anim.AnimatorSetBuilder
 import com.android.launcher3.anim.AnimatorSetBuilder.Companion.ANIM_ALL_APPS_FADE
 import com.android.launcher3.anim.AnimatorSetBuilder.Companion.ANIM_VERTICAL_PROGRESS

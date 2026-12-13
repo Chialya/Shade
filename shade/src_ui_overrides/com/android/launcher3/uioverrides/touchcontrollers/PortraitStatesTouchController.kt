@@ -24,9 +24,9 @@ import com.android.launcher3.AbstractFloatingView
 import com.android.launcher3.AbstractFloatingView.Companion.TYPE_ACCESSIBLE
 import com.android.launcher3.Launcher
 import com.android.launcher3.LauncherState
-import com.android.launcher3.LauncherState.ALL_APPS
-import com.android.launcher3.LauncherState.NORMAL
-import com.android.launcher3.LauncherState.OVERVIEW
+import com.android.launcher3.LauncherState.Companion.ALL_APPS
+import com.android.launcher3.LauncherState.Companion.NORMAL
+import com.android.launcher3.LauncherState.Companion.OVERVIEW
 import com.android.launcher3.LauncherStateManager.AnimationComponents
 import com.android.launcher3.anim.AnimatorSetBuilder
 import com.android.launcher3.anim.AnimatorSetBuilder.Companion.ANIM_ALL_APPS_FADE
@@ -169,7 +169,7 @@ open class PortraitStatesTouchController(
         cancelPendingAnim()
 
         mCurrentAnimation = mLauncher.stateManager
-                .createAnimationToNewWorkspace(mToState, builder, maxAccuracy, { clearState() },
+                .createAnimationToNewWorkspace(mToState!!, builder, maxAccuracy, { clearState() },
                         animComponents)
 
         if (totalShift == 0f) {

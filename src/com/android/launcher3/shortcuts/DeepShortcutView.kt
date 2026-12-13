@@ -107,7 +107,7 @@ open class DeepShortcutView @JvmOverloads constructor(
      */
     val finalInfo: WorkspaceItemInfo
         get() {
-            val badged = WorkspaceItemInfo(mInfo)
+            val badged = WorkspaceItemInfo(mInfo!!)
             // Queue an update task on the worker thread. This ensures that the badged
             // shortcut eventually gets its icon updated.
             Launcher.getLauncher(context).model.updateAndBindWorkspaceItem(badged, detail)

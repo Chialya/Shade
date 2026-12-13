@@ -26,8 +26,8 @@ import com.android.launcher3.LauncherAppState
 import com.android.launcher3.LauncherAppWidgetInfo
 import com.android.launcher3.LauncherSettings.Favorites
 import com.android.launcher3.WorkspaceItemInfo
-import com.android.launcher3.WorkspaceItemInfo.FLAG_AUTOINSTALL_ICON
-import com.android.launcher3.WorkspaceItemInfo.FLAG_RESTORED_ICON
+import com.android.launcher3.WorkspaceItemInfo.Companion.FLAG_AUTOINSTALL_ICON
+import com.android.launcher3.WorkspaceItemInfo.Companion.FLAG_RESTORED_ICON
 import com.android.launcher3.compat.LauncherAppsCompat
 import com.android.launcher3.compat.UserManagerCompat
 import com.android.launcher3.config.BaseFlags
@@ -151,10 +151,11 @@ class PackageUpdatedTask(
                         var shortcutUpdated = false
 
                         // Update shortcuts which use iconResource.
-                        if (si.iconResource != null
-                                && packageSet.contains(si.iconResource.packageName)) {
+                        val iconResource = si.iconResource
+                        if (iconResource != null
+                                && packageSet.contains(iconResource.packageName)) {
                             val li = LauncherIcons.obtain(context)
-                            val iconInfo = li.createIconBitmap(si.iconResource)
+                            val iconInfo = li.createIconBitmap(iconResource)
                             li.recycle()
                             if (iconInfo != null) {
                                 si.applyFrom(iconInfo)
@@ -235,7 +236,7 @@ class PackageUpdatedTask(
                         val widgetInfo = info
                         if (mUser == widgetInfo.user
                                 && widgetInfo.hasRestoreFlag(LauncherAppWidgetInfo.FLAG_PROVIDER_NOT_READY)
-                                && packageSet.contains(widgetInfo.providerName.packageName)) {
+                                && packageSet.contains(widgetInfo.providerName!!.packageName)) {
                             widgetInfo.restoreStatus = widgetInfo.restoreStatus and
                                     LauncherAppWidgetInfo.FLAG_PROVIDER_NOT_READY.inv() and
                                     LauncherAppWidgetInfo.FLAG_RESTORE_STARTED.inv()

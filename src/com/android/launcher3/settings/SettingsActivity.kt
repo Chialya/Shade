@@ -46,7 +46,7 @@ import androidx.preference.PreferenceViewHolder
 import androidx.recyclerview.widget.RecyclerView
 import com.android.launcher3.LauncherFiles
 import com.android.launcher3.R
-import com.android.launcher3.SessionCommitReceiver.ADD_ICON_PREFERENCE_KEY
+import com.android.launcher3.SessionCommitReceiver.Companion.ADD_ICON_PREFERENCE_KEY
 import com.android.launcher3.Utilities
 import com.android.launcher3.config.BaseFlags
 import com.android.launcher3.graphics.GridOptionsProvider

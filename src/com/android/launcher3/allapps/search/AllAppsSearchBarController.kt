@@ -129,7 +129,7 @@ open class AllAppsSearchBarController : TextWatcher, OnEditorActionListener,
 
     override fun onBackKey(): Boolean {
         // Only hide the search field if there is no query
-        val query = Utilities.trim(mInput.editableText.toString())
+        val query = Utilities.trim(mInput.editableText.toString())!!
         if (query.isEmpty()) {
             reset()
             return true

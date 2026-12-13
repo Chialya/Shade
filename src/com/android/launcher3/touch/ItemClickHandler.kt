@@ -123,7 +123,7 @@ class ItemClickHandler private constructor() {
             val info = v.tag as LauncherAppWidgetInfo
             if (v.isReadyForClickSetup) {
                 val appWidgetInfo = AppWidgetManagerCompat
-                    .getInstance(launcher).findProvider(info.providerName, info.user)
+                    .getInstance(launcher).findProvider(info.providerName!!, info.user)
                     ?: return
                 val addFlowHandler = WidgetAddFlowHandler(appWidgetInfo)
 
@@ -141,7 +141,7 @@ class ItemClickHandler private constructor() {
                     addFlowHandler.startConfigActivity(launcher, info, REQUEST_RECONFIGURE_APPWIDGET)
                 }
             } else {
-                val packageName = info.providerName.packageName
+                val packageName = info.providerName!!.packageName
                 onClickPendingAppItem(v, launcher, packageName, info.installProgress >= 0)
             }
         }
@@ -232,8 +232,9 @@ class ItemClickHandler private constructor() {
 
             // Check for abandoned promise
             if ((v is BubbleTextView) && shortcut.hasPromiseIconUi()) {
-                val packageName = if (shortcut.intent.component != null)
-                    shortcut.intent.component!!.packageName else shortcut.intent.getPackage()
+                val intent = shortcut.intent!!
+                val packageName = if (intent.component != null)
+                    intent.component!!.packageName else intent.getPackage()
                 if (!TextUtils.isEmpty(packageName)) {
                     onClickPendingAppItem(
                         v, launcher, packageName!!,

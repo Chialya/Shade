@@ -1,0 +1,72 @@
+/*
+ * Copyright (C) 2016 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+package com.android.launcher3
+
+import android.content.Intent
+import android.os.Bundle
+import java.io.FileDescriptor
+import java.io.PrintWriter
+
+/**
+ * LauncherCallbacks is an interface used to extend the Launcher activity. It includes many hooks
+ * in order to add additional functionality. Some of these are very general, and give extending
+ * classes the ability to react to Activity life-cycle or specific user interactions. Others
+ * are more specific and relate to replacing parts of the application, for example, the search
+ * interface or the wallpaper picker.
+ */
+interface LauncherCallbacks {
+
+    /*
+     * Activity life-cycle methods. These methods are triggered after
+     * the code in the corresponding Launcher method is executed.
+     */
+    fun onCreate(savedInstanceState: Bundle?)
+    fun onResume()
+    fun onStart()
+    fun onStop()
+    fun onPause()
+    fun onDestroy()
+    fun onSaveInstanceState(outState: Bundle?)
+    fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?)
+    fun onRequestPermissionsResult(
+        requestCode: Int, permissions: Array<String>?,
+        grantResults: IntArray?
+    )
+    fun onAttachedToWindow()
+    fun onDetachedFromWindow()
+    fun dump(prefix: String?, fd: FileDescriptor?, w: PrintWriter?, args: Array<String>?)
+    fun onHomeIntent(internalStateHandled: Boolean)
+    fun handleBackPressed(): Boolean
+    fun onTrimMemory(level: Int)
+
+    /**
+     * Called when the launcher state changed
+     */
+    fun onStateChanged() {}
+
+    /*
+     * Extension points for providing custom behavior on certain user interactions.
+     */
+    fun onLauncherProviderChange()
+
+    /**
+     * Starts a search with {@param initialQuery}. Return false if search was not started.
+     */
+    fun startSearch(
+        initialQuery: String?, selectInitialQuery: Boolean, appSearchData: Bundle?
+    ): Boolean
+}

@@ -72,7 +72,7 @@ abstract class BaseModelUpdateTask : ModelUpdateTask {
         mUiExecutor!!.execute {
             val cb = model.callback
             if (callbacks === cb && cb != null) {
-                task.execute(callbacks)
+                task.execute(cb)
             }
         }
     }

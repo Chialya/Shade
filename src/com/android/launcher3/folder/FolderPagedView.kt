@@ -227,7 +227,7 @@ open class FolderPagedView(context: Context, attrs: AttributeSet?) :
 
     override fun onScrollChanged(l: Int, t: Int, oldl: Int, oldt: Int) {
         super.onScrollChanged(l, t, oldl, oldt)
-        mPageIndicator.setScroll(l, mMaxScrollX)
+        mPageIndicator?.setScroll(l, mMaxScrollX)
     }
 
     /**
@@ -295,7 +295,7 @@ open class FolderPagedView(context: Context, attrs: AttributeSet?) :
         setEnableOverscroll(pageCount > 1)
 
         // Update footer
-        mPageIndicator.visibility = if (pageCount > 1) View.VISIBLE else View.GONE
+        mPageIndicator?.visibility = if (pageCount > 1) View.VISIBLE else View.GONE
         // Set the gravity as LEFT or RIGHT instead of START, as START depends on the actual text.
         mFolder!!.mFolderName.gravity = if (pageCount > 1)
             (if (mIsRtl) Gravity.RIGHT else Gravity.LEFT)

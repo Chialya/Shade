@@ -76,7 +76,7 @@ class PendingAppWidgetHostView(
 
         val pending = info.pendingItemInfo
         if (pending == null) {
-            val newPending = PackageItemInfo(info.providerName.packageName)
+            val newPending = PackageItemInfo(info.providerName!!.packageName)
             newPending.user = info.user
             info.pendingItemInfo = newPending
             cache.updateIconInBackground(this, newPending)

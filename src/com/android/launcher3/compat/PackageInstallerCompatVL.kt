@@ -74,7 +74,7 @@ open class PackageInstallerCompatVL internal constructor(context: Context) :
                 if (!success && BaseFlags.PROMISE_APPS_NEW_INSTALLS.get()
                     && mPromiseIconIds.contains(sessionId)) {
                     val appState = LauncherAppState.getInstanceNoCreate()
-                    appState?.model?.onSessionFailure(packageName, key.mUser)
+                    appState?.model?.onSessionFailure(packageName, key.mUser!!)
                     // If it is successful, the id is removed in the the package added flow.
                     removePromiseIconId(sessionId)
                 }

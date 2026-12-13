@@ -55,7 +55,7 @@ object ShortcutUtil {
     @JvmStatic
     fun getPersonKeysIfPinnedShortcut(info: ItemInfo): Array<String> {
         return if (isActive(info) && isPinnedShortcut(info))
-            (info as WorkspaceItemInfo).getPersonKeys() else Utilities.EMPTY_STRING_ARRAY
+            (info as WorkspaceItemInfo).personKeys else Utilities.EMPTY_STRING_ARRAY
     }
 
     /**

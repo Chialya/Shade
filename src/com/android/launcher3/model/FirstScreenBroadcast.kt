@@ -148,8 +148,9 @@ class FirstScreenBroadcast(sessionInfoForPackage: HashMap<PackageUserKey, Sessio
         private fun getPackageName(info: ItemInfo): String? {
             var packageName: String? = null
             if (info is LauncherAppWidgetInfo) {
-                if (info.providerName != null) {
-                    packageName = info.providerName.packageName
+                val providerName = info.providerName
+                if (providerName != null) {
+                    packageName = providerName.packageName
                 }
             } else if (info.targetComponent != null) {
                 packageName = info.targetComponent!!.packageName

@@ -45,7 +45,7 @@ open class TestInformationHandler : ResourceBasedOverride {
         mDeviceProfile = InvariantDeviceProfile.INSTANCE.get(context!!).getDeviceProfile(context!!)
         val appState = LauncherAppState.getInstanceNoCreate()
         mLauncherAppState = appState
-        mLauncher = if (appState != null) appState.model.getCallback() as Launcher? else null
+        mLauncher = if (appState != null) appState.model.callback as Launcher? else null
     }
 
     open fun call(method: String?): Bundle? {
@@ -140,7 +140,7 @@ open class TestInformationHandler : ResourceBasedOverride {
 
     protected open fun isLauncherInitialized(): Boolean {
         val model = LauncherAppState.getInstance(mContext).model
-        return model.getCallback() == null || model.isModelLoaded()
+        return model.callback == null || model.isModelLoaded
     }
 
     companion object {

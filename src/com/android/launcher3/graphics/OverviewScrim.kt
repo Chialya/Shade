@@ -20,8 +20,8 @@ import android.graphics.Rect
 import android.view.View
 import android.view.View.VISIBLE
 import android.view.ViewGroup
-import com.android.launcher3.LauncherState.HOTSEAT_ICONS
-import com.android.launcher3.LauncherState.OVERVIEW
+import com.android.launcher3.LauncherState.Companion.HOTSEAT_ICONS
+import com.android.launcher3.LauncherState.Companion.OVERVIEW
 
 /**
  * View scrim which draws behind overview (recent apps).

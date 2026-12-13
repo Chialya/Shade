@@ -320,7 +320,7 @@ open class AllAppsContainerView @JvmOverloads constructor(
             mAH[AdapterHolder.MAIN].setup(viewPager.getChildAt(0), mPersonalMatcher)
             mAH[AdapterHolder.WORK].setup(viewPager.getChildAt(1), mWorkMatcher)
             onTabChanged(viewPager.nextPage)
-            viewPager.pageIndicator.resetIndicatorPosition()
+            viewPager.pageIndicator?.resetIndicatorPosition()
         } else {
             mAH[AdapterHolder.MAIN].setup(findViewById(R.id.apps_list_view), null)
             mAH[AdapterHolder.WORK].recyclerView = null
@@ -345,7 +345,7 @@ open class AllAppsContainerView @JvmOverloads constructor(
             val viewPager = newView as AllAppsPagedView
             mViewPager = viewPager
             viewPager.initParentViews(this)
-            viewPager.pageIndicator.setContainerView(this)
+            viewPager.pageIndicator?.setContainerView(this)
 
             // Move alpha from recycler view to view pager.
             viewPager.alpha = activeRecyclerView!!.alpha

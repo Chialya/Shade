@@ -222,7 +222,7 @@ open class AddItemActivity : BaseActivity(), OnLongClickListener, OnTouchListene
 
         // request bind widget
         appWidgetHost.startBindFlow(this, mPendingBindWidgetId,
-            mRequest.getAppWidgetProviderInfo(this), REQUEST_BIND_APPWIDGET)
+            mRequest.getAppWidgetProviderInfo(this)!!, REQUEST_BIND_APPWIDGET)
     }
 
     private fun acceptWidget(widgetId: Int) {

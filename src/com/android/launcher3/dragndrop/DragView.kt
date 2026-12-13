@@ -165,9 +165,9 @@ class DragView(
         mLauncher.stateManager.removeStateListener(this)
     }
 
-    override fun onStateTransitionStart(toState: LauncherState?) {}
+    override fun onStateTransitionStart(toState: LauncherState) {}
 
-    override fun onStateTransitionComplete(finalState: LauncherState?) {
+    override fun onStateTransitionComplete(finalState: LauncherState) {
         visibility = if (finalState === LauncherState.NORMAL ||
             finalState === LauncherState.SPRING_LOADED) VISIBLE else INVISIBLE
     }

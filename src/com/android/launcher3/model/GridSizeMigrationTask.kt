@@ -945,7 +945,7 @@ open class GridSizeMigrationTask private constructor(
                         KEY_MIGRATION_SRC_HOTSEAT_COUNT, idp.numHotseatIcons
                     )
                     val sourceSize = parsePoint(
-                        prefs.getString(KEY_MIGRATION_SRC_WORKSPACE_SIZE, gridSizeString)
+                        prefs.getString(KEY_MIGRATION_SRC_WORKSPACE_SIZE, gridSizeString)!!
                     )
 
                     var dbChanged = false

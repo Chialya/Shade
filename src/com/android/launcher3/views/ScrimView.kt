@@ -45,8 +45,8 @@ import androidx.customview.widget.ExploreByTouchHelper
 import com.android.launcher3.Insettable
 import com.android.launcher3.Launcher
 import com.android.launcher3.LauncherState
-import com.android.launcher3.LauncherState.ALL_APPS
-import com.android.launcher3.LauncherState.NORMAL
+import com.android.launcher3.LauncherState.Companion.ALL_APPS
+import com.android.launcher3.LauncherState.Companion.NORMAL
 import com.android.launcher3.LauncherStateManager.StateListener
 import com.android.launcher3.R
 import com.android.launcher3.Utilities

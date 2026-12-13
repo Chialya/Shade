@@ -32,7 +32,7 @@ import com.android.launcher3.DeviceProfile
 import com.android.launcher3.ExtendedEditText
 import com.android.launcher3.Insettable
 import com.android.launcher3.Launcher
-import com.android.launcher3.LauncherState.ALL_APPS_HEADER
+import com.android.launcher3.LauncherState.Companion.ALL_APPS_HEADER
 import com.android.launcher3.R
 import com.android.launcher3.Utilities.prefixTextWithIcon
 import com.android.launcher3.allapps.AllAppsContainerView

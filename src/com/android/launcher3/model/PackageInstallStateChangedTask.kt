@@ -77,7 +77,7 @@ class PackageInstallStateChangedTask(private val mInstallInfo: PackageInstallInf
             }
 
             for (widget in dataModel.appWidgets) {
-                if (widget.providerName.packageName == mInstallInfo.packageName) {
+                if (widget.providerName!!.packageName == mInstallInfo.packageName) {
                     widget.installProgress = mInstallInfo.progress
                     updates.add(widget)
                 }

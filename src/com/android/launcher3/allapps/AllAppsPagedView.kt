@@ -36,7 +36,7 @@ class AllAppsPagedView @JvmOverloads constructor(
 
     override fun onScrollChanged(l: Int, t: Int, oldl: Int, oldt: Int) {
         super.onScrollChanged(l, t, oldl, oldt)
-        mPageIndicator.setScroll(l, mMaxScrollX)
+        mPageIndicator?.setScroll(l, mMaxScrollX)
     }
 
     override fun determineScrollingStart(ev: MotionEvent) {

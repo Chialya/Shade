@@ -28,7 +28,7 @@ import com.android.launcher3.AbstractFloatingView
 import com.android.launcher3.DragSource
 import com.android.launcher3.DropTarget.DragObject
 import com.android.launcher3.Launcher
-import com.android.launcher3.LauncherState.NORMAL
+import com.android.launcher3.LauncherState.Companion.NORMAL
 import com.android.launcher3.R
 import com.android.launcher3.states.InternalStateHandler
 import com.android.launcher3.states.RotationHelper.Companion.REQUEST_LOCK

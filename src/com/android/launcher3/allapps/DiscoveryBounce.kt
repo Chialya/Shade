@@ -24,8 +24,8 @@ import android.view.MotionEvent
 import com.android.launcher3.AbstractFloatingView
 import com.android.launcher3.Launcher
 import com.android.launcher3.LauncherState
-import com.android.launcher3.LauncherState.NORMAL
-import com.android.launcher3.LauncherState.OVERVIEW
+import com.android.launcher3.LauncherState.Companion.NORMAL
+import com.android.launcher3.LauncherState.Companion.OVERVIEW
 import com.android.launcher3.LauncherStateManager.StateListener
 import com.android.launcher3.R
 import com.android.launcher3.Utilities
@@ -41,11 +41,11 @@ class DiscoveryBounce(launcher: Launcher, delta: Float) : AbstractFloatingView(l
     private val mDiscoBounceAnimation: Animator
 
     private val mStateListener: StateListener = object : StateListener {
-        override fun onStateTransitionStart(toState: LauncherState?) {
+        override fun onStateTransitionStart(toState: LauncherState) {
             handleClose(false)
         }
 
-        override fun onStateTransitionComplete(finalState: LauncherState?) {}
+        override fun onStateTransitionComplete(finalState: LauncherState) {}
     }
 
     init {

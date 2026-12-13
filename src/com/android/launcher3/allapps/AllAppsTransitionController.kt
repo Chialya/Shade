@@ -7,10 +7,10 @@ import com.android.launcher3.DeviceProfile
 import com.android.launcher3.DeviceProfile.OnDeviceProfileChangeListener
 import com.android.launcher3.Launcher
 import com.android.launcher3.LauncherState
-import com.android.launcher3.LauncherState.ALL_APPS_CONTENT
-import com.android.launcher3.LauncherState.ALL_APPS_HEADER_EXTRA
-import com.android.launcher3.LauncherState.OVERVIEW
-import com.android.launcher3.LauncherState.VERTICAL_SWIPE_INDICATOR
+import com.android.launcher3.LauncherState.Companion.ALL_APPS_CONTENT
+import com.android.launcher3.LauncherState.Companion.ALL_APPS_HEADER_EXTRA
+import com.android.launcher3.LauncherState.Companion.OVERVIEW
+import com.android.launcher3.LauncherState.Companion.VERTICAL_SWIPE_INDICATOR
 import com.android.launcher3.LauncherStateManager.AnimationConfig
 import com.android.launcher3.LauncherStateManager.StateHandler
 import com.android.launcher3.R
@@ -76,7 +76,7 @@ class AllAppsTransitionController(private val mLauncher: Launcher) :
         if (mIsVerticalLayout) {
             mAppsView.getAlphaProperty(APPS_VIEW_ALPHA_CHANNEL_INDEX).value = 1f
             mLauncher.hotseat.translationY = 0f
-            mLauncher.workspace.pageIndicator.translationY = 0f
+            mLauncher.workspace.pageIndicator?.translationY = 0f
         }
     }
 
