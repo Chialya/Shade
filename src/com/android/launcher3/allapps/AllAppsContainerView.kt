@@ -405,7 +405,7 @@ open class AllAppsContainerView @JvmOverloads constructor(
         get() = mViewPager ?: activeRecyclerView
 
     val scrollBar: RecyclerViewFastScroller?
-        get() = activeRecyclerView?.scrollbar
+        get() = activeRecyclerView?.scrollbarOrNull
 
     open fun setupHeader() {
         val header = mHeader!!

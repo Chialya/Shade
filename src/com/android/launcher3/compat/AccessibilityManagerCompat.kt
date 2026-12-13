@@ -67,7 +67,7 @@ object AccessibilityManagerCompat {
         }
         val host: ViewGroup?
         try {
-            host = ActivityContext.lookupContext(context).dragLayer
+            host = ActivityContext.lookupContext(context).dragLayerOrNull
         } catch (e: IllegalArgumentException) {
             return
         }
