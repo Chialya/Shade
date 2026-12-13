@@ -217,14 +217,16 @@ jobs:
       - name: Prepare F-Droid repo signing key
         shell: bash
         env:
-          FDROID_REPO_KEYSTORE_B64: ${{ secrets.FDROID_REPO_KEYSTORE_B64 }}
+          FDROID_REPO_SIGNING: ${{ secrets.FDROID_REPO_SIGNING }}
           FDROID_REPO_KEYSTORE_PASSWORD: ${{ secrets.FDROID_REPO_KEYSTORE_PASSWORD }}
+          FDROID_REPO_KEY_PASSWORD: ${{ secrets.FDROID_REPO_KEY_PASSWORD }}
         run: |
           set -euo pipefail
-          test -n "${FDROID_REPO_KEYSTORE_B64:-}"
+          test -n "${FDROID_REPO_SIGNING:-}"
           test -n "${FDROID_REPO_KEYSTORE_PASSWORD:-}"
+          test -n "${FDROID_REPO_KEY_PASSWORD:-}"
           mkdir -p fdroid_build/repo
-          echo "$FDROID_REPO_KEYSTORE_B64" | base64 --decode > fdroid_build/keystore.p12
+          echo "$FDROID_REPO_SIGNING" | base64 --decode > fdroid_build/keystore.p12
           test -s fdroid_build/keystore.p12
           cat > fdroid_build/config.yml <<EOF
           repo_url: "https://chialya.github.io/shade/fdroid/repo"
@@ -235,7 +237,7 @@ jobs:
           archive_older: 0
           keystore: keystore.p12
           keystorepass: "$FDROID_REPO_KEYSTORE_PASSWORD"
-          keypass: "$FDROID_REPO_KEYSTORE_PASSWORD"
+          keypass: "$FDROID_REPO_KEY_PASSWORD"
           repo_keyalias: repokey
           keydname: "CN=Shade Launcher 2 Repo, OU=Shade, O=Shade, L=Unknown, ST=Unknown, C=DE"
           make_current_version_link: false
