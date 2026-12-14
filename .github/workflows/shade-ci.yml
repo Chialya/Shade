@@ -165,25 +165,41 @@ jobs:
           name: Shade-android17-compat-debug
           path: apk
 
-      - name: Create GitHub release
+      - name: Publish release in Shade and F-Droid-Repository
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
+          FDROID_REPO_TOKEN: ${{ secrets.FDROID_REPO_TOKEN }}
         run: |
           set -euo pipefail
+          test -n "$GH_TOKEN"
+          test -n "$FDROID_REPO_TOKEN" || { echo "GitHub Secret FDROID_REPO_TOKEN fehlt."; exit 1; }
           TAG="build-${{ github.run_number }}"
           APK="apk/Shade-Launcher-2-build-${{ github.run_number }}.apk"
           mv apk/*.apk "$APK"
-          gh release create "$TAG" "$APK" \
+          TITLE="Shade Launcher 2 – Build ${{ github.run_number }}"
+          NOTES="Shade Launcher 2 für Android 17. Zum Installieren die APK herunterladen und öffnen."
+
+          GH_TOKEN="$GH_TOKEN" gh release create "$TAG" "$APK" \
             --repo "${{ github.repository }}" \
             --target "${{ github.sha }}" \
-            --title "Shade Launcher 2 – Build ${{ github.run_number }}" \
-            --notes "Shade Launcher 2 für Android 17. Zum Installieren die APK herunterladen und öffnen."
+            --title "$TITLE" \
+            --notes "$NOTES"
+
+          GH_TOKEN="$FDROID_REPO_TOKEN" gh release create "$TAG" "$APK" \
+            --repo Chialya/FDroid-Repository \
+            --title "$TITLE" \
+            --notes "$NOTES"
+
+          GH_TOKEN="$FDROID_REPO_TOKEN" gh api --method POST repos/Chialya/FDroid-Repository/dispatches \
+            -f event_type=shade-apk-ready \
+            -F client_payload[tag]="$TAG"
+          echo "Shade-APK in beiden Repositories veröffentlicht; F-Droid-Indexierung angestoßen."
 
   publish-fdroid:
     name: Update the F-Droid repo (gh-pages)
     needs: [build-test, publish-release]
-    if: ${{ inputs.release }}
+    if: ${{ false }} # Stillgelegt: Shade wird über Chialya/FDroid-Repository indexiert.
     runs-on: ubuntu-22.04
     timeout-minutes: 20
     permissions:
