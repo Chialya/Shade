@@ -23,8 +23,8 @@ android {
     defaultConfig {
         minSdk = 37
         targetSdk = 37
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = (System.getenv("VERSION_CODE") ?: "1").toInteger()
+        versionName = System.getenv("VERSION_NAME") ?: "1.0"
 
         vectorDrawables.useSupportLibrary = true
     }
