@@ -85,8 +85,9 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 - README komplett neu (`ac0bda7`, #224): veraltete Play-Store/F-Droid-Links und alter Projektname raus, Installation nur über GitHub Releases.
 
 ### E. F-Droid-Veröffentlichung
-- ☑ Eigene F-Droid-Paketquelle bleibt im Repository erhalten, der CI-Job `publish-fdroid` ist stillgelegt. Der bisherige `gh-pages`-Branch und `tools/fdroid/` werden nicht gelöscht.
-- ☑ Release-Ablauf: Shade veröffentlicht dieselbe APK mit Tag `build-<Nummer>` sowohl in `Chialya/Shade` als auch in `Chialya/FDroid-Repository` und sendet `shade-apk-ready`. Das zentrale Repository prüft Paket-ID und App-Signatur und aktualisiert den gemeinsamen F-Droid-Index.
+- ☑ Eigene F-Droid-Veröffentlichung von Shade deaktiviert und entfernt (Nutzerentscheid 14.12.2026): `tools/fdroid/` (icon_patch.py, metadata, requirements.txt, update_repo.py) aus `main` gelöscht. Veröffentlichung läuft ausschließlich zentral über `Chialya/FDroid-Repository`.
+- Alter `gh-pages`-Branch mit totem F-Droid-Repo (`chialya.github.io/Shade/fdroid/repo/`) soll bereinigt werden (Nutzerentscheid 14.12.2026). Löschen über die verfügbaren Werkzeuge noch nicht möglich, siehe Hinweis unten.
+- Release-Ablauf: Shade veröffentlicht dieselbe APK mit Tag `build-<Nummer>` sowohl in `Chialya/Shade` als auch in `Chialya/FDroid-Repository` und sendet `shade-apk-ready`. Das zentrale Repository prüft Paket-ID und App-Signatur und aktualisiert den gemeinsamen F-Droid-Index.
 - Benötigtes Secret in Shade: `FDROID_REPO_TOKEN`. Die Repository-Signatur und Indexierung erfolgen ausschließlich zentral in `Chialya/FDroid-Repository`.
 
 ## Feature-Ideen (nach der Modernisierung)
@@ -161,3 +162,4 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt
 | 13.12.2026 | K9 Kotlin-Paket 9 | `2fbc515` … `699abe3` | #219 ✓ | ✓ |
 | 13.12.2026 | K10 Kotlin-Paket 10 | `627cc63` … | #222 ✓ | ✓ |
 | 13.12.2026 | K11 Plugin-Gerüst + Java-Rest entfernt | `d646d3e` | #223 ✓ | ✓ |
+| 14.12.2026 | E: Eigene F-Droid-Veröffentlichung entfernt (`tools/fdroid/`) | `dfccbe0`, `350d91e`, `6f93e24`, `c77eda2` | – | – |
