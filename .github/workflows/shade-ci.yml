@@ -110,13 +110,15 @@ jobs:
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           ANDROID_KEY_ALIAS: synocourier
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          VERSION_CODE: ${{ github.run_number }}
+          VERSION_NAME: 1.0.${{ github.run_number }}
         run: |
           set -euo pipefail
           test -n "${JAVA_HOME:-}"
           export PATH="$JAVA_HOME/bin:$PATH"
           java -version
           gradle --version
-          if [ "${{ inputs.release }}" = "true" ]; then TASK=assembleShadeCustomUIRelease; else TASK=assembleShadeCustomUIDebug; fi
+          if [ "${{ (github.event_name == 'workflow_dispatch' && inputs.release) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[publish-fdroid]')) }}" = "true" ]; then TASK=assembleShadeCustomUIRelease; else TASK=assembleShadeCustomUIDebug; fi
           gradle --no-daemon --warning-mode all --stacktrace "$TASK"
 
       - name: Verify DSK signature
@@ -140,21 +142,21 @@ jobs:
           set -euo pipefail
           APK=$(find build/outputs/apk -type f -name '*.apk' -print -quit)
           test -n "$APK"
-          cp "$APK" "$RUNNER_TEMP/Shade-android17-compat-debug.apk"
+          cp "$APK" "$RUNNER_TEMP/Shade-android17-compat.apk"
 
       - name: Upload Shade test APK
         if: success()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: Shade-android17-compat-debug
-          path: ${{ runner.temp }}/Shade-android17-compat-debug.apk
+          name: Shade-android17-compat
+          path: ${{ runner.temp }}/Shade-android17-compat.apk
           if-no-files-found: error
           retention-days: 7
 
   publish-release:
     name: Publish GitHub release
     needs: build-test
-    if: ${{ inputs.release }}
+    if: ${{ (github.event_name == 'workflow_dispatch' && inputs.release) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[publish-fdroid]')) }}
     runs-on: ubuntu-22.04
     permissions:
       contents: write
