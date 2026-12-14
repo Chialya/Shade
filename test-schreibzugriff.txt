@@ -1,0 +1,1 @@
+Testdatei zur Prüfung des Schreibzugriffs. Kann gelöscht werden.
