@@ -10,3 +10,5 @@ Projektleitung: Claude (seit 10.12.2026). Maßgeblich sind die Aufträge des Nut
 3. Nur die für den Auftrag nötigen Quelldateien öffnen.
 
 Änderungen nur nach Freigabe des Nutzers. Jede Änderung committen und pushen; danach `CLAUDE_PLAN.md` aktualisieren.
+
+Signierung: Auch Debug-Builds werden mit dem dsk-Schlüssel signiert (nicht mehr mit dem Android-Debug-Key).
