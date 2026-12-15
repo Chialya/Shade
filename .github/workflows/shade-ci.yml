@@ -4,13 +4,18 @@ on:
   push:
     branches:
       - main
-  # A push commit containing [publish-fdroid] starts a signed release and F-Droid publication.
+  # Trigger-Logik siehe Job "determine-mode" unten: normaler Push loest keinen
+  # Build aus; Debug-Build nur per eigener, exakter Commit-Zeile "Build-Mode: debug";
+  # Release ausschliesslich ueber einen manuellen Lauf (Dropdown unten).
   workflow_dispatch:
     inputs:
-      release:
-        description: 'Release-APK bauen und auf GitHub veröffentlichen'
-        type: boolean
-        default: false
+      mode:
+        description: 'Was soll gebaut werden?'
+        type: choice
+        options:
+          - debug
+          - release
+        default: debug
 
 permissions:
   contents: read
@@ -20,12 +25,64 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Einzige Stelle, an der entschieden wird, OB und WAS in diesem Lauf gebaut wird.
+  #
+  # Push (git push / Datei-Upload im Web):
+  #   - Nur ein Debug-Build ist darueber auslösbar, und auch das nur, wenn die
+  #     Commit-Nachricht eine EIGENE, EXAKTE Zeile "Build-Mode: debug" enthaelt
+  #     (Gross-/Kleinschreibung egal, Leerzeichen drumherum egal). Kommt der Text
+  #     nur irgendwo in einem Satz vor (z. B. in einer Erklaerung dieses
+  #     Mechanismus), zaehlt das NICHT als Treffer.
+  #   - Release ist ueber einen Push NIE auslösbar, auch nicht ueber irgendeine
+  #     Commit-Marke. Das verhindert kategorisch ein versehentliches Release.
+  #   - Ohne diese exakte Zeile: mode=none, der build-test-Job laeuft gar nicht
+  #     erst an.
+  #
+  # Manueller Lauf ("Run workflow"):
+  #   - mode = Auswahl im Dropdown (debug oder release). Das ist der EINZIGE Weg,
+  #     einen Release-Build + Veroeffentlichung anzustossen.
+  determine-mode:
+    name: CI-Modus bestimmen
+    runs-on: ubuntu-22.04
+    outputs:
+      mode: ${{ steps.mode.outputs.mode }}
+    steps:
+      - name: Modus bestimmen
+        id: mode
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            MODE="${{ inputs.mode }}"
+          elif [ "${{ github.event_name }}" = "push" ]; then
+            MSG=$(cat <<'EOF'
+          ${{ github.event.head_commit.message }}
+          EOF
+          )
+            # ^...$ verankert pro Zeile (grep arbeitet zeilenweise) - es zaehlt
+            # nur eine Zeile, die GENAU (abgesehen von Leerraum) "Build-Mode: debug"
+            # lautet, niemals ein Teiltreffer irgendwo im Fliesstext.
+            if printf '%s\n' "$MSG" | grep -Eqi '^[[:space:]]*Build-Mode:[[:space:]]*debug[[:space:]]*$'; then
+              MODE="debug"
+            else
+              MODE="none"
+            fi
+          else
+            MODE="none"
+          fi
+          echo "Ermittelter Modus: $MODE"
+          echo "mode=$MODE" >> "$GITHUB_OUTPUT"
+
   build-test:
     name: DSK-signed Shade test APK
+    needs: determine-mode
+    if: needs.determine-mode.outputs.mode != 'none'
     runs-on: ubuntu-22.04
     timeout-minutes: 45
     permissions:
       contents: read
+    env:
+      IS_RELEASE: ${{ needs.determine-mode.outputs.mode == 'release' }}
     steps:
       - name: Checkout source without persisting Git credentials
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
@@ -119,7 +176,7 @@ jobs:
           export PATH="$JAVA_HOME/bin:$PATH"
           java -version
           gradle --version
-          if [ "${{ (github.event_name == 'workflow_dispatch' && inputs.release) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[publish-fdroid]')) }}" = "true" ]; then TASK=assembleShadeCustomUIRelease; else TASK=assembleShadeCustomUIDebug; fi
+          if [ "$IS_RELEASE" = "true" ]; then TASK=assembleShadeCustomUIRelease; else TASK=assembleShadeCustomUIDebug; fi
           gradle --no-daemon --warning-mode all --stacktrace "$TASK"
 
       - name: Verify DSK signature
@@ -156,8 +213,8 @@ jobs:
 
   publish-release:
     name: Publish GitHub release
-    needs: build-test
-    if: ${{ (github.event_name == 'workflow_dispatch' && inputs.release) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[publish-fdroid]')) }}
+    needs: [ determine-mode, build-test ]
+    if: needs.determine-mode.outputs.mode == 'release'
     runs-on: ubuntu-22.04
     permissions:
       contents: write
