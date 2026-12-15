@@ -1,15 +1,6 @@
 # Shade – Projektwissen und Erledigtes
 
-Ergänzung zu `CLAUDE_PLAN.md`: technisches Wissen, das für künftige Entscheidungen nötig ist, und Kurzliste der erledigten Arbeiten. Ältere ausführliche Berichte (ChatGPT-Zeit) sind nur noch in der Git-Historie (bis Commit `ad2fb4c`: `CLAUDE_STATUS.md`, `CLAUDE_BESTANDSAUFNAHME.md`, `CLAUDE_MODERNISIERUNG.md`).
-
-## Build und CI
-- Einzige Variante: Flavors `shade` + `customUI`. Quellen: `src`, `src_plugins`, `shade/src`, `shade/src_flags`, `src_shortcuts_overrides`, `shade/src_ui_overrides`, `iconloaderlib` (`src`, `src_full_lib`).
-- CI installiert `platforms;android-37.0` und verlinkt es als `platforms/android-37` – funktioniert, nicht beiläufig ändern.
-- R8/D8 9.2.14 über Top-Level-`settings.gradle`. Kein Protobuf mehr (seit `58abbf9`).
-- Signatur: DSK-Schlüssel über Secrets (`DSK_SIGNING`, Alias `synocourier`), Zertifikats-SHA-256 `76bc7f61a977a22de4a1d93231832674ea04a53fb705420305596655ce10808a`. Secrets nie auslesen oder ausgeben. App-ID (`amirz.shade`, Debug `.debug`), Signing und CI-Workflow nur mit ausdrücklicher Freigabe ändern.
-- Stabiler Rückfallpunkt: Tag/Branch `android17-stable-build60` (`8938864`).
-- Erfolg erst melden, wenn der CI-Lauf genau dieses Commits grün ist. Buildnummer per `gh api .../actions/runs` ermitteln.
-- Javac zeigt Deprecations in App und `iconloaderlib` einzeln (`-Xlint:deprecation`); Zählung: `grep -c 'warning: \[deprecation\]'` im CI-Log.
+Ergänzung zu `CLAUDE_PLAN.md`: technisches Wissen, das für künftige Entscheidungen nötig ist, und Kurzliste der erledigten Arbeiten. CI/Signatur/Release siehe `CLAUDE_CI.md`. Ältere ausführliche Berichte (ChatGPT-Zeit) sind nur noch in der Git-Historie (bis Commit `ad2fb4c`: `CLAUDE_STATUS.md`, `CLAUDE_BESTANDSAUFNAHME.md`, `CLAUDE_MODERNISIERUNG.md`).
 
 ## Architektur-Wissen
 - **HOME-Fix (#110):** Das Build-Type-Manifest brachte `com.android.launcher3.Launcher` als zweite HOME-Aktivität ein → Absturz als Standard-Launcher. Lösung: `shade/AndroidManifest-variant.xml` für `shadeCustomUIDebug/Release` (in `shade/shade.gradle`). Nicht entfernen.
@@ -33,6 +24,10 @@ Ergänzung zu `CLAUDE_PLAN.md`: technisches Wissen, das für künftige Entscheid
 - `CONTAINER_PREDICTION` bewusst erhalten.
 - Kleinere Warnungen: `iconloaderlib` (`getDrawableForDensity`, `GET_UNINSTALLED_PACKAGES`), fehlender Standardwert einer `folder_name`-Ressource.
 
+## Kotlin-Umstellung (abgeschlossen, Build #223)
+Regeln Java↔Kotlin: Getter als Kotlin-Property übersetzen (Kotlin-Aufrufer nutzen `.looper` usw.); Java-Parameter, die null sein können, nullable lassen; Companion-Mitglieder in Kotlin nicht über Unterklassen erreichbar (`BaseFlags.X` statt `FeatureFlags.X`). Java-Aufrufe brauchen `@JvmStatic`/`@JvmField`/`const`; erweiterte Klassen `open`; Verschachtelte Fragment-Klassen behalten ihren Namen (XML/Proguard). Lokale Prüfung ohne SDK: kotlinc + javac gegen Robolectric android-all + eigene androidx-Stubs, Fehlerliste mit Stand vorher vergleichen. Werte aus Java-Gettern, die im Konstruktor gespeichert werden, nullable typisieren (Absturz #203). Kein `object` von Java-Klassen, deren Konstruktor wirft (BaseFlags → Absturz #198). Kotlin-`protected` ist nicht paketweit: Zugriff aus Nachbarklassen über `internal`-Brücken (z. B. `BaseIconCache.iconDb`) oder public. Interface-Parameter `List<X>` in Kotlin werden für Java zu `List<? extends X>` → für Java-Implementierer `MutableList` nehmen. Java-Getter `isEmpty()` von Kotlin-Klassen bleibt Funktion. Stubs für Kotlin-Bibliotheken (androidx.activity) nur als Kotlin, sonst täuscht die lokale Prüfung.
+Nested Klassen aus Java-Oberklassen sind in Kotlin nicht über Unterklassen erreichbar (`BaseDragLayer.LayoutParams` statt `DragLayer.LayoutParams`). JVM-Namenskonflikte (Property + gleichnamige Funktion) über private `m…`-Felder lösen.
+
 ## Erledigt (Kurzliste)
 | Thema | Commit | Build |
 |---|---|---|
@@ -44,23 +39,13 @@ Ergänzung zu `CLAUDE_PLAN.md`: technisches Wissen, das für künftige Entscheid
 | Feed entfernt | `452f7a2` | #112 |
 | Dock-/Home-Suche entfernt | `377a3f2` | #113 |
 | Android-Versionszweige Teil 1–6 | `e8a2df0` … `0a84eed` | #116–#122 |
-| Icon-Form: Original-Icons zurückgenommen | `bd45e1f` | #122 |
-| MetadataExtractor | `66abed6` | #123 |
-| Widgets Stufe 1 + UI-Reste | `4014a1d`, `884db38` | #124–#125 |
-| Widgets Stufe 2a | `2f62942`, `479483f` | #126–#127 |
-| Widgets wieder aktiviert (Nutzerwunsch; nur die Dock-Suchleiste sollte weg) | `7b7e545` | #158 |
-| AP16 iconloaderlib-Deprecations | `a4e3255` | #128 |
-| Kalender-Icon-Fix | `9a68e79` | #129 |
-| PackageManager-Bereinigung | `c1f2f10`, `26cffe8` | #132 |
+| Widgets wieder aktiviert (Nutzerwunsch) | `7b7e545` | #158 |
 | AP20 K1 Device-Theme entfernt | `8ef5535` | #137 |
-| AP20 W1 AppWidgetManagerCompatVL | `772b95e` | #138 |
 | Aufräumen A1/A2/A6 (Smali, Varianten, Person-Stub) | `efa9e36` | #139 |
-| B2 Deprecations sichtbar; C2 getColorHints, Schriftart | `6e53bb9`, `434ff73`, `e8ab8ca`, `0179db1`, `846bdb1`, `7914ff5` | #140–#147 |
 | A5 androidx-Bibliotheken | `ee648d8`, `1782832` | #149 |
-| A5 Protobuf-nano + tote Nutzungsstatistik (UserEventDispatcher, StatsLogManager, dumpsys --proto) entfernt | `58abbf9` | #150 |
-| B2f sichere 1:1-Ersetzungen (31 Dateien) | `c5eb1e4` | #157 |
-| B2b AsyncTask → Executors (THREAD_POOL/MODEL/MAIN) | `b8f2781` | #156 |
-| B2c–e Handler mit Looper, typsichere Parcelables, MutableInt/Long ersetzt | `c1d6bd3` | #151 |
+| A5 Protobuf-nano + tote Nutzungsstatistik entfernt | `58abbf9` | #150 |
+| B4 Einstellungen Material 3 (Design, Karten, Übergänge) | div. | #169–#192 |
+| A7 App-Größe (R8 + shrinkResources im debug-Build) | div. | #193–#194 |
+| K1–K11 Kotlin-Umstellung komplett abgeschlossen | div. | #198–#223 |
 
-Gerätetests bestätigt bis #156 (#142–#146, #148 verworfen).
-- Kotlin-Prüfung ohne Build (Container ohne Android-SDK, Google-Maven gesperrt): kotlinc 2.2.10 (GitHub-Release) + Robolectric `android-all` (Maven Central) als android.jar + selbstgeschriebene androidx/material-Stubs + generierte R/BuildConfig; alle Quellordner zusammen kompilieren. Danach javac über die Java-Quellen mit den Kotlin-Klassen im Klassenpfad und Fehler mit dem Stand vorher vergleichen (nur neue Fehler zählen).
+Gerätetests bestätigt bis #223.
