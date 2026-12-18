@@ -6,7 +6,16 @@
 [![Android CI](https://github.com/Chialya/Shade/actions/workflows/shade-ci.yml/badge.svg)](https://github.com/Chialya/Shade/actions/workflows/shade-ci.yml)
 [![Lizenz: Apache 2.0](https://img.shields.io/badge/Lizenz-Apache%202.0-blue.svg)](https://www.apache.org/licenses/LICENSE-2.0)
 
-Schlanker Startbildschirm für Android 17 – eine modernisierte Weiterentwicklung des [Shade Launcher](https://github.com/amirzaidi/Shade) von Amir Zaidi. Keine Werbung, kein Tracking.
+**Mach dein Handy zu deinem Zuhause.** Frei, quelloffen, keine Werbung.
+
+Schlanker Startbildschirm für Android 17 – eine modernisierte Weiterentwicklung des [Shade Launcher](https://github.com/amirzaidi/Shade) von Amir Zaidi. Keine Werbung, kein Tracking, keine Google-Dienste.
+
+## Frei und privat
+
+- **Quelloffen:** Apache-Lizenz 2.0, der gesamte Code ist hier öffentlich
+- **Keine Werbung, kein Tracking, keine Google-Dienste**
+- **Kein Internetzugriff:** die App fragt die Internet-Berechtigung gar nicht an
+- Erhältlich über F-Droid
 
 ## Funktionen
 

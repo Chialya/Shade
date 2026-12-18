@@ -6,7 +6,16 @@
 [![Android CI](https://github.com/Chialya/Shade/actions/workflows/shade-ci.yml/badge.svg)](https://github.com/Chialya/Shade/actions/workflows/shade-ci.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://www.apache.org/licenses/LICENSE-2.0)
 
-A slim home screen for Android 17 – a modernised continuation of the [Shade Launcher](https://github.com/amirzaidi/Shade) by Amir Zaidi. No ads, no tracking.
+**Make your phone feel like home.** Free, open source, no ads.
+
+A slim home screen for Android 17 – a modernised continuation of the [Shade Launcher](https://github.com/amirzaidi/Shade) by Amir Zaidi. No ads, no tracking, no Google services.
+
+## Free and private
+
+- **Open source:** Apache License 2.0, all code is public here
+- **No ads, no tracking, no Google services**
+- **No internet access:** the app does not even request the internet permission
+- Available via F-Droid
 
 ## Features
 
