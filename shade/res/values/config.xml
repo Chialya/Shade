@@ -46,19 +46,23 @@
 
 
     <string-array translatable="false" name="grid_division_names">
-        <item>@string/grid_division_dense</item>
-        <item>@string/grid_division_normal</item>
-        <item>@string/grid_division_reasonable</item>
-        <item>@string/grid_division_big</item>
-        <item>@string/grid_division_crazybig</item>
+        <item>@string/grid_size_3x3</item>
+        <item>@string/grid_size_4x4</item>
+        <item>@string/grid_size_4x5</item>
+        <item>@string/grid_size_5x5</item>
+        <item>@string/grid_size_5x6</item>
+        <item>@string/grid_size_6x6</item>
+        <item>@string/grid_size_6x7</item>
     </string-array>
 
     <string-array translatable="false" name="grid_division_values">
-        <item>"dense"</item>
-        <item>"normal"</item>
-        <item>"reasonable"</item>
-        <item>"big"</item>
         <item>"crazybig"</item>
+        <item>"big"</item>
+        <item>"reasonable"</item>
+        <item>"normal"</item>
+        <item>"normal6"</item>
+        <item>"dense"</item>
+        <item>"dense7"</item>
     </string-array>
 
     <string-array name="device_theme_entries">

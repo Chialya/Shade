@@ -44,6 +44,60 @@
     </grid-option>
 
     <grid-option
+        launcher:defaultLayoutId="@xml/default_hotseat_6"
+        launcher:name="dense7"
+        launcher:numColumns="6"
+        launcher:numFolderColumns="4"
+        launcher:numFolderRows="4"
+        launcher:numHotseatIcons="6"
+        launcher:numRows="7">
+
+        <display-option
+            launcher:iconImageSize="48"
+            launcher:iconTextSize="10"
+            launcher:landscapeIconSize="44"
+            launcher:minHeightDps="659"
+            launcher:minWidthDps="387"
+            launcher:name="Pixel" />
+
+        <display-option
+            launcher:iconImageSize="46"
+            launcher:iconTextSize="10"
+            launcher:landscapeIconSize="42"
+            launcher:minHeightDps="754"
+            launcher:minWidthDps="449"
+            launcher:name="Pixel (Display : Largest)" />
+
+    </grid-option>
+
+    <grid-option
+        launcher:defaultLayoutId="@xml/default_hotseat_5"
+        launcher:name="normal6"
+        launcher:numColumns="5"
+        launcher:numFolderColumns="4"
+        launcher:numFolderRows="4"
+        launcher:numHotseatIcons="5"
+        launcher:numRows="6">
+
+        <display-option
+            launcher:iconImageSize="52"
+            launcher:iconTextSize="11"
+            launcher:landscapeIconSize="48"
+            launcher:minHeightDps="659"
+            launcher:minWidthDps="387"
+            launcher:name="Pixel" />
+
+        <display-option
+            launcher:iconImageSize="50"
+            launcher:iconTextSize="11"
+            launcher:landscapeIconSize="46"
+            launcher:minHeightDps="754"
+            launcher:minWidthDps="449"
+            launcher:name="Pixel (Display : Largest)" />
+
+    </grid-option>
+
+    <grid-option
         launcher:defaultLayoutId="@xml/default_hotseat_5"
         launcher:name="normal"
         launcher:numColumns="5"

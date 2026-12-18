@@ -20,7 +20,7 @@ Vollständige Modernisierung von Shade auf Android 17 (API 37) und Abschneiden a
 
 ## Feature-Ideen (nach der Modernisierung)
 - F1 Schriftauswahl über Google Fonts (Downloadable Fonts).
-- F2 Neues Raster 5×6 zusätzlich zu 6×6/5×5/4×5/4×4; 3×3 entfernen.
+- F2 Raster: 3×3, 4×4, 4×5, 5×5, 5×6, 6×6, 6×7 (Spalten × Zeilen), Auswahl nur mit Zahlen („4 mal 5“); 5×6/6×7 im Code, wartet auf Build/Test.
 - F3 Smartspace: Tippen aufs Datum soll nicht mehr den App-Chooser öffnen.
 - F4 Wetter im Smartspace aus Quick Weather statt nur Google (Machbarkeit offen).
 - F5 Musikanzeige im Smartspace: Bedingung lockern (aktive Media-Session reicht, nicht nur `hasNotification`).

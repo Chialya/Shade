@@ -73,4 +73,11 @@
     <string name="dot_color_blue">Blau</string>
     <string name="dot_color_magenta">Magenta</string>
     <string name="dot_color_auto_desc">Farbe aus dem Icon</string>
+    <string name="grid_size_3x3">3 mal 3</string>
+    <string name="grid_size_4x4">4 mal 4</string>
+    <string name="grid_size_4x5">4 mal 5</string>
+    <string name="grid_size_5x5">5 mal 5</string>
+    <string name="grid_size_5x6">5 mal 6</string>
+    <string name="grid_size_6x6">6 mal 6</string>
+    <string name="grid_size_6x7">6 mal 7</string>
 </resources>
