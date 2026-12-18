@@ -1,4 +1,4 @@
-name: Shade CI
+name: Android CI
 
 # Nur manuell startbar. Commits auf main loesen diesen Workflow NICHT direkt aus,
 # damit run_number (= versionCode / "Build ##") nur bei echten Builds steigt.

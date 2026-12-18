@@ -3,7 +3,7 @@
 Ergänzung zu `AGENTS.md` (Index). Details zu Build/CI, Signatur und F-Droid-Veröffentlichung. Regeln siehe `AGENTS_REGELN.md`, Status siehe `AGENTS_STATUS.md`.
 
 ## Workflows
-- `.github/workflows/shade-ci.yml` („Shade CI“): nur `workflow_dispatch` (Dropdown `debug`/`release`), damit `run_number` = versionCode nur bei echten Builds steigt. `concurrency` ohne Abbruch (Release wird nie abgebrochen).
+- `.github/workflows/shade-ci.yml` („Android CI“): nur `workflow_dispatch` (Dropdown `debug`/`release`), damit `run_number` = versionCode nur bei echten Builds steigt. `concurrency` ohne Abbruch (Release wird nie abgebrochen).
 - `.github/workflows/commit-check.yml`: läuft bei jedem Push auf main (eigene Laufnummer, baut nichts). Bei exakter eigener Zeile (grep `^\s*Build-Mode:\s*debug\s*$`) startet er `shade-ci.yml` per Dispatch mit `mode=debug`. Release nie per Commit.
 - Release: Job `publish-release` (siehe unten).
 - Caching: `setup-java` mit `cache: gradle` (Abhängigkeiten + Build-Cache), Gradle-9.3.1-Distribution per `actions/cache`; `org.gradle.caching=true`, `org.gradle.parallel=true`. Kein SDK-Cache (Installation schnell).

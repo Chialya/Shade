@@ -1,11 +1,11 @@
 name: Commit-Check
 
 # Laeuft bei jedem Push auf main. Baut selbst nichts und hat eine eigene
-# Laufnummer, damit Commits die Build-Nummer von "Shade CI" nicht erhoehen.
+# Laufnummer, damit Commits die Build-Nummer von "Android CI" nicht erhoehen.
 #
 # Enthaelt die Commit-Nachricht eine EIGENE, EXAKTE Zeile mit der Debug-Marke
 # (siehe grep unten; Gross-/Kleinschreibung und Leerraum drumherum egal),
-# startet dieser Workflow "Shade CI" per workflow_dispatch mit mode=debug.
+# startet dieser Workflow "Android CI" per workflow_dispatch mit mode=debug.
 # Ein Teiltreffer im Fliesstext zaehlt nicht. Release ist hierueber NIE ausloesbar.
 on:
   push:
@@ -19,7 +19,7 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - name: Debug-Marke pruefen und ggf. Shade CI starten
+      - name: Debug-Marke pruefen und ggf. Android CI starten
         shell: bash
         # Commit-Text ueber env statt direkt ins Skript, damit er nicht als Code ausgefuehrt werden kann.
         env:
@@ -28,7 +28,7 @@ jobs:
         run: |
           set -euo pipefail
           if printf '%s\n' "$COMMIT_MSG" | grep -Eqi '^[[:space:]]*Build-Mode:[[:space:]]*debug[[:space:]]*$'; then
-            echo "Debug-Marke gefunden - starte Shade CI (debug) auf ${{ github.ref_name }}."
+            echo "Debug-Marke gefunden - starte Android CI (debug) auf ${{ github.ref_name }}."
             gh api --method POST "repos/${{ github.repository }}/actions/workflows/shade-ci.yml/dispatches" \
               -f ref="${{ github.ref_name }}" \
               -f "inputs[mode]=debug"
