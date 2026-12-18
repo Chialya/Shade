@@ -47,6 +47,7 @@ open class LauncherAppWidgetHost @JvmOverloads constructor(
     private val mViews = SparseArray<LauncherAppWidgetHostView>()
 
     private var mFlags = FLAG_RESUMED
+    private var mToken = 0
 
     override fun onCreateView(
         context: Context, appWidgetId: Int,
@@ -61,18 +62,27 @@ open class LauncherAppWidgetHost @JvmOverloads constructor(
         if (BaseFlags.GO_DISABLE_WIDGETS) {
             return
         }
-        mFlags = mFlags or FLAG_LISTENING
-        try {
-            super.startListening()
-        } catch (e: Exception) {
-            if (!Utilities.isBinderSizeError(e)) {
-                throw RuntimeException(e)
+        // Die Anmeldung beim System (Binder-Aufruf) läuft auf einem Hilfs-Thread. Bis sie fertig
+        // ist, entstehen Widgets als DeferredAppWidgetHostView und werden danach neu aufgebaut.
+        val token = ++mToken
+        LISTEN_EXECUTOR.execute {
+            try {
+                super.startListening()
+            } catch (e: Exception) {
+                if (!Utilities.isBinderSizeError(e)) {
+                    MAIN.post { throw RuntimeException(e) }
+                }
+                // Siehe Original: Anmeldung steht trotzdem, Widgets füllen sich beim Binden.
             }
-            // We're willing to let this slide. The exception is being caused by the list of
-            // RemoteViews which is being passed back. The startListening relationship will
-            // have been established by this point, and we will end up populating the
-            // widgets upon bind anyway. See issue 14255011 for more context.
+            MAIN.post { onListeningStarted(token) }
         }
+    }
+
+    private fun onListeningStarted(token: Int) {
+        if (token != mToken) {
+            return // inzwischen wieder gestoppt oder neu gestartet
+        }
+        mFlags = mFlags or FLAG_LISTENING
 
         // We go in reverse order and inflate any deferred widget
         for (i in mViews.size() - 1 downTo 0) {
@@ -87,8 +97,9 @@ open class LauncherAppWidgetHost @JvmOverloads constructor(
         if (BaseFlags.GO_DISABLE_WIDGETS) {
             return
         }
+        mToken++
         mFlags = mFlags and FLAG_LISTENING.inv()
-        super.stopListening()
+        LISTEN_EXECUTOR.execute { super.stopListening() }
     }
 
     val isListening: Boolean
@@ -275,6 +286,8 @@ open class LauncherAppWidgetHost @JvmOverloads constructor(
     }
 
     companion object {
+        private val LISTEN_EXECUTOR = java.util.concurrent.Executors.newSingleThreadExecutor()
+        private val MAIN = android.os.Handler(android.os.Looper.getMainLooper())
         private const val FLAG_LISTENING = 1
         private const val FLAG_RESUMED = 1 shl 1
         private const val FLAG_LISTEN_IF_RESUMED = 1 shl 2
