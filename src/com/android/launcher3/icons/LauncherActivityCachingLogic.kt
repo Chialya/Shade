@@ -18,6 +18,8 @@ package com.android.launcher3.icons
 import android.content.ComponentName
 import android.content.Context
 import android.content.pm.LauncherActivityInfo
+import android.graphics.drawable.AdaptiveIconDrawable
+import android.graphics.drawable.InsetDrawable
 import android.os.UserHandle
 import com.android.launcher3.IconProvider
 import com.android.launcher3.R
@@ -37,9 +39,15 @@ open class LauncherActivityCachingLogic : CachingLogic<LauncherActivityInfo>, Re
 
     override fun loadIcon(context: Context, `object`: LauncherActivityInfo, target: BitmapInfo) {
         val li = LauncherIcons.obtain(context)
+        var icon = IconProvider.INSTANCE.get(context)
+            .getIcon(`object`, li.fillResIconDpi, true /* flattenDrawable */)
+        if (icon != null && icon !is AdaptiveIconDrawable && `object`.applicationInfo.isArchived) {
+            // Archiv-Symbol von Android ohne adaptives Format: randlos füllen statt
+            // verkleinert auf weißem Kreis (wie die adaptiven Archiv-Symbole).
+            icon = AdaptiveIconDrawable(InsetDrawable(icon, 1f / 6f), null)
+        }
         li.createBadgedIconBitmap(
-            IconProvider.INSTANCE.get(context)
-                .getIcon(`object`, li.fillResIconDpi, true /* flattenDrawable */),
+            icon,
             `object`.user, `object`.applicationInfo.targetSdkVersion).applyTo(target)
         li.recycle()
     }
