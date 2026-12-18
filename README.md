@@ -14,6 +14,17 @@ Schlanker Startbildschirm für Android 17 – eine modernisierte Weiterentwicklu
 - **Benachrichtigungspunkte** auf App-Symbolen
 - **Automatisches Hinzufügen** neuer Apps auf den Startbildschirm, Drehung ein- oder ausschaltbar
 
+## Screenshots
+
+<p align="center">
+    <img src="fastlane/metadata/android/de-DE/images/phoneScreenshots/01.png" width=180>
+    <img src="fastlane/metadata/android/de-DE/images/phoneScreenshots/02.png" width=180>
+    <img src="fastlane/metadata/android/de-DE/images/phoneScreenshots/03.png" width=180>
+    <img src="fastlane/metadata/android/de-DE/images/phoneScreenshots/04.png" width=180>
+    <img src="fastlane/metadata/android/de-DE/images/phoneScreenshots/05.png" width=180>
+    <img src="fastlane/metadata/android/de-DE/images/phoneScreenshots/06.png" width=180>
+</p>
+
 ## Installation
 
 Über die [F-Droid-Quelle von Chialya](https://chialya.github.io/FDroid-Repository/fdroid/repo) oder als APK von den [GitHub Releases](https://github.com/Chialya/Shade/releases/latest).
