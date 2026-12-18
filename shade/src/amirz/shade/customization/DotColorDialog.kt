@@ -15,7 +15,7 @@ import androidx.preference.ListPreference
 import com.google.android.material.color.MaterialColors
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
-/** Farbauswahl als Palette (Farbfelder mit Name und Hex-Wert) statt einfacher Textliste. */
+/** Farbauswahl als Palette aus reinen Farbfeldern statt einfacher Textliste. */
 object DotColorDialog {
 
     fun show(context: Context, pref: ListPreference) {
@@ -83,19 +83,13 @@ object DotColorDialog {
             val color = Color.parseColor("#$value")
             val cell = LinearLayout(context).apply {
                 orientation = LinearLayout.VERTICAL
-                setPadding(dp(4), dp(4), dp(4), dp(10))
+                setPadding(dp(5), dp(5), dp(5), dp(5))
                 val swatch = View(context).apply {
                     background = box(color, current == value, true)
                 }
                 addView(swatch, LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, dp(64)))
-                addView(label(names[i], 14f, onSurface, true).apply {
-                    gravity = Gravity.START
-                    setPadding(dp(2), dp(6), 0, 0)
-                })
-                addView(label("#" + value.uppercase(), 12f, onSurfaceVariant, false).apply {
-                    setPadding(dp(2), 0, 0, 0)
-                })
+                    ViewGroup.LayoutParams.MATCH_PARENT, dp(72)))
+                contentDescription = names[i]
                 setOnClickListener { choose(value) }
             }
             grid.addView(cell, GridLayout.LayoutParams(
