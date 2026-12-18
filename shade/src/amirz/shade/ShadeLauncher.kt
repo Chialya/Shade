@@ -42,7 +42,6 @@ class ShadeLauncher : Launcher() {
             super.recreate()
         }
         mState = State.RESUMED
-        WallpaperProbe.run(this)
     }
 
     override fun recreate() {
