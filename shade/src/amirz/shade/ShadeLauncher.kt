@@ -4,6 +4,7 @@ import android.os.Bundle
 import com.android.launcher3.Launcher
 import com.android.launcher3.Utilities
 import amirz.shade.customization.DotColorPref
+import amirz.shade.customization.LabelPrefs
 import amirz.shade.customization.ShadeStyle
 
 class ShadeLauncher : Launcher() {
@@ -17,6 +18,7 @@ class ShadeLauncher : Launcher() {
     val callbacks = ShadeLauncherCallbacks(this)
     private var mState = State.PAUSED
     private var mDotColor: String? = null
+    private var mLabelState = 0
 
     init {
         setLauncherCallbacks(callbacks)
@@ -27,8 +29,13 @@ class ShadeLauncher : Launcher() {
         ShadeRestarter.cancelRestart(this)
         ShadeFont.override(this)
         ShadeStyle.override(this)
+        mLabelState = labelState()
         super.onCreate(savedInstanceState)
     }
+
+    private fun labelState(): Int =
+        (if (LabelPrefs.drawerTwoLines(this)) 1 else 0) or
+            (if (LabelPrefs.homeLabels(this)) 2 else 0)
 
     override fun setTheme(resid: Int) {
         CrashLogger.install(this)
@@ -45,6 +52,11 @@ class ShadeLauncher : Launcher() {
             super.recreate()
         }
         mState = State.RESUMED
+        // Anzeige der App-Namen geändert: Layout wird beim Start berechnet, daher Neustart.
+        if (labelState() != mLabelState) {
+            ShadeRestarter.initiateRestart(this)
+            return
+        }
         // Punktfarbe in den Einstellungen geändert: Ansichten neu zeichnen.
         val dotColor = Utilities.getPrefs(this).getString(DotColorPref.KEY, DotColorPref.AUTO)
         if (dotColor != mDotColor) {

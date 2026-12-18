@@ -80,4 +80,8 @@
     <string name="grid_size_5x6">5 mal 6</string>
     <string name="grid_size_6x6">6 mal 6</string>
     <string name="grid_size_6x7">6 mal 7</string>
+    <string name="home_labels_title">App-Namen auf dem Startbildschirm</string>
+    <string name="home_labels_desc">Aus: Es werden nur die Symbole angezeigt</string>
+    <string name="drawer_two_lines_title">App-Namen in der Schublade zweizeilig</string>
+    <string name="drawer_two_lines_desc">Lange Namen nutzen zwei Zeilen statt gekürzt zu werden</string>
 </resources>

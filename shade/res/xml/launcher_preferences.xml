@@ -108,6 +108,20 @@
 
         </androidx.preference.PreferenceScreen>
 
+        <SwitchPreferenceCompat
+            android:key="pref_home_labels"
+            android:title="@string/home_labels_title"
+            android:summary="@string/home_labels_desc"
+            android:defaultValue="true"
+            android:persistent="true" />
+
+        <SwitchPreferenceCompat
+            android:key="pref_drawer_two_lines"
+            android:title="@string/drawer_two_lines_title"
+            android:summary="@string/drawer_two_lines_desc"
+            android:defaultValue="false"
+            android:persistent="true" />
+
         <amirz.shade.customization.DotColorPreference
             android:key="pref_dot_color"
             android:title="@string/dot_color_title"

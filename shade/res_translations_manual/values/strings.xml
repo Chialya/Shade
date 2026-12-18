@@ -80,4 +80,8 @@
     <string name="grid_size_5x6">5 × 6</string>
     <string name="grid_size_6x6">6 × 6</string>
     <string name="grid_size_6x7">6 × 7</string>
+    <string name="home_labels_title">App names on home screen</string>
+    <string name="home_labels_desc">Off: only the icons are shown</string>
+    <string name="drawer_two_lines_title">Two-line app names in the app drawer</string>
+    <string name="drawer_two_lines_desc">Long names use two lines instead of being cut off</string>
 </resources>

@@ -16,6 +16,7 @@
 
 package com.android.launcher3
 
+import amirz.shade.customization.LabelPrefs
 import android.content.Context
 import android.content.res.Configuration
 import android.content.res.Resources
@@ -40,6 +41,10 @@ open class DeviceProfile(
 
     // IDP with no grid override values.
     private val originalIdp: InvariantDeviceProfile? = inv
+
+    // Anzeige der App-Namen (Einstellungen): Startbildschirm-Namen aus, Schublade zweizeilig.
+    private val showHomeLabels: Boolean = LabelPrefs.homeLabels(context)
+    private val drawerTwoLines: Boolean = LabelPrefs.drawerTwoLines(context)
 
     // Device properties
     @JvmField val isTablet: Boolean
@@ -374,9 +379,13 @@ open class DeviceProfile(
         allAppsCellHeightPx = cellSize.y
         allAppsCellWidthPx = allAppsIconSizePx + allAppsIconDrawablePaddingPx
 
-        if (isVerticalBarLayout) {
-            // Always hide the Workspace text with vertical bar layout.
+        if (isVerticalBarLayout || !showHomeLabels) {
+            // Always hide the Workspace text with vertical bar layout (or when switched off).
             adjustToHideWorkspaceLabels()
+        }
+        if (drawerTwoLines) {
+            // Eine zusätzliche Textzeile in der App-Schublade.
+            allAppsCellHeightPx += Utilities.calculateTextHeight(allAppsIconTextSizePx)
         }
 
         // Hotseat

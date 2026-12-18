@@ -39,6 +39,7 @@ import android.widget.TextView
 import com.android.launcher3.Launcher.OnResumeCallback
 import com.android.launcher3.accessibility.LauncherAccessibilityDelegate
 import amirz.shade.customization.DotColorPref
+import amirz.shade.customization.LabelPrefs
 import com.android.launcher3.dot.DotInfo
 import com.android.launcher3.folder.FolderIcon
 import com.android.launcher3.graphics.DrawableFactory
@@ -126,6 +127,7 @@ open class BubbleTextView @JvmOverloads constructor(
             setTextSize(TypedValue.COMPLEX_UNIT_PX, grid.allAppsIconTextSizePx)
             compoundDrawablePadding = grid.allAppsIconDrawablePaddingPx
             defaultIconSize = grid.allAppsIconSizePx
+            if (LabelPrefs.drawerTwoLines(context)) maxLines = 2
             mIgnorePaddingTouch = true
         } else if (mDisplay == DISPLAY_FOLDER) {
             val grid = mActivity.deviceProfile

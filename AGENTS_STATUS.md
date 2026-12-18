@@ -20,6 +20,7 @@ Vollständige Modernisierung von Shade auf Android 17 (API 37) und Abschneiden a
 
 ## Feature-Ideen (nach der Modernisierung)
 - F1 Schriftauswahl über Google Fonts (Downloadable Fonts).
+- App-Namen (Einstellungen › Stil): Schalter „zweizeilig in der Schublade“ (Standard aus) und „auf dem Startbildschirm anzeigen“ (Standard an); Änderung löst Neustart des Launchers aus (`ShadeLauncher.labelState`) – im Code, wartet auf Build/Test.
 - F2 Raster: 3×3, 4×4, 4×5, 5×5, 5×6, 6×6, 6×7 (Spalten × Zeilen), Auswahl nur mit Zahlen („4 mal 5“); 5×6/6×7 im Code, wartet auf Build/Test.
 - F3 Smartspace: Tippen aufs Datum soll nicht mehr den App-Chooser öffnen.
 - F4 Wetter im Smartspace aus Quick Weather statt nur Google (Machbarkeit offen).
