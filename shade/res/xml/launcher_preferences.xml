@@ -67,7 +67,7 @@
     <PreferenceCategory android:key="category_style"
         android:title="@string/category_style">
 
-        <ListPreference
+        <amirz.shade.customization.MaterialListPreference
             android:key="pref_override_icon_shape"
             android:title="@string/icon_shape"
             android:summary="%s"
@@ -76,7 +76,7 @@
             android:defaultValue="@string/icon_shape_override_path_circle"
             android:persistent="true" />
 
-        <ListPreference
+        <amirz.shade.customization.MaterialListPreference
             android:key="pref_font"
             android:title="@string/font"
             android:summary="%s"
@@ -122,7 +122,7 @@
     <PreferenceCategory android:key="category_customization"
         android:title="@string/category_customization">
 
-        <ListPreference
+        <amirz.shade.customization.MaterialListPreference
             android:key="idp_grid_name"
             android:title="@string/grid_division"
             android:summary="%s"
