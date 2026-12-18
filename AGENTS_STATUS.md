@@ -12,7 +12,7 @@ Vollständige Modernisierung von Shade auf Android 17 (API 37) und Abschneiden a
 - App-Größe reduziert (installiert 18,26 → 7,34 MB).
 - F-Droid-Veröffentlichung läuft zentral über `Chialya/FDroid-Repository` (Details `AGENTS_CI.md`).
 - CI wie Calculator-inator: Build-Workflow nur manuell, separater Commit-Check (baut nichts, erhöht Build-Nummer nicht), Gradle-Caching. Details `AGENTS_CI.md`.
-- Offen/bekannt (unverändert, kein Fix geplant ohne D-Freigabe): kurzes Haken beim ersten Durchscrollen der Schublade nach App-Start; Start nach Geräteneustart fühlt sich langsamer an als Shade 2020 (siehe F10).
+- Offen (F10, nur nach D-Freigabe): zuckende Seitenanzeige / Haken beim ersten Scrollen; langsamer Start nach Geräteneustart.
 
 ## Offene Punkte
 - Alter `gh-pages`-Branch mit totem F-Droid-Repo soll bereinigt werden (Nutzerentscheid 14.12.2026, Löschen über verfügbare Werkzeuge noch nicht möglich).
@@ -27,7 +27,7 @@ Vollständige Modernisierung von Shade auf Android 17 (API 37) und Abschneiden a
 - F7 Absturzprotokoll per Schalter ein-/ausschaltbar.
 - F8 Startbildschirm-Gesten einzeln schaltbar.
 - F9 Mehr Smartspace-Einstellungen (ergänzt F3–F5).
-- F10 Unterbau bereichsweise mit aktuellem AOSP-Launcher3 vergleichen (Seitenanzeige, Icon-Cache, Animationen, Widgets, Drag&Drop); auch Startverzögerung nach Neustart prüfen.
+- F10 Gezielt Google-Techniken aus aktuellem AOSP-Launcher3 übernehmen (kein AOSP-Unterbau/Schablone): Seitenanzeige, Startzeit, Icon-Cache, Animationen.
 - F11 Beim Start fehlende Berechtigungen erkennen und per Benachrichtigung zur Freigabe-Anleitung führen.
 - F12 Eigenständigkeit/Altlasten-Runde nach F10: keine Abhängigkeit mehr von Launcher3-/Ur-Shade-Code, Pakete `com.android.launcher3`/`amirz.shade` → `de.dasuku.shade2`. Lizenzhinweise bleiben.
 - F13 Tablet-Ausbau (später).

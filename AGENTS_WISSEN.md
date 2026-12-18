@@ -25,4 +25,4 @@ Technisches Wissen für künftige Entscheidungen. CI/Signatur/Release siehe `AGE
 - Kleinere Warnungen: `iconloaderlib` (`getDrawableForDensity`, `GET_UNINSTALLED_PACKAGES`), fehlender Standardwert einer `folder_name`-Ressource.
 
 ## Erledigt
-- Modernisierung (AGP 9.1.1, Gradle 9.3.1, SDK 37), Altlasten-Entfernung (Vorschläge, Icon-Packs, Feed, Suche, Versionszweige, Protobuf), Material-3-Einstellungen, App-Größe, Kotlin-Umstellung (keine Java-Dateien mehr). Details und Commits im Git-Log. Gerätetests bestätigt bis #223.
+- Modernisierung, Altlasten-Entfernung, Material 3, Kotlin-Umstellung (Gerätetest bis #223). Details im Git-Log.

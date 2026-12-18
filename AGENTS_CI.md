@@ -12,15 +12,14 @@ Ergänzung zu `AGENTS.md` (Index). Details zu Build/CI, Signatur und F-Droid-Ver
 - Claude Code kann per `gh api` Läufe starten (`POST actions/workflows/shade-ci.yml/dispatches`, `inputs[mode]=debug`) – nur auf ausdrücklichen Wunsch des Nutzers.
 
 ## Build
-- Einzige Variante: Flavors `shade` + `customUI`. Quellen: `src`, `src_plugins`, `shade/src`, `shade/src_flags`, `src_shortcuts_overrides`, `shade/src_ui_overrides`, `iconloaderlib` (`src`, `src_full_lib`).
+- Einzige Variante: Flavors `shade` + `customUI`. Quellen: `src`, `shade/src`, `shade/src_flags`, `src_shortcuts_overrides`, `shade/src_ui_overrides`, `iconloaderlib` (`src`, `src_full_lib`).
 - CI installiert `platforms;android-37.0` und verlinkt es als `platforms/android-37` – funktioniert, nicht beiläufig ändern.
 - R8/D8 9.2.14 über Top-Level-`settings.gradle`. Kein Protobuf mehr (seit `58abbf9`).
-- Signatur: DSK-Schlüssel über Secrets (`DSK_SIGNING`, Alias `synocourier`), Zertifikats-SHA-256 `76bc7f61a977a22de4a1d93231832674ea04a53fb705420305596655ce10808a` (CN=Chialya) – derselbe gemeinsame Schlüssel wie bei Calculator-inator/Synocourier. Auch Debug-Builds werden damit signiert (nicht mehr mit dem Android-Debug-Key).
-- Paketname `de.dasuku.shade2` (auch im Debug-Build, kein `.debug`-Suffix); Java-Pakete `amirz.*` bleiben unverändert.
+- Signatur: DSK-Schlüssel über Secrets (`DSK_SIGNING`, Alias `synocourier`), Zertifikats-SHA-256 `76bc7f61a977a22de4a1d93231832674ea04a53fb705420305596655ce10808a` (CN=Chialya) – derselbe gemeinsame Schlüssel wie bei Calculator-inator/Synocourier.
+- Paketname `de.dasuku.shade2` (auch Debug); Kotlin-Pakete `amirz.*` bleiben bis F12.
 - Versionsname: `Build <GitHub-Run-Nummer> (<Datum Uhrzeit Europe/Berlin>)` (`shade/shade.gradle`).
 - Stabiler Rückfallpunkt: Tag `archiv/android17-stable-build60` (`8938864`).
-- Erfolg erst melden, wenn der CI-Lauf genau dieses Commits grün ist. Buildnummer per `gh api .../actions/runs` ermitteln.
-- Javac zeigt Deprecations in App und `iconloaderlib` einzeln (`-Xlint:deprecation`); Zählung: `grep -c 'warning: \[deprecation\]'` im CI-Log.
+- Buildnummer per `gh api .../actions/runs` ermitteln.
 
 ## F-Droid-Veröffentlichung
 - Eigene F-Droid-Veröffentlichung von Shade ist deaktiviert und entfernt (Nutzerentscheid 14.12.2026): `tools/fdroid/` aus `main` gelöscht. Veröffentlichung läuft ausschließlich zentral über `Chialya/FDroid-Repository`.

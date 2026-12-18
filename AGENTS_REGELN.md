@@ -9,10 +9,9 @@ Ergänzung zu `AGENTS.md` (Index). Rahmenbedingungen und Arbeitsweise. Plan/Stat
 - Änderungen nur nach Freigabe durch den Nutzer; nach jedem Schritt `AGENTS_STATUS.md` aktualisieren.
 - Geschützt (nicht ohne Freigabe verändern): Smartspace (Widget-Host 1027, QsbContainerView, BIND_APPWIDGET), Drawer-Suche inkl. versteckter Apps, angeheftete Shortcuts, Verknüpfungsliste, dynamische Uhr-/Kalender-Icons, Gesten/Animationen, Variantenmanifest-Fix.
 - Secrets und Signaturschlüssel nie auslesen oder ausgeben. App-ID, Signatur und CI-Workflows nur mit ausdrücklicher Freigabe ändern.
-- Signierung: Auch Debug-Builds werden mit dem dsk-Schlüssel signiert (nicht mehr mit dem Android-Debug-Key).
 - Kommunikation: Deutsch, knapp, Alltagssprache, beim Thema bleiben. Kleine Änderungen sammeln statt jedes Mal bauen.
-- Token sparen: MD-Dateien kurz und aktuell halten, Veraltetes ersetzen statt anhängen, keine Verlaufsgeschichte (die steht im Git-Log). Erledigtes nur als Zeile in `AGENTS_WISSEN.md`. Nach jeder Änderung nur die betroffene Zeile anpassen. Arbeitsplatz ohne Restdateien.
-- **Stehender Auftrag (Nutzer, siehe auch Calculator-inator):** Eindeutig als Fehler erkannte Probleme (Tippfehler, tote Links, nachweislich falsche Werte, totes/wirkungsloses Code) werden generell direkt bereinigt, auch repoübergreifend, solange es sich um ein klar erkennbares, eindeutiges Versehen handelt – keine Geschmacks-/Architekturfrage. Bei Unsicherheit trotzdem erst nachfragen.
+- Token sparen: Doku-Pflege siehe `AGENTS.md`. Threads gezielt beauftragen, kein Polling, Builds bündeln. Arbeitsplatz ohne Restdateien.
+- **Stehender Auftrag:** Eindeutige Versehen (Tippfehler, tote Links, falsche Werte, toter Code) direkt bereinigen. Geschmacks-/Architekturfragen und Unsicheres vorher klären.
 
 ## Build-Konventionen
 - Normaler Push baut nichts (Details `AGENTS_CI.md`). Debug-Build (`assembleShadeCustomUIDebug`) nur per eigener Commit-Zeile `Build-Mode: debug` oder „Run workflow“, und nur wenn er die Änderung sinnvoll prüft. Doku-Änderungen: nie bauen. Kein `[skip ci]` mehr nötig.
