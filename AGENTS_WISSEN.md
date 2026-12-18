@@ -1,6 +1,6 @@
 # Shade – Projektwissen und Erledigtes
 
-Ergänzung zu `AGENTS_STATUS.md`: technisches Wissen, das für künftige Entscheidungen nötig ist, und Kurzliste der erledigten Arbeiten. CI/Signatur/Release siehe `AGENTS_CI.md`. Ältere ausführliche Berichte (ChatGPT-Zeit) sind nur noch in der Git-Historie (bis Commit `ad2fb4c`: `CLAUDE_STATUS.md`, `CLAUDE_BESTANDSAUFNAHME.md`, `CLAUDE_MODERNISIERUNG.md`).
+Technisches Wissen für künftige Entscheidungen. CI/Signatur/Release siehe `AGENTS_CI.md`.
 
 ## Architektur-Wissen
 - **HOME-Fix (#110):** Das Build-Type-Manifest brachte `com.android.launcher3.Launcher` als zweite HOME-Aktivität ein → Absturz als Standard-Launcher. Lösung: `shade/AndroidManifest-variant.xml` für `shadeCustomUIDebug/Release` (in `shade/shade.gradle`). Nicht entfernen.
@@ -24,28 +24,5 @@ Ergänzung zu `AGENTS_STATUS.md`: technisches Wissen, das für künftige Entsche
 - `CONTAINER_PREDICTION` bewusst erhalten.
 - Kleinere Warnungen: `iconloaderlib` (`getDrawableForDensity`, `GET_UNINSTALLED_PACKAGES`), fehlender Standardwert einer `folder_name`-Ressource.
 
-## Kotlin-Umstellung (abgeschlossen, Build #223)
-Regeln Java↔Kotlin: Getter als Kotlin-Property übersetzen (Kotlin-Aufrufer nutzen `.looper` usw.); Java-Parameter, die null sein können, nullable lassen; Companion-Mitglieder in Kotlin nicht über Unterklassen erreichbar (`BaseFlags.X` statt `FeatureFlags.X`). Java-Aufrufe brauchen `@JvmStatic`/`@JvmField`/`const`; erweiterte Klassen `open`; Verschachtelte Fragment-Klassen behalten ihren Namen (XML/Proguard). Lokale Prüfung ohne SDK: kotlinc + javac gegen Robolectric android-all + eigene androidx-Stubs, Fehlerliste mit Stand vorher vergleichen. Werte aus Java-Gettern, die im Konstruktor gespeichert werden, nullable typisieren (Absturz #203). Kein `object` von Java-Klassen, deren Konstruktor wirft (BaseFlags → Absturz #198). Kotlin-`protected` ist nicht paketweit: Zugriff aus Nachbarklassen über `internal`-Brücken (z. B. `BaseIconCache.iconDb`) oder public. Interface-Parameter `List<X>` in Kotlin werden für Java zu `List<? extends X>` → für Java-Implementierer `MutableList` nehmen. Java-Getter `isEmpty()` von Kotlin-Klassen bleibt Funktion. Stubs für Kotlin-Bibliotheken (androidx.activity) nur als Kotlin, sonst täuscht die lokale Prüfung.
-Nested Klassen aus Java-Oberklassen sind in Kotlin nicht über Unterklassen erreichbar (`BaseDragLayer.LayoutParams` statt `DragLayer.LayoutParams`). JVM-Namenskonflikte (Property + gleichnamige Funktion) über private `m…`-Felder lösen.
-
-## Erledigt (Kurzliste)
-| Thema | Commit | Build |
-|---|---|---|
-| Toolchain AGP 9.1.1 / Gradle 9.3.1 / SDK 37, R8 9.2.14, Gradle-Warnungen (AP4a–AP11) | div. | #72–#100 |
-| AP13a/AP14a/AP15a API-Anpassungen | div. | #104–#106 |
-| AP18 App-Vorschläge entfernt | `798fcb0` | #108 |
-| AP19 Icon-Packs entfernt | `8071165` | #109 |
-| HOME-Fix | `9802ca4` | #110 |
-| Feed entfernt | `452f7a2` | #112 |
-| Dock-/Home-Suche entfernt | `377a3f2` | #113 |
-| Android-Versionszweige Teil 1–6 | `e8a2df0` … `0a84eed` | #116–#122 |
-| Widgets wieder aktiviert (Nutzerwunsch) | `7b7e545` | #158 |
-| AP20 K1 Device-Theme entfernt | `8ef5535` | #137 |
-| Aufräumen A1/A2/A6 (Smali, Varianten, Person-Stub) | `efa9e36` | #139 |
-| A5 androidx-Bibliotheken | `ee648d8`, `1782832` | #149 |
-| A5 Protobuf-nano + tote Nutzungsstatistik entfernt | `58abbf9` | #150 |
-| B4 Einstellungen Material 3 (Design, Karten, Übergänge) | div. | #169–#192 |
-| A7 App-Größe (R8 + shrinkResources im debug-Build) | div. | #193–#194 |
-| K1–K11 Kotlin-Umstellung komplett abgeschlossen | div. | #198–#223 |
-
-Gerätetests bestätigt bis #223.
+## Erledigt
+- Modernisierung (AGP 9.1.1, Gradle 9.3.1, SDK 37), Altlasten-Entfernung (Vorschläge, Icon-Packs, Feed, Suche, Versionszweige, Protobuf), Material-3-Einstellungen, App-Größe, Kotlin-Umstellung (keine Java-Dateien mehr). Details und Commits im Git-Log. Gerätetests bestätigt bis #223.

@@ -20,4 +20,4 @@ Ergänzung zu `AGENTS.md` (Index). Rahmenbedingungen und Arbeitsweise. Plan/Stat
 - Release (`assembleShadeCustomUIRelease` + GitHub-Release `build-<Nummer>` + F-Droid) nur per manuellem „Run workflow“ (Dropdown „release“) durch den Nutzer, nur nach ausdrücklicher Freigabe.
 - Version = Build-Nummer (auch versionCode), keine Versionsnummern wie 1.0. Sie steigt nur bei echten Builds.
 - Im Chat kann nichts gebaut oder auf dem Gerät getestet werden. Erfolg erst melden, wenn der CI-Lauf genau dieses Commits grün ist bzw. der Nutzer den Gerätetest bestätigt hat.
-- Kotlin-Umstellung (Plan siehe `AGENTS_STATUS.md`, Abschnitt K): 1:1-Übersetzung Java → Kotlin, pro Paket ein Build, nur mit Freigabe des Nutzers. App-Widgets bleiben erhalten (Nutzerentscheid 11.12.2026).
+- App-Widgets bleiben erhalten (Nutzerentscheid 11.12.2026).

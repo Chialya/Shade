@@ -16,7 +16,7 @@ Ergänzung zu `AGENTS.md` (Index). Details zu Build/CI, Signatur und F-Droid-Ver
 - Signatur: DSK-Schlüssel über Secrets (`DSK_SIGNING`, Alias `synocourier`), Zertifikats-SHA-256 `76bc7f61a977a22de4a1d93231832674ea04a53fb705420305596655ce10808a` (CN=Chialya) – derselbe gemeinsame Schlüssel wie bei Calculator-inator/Synocourier. Auch Debug-Builds werden damit signiert (nicht mehr mit dem Android-Debug-Key).
 - Paketname `de.dasuku.shade2` (auch im Debug-Build, kein `.debug`-Suffix); Java-Pakete `amirz.*` bleiben unverändert.
 - Versionsname: `Build <GitHub-Run-Nummer> (<Datum Uhrzeit Europe/Berlin>)` (`shade/shade.gradle`).
-- Stabiler Rückfallpunkt: Tag/Branch `android17-stable-build60` (`8938864`).
+- Stabiler Rückfallpunkt: Tag `archiv/android17-stable-build60` (`8938864`).
 - Erfolg erst melden, wenn der CI-Lauf genau dieses Commits grün ist. Buildnummer per `gh api .../actions/runs` ermitteln.
 - Javac zeigt Deprecations in App und `iconloaderlib` einzeln (`-Xlint:deprecation`); Zählung: `grep -c 'warning: \[deprecation\]'` im CI-Log.
 
@@ -24,4 +24,3 @@ Ergänzung zu `AGENTS.md` (Index). Details zu Build/CI, Signatur und F-Droid-Ver
 - Eigene F-Droid-Veröffentlichung von Shade ist deaktiviert und entfernt (Nutzerentscheid 14.12.2026): `tools/fdroid/` aus `main` gelöscht. Veröffentlichung läuft ausschließlich zentral über `Chialya/FDroid-Repository`.
 - Release-Ablauf: Shade veröffentlicht dieselbe APK mit Tag `build-<Nummer>` sowohl in `Chialya/Shade` als auch in `Chialya/FDroid-Repository` und sendet `shade-apk-ready`. Das zentrale Repository prüft Paket-ID und App-Signatur und aktualisiert den gemeinsamen F-Droid-Index.
 - Benötigtes Secret in Shade: `FDROID_REPO_TOKEN`. Repository-Signatur und Indexierung erfolgen ausschließlich zentral in `Chialya/FDroid-Repository`.
-- Alter `gh-pages`-Branch mit totem F-Droid-Repo (`chialya.github.io/Shade/fdroid/repo/`) soll bereinigt werden (Nutzerentscheid 14.12.2026), aber Löschen über die verfügbaren Werkzeuge noch nicht möglich.
