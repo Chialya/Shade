@@ -9,7 +9,6 @@ import android.os.Bundle
 import android.view.MenuItem
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.preference.SeekBarPreference
 import androidx.preference.ListPreference
 import androidx.preference.Preference
 import com.google.android.material.color.DynamicColors
@@ -23,6 +22,7 @@ import amirz.shade.customization.IconShapeOverride
 import amirz.shade.customization.IconShapeOverride.KEY_ICON_SHAPE
 import amirz.shade.customization.ShadeStyle
 import amirz.shade.customization.WallpaperBlur
+import amirz.shade.customization.WallpaperBlurPreference
 import com.android.launcher3.util.Executors
 import amirz.shade.services.GlobalActionService
 
@@ -57,7 +57,7 @@ class ShadeSettings : SettingsActivity() {
             ActivityResultContracts.GetContent()
         ) { uri ->
             if (uri != null) {
-                val blur = findPreference<SeekBarPreference>(WallpaperBlur.KEY_BLUR)
+                val blur = findPreference<WallpaperBlurPreference>(WallpaperBlur.KEY_BLUR)
                 applyWallpaper(blur?.value ?: 0, uri)
             }
         }
@@ -80,7 +80,7 @@ class ShadeSettings : SettingsActivity() {
 
         private fun updateWallpaperUi() {
             val pick = findPreference<Preference>(KEY_WALLPAPER_PICK) ?: return
-            val blur = findPreference<SeekBarPreference>(WallpaperBlur.KEY_BLUR) ?: return
+            val blur = findPreference<WallpaperBlurPreference>(WallpaperBlur.KEY_BLUR) ?: return
             val ours = WallpaperBlur.hasOriginal(requireContext()) && WallpaperBlur.isOurs(requireContext())
             blur.isEnabled = ours
             pick.setSummary(when {
@@ -132,9 +132,9 @@ class ShadeSettings : SettingsActivity() {
                 pickImage.launch("image/*")
                 true
             }
-            // Setzt das Bild erst nach dem Loslassen des Reglers neu (SeekBarPreference meldet
+            // Setzt das Bild erst nach dem Loslassen des Reglers neu (der Regler meldet
             // Änderungen nicht fortlaufend).
-            findPreference<SeekBarPreference>(WallpaperBlur.KEY_BLUR)?.setOnPreferenceChangeListener { _, value ->
+            findPreference<WallpaperBlurPreference>(WallpaperBlur.KEY_BLUR)?.setOnPreferenceChangeListener { _, value ->
                 applyWallpaper(value as Int, null)
                 true
             }

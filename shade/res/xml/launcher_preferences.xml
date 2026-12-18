@@ -98,14 +98,10 @@
                     android:title="@string/wallpaper_pick"
                     android:persistent="false" />
 
-                <SeekBarPreference
+                <amirz.shade.customization.WallpaperBlurPreference
                     android:key="pref_wallpaper_blur"
                     android:title="@string/wallpaper_blur"
                     android:defaultValue="0"
-                    android:max="100"
-                    app:min="0"
-                    app:seekBarIncrement="10"
-                    app:showSeekBarValue="true"
                     android:persistent="true" />
 
             </PreferenceCategory>

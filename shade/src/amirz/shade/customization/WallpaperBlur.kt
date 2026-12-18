@@ -23,7 +23,7 @@ object WallpaperBlur {
     private const val ORIGINAL = "wallpaper_original.jpg"
 
     /** Stärke bei 100 % in Pixeln auf der verkleinerten Fassung (1/[SCALE]). Im Test einstellbar. */
-    private const val MAX_RADIUS = 24
+    private const val MAX_RADIUS = 10
     private const val SCALE = 4
 
     fun hasOriginal(context: Context): Boolean = File(context.filesDir, ORIGINAL).exists()
