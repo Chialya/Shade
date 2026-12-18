@@ -23,7 +23,7 @@ object WallpaperBlur {
     private const val ORIGINAL = "wallpaper_original.jpg"
 
     /** Stärke bei 100 % in Pixeln auf der verkleinerten Fassung (1/[SCALE]). Im Test einstellbar. */
-    private const val MAX_RADIUS = 10
+    private const val MAX_RADIUS = 7.2f
     private const val SCALE = 4
 
     fun hasOriginal(context: Context): Boolean = File(context.filesDir, ORIGINAL).exists()
@@ -69,9 +69,21 @@ object WallpaperBlur {
             var result = centerCrop(original, w, h)
             original.recycle()
             if (percent > 0) {
-                val small = Bitmap.createScaledBitmap(result, w / SCALE, h / SCALE, true)
+                val sw = w / SCALE
+                val sh = h / SCALE
+                val small = Bitmap.createScaledBitmap(result, sw, sh, true)
                 result.recycle()
-                boxBlur(small, MAX_RADIUS * percent / 100)
+                val src = IntArray(sw * sh)
+                small.getPixels(src, 0, sw, 0, 0, sw, sh)
+                // Bruchteile eines Pixels: zwischen zwei ganzzahligen Radien überblenden,
+                // damit jeder 10-%-Schritt sichtbar anders wirkt.
+                val radius = MAX_RADIUS * percent / 100f
+                val r0 = radius.toInt()
+                val frac = radius - r0
+                val a = if (r0 < 1) src else boxBlur(src, sw, sh, r0)
+                val b = boxBlur(src, sw, sh, r0 + 1)
+                val mixed = IntArray(sw * sh) { i -> mix(a[i], b[i], frac) }
+                small.setPixels(mixed, 0, sw, 0, 0, sw, sh)
                 result = Bitmap.createScaledBitmap(small, w, h, true)
                 small.recycle()
             }
@@ -103,19 +115,24 @@ object WallpaperBlur {
         return out
     }
 
-    /** Dreifacher Box-Blur (nähert Gauß an), in-place. */
-    private fun boxBlur(bmp: Bitmap, radius: Int) {
-        if (radius < 1) return
-        val w = bmp.width
-        val h = bmp.height
-        val px = IntArray(w * h)
-        bmp.getPixels(px, 0, w, 0, 0, w, h)
+    private fun mix(x: Int, y: Int, t: Float): Int {
+        fun ch(shift: Int): Int {
+            val c0 = (x ushr shift) and 255
+            val c1 = (y ushr shift) and 255
+            return (c0 + (c1 - c0) * t).toInt().coerceIn(0, 255) shl shift
+        }
+        return ch(24) or ch(16) or ch(8) or ch(0)
+    }
+
+    /** Dreifacher Box-Blur (nähert Gauß an); gibt eine neue Pixelliste zurück. */
+    private fun boxBlur(src: IntArray, w: Int, h: Int, radius: Int): IntArray {
+        val px = src.copyOf()
         val tmp = IntArray(w * h)
         repeat(3) {
             blurPass(px, tmp, w, h, radius, true)
             blurPass(tmp, px, w, h, radius, false)
         }
-        bmp.setPixels(px, 0, w, 0, 0, w, h)
+        return px
     }
 
     private fun blurPass(src: IntArray, dst: IntArray, w: Int, h: Int, r: Int, horizontal: Boolean) {
