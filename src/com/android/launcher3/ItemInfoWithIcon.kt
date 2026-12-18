@@ -49,9 +49,6 @@ abstract class ItemInfoWithIcon : ItemInfo {
         runtimeStatusFlags = info.runtimeStatusFlags
     }
 
-    val isArchived: Boolean
-        get() = (runtimeStatusFlags and FLAG_ARCHIVED) != 0
-
     override val isDisabled: Boolean
         get() = (runtimeStatusFlags and FLAG_DISABLED_MASK) != 0
 
@@ -131,10 +128,5 @@ abstract class ItemInfoWithIcon : ItemInfo {
          * Flag indicating that the icon is badged.
          */
         const val FLAG_ICON_BADGED = 1 shl 9
-
-        /**
-         * Die App ist archiviert (deinstalliert, Symbol und Daten bleiben; Android lädt sie beim Öffnen neu).
-         */
-        const val FLAG_ARCHIVED = 1 shl 10
     }
 }
