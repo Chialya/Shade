@@ -21,7 +21,6 @@ import amirz.shade.ShadeFont.KEY_FONT
 import amirz.shade.customization.IconShapeOverride
 import amirz.shade.customization.IconShapeOverride.KEY_ICON_SHAPE
 import amirz.shade.customization.ShadeStyle
-import amirz.shade.customization.DotColorDialog
 import amirz.shade.customization.DotColorPref
 import amirz.shade.customization.WallpaperBlur
 import amirz.shade.customization.WallpaperBlurPreference
@@ -138,11 +137,6 @@ class ShadeSettings : SettingsActivity() {
             // Änderungen nicht fortlaufend).
             findPreference<WallpaperBlurPreference>(WallpaperBlur.KEY_BLUR)?.setOnPreferenceChangeListener { _, value ->
                 applyWallpaper(value as Int, null)
-                true
-            }
-
-            findPreference<ListPreference>(DotColorPref.KEY)?.setOnPreferenceClickListener {
-                DotColorDialog.show(context, it as ListPreference)
                 true
             }
 

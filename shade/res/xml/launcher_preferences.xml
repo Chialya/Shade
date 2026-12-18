@@ -108,7 +108,7 @@
 
         </androidx.preference.PreferenceScreen>
 
-        <ListPreference
+        <amirz.shade.customization.DotColorPreference
             android:key="pref_dot_color"
             android:title="@string/dot_color_title"
             android:summary="%s"
