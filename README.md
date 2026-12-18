@@ -23,6 +23,7 @@ Schlanker Startbildschirm für Android 17 – eine modernisierte Weiterentwicklu
     <img src="fastlane/metadata/android/de-DE/images/phoneScreenshots/04.png" width=180>
     <img src="fastlane/metadata/android/de-DE/images/phoneScreenshots/05.png" width=180>
     <img src="fastlane/metadata/android/de-DE/images/phoneScreenshots/06.png" width=180>
+    <img src="fastlane/metadata/android/de-DE/images/phoneScreenshots/07.png" width=180>
 </p>
 
 ## Installation
