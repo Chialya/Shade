@@ -126,7 +126,7 @@ class ShadeSettings : SettingsActivity() {
                         context, R.anim.fade_in, R.anim.fade_out).toBundle())
                 true
             }
-            findPreference<Preference>(KEY_FONT)!!.onPreferenceChangeListener = restart
+            findPreference<Preference>(KEY_FONT)?.onPreferenceChangeListener = restart
 
             findPreference<Preference>(KEY_WALLPAPER_PICK)?.setOnPreferenceClickListener {
                 pickImage.launch("image/*")
@@ -151,7 +151,8 @@ class ShadeSettings : SettingsActivity() {
                 }
             }
 
-            // About
+            // About (nur auf der Hauptseite vorhanden, nicht in Unterseiten wie „Hintergrundbild“)
+            val version = findPreference<Preference>(KEY_APP_VERSION) ?: return
             var versionName: String? = BuildConfig.VERSION_NAME
             val pm = context.packageManager
             try {
@@ -159,7 +160,6 @@ class ShadeSettings : SettingsActivity() {
             } catch (e: PackageManager.NameNotFoundException) {
                 e.printStackTrace()
             }
-            val version = findPreference<Preference>(KEY_APP_VERSION)!!
             version.summary = context.getString(R.string.about_app_version_value,
                 versionName, BuildConfig.BUILD_TYPE)
             val intentData = Uri.parse("package:" + BuildConfig.APPLICATION_ID)
