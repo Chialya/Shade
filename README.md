@@ -48,3 +48,5 @@ Please report questions, bugs and wishes in the [issue tracker](https://github.c
 ## License and credits
 
 Apache License 2.0, see [NOTICE](NOTICE). Based on the Android Open Source Project's Launcher3 and the original [Shade Launcher](https://github.com/amirzaidi/Shade) by Amir Zaidi. Thanks to the Lawnchair team (Deletescape & Paphonb).
+
+Font: [Poppins](https://github.com/itfoundry/Poppins) (Regular, Medium, Bold), SIL Open Font License 1.1, see [licenses/OFL-Poppins.txt](licenses/OFL-Poppins.txt).

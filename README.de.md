@@ -48,3 +48,5 @@ Fragen, Fehler und Wünsche bitte im [Issue Tracker](https://github.com/Chialya/
 ## Lizenz und Danksagung
 
 Apache License 2.0, siehe [NOTICE](NOTICE). Basiert auf dem Launcher3 des Android Open Source Project und dem ursprünglichen [Shade Launcher](https://github.com/amirzaidi/Shade) von Amir Zaidi. Dank an das Lawnchair-Team (Deletescape & Paphonb).
+
+Schriftart: [Poppins](https://github.com/itfoundry/Poppins) (Regular, Medium, Bold), SIL Open Font License 1.1, siehe [licenses/OFL-Poppins.txt](licenses/OFL-Poppins.txt).

@@ -113,6 +113,10 @@
         <item name="android:fontFamily">@font/google_sans</item>
     </style>
 
+    <style name="ShadeFontPoppins">
+        <item name="android:fontFamily">@font/poppins</item>
+    </style>
+
     <!-- Theme for the individual preferences in settings fragments. -->
     <style name="Shade.PreferenceTheme" parent="PreferenceThemeOverlay">
         <item name="android:textAppearanceListItem">@style/Shade.TextAppearance.PreferenceTitle</item>

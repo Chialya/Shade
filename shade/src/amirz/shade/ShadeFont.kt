@@ -1,7 +1,6 @@
 package amirz.shade
 
 import android.content.Context
-import android.text.TextUtils
 import com.android.launcher3.R
 import com.android.launcher3.Utilities
 
@@ -16,8 +15,9 @@ object ShadeFont {
 
     @JvmStatic
     fun override(context: Context) {
-        if (!TextUtils.isEmpty(getFont(context))) {
-            context.theme.applyStyle(R.style.ShadeFontGoogleSans, true)
+        when (getFont(context)) {
+            "google_sans" -> context.theme.applyStyle(R.style.ShadeFontGoogleSans, true)
+            "poppins" -> context.theme.applyStyle(R.style.ShadeFontPoppins, true)
         }
     }
 

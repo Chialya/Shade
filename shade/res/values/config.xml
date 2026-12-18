@@ -80,11 +80,13 @@
     <string-array name="font_entries">
         <item>@string/pref_value_default</item>
         <item>@string/font_google_sans</item>
+        <item>@string/font_poppins</item>
     </string-array>
 
     <string-array name="font_entry_values">
         <item>""</item>
         <item>"google_sans"</item>
+        <item>"poppins"</item>
     </string-array>
 
     <string-array name="dot_color_entries">
