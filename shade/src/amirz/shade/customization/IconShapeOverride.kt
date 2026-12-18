@@ -17,7 +17,7 @@
 package amirz.shade.customization
 
 import android.annotation.SuppressLint
-import android.app.AlertDialog
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import android.content.Context
 import android.content.SharedPreferences
 import android.util.Log
@@ -112,7 +112,7 @@ object IconShapeOverride {
             message.setPaddingRelative(padding, 0, 0, 0)
             layout.addView(message)
 
-            AlertDialog.Builder(mContext)
+            MaterialAlertDialogBuilder(mContext)
                 .setView(layout)
                 .setCancelable(false)
                 .show()

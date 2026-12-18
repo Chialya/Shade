@@ -8,7 +8,7 @@ Vollständige Modernisierung von Shade auf Android 17 (API 37) und Abschneiden a
 ## Aktueller Zustand
 - **Modernisierung und Kotlin-Umstellung abgeschlossen** (Gerätetest ✓). Keine Java-Dateien mehr. Toolchain: AGP 9.1.1, Gradle 9.3.1, JDK 17, Java-Sprachstufe 17, compile/min/targetSdk 37.
 - Paketname `de.dasuku.shade2` (auch Debug, kein Suffix); App-Name „Shade Launcher 2“ / „Shade 2“. Akzentfarbe aus Android-Systemfarben.
-- Einstellungen im Material-3-Design.
+- Einstellungen im Material-3-Design; Auswahllisten (Form, Schrift, Gitter) und Wartefenster als Material-3-Fenster (noch nicht gebaut). Offen: alte Fenster im Launcher selbst (verwaiste Symbole, Widget-Größe), da dort kein Material-Thema aktiv.
 - App-Größe reduziert (installiert 18,26 → 7,34 MB).
 - F-Droid-Veröffentlichung läuft zentral über `Chialya/FDroid-Repository` (Details `AGENTS_CI.md`).
 - CI wie Calculator-inator: Build-Workflow nur manuell, separater Commit-Check (baut nichts, erhöht Build-Nummer nicht), Gradle-Caching. Details `AGENTS_CI.md`.
