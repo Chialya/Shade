@@ -124,6 +124,9 @@ open class AppInfo : ItemInfoWithIcon {
             if (PackageManagerHelper.isAppSuspended(appInfo)) {
                 info.runtimeStatusFlags = info.runtimeStatusFlags or FLAG_DISABLED_SUSPENDED
             }
+            info.runtimeStatusFlags = if (appInfo.isArchived)
+                info.runtimeStatusFlags or ItemInfoWithIcon.FLAG_ARCHIVED
+            else info.runtimeStatusFlags and ItemInfoWithIcon.FLAG_ARCHIVED.inv()
             info.runtimeStatusFlags = info.runtimeStatusFlags or
                     if ((appInfo.flags and ApplicationInfo.FLAG_SYSTEM) == 0)
                         FLAG_SYSTEM_NO else FLAG_SYSTEM_YES

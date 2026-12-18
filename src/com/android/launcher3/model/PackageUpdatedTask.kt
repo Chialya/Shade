@@ -221,6 +221,21 @@ class PackageUpdatedTask(
 
                             val oldRuntimeFlags = si.runtimeStatusFlags
                             si.runtimeStatusFlags = flagOp.apply(si.runtimeStatusFlags)
+                            if (isNewApkAvailable &&
+                                    si.itemType == Favorites.ITEM_TYPE_APPLICATION) {
+                                // Archiviert-Zustand neu lesen (Wolken-Symbol)
+                                val archived = try {
+                                    context.packageManager.getApplicationInfo(packageName,
+                                        android.content.pm.PackageManager.ApplicationInfoFlags.of(
+                                            android.content.pm.PackageManager.MATCH_ARCHIVED_PACKAGES)
+                                    ).isArchived
+                                } catch (e: Exception) {
+                                    false
+                                }
+                                si.runtimeStatusFlags = if (archived)
+                                    si.runtimeStatusFlags or ItemInfoWithIcon.FLAG_ARCHIVED
+                                else si.runtimeStatusFlags and ItemInfoWithIcon.FLAG_ARCHIVED.inv()
+                            }
                             if (si.runtimeStatusFlags != oldRuntimeFlags) {
                                 shortcutUpdated = true
                             }

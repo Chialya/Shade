@@ -85,6 +85,7 @@ open class BubbleTextView @JvmOverloads constructor(
 
     @ViewDebug.ExportedProperty(category = "launcher")
     private var mIsIconVisible = true
+    private var mArchivedBadge: Drawable? = null
     @ViewDebug.ExportedProperty(category = "launcher")
     private var mTextColor = 0
     @ViewDebug.ExportedProperty(category = "launcher")
@@ -346,6 +347,24 @@ open class BubbleTextView @JvmOverloads constructor(
     public override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
         drawDotIfNecessary(canvas)
+        drawArchivedBadge(canvas)
+    }
+
+    /** Kleines Wolken-Symbol unten rechts am Icon, wenn die App archiviert ist. */
+    private fun drawArchivedBadge(canvas: Canvas) {
+        if ((tag as? ItemInfoWithIcon)?.isArchived != true) return
+        val badge = mArchivedBadge ?: context.getDrawable(R.drawable.ic_archived_cloud)?.also {
+            mArchivedBadge = it
+        } ?: return
+        val r = Rect()
+        getIconBounds(r)
+        val size = (iconSize * 0.36f).roundToInt()
+        val right = r.right
+        val bottom = r.bottom
+        badge.setBounds(right - size, bottom - size, right, bottom)
+        canvas.translate(scrollX.toFloat(), scrollY.toFloat())
+        badge.draw(canvas)
+        canvas.translate(-scrollX.toFloat(), -scrollY.toFloat())
     }
 
     /**
