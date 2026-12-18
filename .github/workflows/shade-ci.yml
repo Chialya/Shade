@@ -29,7 +29,7 @@ jobs:
   # "Run workflow" oder von commit-check.yml (dann immer mode=debug, nie release).
   determine-mode:
     name: CI-Modus bestimmen
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-latest
     outputs:
       mode: ${{ steps.mode.outputs.mode }}
     steps:
@@ -50,21 +50,22 @@ jobs:
     name: DSK-signed Shade test APK
     needs: determine-mode
     if: needs.determine-mode.outputs.mode != 'none'
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-latest
     timeout-minutes: 45
     permissions:
-      contents: read
+      # write nur fuer den Fehlerbericht auf dem Branch ci-logs.
+      contents: write
     env:
       IS_RELEASE: ${{ needs.determine-mode.outputs.mode == 'release' }}
     steps:
       - name: Checkout source without persisting Git credentials
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        uses: actions/checkout@v7
         with:
           persist-credentials: false
           fetch-depth: 1
 
       - name: Set up JDK 17 for the current Android SDK tools
-        uses: actions/setup-java@c1e323688fd81a25caa38c78aa6df2d33d3e20d9 # v4
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '17'
@@ -102,7 +103,7 @@ jobs:
       # Gradle-Distribution cachen statt bei jedem Lauf neu laden (Pruefsumme bleibt).
       - name: Cache Gradle 9.3.1 distribution
         id: gradle-dist
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ${{ runner.temp }}/gradle-9.3.1
           key: gradle-dist-9.3.1-b266d5ff
@@ -140,7 +141,6 @@ jobs:
           test -s "$RUNNER_TEMP/shade-dsk-signing.jks"
           keytool -list -keystore "$RUNNER_TEMP/shade-dsk-signing.jks" \
             -storepass "$ANDROID_KEYSTORE_PASSWORD" -alias synocourier >/dev/null
-          echo "SHADE_DSK_SIGNING_AVAILABLE=true" >> "$GITHUB_ENV"
 
       - name: Build DSK-signed Shade test APK
         shell: bash
@@ -150,7 +150,6 @@ jobs:
           ANDROID_KEY_ALIAS: synocourier
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
           VERSION_CODE: ${{ github.run_number }}
-          VERSION_NAME: 1.0.${{ github.run_number }}
         run: |
           set -euo pipefail
           test -n "${JAVA_HOME:-}"
@@ -158,7 +157,7 @@ jobs:
           java -version
           gradle --version
           if [ "$IS_RELEASE" = "true" ]; then TASK=assembleShadeCustomUIRelease; else TASK=assembleShadeCustomUIDebug; fi
-          gradle --no-daemon --warning-mode all --stacktrace "$TASK"
+          gradle --no-daemon --warning-mode all --stacktrace "$TASK" 2>&1 | tee "$GITHUB_WORKSPACE/build.log"
 
       - name: Verify DSK signature
         shell: bash
@@ -185,23 +184,74 @@ jobs:
 
       - name: Upload Shade APK for release publication
         if: success()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: actions/upload-artifact@v7
         with:
           name: Shade-android17-compat
           path: ${{ runner.temp }}/Shade-android17-compat.apk
           if-no-files-found: error
           retention-days: 7
 
+      - name: Build-Log in Job-Zusammenfassung
+        if: failure()
+        shell: bash
+        run: |
+          set +e
+          {
+            echo '### Build fehlgeschlagen – letzte 200 Zeilen'
+            echo '```'
+            if [ -f build.log ]; then tail -n 200 build.log; else echo "Kein build.log – Fehlschlag vor dem Gradle-Build."; fi
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      # Fehlerausschnitt auf Branch "ci-logs" committen, ohne Login lesbar unter
+      # https://raw.githubusercontent.com/<owner>/<repo>/ci-logs/ci-last-error.log
+      # "set +e" bewusst: auch ohne build.log soll der Push noch laufen.
+      - name: Build-Fehler auf ci-logs committen
+        if: failure()
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          ERROR_FILE="$RUNNER_TEMP/ci-last-error.log"
+          if [ -f build.log ]; then
+            tail -n 200 build.log > "$ERROR_FILE"
+          else
+            echo "Kein build.log - Fehlschlag vor dem Gradle-Build (z. B. SDK, Gradle-Download, Signatur). Details nur im Job-Log." > "$ERROR_FILE"
+          fi
+          {
+            echo ""
+            echo "---"
+            echo "Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+            echo "Commit: $GITHUB_SHA"
+            echo "Zeit: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          } >> "$ERROR_FILE"
+          # Checkout ohne gespeicherte Zugangsdaten: Token nur fuer diesen Push verwenden.
+          REMOTE="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          WORK="$RUNNER_TEMP/ci-logs"
+          git init -q "$WORK" && cd "$WORK"
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if git fetch -q --depth 1 "$REMOTE" ci-logs; then
+            git checkout -q -B ci-logs FETCH_HEAD
+          else
+            git checkout -q --orphan ci-logs
+          fi
+          cp "$ERROR_FILE" ci-last-error.log
+          git add ci-last-error.log
+          git commit -q -m "CI-Fehlerbericht für $GITHUB_SHA"
+          git push -q "$REMOTE" ci-logs
+
   publish-release:
     name: Publish GitHub release
     needs: [ determine-mode, build-test ]
     if: needs.determine-mode.outputs.mode == 'release'
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
       - name: Download release APK
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: Shade-android17-compat
           path: apk

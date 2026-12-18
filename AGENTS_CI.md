@@ -7,6 +7,8 @@ Ergänzung zu `AGENTS.md` (Index). Details zu Build/CI, Signatur und F-Droid-Ver
 - `.github/workflows/commit-check.yml`: läuft bei jedem Push auf main (eigene Laufnummer, baut nichts). Bei exakter eigener Zeile (grep `^\s*Build-Mode:\s*debug\s*$`) startet er `shade-ci.yml` per Dispatch mit `mode=debug`. Release nie per Commit.
 - Release: Job `publish-release` (siehe unten).
 - Caching: `setup-java` mit `cache: gradle` (Abhängigkeiten + Build-Cache), Gradle-9.3.1-Distribution per `actions/cache`; `org.gradle.caching=true`, `org.gradle.parallel=true`. Kein SDK-Cache (Installation schnell).
+- Actions aktuell (checkout v7, setup-java v6, cache v6, upload v7, download v8), Runner `ubuntu-latest`.
+- Fehlschlag: letzte 200 Zeilen `build.log` → Job-Zusammenfassung und `ci-last-error.log` auf Branch `ci-logs` (roh lesbar über raw.githubusercontent.com). Nur Gradle-Fehler landen dort; frühere Schritte → Job-Log/Screenshot.
 - Claude Code kann per `gh api` Läufe starten (`POST actions/workflows/shade-ci.yml/dispatches`, `inputs[mode]=debug`) – nur auf ausdrücklichen Wunsch des Nutzers.
 
 ## Build
