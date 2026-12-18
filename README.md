@@ -1,18 +1,20 @@
 # Shade Launcher 2
 
-[![Neuester Release](https://img.shields.io/github/v/release/Chialya/Shade.svg?logo=github)](https://github.com/Chialya/Shade/releases/latest)
+[English](README.md) · [Deutsch](README.de.md)
+
+[![Latest Release](https://img.shields.io/github/v/release/Chialya/Shade.svg?logo=github)](https://github.com/Chialya/Shade/releases/latest)
 [![Android CI](https://github.com/Chialya/Shade/actions/workflows/shade-ci.yml/badge.svg)](https://github.com/Chialya/Shade/actions/workflows/shade-ci.yml)
-[![Lizenz: Apache 2.0](https://img.shields.io/badge/Lizenz-Apache%202.0-blue.svg)](https://www.apache.org/licenses/LICENSE-2.0)
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://www.apache.org/licenses/LICENSE-2.0)
 
-Schlanker Startbildschirm für Android 17 – eine modernisierte Weiterentwicklung des [Shade Launcher](https://github.com/amirzaidi/Shade) von Amir Zaidi. Keine Werbung, kein Tracking.
+A slim home screen for Android 17 – a modernised continuation of the [Shade Launcher](https://github.com/amirzaidi/Shade) by Amir Zaidi. No ads, no tracking.
 
-## Funktionen
+## Features
 
-- **Startbildschirm-Gesten:** Aktionen per Geste auslösen, Einrichtung Schritt für Schritt in der App erklärt
-- **Smartspace:** Datum und weitere Infos oben auf dem Startbildschirm
-- **Aussehen:** Symbolform und Schriftart wählbar, Gitterabstand einstellbar, verblassender Übergang
-- **Benachrichtigungspunkte** auf App-Symbolen
-- **Automatisches Hinzufügen** neuer Apps auf den Startbildschirm, Drehung ein- oder ausschaltbar
+- **Home screen gestures:** trigger actions with a gesture, with step-by-step setup guidance in the app
+- **Smartspace:** date and more info at the top of the home screen
+- **Appearance:** choose icon shape and font, adjustable grid spacing, fading transition
+- **Notification dots** on app icons
+- **Auto-add** new apps to the home screen, rotation can be switched on or off
 
 ## Screenshots
 
@@ -28,12 +30,12 @@ Schlanker Startbildschirm für Android 17 – eine modernisierte Weiterentwicklu
 
 ## Installation
 
-Über die [F-Droid-Quelle von Chialya](https://chialya.github.io/FDroid-Repository/fdroid/repo) oder als APK von den [GitHub Releases](https://github.com/Chialya/Shade/releases/latest).
+Via the [Chialya F-Droid repository](https://chialya.github.io/FDroid-Repository/fdroid/repo) or as an APK from [GitHub Releases](https://github.com/Chialya/Shade/releases/latest).
 
-## Hilfe
+## Help
 
-Fragen, Fehler und Wünsche bitte im [Issue Tracker](https://github.com/Chialya/Shade/issues) melden.
+Please report questions, bugs and wishes in the [issue tracker](https://github.com/Chialya/Shade/issues).
 
-## Lizenz und Danksagung
+## License and credits
 
-Apache License 2.0, siehe [NOTICE](NOTICE). Basiert auf dem Launcher3 des Android Open Source Project und dem ursprünglichen [Shade Launcher](https://github.com/amirzaidi/Shade) von Amir Zaidi. Dank an das Lawnchair-Team (Deletescape & Paphonb).
+Apache License 2.0, see [NOTICE](NOTICE). Based on the Android Open Source Project's Launcher3 and the original [Shade Launcher](https://github.com/amirzaidi/Shade) by Amir Zaidi. Thanks to the Lawnchair team (Deletescape & Paphonb).
