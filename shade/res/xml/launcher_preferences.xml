@@ -15,7 +15,8 @@
 -->
 
 <androidx.preference.PreferenceScreen
-    xmlns:android="http://schemas.android.com/apk/res/android">
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <PreferenceCategory android:key="category_general"
         android:title="@string/category_general">
@@ -83,6 +84,33 @@
             android:entryValues="@array/font_entry_values"
             android:defaultValue="google_sans"
             android:persistent="true" />
+
+        <androidx.preference.PreferenceScreen
+            android:key="pref_wallpaper"
+            android:title="@string/wallpaper_title"
+            android:persistent="false">
+
+            <PreferenceCategory android:key="category_wallpaper"
+                android:title="@string/wallpaper_title">
+
+                <Preference
+                    android:key="pref_wallpaper_pick"
+                    android:title="@string/wallpaper_pick"
+                    android:persistent="false" />
+
+                <SeekBarPreference
+                    android:key="pref_wallpaper_blur"
+                    android:title="@string/wallpaper_blur"
+                    android:defaultValue="0"
+                    android:max="100"
+                    app:min="0"
+                    app:seekBarIncrement="10"
+                    app:showSeekBarValue="true"
+                    android:persistent="true" />
+
+            </PreferenceCategory>
+
+        </androidx.preference.PreferenceScreen>
 
     </PreferenceCategory>
 

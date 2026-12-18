@@ -53,4 +53,12 @@
     <string name="guide_menu_choose">tippe oben rechts auf <b>⋮</b> und wähle:\n<b>Eingeschränkte Einstellungen zulassen</b></string>
     <string name="guide_badging_switch_title">Benachrichtigungspunkt auf\nApp-Symbol</string>
     <string name="shortcut_search_hint">Apps und Seiten durchsuchen</string>
+    <string name="wallpaper_title">Hintergrundbild</string>
+    <string name="wallpaper_pick">Bild auswählen</string>
+    <string name="wallpaper_pick_desc">Ein Bild aus deinen Dateien wählen</string>
+    <string name="wallpaper_pick_desc_ours">Hintergrundbild von Shade Launcher 2 ist aktiv</string>
+    <string name="wallpaper_pick_desc_foreign">Das aktuelle Hintergrundbild stammt nicht von hier. Wähle ein Bild erneut, um es unscharf zu machen.</string>
+    <string name="wallpaper_blur">Unschärfe</string>
+    <string name="wallpaper_setting">Hintergrundbild wird gesetzt…</string>
+    <string name="wallpaper_failed">Hintergrundbild konnte nicht gesetzt werden</string>
 </resources>

@@ -53,4 +53,12 @@
     <string name="guide_menu_choose">tap <b>⋮</b> at the top right and choose:\n<b>Allow restricted settings</b></string>
     <string name="guide_badging_switch_title">Notification dot on\napp icon</string>
     <string name="shortcut_search_hint">Search apps and pages</string>
+    <string name="wallpaper_title">Wallpaper</string>
+    <string name="wallpaper_pick">Choose image</string>
+    <string name="wallpaper_pick_desc">Choose an image from your files</string>
+    <string name="wallpaper_pick_desc_ours">Shade Launcher 2 wallpaper is active</string>
+    <string name="wallpaper_pick_desc_foreign">The current wallpaper was not set here. Choose an image again to blur it.</string>
+    <string name="wallpaper_blur">Blur</string>
+    <string name="wallpaper_setting">Setting wallpaper…</string>
+    <string name="wallpaper_failed">Wallpaper could not be set</string>
 </resources>

@@ -7,6 +7,9 @@ import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Bundle
 import android.view.MenuItem
+import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.preference.SeekBarPreference
 import androidx.preference.ListPreference
 import androidx.preference.Preference
 import com.google.android.material.color.DynamicColors
@@ -19,6 +22,8 @@ import amirz.shade.ShadeFont.KEY_FONT
 import amirz.shade.customization.IconShapeOverride
 import amirz.shade.customization.IconShapeOverride.KEY_ICON_SHAPE
 import amirz.shade.customization.ShadeStyle
+import amirz.shade.customization.WallpaperBlur
+import com.android.launcher3.util.Executors
 import amirz.shade.services.GlobalActionService
 
 class ShadeSettings : SettingsActivity() {
@@ -48,8 +53,46 @@ class ShadeSettings : SettingsActivity() {
     @Suppress("unused")
     class ShadeSettingsFragment : SettingsActivity.LauncherSettingsFragment() {
 
+        private val pickImage = registerForActivityResult(
+            ActivityResultContracts.GetContent()
+        ) { uri ->
+            if (uri != null) {
+                val blur = findPreference<SeekBarPreference>(WallpaperBlur.KEY_BLUR)
+                applyWallpaper(blur?.value ?: 0, uri)
+            }
+        }
+
+        /** Speichert ggf. das neue Bild und setzt das Hintergrundbild im Hintergrund neu. */
+        private fun applyWallpaper(percent: Int, uri: android.net.Uri?) {
+            val appContext = requireContext().applicationContext
+            Toast.makeText(appContext, R.string.wallpaper_setting, Toast.LENGTH_SHORT).show()
+            Executors.THREAD_POOL_EXECUTOR.execute {
+                val ok = (uri == null || WallpaperBlur.storeOriginal(appContext, uri)) &&
+                    WallpaperBlur.apply(appContext, percent)
+                Executors.MAIN_EXECUTOR.execute {
+                    if (!ok) {
+                        Toast.makeText(appContext, R.string.wallpaper_failed, Toast.LENGTH_LONG).show()
+                    }
+                    if (isAdded) updateWallpaperUi()
+                }
+            }
+        }
+
+        private fun updateWallpaperUi() {
+            val pick = findPreference<Preference>(KEY_WALLPAPER_PICK) ?: return
+            val blur = findPreference<SeekBarPreference>(WallpaperBlur.KEY_BLUR) ?: return
+            val ours = WallpaperBlur.hasOriginal(requireContext()) && WallpaperBlur.isOurs(requireContext())
+            blur.isEnabled = ours
+            pick.setSummary(when {
+                ours -> R.string.wallpaper_pick_desc_ours
+                WallpaperBlur.hasOriginal(requireContext()) -> R.string.wallpaper_pick_desc_foreign
+                else -> R.string.wallpaper_pick_desc
+            })
+        }
+
         override fun onResume() {
             super.onResume()
+            updateWallpaperUi()
             // The service can be switched on or off in the system settings while we are away.
             val gestures = findPreference<Preference>(KEY_GESTURES) ?: return
             val on = PermissionGuideFragment.isAccessibilityServiceEnabled(
@@ -85,6 +128,17 @@ class ShadeSettings : SettingsActivity() {
             }
             findPreference<Preference>(KEY_FONT)!!.onPreferenceChangeListener = restart
 
+            findPreference<Preference>(KEY_WALLPAPER_PICK)?.setOnPreferenceClickListener {
+                pickImage.launch("image/*")
+                true
+            }
+            // Setzt das Bild erst nach dem Loslassen des Reglers neu (SeekBarPreference meldet
+            // Änderungen nicht fortlaufend).
+            findPreference<SeekBarPreference>(WallpaperBlur.KEY_BLUR)?.setOnPreferenceChangeListener { _, value ->
+                applyWallpaper(value as Int, null)
+                true
+            }
+
             val gestures = findPreference<Preference>(KEY_GESTURES)
             if (gestures is GearPreference) {
                 initGearPreference(gestures)
@@ -115,6 +169,7 @@ class ShadeSettings : SettingsActivity() {
         private companion object {
             const val KEY_APP_VERSION = "pref_app_version"
             const val KEY_GESTURES = "pref_gestures"
+            const val KEY_WALLPAPER_PICK = "pref_wallpaper_pick"
         }
     }
 }
