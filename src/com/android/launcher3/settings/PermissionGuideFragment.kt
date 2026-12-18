@@ -109,9 +109,12 @@ class PermissionGuideFragment : Fragment() {
                     val row = LinearLayout(ctx)
                     row.orientation = LinearLayout.HORIZONTAL
                     row.gravity = Gravity.CENTER_VERTICAL
-                    val lp = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
-                    lp.topMargin = dp(10)
-                    line.layoutParams = lp
+                    // Ohne Grundlinien-Ausrichtung: Textblock (2 Zeilen) und Schalter sitzen
+                    // gemeinsam mittig, nichts wird abgeschnitten.
+                    row.isBaselineAligned = false
+                    row.setPadding(0, dp(6), 0, dp(6))
+                    line.layoutParams = LinearLayout.LayoutParams(
+                        0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
                     val toggle = MaterialSwitch(ctx)
                     toggle.isChecked = GesturePrefs.isOn(ctx, key)
                     toggle.setOnCheckedChangeListener { _, on -> GesturePrefs.set(ctx, key, on) }
