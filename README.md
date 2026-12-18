@@ -1,29 +1,27 @@
 # Shade Launcher 2
 
-**Ein schlanker, werbefreier Android-Launcher.** Fortführung und Modernisierung des ursprünglichen Shade Launcher von Amir Zaidi, auf Android 17 (API 37) gebracht.
+[![Neuester Release](https://img.shields.io/github/v/release/Chialya/Shade.svg?logo=github)](https://github.com/Chialya/Shade/releases/latest)
+[![Android CI](https://github.com/Chialya/Shade/actions/workflows/shade-ci.yml/badge.svg)](https://github.com/Chialya/Shade/actions/workflows/shade-ci.yml)
+[![Lizenz: Apache 2.0](https://img.shields.io/badge/Lizenz-Apache%202.0-blue.svg)](https://www.apache.org/licenses/LICENSE-2.0)
+
+Schlanker Startbildschirm für Android 17 – eine modernisierte Weiterentwicklung des [Shade Launcher](https://github.com/amirzaidi/Shade) von Amir Zaidi. Keine Werbung, kein Tracking.
+
+## Funktionen
+
+- **Startbildschirm-Gesten:** Aktionen per Geste auslösen, Einrichtung Schritt für Schritt in der App erklärt
+- **Smartspace:** Datum und weitere Infos oben auf dem Startbildschirm
+- **Aussehen:** Symbolform und Schriftart wählbar, Gitterabstand einstellbar, verblassender Übergang
+- **Benachrichtigungspunkte** auf App-Symbolen
+- **Automatisches Hinzufügen** neuer Apps auf den Startbildschirm, Drehung ein- oder ausschaltbar
 
 ## Installation
 
-Es gibt keinen offiziellen Play-Store- oder F-Droid-Eintrag, aber zwei Wege:
+Über die [F-Droid-Quelle von Chialya](https://chialya.github.io/FDroid-Repository/fdroid/repo) oder als APK von den [GitHub Releases](https://github.com/Chialya/Shade/releases/latest).
 
-**[Neueste Version unter GitHub Releases](https://github.com/Chialya/Shade/releases/latest)**
-APK herunterladen und öffnen.
+## Hilfe
 
-**Eigene F-Droid-Paketquelle** – in F-Droid unter Einstellungen → Paketquellen → „+" hinzufügen:
-```
-https://chialya.github.io/Shade/fdroid/repo?fingerprint=94208AD4C8653C05A89AE233F1CE9675042BC4F81C7D17859355E0921C9487E4
-```
-Danach erscheint „Shade Launcher 2" in F-Droid und aktualisiert sich dort automatisch.
+Fragen, Fehler und Wünsche bitte im [Issue Tracker](https://github.com/Chialya/Shade/issues) melden.
 
-## Build
+## Lizenz und Danksagung
 
-Builds entstehen ausschließlich über GitHub Actions (workflow_dispatch). Die Versionsnummer ist die Build-Nummer des jeweiligen Laufs.
-
-## Mitwirken
-
-Probleme und Vorschläge bitte über den [Issue Tracker](https://github.com/Chialya/Shade/issues).
-
-## Credits
-
-- Basiert auf Google's Launcher3 und dem ursprünglichen [Shade Launcher](https://github.com/amirzaidi/Shade) von Amir Zaidi
-- Lawnchair Team: Deletescape & Paphonb
+Apache License 2.0, siehe [NOTICE](NOTICE). Basiert auf dem Launcher3 des Android Open Source Project und dem ursprünglichen [Shade Launcher](https://github.com/amirzaidi/Shade) von Amir Zaidi. Dank an das Lawnchair-Team (Deletescape & Paphonb).
