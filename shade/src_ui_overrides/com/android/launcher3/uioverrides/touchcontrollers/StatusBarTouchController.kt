@@ -10,6 +10,7 @@ import com.android.launcher3.AbstractFloatingView
 import com.android.launcher3.Launcher
 import com.android.launcher3.LauncherState
 import com.android.launcher3.util.TouchController
+import amirz.shade.customization.GesturePrefs
 import amirz.shade.services.GlobalActionService
 import java.io.PrintWriter
 import kotlin.math.abs
@@ -40,7 +41,8 @@ class StatusBarTouchController(private val mLauncher: Launcher) : TouchControlle
         if (action == ACTION_DOWN) {
             mExpandInvoked = false
             // Do not consume the gesture if the accessibility service is not enabled.
-            mCanIntercept = GlobalActionService.isRunning() && canInterceptTouch(ev)
+            mCanIntercept = GlobalActionService.isRunning() &&
+                GesturePrefs.isOn(mLauncher, GesturePrefs.SWIPE_DOWN) && canInterceptTouch(ev)
             if (!mCanIntercept) {
                 return false
             }

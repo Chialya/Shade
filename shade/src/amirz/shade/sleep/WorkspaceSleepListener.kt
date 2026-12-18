@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import android.os.Handler
 import android.os.Looper
 import android.util.Log
+import amirz.shade.customization.GesturePrefs
 import android.view.MotionEvent
 import com.android.launcher3.Launcher
 import com.android.launcher3.Workspace
@@ -19,7 +20,7 @@ class WorkspaceSleepListener private constructor(
     private val mHandler = Handler(Looper.getMainLooper())
 
     override fun onDoubleTap(e: MotionEvent): Boolean {
-        if (GlobalActionService.isRunning()) {
+        if (GlobalActionService.isRunning() && GesturePrefs.isOn(mLauncher, GesturePrefs.DOUBLE_TAP)) {
             Log.d(TAG, "Activating double tap to sleep")
             HapticFeedback.vibrate(mLauncher)
             GlobalActionService.lockScreen()

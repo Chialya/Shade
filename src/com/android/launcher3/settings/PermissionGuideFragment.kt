@@ -36,12 +36,14 @@ import android.widget.TextView
 import androidx.core.graphics.ColorUtils
 import androidx.core.widget.NestedScrollView
 import androidx.fragment.app.Fragment
+import amirz.shade.customization.GesturePrefs
 import com.android.launcher3.R
 import com.android.launcher3.notification.NotificationListener
 import com.android.launcher3.util.SecureSettingsObserver
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.color.MaterialColors
 import com.google.android.material.imageview.ShapeableImageView
+import com.google.android.material.materialswitch.MaterialSwitch
 import com.google.android.material.shape.ShapeAppearanceModel
 
 /**
@@ -94,7 +96,29 @@ class PermissionGuideFragment : Fragment() {
                 )
                 line.text = s
                 (line.layoutParams as LinearLayout.LayoutParams).marginStart = 0
-                c.addView(line)
+                val key = when (res) {
+                    R.string.gestures_info_double_tap -> GesturePrefs.DOUBLE_TAP
+                    R.string.gestures_info_swipe_down -> GesturePrefs.SWIPE_DOWN
+                    R.string.gestures_info_swipe_hold -> GesturePrefs.SWIPE_HOLD
+                    else -> null // Schublade per Wischen bleibt immer an.
+                }
+                if (key == null) {
+                    c.addView(line)
+                } else {
+                    // Zeile mit Schalter rechts: einzelne Geste ein-/ausschalten.
+                    val row = LinearLayout(ctx)
+                    row.orientation = LinearLayout.HORIZONTAL
+                    row.gravity = Gravity.CENTER_VERTICAL
+                    val lp = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
+                    lp.topMargin = dp(10)
+                    line.layoutParams = lp
+                    val toggle = MaterialSwitch(ctx)
+                    toggle.isChecked = GesturePrefs.isOn(ctx, key)
+                    toggle.setOnCheckedChangeListener { _, on -> GesturePrefs.set(ctx, key, on) }
+                    row.addView(line)
+                    row.addView(toggle)
+                    c.addView(row)
+                }
             }
             cards.add(c)
         } else if (dots) {

@@ -24,6 +24,7 @@ import android.os.SystemClock.uptimeMillis
 import android.util.Log
 import android.view.MotionEvent
 import android.view.ViewConfiguration
+import amirz.shade.customization.GesturePrefs
 import amirz.shade.services.GlobalActionService
 import amirz.shade.util.HapticFeedback
 import com.android.launcher3.Launcher
@@ -85,7 +86,8 @@ class FlingAndHoldTouchController(l: Launcher) :
      * having it as part of the existing animation to the target state.
      */
     private fun handlingOverviewAnim(): Boolean {
-        return mStartState === NORMAL && GlobalActionService.isRunning()
+        return mStartState === NORMAL && GlobalActionService.isRunning() &&
+                GesturePrefs.isOn(mLauncher, GesturePrefs.SWIPE_HOLD)
     }
 
     override fun getAnimatorSetBuilderForStates(
