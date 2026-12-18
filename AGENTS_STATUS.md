@@ -28,7 +28,7 @@ Vollständige Modernisierung von Shade auf Android 17 (API 37) und Abschneiden a
 - F7 Absturzprotokoll per Schalter ein-/ausschaltbar.
 - F8 Startbildschirm-Gesten einzeln schaltbar.
 - F9 Mehr Smartspace-Einstellungen (ergänzt F3–F5).
-- F10 Gezielt Google-Techniken aus aktuellem AOSP-Launcher3 übernehmen (kein AOSP-Unterbau/Schablone): Seitenanzeige, Startzeit, Icon-Cache, Animationen.
+- F10 Google-Techniken gezielt übernehmen (AOSP-Vergleich 18.12.2026, Reihenfolge D): (2) App-Schublade vorab im Hintergrund vorbereiten (gemeinsamer RecycledViewPool, Vorbild `AllAppsRecyclerViewPool`); (1) Widget-Anmeldung `startListening` auf Hilfs-Thread (`Launcher.kt` ~272/488; Smartspace 1027 nicht anfassen); (4) Live-Vorschau in der Widget-Liste (Android 15 Generated Previews); (5) Hintergrund-Unschärfe (Fensterunschärfe); (6) Archivierte Apps (Symbol). Themen-Icons: nein (D). Umsetzung nur nach D-Freigabe, pro Punkt frischer Thread.
 - F11 Beim Start fehlende Berechtigungen erkennen und per Benachrichtigung zur Freigabe-Anleitung führen.
 - F12 Eigenständigkeit/Altlasten-Runde nach F10: keine Abhängigkeit mehr von Launcher3-/Ur-Shade-Code, Pakete `com.android.launcher3`/`amirz.shade` → `de.dasuku.shade2`. Lizenzhinweise bleiben.
 - F13 Tablet-Ausbau (später).
