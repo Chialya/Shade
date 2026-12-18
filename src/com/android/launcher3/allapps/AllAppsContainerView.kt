@@ -22,6 +22,7 @@ import android.graphics.Paint
 import android.graphics.Point
 import android.graphics.Rect
 import android.os.Bundle
+import android.os.Looper
 import android.os.Process
 import android.text.Selection
 import android.text.SpannableStringBuilder
@@ -135,6 +136,41 @@ open class AllAppsContainerView @JvmOverloads constructor(
                 rv.recycledViewPool.clear()
             }
         }
+        prefillIconPool()
+    }
+
+    private var mPrefillQueued = false
+
+    /**
+     * Baut die Icon-Zeilen der App-Liste schon vorab (jeweils wenige pro Leerlauf-Moment) und legt
+     * sie in den Zwischenspeicher der Liste, damit das erste Öffnen der Schublade flüssiger ist.
+     */
+    private fun prefillIconPool() {
+        if (mPrefillQueued) return
+        mPrefillQueued = true
+        Looper.myQueue().addIdleHandler {
+            val holder = mAH[AdapterHolder.MAIN]
+            val rv = holder.recyclerView
+            val dp = mLauncher.deviceProfile
+            if (rv == null || dp.allAppsCellHeightPx <= 0) {
+                mPrefillQueued = false
+                return@addIdleHandler false
+            }
+            val rows = dp.heightPx / dp.allAppsCellHeightPx + 1
+            val target = minOf(rows * dp.inv.numAllAppsColumns, MAX_PREFILL)
+            val pool = rv.recycledViewPool
+            pool.setMaxRecycledViews(AllAppsGridAdapter.VIEW_TYPE_ICON, target)
+            var created = 0
+            while (created < PREFILL_PER_IDLE &&
+                pool.getRecycledViewCount(AllAppsGridAdapter.VIEW_TYPE_ICON) < target) {
+                pool.putRecycledView(
+                    holder.adapter.createViewHolder(rv, AllAppsGridAdapter.VIEW_TYPE_ICON))
+                created++
+            }
+            val more = pool.getRecycledViewCount(AllAppsGridAdapter.VIEW_TYPE_ICON) < target
+            if (!more) mPrefillQueued = false
+            more
+        }
     }
 
     private fun onAppsUpdated() {
@@ -148,6 +184,7 @@ open class AllAppsContainerView @JvmOverloads constructor(
             }
             rebindAdapters(hasWorkApps && !apps.hasFilter())
         }
+        prefillIconPool()
     }
 
     /**
@@ -567,5 +604,7 @@ open class AllAppsContainerView @JvmOverloads constructor(
         // Starts the springs after at least 55% of the animation has passed.
         private const val FLING_ANIMATION_THRESHOLD = 0.55f
         private const val ALPHA_CHANNEL_COUNT = 2
+        private const val MAX_PREFILL = 40
+        private const val PREFILL_PER_IDLE = 4
     }
 }
