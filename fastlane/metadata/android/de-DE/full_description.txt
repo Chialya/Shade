@@ -1,0 +1,17 @@
+<i>Shade Launcher 2</i> ist ein schlanker Startbildschirm für Android 17. Er ist frei, quelloffen und kommt ohne Werbung, ohne Tracking und ohne Google-Dienste aus. Die App ist eine modernisierte Weiterentwicklung des Shade Launcher von Amir Zaidi.
+
+<b>Frei und privat</b>
+<ul>
+<li>Keine Werbung, kein Tracking, keine Google-Dienste</li>
+<li>Kein Internetzugriff: Die App fragt die Internet-Berechtigung gar nicht erst an</li>
+<li>Der gesamte Code ist öffentlich (Apache-Lizenz 2.0)</li>
+</ul>
+
+<b>Das kann die App</b>
+<ul>
+<li>Startbildschirm-Gesten: Aktionen per Geste auslösen, mit Schritt-für-Schritt-Hilfe bei der Einrichtung</li>
+<li>Smartspace: Datum und weitere Infos oben auf dem Startbildschirm</li>
+<li>Aussehen: Symbolform und Schriftart wählen, Abstände im Raster anpassen, weicher Übergang</li>
+<li>Benachrichtigungspunkte an App-Symbolen</li>
+<li>Neue Apps automatisch auf dem Startbildschirm ablegen, Drehung ein- oder ausschaltbar</li>
+</ul>

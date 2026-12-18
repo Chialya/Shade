@@ -1,0 +1,17 @@
+<i>Shade Launcher 2</i> is a slim home screen for Android 17. It is free, open source and works without ads, tracking or Google services. The app is a modernised continuation of the Shade Launcher by Amir Zaidi.
+
+<b>Free and private</b>
+<ul>
+<li>No ads, no tracking, no Google services</li>
+<li>No internet access: the app does not even request the internet permission</li>
+<li>All code is public (Apache License 2.0)</li>
+</ul>
+
+<b>What it offers</b>
+<ul>
+<li>Home screen gestures: trigger actions with a gesture, with step-by-step setup help</li>
+<li>Smartspace: date and more info at the top of the home screen</li>
+<li>Appearance: choose icon shape and font, adjust grid spacing, fading transition</li>
+<li>Notification dots on app icons</li>
+<li>Add new apps to the home screen automatically, rotation can be switched on or off</li>
+</ul>

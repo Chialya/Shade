@@ -28,13 +28,13 @@ Schlanker Startbildschirm für Android 17 – eine modernisierte Weiterentwicklu
 ## Screenshots
 
 <p align="center">
-    <img src="fastlane/metadata/android/de-DE/images/phoneScreenshots/01.png" width=180>
-    <img src="fastlane/metadata/android/de-DE/images/phoneScreenshots/02.png" width=180>
-    <img src="fastlane/metadata/android/de-DE/images/phoneScreenshots/03.png" width=180>
-    <img src="fastlane/metadata/android/de-DE/images/phoneScreenshots/04.png" width=180>
-    <img src="fastlane/metadata/android/de-DE/images/phoneScreenshots/05.png" width=180>
-    <img src="fastlane/metadata/android/de-DE/images/phoneScreenshots/06.png" width=180>
-    <img src="fastlane/metadata/android/de-DE/images/phoneScreenshots/07.png" width=180>
+    <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/01.png" width=180>
+    <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/02.png" width=180>
+    <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/03.png" width=180>
+    <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/04.png" width=180>
+    <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/05.png" width=180>
+    <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/06.png" width=180>
+    <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/07.png" width=180>
 </p>
 
 ## Installation
