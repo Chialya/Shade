@@ -24,7 +24,7 @@ Vollständige Modernisierung von Shade auf Android 17 (API 37) und Abschneiden a
 - F3 Smartspace: Tippen aufs Datum soll nicht mehr den App-Chooser öffnen.
 - F4 Wetter im Smartspace aus Quick Weather statt nur Google (Machbarkeit offen).
 - F5 Musikanzeige im Smartspace: Bedingung lockern (aktive Media-Session reicht, nicht nur `hasNotification`).
-- F6 Farbe der App-Benachrichtigungspunkte wählbar.
+- F6 Farbe der App-Benachrichtigungspunkte: Einstellungen › Stil, Auswahlliste (Automatisch = Icon-Farbe, Standard; Schwarz, Grau #888888, Weiß, Rot, Gelb, Grün, Cyan, Blau, Magenta) – im Code, wartet auf Build/Test. Gesten-Schalter (Doppeltippen, Wischen runter, Wischen+Halten; Standard an) auf der Gesten-Infoseite – im Code, wartet auf Build/Test.
 - F7 Absturzprotokoll per Schalter ein-/ausschaltbar.
 - F8 Startbildschirm-Gesten einzeln schaltbar.
 - F9 Mehr Smartspace-Einstellungen (ergänzt F3–F5).

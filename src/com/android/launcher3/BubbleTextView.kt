@@ -38,6 +38,7 @@ import android.view.ViewDebug
 import android.widget.TextView
 import com.android.launcher3.Launcher.OnResumeCallback
 import com.android.launcher3.accessibility.LauncherAccessibilityDelegate
+import amirz.shade.customization.DotColorPref
 import com.android.launcher3.dot.DotInfo
 import com.android.launcher3.folder.FolderIcon
 import com.android.launcher3.graphics.DrawableFactory
@@ -357,7 +358,11 @@ open class BubbleTextView @JvmOverloads constructor(
             val scrollX = scrollX
             val scrollY = scrollY
             canvas.translate(scrollX.toFloat(), scrollY.toFloat())
+            // Feste Punktfarbe aus den Einstellungen; „Automatisch“ lässt die Icon-Farbe stehen.
+            val autoColor = mDotParams.color
+            DotColorPref.override(context)?.let { mDotParams.color = it }
             mDotRenderer!!.draw(canvas, mDotParams)
+            mDotParams.color = autoColor
             canvas.translate(-scrollX.toFloat(), -scrollY.toFloat())
         }
     }

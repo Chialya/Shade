@@ -2,6 +2,8 @@ package amirz.shade
 
 import android.os.Bundle
 import com.android.launcher3.Launcher
+import com.android.launcher3.Utilities
+import amirz.shade.customization.DotColorPref
 import amirz.shade.customization.ShadeStyle
 
 class ShadeLauncher : Launcher() {
@@ -14,6 +16,7 @@ class ShadeLauncher : Launcher() {
 
     val callbacks = ShadeLauncherCallbacks(this)
     private var mState = State.PAUSED
+    private var mDotColor: String? = null
 
     init {
         setLauncherCallbacks(callbacks)
@@ -42,6 +45,12 @@ class ShadeLauncher : Launcher() {
             super.recreate()
         }
         mState = State.RESUMED
+        // Punktfarbe in den Einstellungen geändert: Ansichten neu zeichnen.
+        val dotColor = Utilities.getPrefs(this).getString(DotColorPref.KEY, DotColorPref.AUTO)
+        if (dotColor != mDotColor) {
+            mDotColor = dotColor
+            DotColorPref.invalidateTree(window.decorView)
+        }
     }
 
     override fun recreate() {

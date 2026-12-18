@@ -15,6 +15,7 @@
  */
 package com.android.launcher3.folder
 
+import amirz.shade.customization.DotColorPref
 import android.animation.Animator
 import android.animation.AnimatorListenerAdapter
 import android.animation.ObjectAnimator
@@ -461,7 +462,7 @@ open class FolderIcon : FrameLayout, FolderListener, IconLabelDotView {
 
             // If we are animating to the accepting state, animate the dot out.
             mDotParams.scale = Math.max(0f, mDotScale - mBackground.scaleProgress)
-            mDotParams.color = mBackground.dotColor
+            mDotParams.color = DotColorPref.override(context) ?: mBackground.dotColor
             mDotRenderer!!.draw(canvas, mDotParams)
         }
     }

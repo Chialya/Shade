@@ -61,4 +61,15 @@
     <string name="wallpaper_blur">Unschärfe</string>
     <string name="wallpaper_setting">Hintergrundbild wird gesetzt…</string>
     <string name="wallpaper_failed">Hintergrundbild konnte nicht gesetzt werden</string>
+    <string name="dot_color_title">Farbe der Benachrichtigungspunkte</string>
+    <string name="dot_color_auto">Automatisch</string>
+    <string name="dot_color_black">Schwarz</string>
+    <string name="dot_color_gray">Grau</string>
+    <string name="dot_color_white">Weiß</string>
+    <string name="dot_color_red">Rot</string>
+    <string name="dot_color_yellow">Gelb</string>
+    <string name="dot_color_green">Grün</string>
+    <string name="dot_color_cyan">Cyan</string>
+    <string name="dot_color_blue">Blau</string>
+    <string name="dot_color_magenta">Magenta</string>
 </resources>

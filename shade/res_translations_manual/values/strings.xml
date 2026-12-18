@@ -61,4 +61,15 @@
     <string name="wallpaper_blur">Blur</string>
     <string name="wallpaper_setting">Setting wallpaper…</string>
     <string name="wallpaper_failed">Wallpaper could not be set</string>
+    <string name="dot_color_title">Notification dot color</string>
+    <string name="dot_color_auto">Automatic</string>
+    <string name="dot_color_black">Black</string>
+    <string name="dot_color_gray">Gray</string>
+    <string name="dot_color_white">White</string>
+    <string name="dot_color_red">Red</string>
+    <string name="dot_color_yellow">Yellow</string>
+    <string name="dot_color_green">Green</string>
+    <string name="dot_color_cyan">Cyan</string>
+    <string name="dot_color_blue">Blue</string>
+    <string name="dot_color_magenta">Magenta</string>
 </resources>

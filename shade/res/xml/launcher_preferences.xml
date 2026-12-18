@@ -108,6 +108,15 @@
 
         </androidx.preference.PreferenceScreen>
 
+        <ListPreference
+            android:key="pref_dot_color"
+            android:title="@string/dot_color_title"
+            android:summary="%s"
+            android:entries="@array/dot_color_entries"
+            android:entryValues="@array/dot_color_entry_values"
+            android:defaultValue="auto"
+            android:persistent="true" />
+
     </PreferenceCategory>
 
     <PreferenceCategory android:key="category_customization"
