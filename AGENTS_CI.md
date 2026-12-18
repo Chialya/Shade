@@ -1,8 +1,15 @@
 # Shade – CI & Veröffentlichung
 
-Ergänzung zu `CLAUDE.md` (Index). Details zu Build/CI, Signatur und F-Droid-Veröffentlichung. Regeln siehe `CLAUDE_REGELN.md`, Status siehe `CLAUDE_PLAN.md`.
+Ergänzung zu `AGENTS.md` (Index). Details zu Build/CI, Signatur und F-Droid-Veröffentlichung. Regeln siehe `AGENTS_REGELN.md`, Status siehe `AGENTS_STATUS.md`.
 
-## Build und CI
+## Workflows
+- `.github/workflows/shade-ci.yml` („Shade CI“): nur `workflow_dispatch` (Dropdown `debug`/`release`), damit `run_number` = versionCode nur bei echten Builds steigt. `concurrency` ohne Abbruch (Release wird nie abgebrochen).
+- `.github/workflows/commit-check.yml`: läuft bei jedem Push auf main (eigene Laufnummer, baut nichts). Bei exakter eigener Zeile (grep `^\s*Build-Mode:\s*debug\s*$`) startet er `shade-ci.yml` per Dispatch mit `mode=debug`. Release nie per Commit.
+- Release: Job `publish-release` (siehe unten).
+- Caching: `setup-java` mit `cache: gradle` (Abhängigkeiten + Build-Cache), Gradle-9.3.1-Distribution per `actions/cache`; `org.gradle.caching=true`, `org.gradle.parallel=true`. Kein SDK-Cache (Installation schnell).
+- Claude Code kann per `gh api` Läufe starten (`POST actions/workflows/shade-ci.yml/dispatches`, `inputs[mode]=debug`) – nur auf ausdrücklichen Wunsch des Nutzers.
+
+## Build
 - Einzige Variante: Flavors `shade` + `customUI`. Quellen: `src`, `src_plugins`, `shade/src`, `shade/src_flags`, `src_shortcuts_overrides`, `shade/src_ui_overrides`, `iconloaderlib` (`src`, `src_full_lib`).
 - CI installiert `platforms;android-37.0` und verlinkt es als `platforms/android-37` – funktioniert, nicht beiläufig ändern.
 - R8/D8 9.2.14 über Top-Level-`settings.gradle`. Kein Protobuf mehr (seit `58abbf9`).

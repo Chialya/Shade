@@ -1,12 +1,10 @@
 name: Shade CI
 
+# Nur manuell startbar. Commits auf main loesen diesen Workflow NICHT direkt aus,
+# damit run_number (= versionCode / "Build ##") nur bei echten Builds steigt.
+# Die Commit-Zeile fuer Debug-Builds wertet commit-check.yml aus und startet
+# diesen Workflow dann per workflow_dispatch (mode=debug).
 on:
-  push:
-    branches:
-      - main
-  # Trigger-Logik siehe Job "determine-mode" unten: normaler Push loest keinen
-  # Build aus; Debug-Build nur per eigener, exakter Commit-Zeile "Build-Mode: debug";
-  # Release ausschliesslich ueber einen manuellen Lauf (Dropdown unten).
   workflow_dispatch:
     inputs:
       mode:
@@ -22,25 +20,13 @@ permissions:
 
 concurrency:
   group: shade-ci-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  # Nicht abbrechen: ein laufender Release-Lauf darf nie durch einen Debug-Lauf enden.
+  cancel-in-progress: false
 
 jobs:
-  # Einzige Stelle, an der entschieden wird, OB und WAS in diesem Lauf gebaut wird.
-  #
-  # Push (git push / Datei-Upload im Web):
-  #   - Nur ein Debug-Build ist darueber auslösbar, und auch das nur, wenn die
-  #     Commit-Nachricht eine EIGENE, EXAKTE Zeile "Build-Mode: debug" enthaelt
-  #     (Gross-/Kleinschreibung egal, Leerzeichen drumherum egal). Kommt der Text
-  #     nur irgendwo in einem Satz vor (z. B. in einer Erklaerung dieses
-  #     Mechanismus), zaehlt das NICHT als Treffer.
-  #   - Release ist ueber einen Push NIE auslösbar, auch nicht ueber irgendeine
-  #     Commit-Marke. Das verhindert kategorisch ein versehentliches Release.
-  #   - Ohne diese exakte Zeile: mode=none, der build-test-Job laeuft gar nicht
-  #     erst an.
-  #
-  # Manueller Lauf ("Run workflow"):
-  #   - mode = Auswahl im Dropdown (debug oder release). Das ist der EINZIGE Weg,
-  #     einen Release-Build + Veroeffentlichung anzustossen.
+  # Einzige Stelle, an der entschieden wird, OB und WAS gebaut wird.
+  # mode = Auswahl im Dropdown (debug oder release). Laeufe kommen entweder von
+  # "Run workflow" oder von commit-check.yml (dann immer mode=debug, nie release).
   determine-mode:
     name: CI-Modus bestimmen
     runs-on: ubuntu-22.04
@@ -54,19 +40,6 @@ jobs:
           set -euo pipefail
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             MODE="${{ inputs.mode }}"
-          elif [ "${{ github.event_name }}" = "push" ]; then
-            MSG=$(cat <<'EOF'
-          ${{ github.event.head_commit.message }}
-          EOF
-          )
-            # ^...$ verankert pro Zeile (grep arbeitet zeilenweise) - es zaehlt
-            # nur eine Zeile, die GENAU (abgesehen von Leerraum) "Build-Mode: debug"
-            # lautet, niemals ein Teiltreffer irgendwo im Fliesstext.
-            if printf '%s\n' "$MSG" | grep -Eqi '^[[:space:]]*Build-Mode:[[:space:]]*debug[[:space:]]*$'; then
-              MODE="debug"
-            else
-              MODE="none"
-            fi
           else
             MODE="none"
           fi
@@ -95,6 +68,8 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+          # Gradle-Abhaengigkeiten und Build-Cache (~/.gradle/caches) zwischen Laeufen behalten.
+          cache: gradle
 
       - name: Locate Android SDK
         shell: bash
@@ -124,17 +99,23 @@ jobs:
           fi
           test -f "$ANDROID_SDK_ROOT/platforms/android-37/android.jar"
 
-      - name: Use JDK 17 for the AGP 9.1 build
-        uses: actions/setup-java@c1e323688fd81a25caa38c78aa6df2d33d3e20d9 # v4
+      # Gradle-Distribution cachen statt bei jedem Lauf neu laden (Pruefsumme bleibt).
+      - name: Cache Gradle 9.3.1 distribution
+        id: gradle-dist
+        uses: actions/cache@v4
         with:
-          distribution: temurin
-          java-version: '17'
+          path: ${{ runner.temp }}/gradle-9.3.1
+          key: gradle-dist-9.3.1-b266d5ff
 
       - name: Install verified Gradle 9.3.1
         shell: bash
         run: |
           set -euo pipefail
           VERSION=9.3.1
+          if [ "${{ steps.gradle-dist.outputs.cache-hit }}" = "true" ]; then
+            echo "$RUNNER_TEMP/gradle-$VERSION/bin" >> "$GITHUB_PATH"
+            exit 0
+          fi
           EXPECTED_SHA256=b266d5ff6b90eada6dc3b20cb090e3731302e553a27c5d3e4df1f0d76beaff06
           ARCHIVE="$RUNNER_TEMP/gradle-$VERSION-bin.zip"
           curl --fail --location --silent --show-error \
