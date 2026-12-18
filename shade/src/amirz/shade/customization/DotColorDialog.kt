@@ -43,8 +43,8 @@ object DotColorDialog {
             dialog.dismiss()
         }
 
-        fun box(fill: Int, selected: Boolean, outlined: Boolean) = GradientDrawable().apply {
-            cornerRadius = dp(16).toFloat()
+        fun box(fill: Int, selected: Boolean, outlined: Boolean, oval: Boolean = false) = GradientDrawable().apply {
+            if (oval) shape = GradientDrawable.OVAL else cornerRadius = dp(16).toFloat()
             setColor(fill)
             if (selected) setStroke(dp(3), primary)
             else if (outlined) setStroke(dp(1), outline)
@@ -83,12 +83,12 @@ object DotColorDialog {
             val color = Color.parseColor("#$value")
             val cell = LinearLayout(context).apply {
                 orientation = LinearLayout.VERTICAL
-                setPadding(dp(5), dp(5), dp(5), dp(5))
+                setPadding(dp(6), dp(8), dp(6), dp(8))
                 val swatch = View(context).apply {
-                    background = box(color, current == value, true)
+                    background = box(color, current == value, true, oval = true)
                 }
-                addView(swatch, LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, dp(72)))
+                gravity = Gravity.CENTER
+                addView(swatch, LinearLayout.LayoutParams(dp(60), dp(60)))
                 contentDescription = names[i]
                 setOnClickListener { choose(value) }
             }
