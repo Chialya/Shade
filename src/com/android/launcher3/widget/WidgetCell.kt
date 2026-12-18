@@ -16,7 +16,12 @@
 
 package com.android.launcher3.widget
 
+import android.appwidget.AppWidgetManager
+import android.appwidget.AppWidgetProviderInfo
 import android.content.Context
+import android.os.Build
+import com.android.launcher3.util.Executors
+import com.android.launcher3.dragndrop.LivePreviewWidgetCell
 import android.graphics.Bitmap
 import android.os.CancellationSignal
 import android.util.AttributeSet
@@ -171,6 +176,41 @@ open class WidgetCell @JvmOverloads constructor(
 
     open fun ensurePreview() {
         if (mActiveRequest != null) {
+            return
+        }
+        val info = mItem.widgetInfo
+        if (Build.VERSION.SDK_INT >= 35 && info != null) {
+            // Android 15+: Widget liefert selbst eine Live-Vorschau; sonst festes Vorschaubild.
+            val signal = CancellationSignal()
+            mActiveRequest = signal
+            val appContext = context.applicationContext
+            Executors.THREAD_POOL_EXECUTOR.execute {
+                val views = try {
+                    AppWidgetManager.getInstance(appContext).getWidgetPreview(
+                        info.provider, info.profile, AppWidgetProviderInfo.WIDGET_CATEGORY_HOME_SCREEN)
+                } catch (e: Exception) {
+                    Log.w(TAG, "Live-Vorschau nicht verfügbar", e)
+                    null
+                }
+                Executors.MAIN_EXECUTOR.execute {
+                    if (signal.isCanceled) return@execute
+                    val bitmap = if (views != null) {
+                        try {
+                            LivePreviewWidgetCell.generateFromRemoteViews(
+                                mActivity, views, info, mPresetPreviewSize, IntArray(1))
+                        } catch (e: Exception) {
+                            Log.w(TAG, "Live-Vorschau fehlgeschlagen", e)
+                            null
+                        }
+                    } else null
+                    if (bitmap != null) {
+                        applyPreview(bitmap)
+                    } else {
+                        mActiveRequest = mWidgetPreviewLoader!!.getPreview(
+                            mItem, mPresetPreviewSize, mPresetPreviewSize, this)
+                    }
+                }
+            }
             return
         }
         mActiveRequest = mWidgetPreviewLoader!!.getPreview(
