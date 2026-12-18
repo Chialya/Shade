@@ -13,6 +13,7 @@ Vollständige Modernisierung von Shade auf Android 17 (API 37) und Abschneiden a
 - F-Droid-Veröffentlichung läuft zentral über `Chialya/FDroid-Repository` (Details `AGENTS_CI.md`).
 - CI wie Calculator-inator: Build-Workflow nur manuell, separater Commit-Check (baut nichts, erhöht Build-Nummer nicht), Gradle-Caching. Details `AGENTS_CI.md`.
 - Offen (F10, nur nach D-Freigabe): zuckende Seitenanzeige / Haken beim ersten Scrollen; langsamer Start nach Geräteneustart.
+- Baseline-Profil (`src/main/baseline-prof.txt`, handgeschrieben, ungemessen) + profileinstaller gegen langsamen Kaltstart; Wirkung nach Gerätetest bewerten.
 
 ## Offene Punkte
 - Alter `gh-pages`-Branch mit totem F-Droid-Repo soll bereinigt werden (Nutzerentscheid 14.12.2026, Löschen über verfügbare Werkzeuge noch nicht möglich).

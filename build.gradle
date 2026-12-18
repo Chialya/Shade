@@ -117,6 +117,8 @@ dependencies {
     // Aligns all kotlin-stdlib artifacts with the Kotlin version built into AGP 9 (2.2.10).
     implementation platform("org.jetbrains.kotlin:kotlin-bom:2.2.10")
     implementation "androidx.core:core:${ANDROIDX_CORE_VERSION}"
+    // Installs the bundled baseline profile (precompiled startup code) also on sideloaded installs.
+    implementation "androidx.profileinstaller:profileinstaller:1.4.1"
     implementation project(':IconLoader')
 }
 
