@@ -3,7 +3,6 @@
 **🇬🇧 [English version](README.en.md)**
 
 [![Neuester Release](https://img.shields.io/github/v/release/Chialya/Shade.svg?logo=github)](https://github.com/Chialya/Shade/releases/latest)
-[![Android CI](https://github.com/Chialya/Shade/actions/workflows/shade-ci.yml/badge.svg)](https://github.com/Chialya/Shade/actions/workflows/shade-ci.yml)
 [![Lizenz: Apache 2.0](https://img.shields.io/badge/Lizenz-Apache%202.0-blue.svg)](https://www.apache.org/licenses/LICENSE-2.0)
 
 **Mach dein Handy zu deinem Zuhause.** Frei, quelloffen, keine Werbung.
