@@ -1,29 +1,29 @@
 # Shade Launcher 2
 
-[English](README.md) · [Deutsch](README.de.md)
+**Deutsch** · [English](README.md)
 
-[![Latest Release](https://img.shields.io/github/v/release/Chialya/Shade.svg?logo=github)](https://github.com/Chialya/Shade/releases/latest)
+[![Neuester Release](https://img.shields.io/github/v/release/Chialya/Shade.svg?logo=github)](https://github.com/Chialya/Shade/releases/latest)
 [![Android CI](https://github.com/Chialya/Shade/actions/workflows/shade-ci.yml/badge.svg)](https://github.com/Chialya/Shade/actions/workflows/shade-ci.yml)
-[![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://www.apache.org/licenses/LICENSE-2.0)
+[![Lizenz: Apache 2.0](https://img.shields.io/badge/Lizenz-Apache%202.0-blue.svg)](https://www.apache.org/licenses/LICENSE-2.0)
 
-**Make your phone feel like home.** Free, open source, no ads.
+**Mach dein Handy zu deinem Zuhause.** Frei, quelloffen, keine Werbung.
 
-A slim home screen for Android 17 – a modernised continuation of the [Shade Launcher](https://github.com/amirzaidi/Shade) by Amir Zaidi. No ads, no tracking, no Google services.
+Schlanker Startbildschirm für Android 17 – eine modernisierte Weiterentwicklung des [Shade Launcher](https://github.com/amirzaidi/Shade) von Amir Zaidi. Keine Werbung, kein Tracking, keine Google-Dienste.
 
-## Free and private
+## Frei und privat
 
-- **Open source:** Apache License 2.0, all code is public here
-- **No ads, no tracking, no Google services**
-- **No internet access:** the app does not even request the internet permission
-- Available via F-Droid
+- **Quelloffen:** Apache-Lizenz 2.0, der gesamte Code ist hier öffentlich
+- **Keine Werbung, kein Tracking, keine Google-Dienste**
+- **Kein Internetzugriff:** die App fragt die Internet-Berechtigung gar nicht an
+- Erhältlich über F-Droid
 
-## Features
+## Funktionen
 
-- **Home screen gestures:** trigger actions with a gesture, with step-by-step setup guidance in the app
-- **Smartspace:** date and more info at the top of the home screen
-- **Appearance:** choose icon shape and font, adjustable grid spacing, fading transition
-- **Notification dots** on app icons
-- **Auto-add** new apps to the home screen, rotation can be switched on or off
+- **Startbildschirm-Gesten:** Aktionen per Geste auslösen, Einrichtung Schritt für Schritt in der App erklärt
+- **Smartspace:** Datum und weitere Infos oben auf dem Startbildschirm
+- **Aussehen:** Symbolform und Schriftart wählbar, Gitterabstand einstellbar, verblassender Übergang
+- **Benachrichtigungspunkte** auf App-Symbolen
+- **Automatisches Hinzufügen** neuer Apps auf den Startbildschirm, Drehung ein- oder ausschaltbar
 
 ## Screenshots
 
@@ -42,14 +42,14 @@ A slim home screen for Android 17 – a modernised continuation of the [Shade La
 
 ## Installation
 
-Via the [Chialya F-Droid repository](https://chialya.github.io/FDroid-Repository/fdroid/repo) or as an APK from [GitHub Releases](https://github.com/Chialya/Shade/releases/latest).
+Über die [F-Droid-Quelle von Chialya](https://chialya.github.io/FDroid-Repository/fdroid/repo) oder als APK von den [GitHub Releases](https://github.com/Chialya/Shade/releases/latest).
 
-## Help
+## Hilfe
 
-Please report questions, bugs and wishes in the [issue tracker](https://github.com/Chialya/Shade/issues).
+Fragen, Fehler und Wünsche bitte im [Issue Tracker](https://github.com/Chialya/Shade/issues) melden.
 
-## License and credits
+## Lizenz und Danksagung
 
-Apache License 2.0, see [NOTICE](NOTICE). Based on the Android Open Source Project's Launcher3 and the original [Shade Launcher](https://github.com/amirzaidi/Shade) by Amir Zaidi. Thanks to the Lawnchair team (Deletescape & Paphonb).
+Apache License 2.0, siehe [NOTICE](NOTICE). Basiert auf dem Launcher3 des Android Open Source Project und dem ursprünglichen [Shade Launcher](https://github.com/amirzaidi/Shade) von Amir Zaidi. Dank an das Lawnchair-Team (Deletescape & Paphonb).
 
-Font: [Poppins](https://github.com/itfoundry/Poppins) (Regular, Medium, Bold), SIL Open Font License 1.1, see [licenses/OFL-Poppins.txt](licenses/OFL-Poppins.txt).
+Schriftart: [Poppins](https://github.com/itfoundry/Poppins) (Regular, Medium, Bold), SIL Open Font License 1.1, siehe [licenses/OFL-Poppins.txt](licenses/OFL-Poppins.txt).
