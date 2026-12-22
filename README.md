@@ -1,6 +1,11 @@
-# Shade Launcher 2
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/titel-dunkel.png">
+    <img src="docs/titel.png" width="325" alt="Shade Launcher 2">
+  </picture>
+</h1>
 
-**Deutsch** · [English](README.md)
+**🇬🇧 [English version](README.en.md)**
 
 [![Neuester Release](https://img.shields.io/github/v/release/Chialya/Shade.svg?logo=github)](https://github.com/Chialya/Shade/releases/latest)
 [![Android CI](https://github.com/Chialya/Shade/actions/workflows/shade-ci.yml/badge.svg)](https://github.com/Chialya/Shade/actions/workflows/shade-ci.yml)
