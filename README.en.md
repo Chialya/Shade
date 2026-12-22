@@ -1,9 +1,4 @@
-<h1>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/titel-dunkel.png">
-    <img src="docs/titel.png" width="325" alt="Shade Launcher 2">
-  </picture>
-</h1>
+<h1><img src="shade/res/drawable-xxxhdpi/ic_launcher_home.png" width="40" align="top" alt=""> Shade Launcher 2</h1>
 
 **🇩🇪 [Deutsche Version](README.md)**
 
