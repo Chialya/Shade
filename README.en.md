@@ -24,6 +24,16 @@ A slim home screen for Android 17 – a modernised continuation of the [Shade La
 - **Notification dots** on app icons
 - **Auto-add** new apps to the home screen, rotation can be switched on or off
 
+## 📲 Get it via F-Droid
+
+**Recommended:** add the Chialya F-Droid repository once and updates arrive automatically. Tap on your phone:
+
+<p align="center">
+  <a href="https://fdroid.link/#https://chialya.github.io/FDroid-Repository/fdroid/repo?fingerprint=94208AD4C8653C05A89AE233F1CE9675042BC4F81C7D17859355E0921C9487E4"><img src="https://img.shields.io/badge/F--Droid-Add_repository-1976d2?style=for-the-badge&logo=fdroid&logoColor=white" height="48" alt="Add the F-Droid repository"></a>
+</p>
+
+Alternatively, download the APK from [GitHub Releases](https://github.com/Chialya/Shade/releases).
+
 ## Screenshots
 
 <p align="center">
@@ -38,10 +48,6 @@ A slim home screen for Android 17 – a modernised continuation of the [Shade La
     <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/09.png" width=180>
     <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/10.png" width=180>
 </p>
-
-## Installation
-
-Via the [Chialya F-Droid repository](https://chialya.github.io/FDroid-Repository/fdroid/repo) or as an APK from [GitHub Releases](https://github.com/Chialya/Shade/releases/latest).
 
 ## Help
 
